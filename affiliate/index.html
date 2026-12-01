@@ -134,19 +134,22 @@
   <div class="card">
     <h2>达人推广攻略</h2>
     <div class="guide-step">
-      <div class="point"><span class="num">1</span><p><b>拿到你的分享链接。</b>申请通过后，在「达人中心」里输入手机号，就能看到你的买家码和分享链接（一条真的网页链接，点开直接进小程序会员页，自动带上你的码）。也可以等我们微信发你。</p></div>
+      <div class="point"><span class="num">1</span><p><b>先绑你的卖家码（只做一次）。</b>打开小程序 → 点「会员」页 → 找到「我是达人」→ 输入你的买家码 → 点「绑定我的码」。绑一次就行，之后每次分享都会自动带上你的码。<b>没绑码就分享，卡片里没有你的码，朋友买了也不算你的。</b></p></div>
     </div>
     <div class="guide-step">
-      <div class="point"><span class="num">2</span><p><b>在微信里分享。</b>打开小程序，点右上角「…」→「转发给朋友」或「分享到朋友圈」，分享出去的卡片会自动带上你的买家码。朋友点开卡片就是 <b>¥79</b> 的达人价（原价 ¥98），成交记到你账上。</p></div>
+      <div class="point"><span class="num">2</span><p><b>拿到你的分享链接。</b>申请通过后，在「达人中心」里输入手机号，就能看到你的买家码和分享链接（一条真的网页链接，点开直接进小程序会员页，自动带上你的码）。也可以等我们微信发你。</p></div>
     </div>
     <div class="guide-step">
-      <div class="point"><span class="num">3</span><p><b>在小红书、抖音、Bilibili、视频号上推广。</b>发节目相关的笔记或视频（比如听后感、学习打卡），在内容里告诉大家：微信搜「早听晚读」小程序，进会员页输入你的买家码就享 <b>¥79</b>（原价 ¥98）；或者把分享链接发给感兴趣的人，让对方在微信里打开，点开就是 ¥79。平台不让直接挂外链，就用文字 + 私信引导。</p></div>
+      <div class="point"><span class="num">3</span><p><b>在微信里分享。</b>打开小程序，点右上角「…」→「转发给朋友」或「分享到朋友圈」，分享出去的卡片会自动带上你的买家码（前提是你已按第 1 步绑好码）。朋友点开卡片就是 <b>¥79</b> 的达人价（原价 ¥98），成交记到你账上。</p></div>
     </div>
     <div class="guide-step">
-      <div class="point"><span class="num">4</span><p><b>自购只要 ¥49。</b>你自己开通会员用自购码，只要 <b>¥49</b>，每个自购码只能用一次，别外传。</p></div>
+      <div class="point"><span class="num">4</span><p><b>在小红书、抖音、Bilibili、视频号上推广。</b>发节目相关的笔记或视频（比如听后感、学习打卡），在内容里告诉大家：微信搜「早听晚读」小程序，进会员页输入你的买家码就享 <b>¥79</b>（原价 ¥98）；或者把分享链接发给感兴趣的人，让对方在微信里打开，点开就是 ¥79。平台不让直接挂外链，就用文字 + 私信引导。</p></div>
     </div>
     <div class="guide-step">
-      <div class="point"><span class="num">5</span><p><b>提成怎么结。</b>每成交一单你赚 <b>¥23.70</b>（提成 30%），成交自动记账。<b>每月一结：每月 15 号前结算上个月的提成；未结算提成满 ¥100 才能申请结算</b>，不满 ¥100 的自动累积到下个月。你在「达人中心」里能看到今天卖了几单、总共卖了几单、提成一共多少、还有多少没结，满 ¥100 了点一下「申请结算」就行，我们微信转给你。有问题微信找我们。</p></div>
+      <div class="point"><span class="num">5</span><p><b>自购只要 ¥49。</b>你自己开通会员用自购码，只要 <b>¥49</b>，每个自购码只能用一次，别外传。</p></div>
+    </div>
+    <div class="guide-step">
+      <div class="point"><span class="num">6</span><p><b>提成怎么结。</b>每成交一单你赚 <b>¥23.70</b>（提成 30%），成交自动记账。<b>每月一结：每月 15 号前结算上个月的提成；未结算提成满 ¥100 才能申请结算</b>，不满 ¥100 的自动累积到下个月。你在「达人中心」里能看到今天卖了几单、总共卖了几单、提成一共多少、还有多少没结，满 ¥100 了点一下「申请结算」就行，我们微信转给你。有问题微信找我们。</p></div>
     </div>
   </div>
   </div>
@@ -303,6 +306,7 @@ statusForm.addEventListener('submit', function (e) {
           ? '<a href="' + escHtml(d.shareLink) + '" target="_blank" rel="noopener">' + escHtml(d.shareLink) + '</a>'
           : '<b>' + escHtml(d.shareLink || '') + '</b>';
         html += '<p class="stat-line">分享链接：' + linkHtml + '<button type="button" class="copy-btn" id="copyLinkBtn">复制链接</button></p>';
+        html += '<p class="stat-line"><b>提醒：</b>分享前先在小程序「会员」页「我是达人」里绑好你的买家码，不然转发卡片不带码，成交不算你的。</p>';
         html += '<p class="stat-line">朋友通过你的链接开通，你赚 ¥23.70/单。</p>';
         if (d.sales) html += salesHtml(d.sales);
       } else if (d.status === 'pending') {
