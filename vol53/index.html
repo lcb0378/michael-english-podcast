@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.53 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol53/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol53/cover.png" controls playsinline preload="metadata"></video>
+<h1>🐱 Vol.53 · 快递猫咪与海豚友谊</h1>
+<div class="meta">英文 598 词 ｜ 音频 5分47秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol53/story-cat.png" alt="快递猫咪蓝莓">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol53/story-dolphin.png" alt="海豚的友谊">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">curiosity killed the cat</span> <span class="phon">/ˌkjʊriˈɑːsəti kɪld ðə kæt/</span> (习语) 好奇心害死猫；太好奇会惹麻烦<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Blueberry's <b>curiosity</b> about the box sent him 600 miles!</div>
+</div>
+<div class="vocab">
+  <span class="word">reputation</span> <span class="phon">/ˌrepjəˈteɪʃn/</span> (n.) 名声；声誉<br>
+  
+  <div class="example">Example: Cats have a <b>reputation</b> for loving boxes.</div>
+</div>
+<div class="vocab">
+  <span class="word">arise</span> <span class="phon">/əˈraɪz/</span> (v.) 出现；产生（过去式 arose）<br>
+  
+  <div class="example">Example: But a question <b>arises</b>: what kind of social life helps a dolphin live longest?</div>
+</div>
+<div class="vocab">
+  <span class="word">connect</span> <span class="phon">/kəˈnekt/</span> (v.) 相聚；建立联系<br>
+  
+  <div class="example">Example: old friends who <b>connect</b> in the same place, year after year.</div>
+</div>
+<div class="vocab">
+  <span class="word">resist</span> <span class="phon">/rɪˈzɪst/</span> (v.) 抵挡；忍住<br>
+  
+  <div class="example">Example: he could not <b>resist</b> a quiet box.</div>
+</div>
+<div class="vocab">
+  <span class="word">ecology</span> <span class="phon">/iˈkɑːlədʒi/</span> (n.) 生态；生态学<br>
+  
+  <div class="example">Example: The dolphins' world is a living <b>ecology</b>, where the water flows.</div>
+</div>
+<div class="vocab">
+  <span class="word">flow</span> <span class="phon">/floʊ/</span> (v.) 流动<br>
+  
+  <div class="example">Example: where the water <b>flows</b> and the friends who surround you matter most.</div>
+</div>
+<div class="vocab">
+  <span class="word">surround</span> <span class="phon">/səˈraʊnd/</span> (v.) 围绕；包围<br>
+  
+  <div class="example">Example: the friends who <b>surround</b> you matter most.</div>
+</div>
+<div class="vocab">
+  <span class="word">acknowledge</span> <span class="phon">/əkˈnɑːlɪdʒ/</span> (v.) 承认；感谢；致意<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: We <b>acknowledge</b> every good friend — tell us about yours!</div>
+</div>
+<div class="vocab">
+  <span class="word">applaud</span> <span class="phon">/əˈplɔːd/</span> (v.) 鼓掌；赞赏<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: which steady friend in your life would you <b>applaud</b>?</div>
+</div>
+<div class="vocab">
+  <span class="word">contrary</span> <span class="phon">/ˈkɑːntreri/</span> (adj.) 相反的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: <b>Contrary</b> to the saying, curiosity did not kill this cat.</div>
+</div>
+<div class="vocab">
+  <span class="word">debt</span> <span class="phon">/det/</span> (n.) 欠债；人情债<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: we owe them a <b>debt</b> of thanks.</div>
+</div>
+<div class="vocab">
+  <span class="word">eventually</span> <span class="phon">/ɪˈventʃuəli/</span> (adv.) 终于；最后<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: a worker in Omaha, Nebraska, <b>eventually</b> heard a faint meow.</div>
+</div>
+<div class="vocab">
+  <span class="word">hire</span> <span class="phon">/ˈhaɪər/</span> (v.) 雇用<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Rebekah did not need to <b>hire</b> anyone — kind strangers helped for free.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 11, "ncols": 18, "words": [{"word": "UNFAZED", "row": 0, "col": 5, "dir": "A", "num": 1, "cn": "若无其事的", "clue": "Not worried or surprised at all. Example: Blueberry was home again, unhurt and completely ___."}, {"word": "EVENTUALLY", "row": 0, "col": 10, "dir": "D", "num": 2, "cn": "终于", "clue": "In the end, after a long time. Example: a worker in Omaha, Nebraska, ___ heard a faint meow."}, {"word": "ECOLOGY", "row": 1, "col": 17, "dir": "D", "num": 3, "cn": "生态", "clue": "Living things and how they fit together. Example: The dolphins' world is a living ___."}, {"word": "CURIOSITY", "row": 2, "col": 6, "dir": "D", "num": 4, "cn": "好奇心", "clue": "Wanting to know about things. Example: Blueberry's ___ about the box sent him 600 miles!"}, {"word": "RESIST", "row": 2, "col": 9, "dir": "A", "num": 5, "cn": "抵挡", "clue": "To stop yourself from doing something you want to do. Example: he could not ___ a quiet box."}, {"word": "ALLIANCE", "row": 3, "col": 0, "dir": "D", "num": 6, "cn": "联盟", "clue": "A close friendship or partnership between animals. Example: they form long ___s with other males."}, {"word": "DOLPHIN", "row": 3, "col": 2, "dir": "D", "num": 7, "cn": "海豚", "clue": "A clever sea animal that lives in groups. Example: scientists watched 457 wild ___s for nearly 40 years."}, {"word": "REPUTATION", "row": 4, "col": 6, "dir": "A", "num": 8, "cn": "名声", "clue": "What people think about you or something. Example: Cats have a ___ for loving boxes."}, {"word": "BLUEBERRY", "row": 7, "col": 9, "dir": "A", "num": 9, "cn": "蓝莓", "clue": "The cat in this story. Example: Let's start with a cat named ___."}, {"word": "CONSISTENCY", "row": 9, "col": 0, "dir": "A", "num": 10, "cn": "稳定性", "clue": "Staying the same over time. Example: What mattered most was ___."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3>B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. How did Blueberry travel nearly 600 miles?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. He walked all the way to Omaha</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. He hid in an Amazon return box</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. He flew on a plane with Rebekah</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. He swam across two states</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. How did Blueberry get home again?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. He walked back across two states</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. A veterinarian driving home to Hettinger took him along for the ride</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Rebekah drove to Omaha to pick him up</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. He was sent back in the same box</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What helped dolphins live the longest?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. Having the most friends</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Swimming in the biggest groups</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. Keeping a steady social style with the same companions</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Living alone far from other dolphins</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does &quot;curiosity killed the cat&quot; mean?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. Cats are always in danger</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. Being too curious can get you into trouble</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. Curiosity makes cats live longer</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. Cats should never look inside boxes</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：B</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 1, 2, 1];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">He had travelled nearly 600 miles — across two states — in a box.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>had travelled</i> 是 <b>过去完成时</b>：had（助动词）+ travelled（过去分词）。它表示"在过去的某个时间点之前，已经……"。这里是说：在工人听到喵叫声之前，蓝莓已经坐着箱子旅行了将近 600 英里。</li>
+  <li>两个破折号中间的 <i>across two states</i> 是<b>插入语</b>，补充说明这趟旅程有多远：across（穿越）+ two states（两个州）。拿掉它，句子仍然完整：He had travelled nearly 600 miles in a box.</li>
+  <li><i>in a box</i> 说明"怎么旅行的"：坐（藏）在一个箱子里。三个地点/方式信息叠在一起，就是这个句子的幽默感来源。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Dolphins that kept a steady social style — the same group size, the same companions — tended to live the longest.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>that kept a steady social style</i> 是 <b>that 引导的定语从句</b>，修饰 Dolphins：that（指代海豚）+ kept（保持）+ a steady social style（一种稳定的社交方式）。它限定了"哪种海豚"——不是所有海豚，而是保持稳定社交方式的那些。</li>
+  <li>破折号中间的 <i>the same group size, the same companions</i> 是<b>同位语</b>，解释什么叫 a steady social style：the same group size（同样的群体规模）+ the same companions（同样的伙伴）。</li>
+  <li><i>tended to live the longest</i> 是主句谓语：tend to do（往往会……）+ live the longest（活得最久）。the longest 是 long 的最高级，前面要加 the。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 3：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">The dolphins' world is a living ecology, where the water flows and the friends who surround you matter most.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>where the water flows</i> 是 <b>where 引导的定语从句</b>，修饰 a living ecology（一个生机勃勃的生态系统）：where（在那里）+ the water flows（水在流动）。where 前面是表示地点的词 ecology，整个从句描绘这个世界是什么样的。</li>
+  <li><i>the friends who surround you</i> 里还有一个 <b>who 引导的定语从句</b>：who（指代朋友们）+ surround you（围绕在你身边）。它限定了"哪些朋友"——是围绕在你身边的那些。</li>
+  <li><i>matter most</i> 是第二个从句的谓语：matter（重要）+ most（最）。整句的意思是：在这个世界里，水在流动，而围绕在你身边的朋友最重要。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. 过去完成时 had + 过去分词：用括号里的词补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">Blueberry ____ nearly 600 miles in a box.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">had travelled</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">has travelled</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">travelled</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：had travelled</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">By the time the worker heard the meow, Blueberry ____ almost a day in the box.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">has spent</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">had spent</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">spent</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：had spent</p>
+</div>
+<p class="p4-gname">B. 定语从句 that / who：用括号里的词补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Dolphins ____ kept a steady social style tended to live the longest.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">which</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">what</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">that</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：that</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">The friends ____ surround you matter most.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">who</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">which</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">whose</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：who</p>
+</div>
+<p class="p4-gname">C. tend to 与 more than：用括号里的短语补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">Dolphins that kept a steady social style ____ to live the longest.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">tend</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">tended</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">tends</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：tended</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">A steady circle of friends may be worth ____ a big, changing crowd.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">less than</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">much than</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">more than</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：more than</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>He had travelled nearly 600 miles — across two states — in a box.</li>
+<li>The dolphins&#x27; world is a living ecology, where the water flows and the friends who surround you matter most.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1], [2, 0], [1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">1</span><span class="cwl">U</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">F</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">Z</span></td><td class="cwc"><span class="cwn">2</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">V</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">E</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">C</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td></tr><tr><td class="cwc"><span class="cwn">6</span><span class="cwl">A</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td></tr><tr><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">P</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td></tr><tr><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td></tr><tr><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td></tr><tr><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">9</span><span class="cwl">B</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">B</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">Y</span></td></tr><tr><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">10</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr></table></div>1 横 → <b>UNFAZED</b>（若无其事的）<br>2 竖 → <b>EVENTUALLY</b>（终于）<br>3 竖 → <b>ECOLOGY</b>（生态）<br>4 竖 → <b>CURIOSITY</b>（好奇心）<br>5 横 → <b>RESIST</b>（抵挡）<br>6 竖 → <b>ALLIANCE</b>（联盟）<br>7 竖 → <b>DOLPHIN</b>（海豚）<br>8 横 → <b>REPUTATION</b>（名声）<br>9 横 → <b>BLUEBERRY</b>（蓝莓）<br>10 横 → <b>CONSISTENCY</b>（稳定性）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says: <i>"Blueberry climbed inside and hid under the packing paper"</i> and <i>"He had travelled nearly 600 miles — across two states — in a box."</i><br>
+2 → <b>B</b>. The text says: <i>"a veterinarian driving home to Hettinger took Blueberry along for the ride."</i><br>
+3 → <b>C</b>. The text says: <i>"What mattered most was consistency. Dolphins that kept a steady social style — the same group size, the same companions — tended to live the longest."</i><br>
+4 → <b>B</b>. The text says: <i>"It means being too curious can get you into trouble."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. had travelled&nbsp;&nbsp;2. had spent<br>
+B. 1. that&nbsp;&nbsp;2. who<br>
+C. 1. tended&nbsp;&nbsp;2. more than<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 全部答对就是今日 MVP！<br>明天早上同一时间，继续《Michael的早听晚读》～</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol53/Vol53_晚读讲义_快递猫咪与海豚友谊_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 22.51, "end": 34.85, "en": "Hello, and welcome to Michael's Morning Listening! Today: a cat who took a trip by mistake, and dolphins with a surprising lesson about friendship. Ready? Let's go!", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读！今天：一只误打误撞出远门的猫，还有海豚带来关于友谊的意外一课。准备好了吗？出发！", "words": [{"w": "Hello,", "t": 22.51}, {"w": "and", "t": 22.97}, {"w": "welcome", "t": 23.42}, {"w": "to", "t": 23.88}, {"w": "Michael's", "t": 24.34}, {"w": "Morning", "t": 24.8}, {"w": "Listening!", "t": 25.25}, {"w": "Today:", "t": 25.71}, {"w": "a", "t": 26.17}, {"w": "cat", "t": 26.62}, {"w": "who", "t": 27.08}, {"w": "took", "t": 27.54}, {"w": "a", "t": 27.99}, {"w": "trip", "t": 28.45}, {"w": "by", "t": 28.91}, {"w": "mistake,", "t": 29.37}, {"w": "and", "t": 29.82}, {"w": "dolphins", "t": 30.28}, {"w": "with", "t": 30.74}, {"w": "a", "t": 31.19}, {"w": "surprising", "t": 31.65}, {"w": "lesson", "t": 32.11}, {"w": "about", "t": 32.56}, {"w": "friendship.", "t": 33.02}, {"w": "Ready?", "t": 33.48}, {"w": "Let's", "t": 33.94}, {"w": "go!", "t": 34.39}]}, {"start": 41.71, "end": 55.34, "en": "Let's start with a cat named Blueberry. He is a gentle cat who lives with his owner, Rebekah Veal, near Meadow, in South Dakota. Cats have a reputation for loving boxes.", "title": "猫的快递之旅", "cn": "先来说一只叫蓝莓的猫。他是一只温顺的猫，和主人丽贝卡·维尔住在南达科他州梅多附近。猫以爱钻盒子而出名。", "words": [{"w": "Let's", "t": 41.71}, {"w": "start", "t": 42.15}, {"w": "with", "t": 42.59}, {"w": "a", "t": 43.03}, {"w": "cat", "t": 43.47}, {"w": "named", "t": 43.91}, {"w": "Blueberry.", "t": 44.35}, {"w": "He", "t": 44.79}, {"w": "is", "t": 45.23}, {"w": "a", "t": 45.67}, {"w": "gentle", "t": 46.11}, {"w": "cat", "t": 46.55}, {"w": "who", "t": 46.99}, {"w": "lives", "t": 47.43}, {"w": "with", "t": 47.87}, {"w": "his", "t": 48.31}, {"w": "owner,", "t": 48.74}, {"w": "Rebekah", "t": 49.18}, {"w": "Veal,", "t": 49.62}, {"w": "near", "t": 50.06}, {"w": "Meadow,", "t": 50.5}, {"w": "in", "t": 50.94}, {"w": "South", "t": 51.38}, {"w": "Dakota.", "t": 51.82}, {"w": "Cats", "t": 52.26}, {"w": "have", "t": 52.7}, {"w": "a", "t": 53.14}, {"w": "reputation", "t": 53.58}, {"w": "for", "t": 54.02}, {"w": "loving", "t": 54.46}, {"w": "boxes.", "t": 54.9}]}, {"start": 55.34, "end": 79.97, "en": "One day, Rebekah was sending back her daughter's violin in an Amazon return box. Blueberry climbed inside and hid under the packing paper — he could not resist a quiet box. Rebekah did not see him. She taped the box shut, stuck the label on it, and took it to the UPS Store in Belle Fourche.", "title": "猫的快递之旅", "cn": "有一天，丽贝卡正用一个亚马逊退货箱把女儿的小提琴寄回去。蓝莓爬进箱子，躲在包装纸下面——他抵挡不了一个安静盒子的诱惑。丽贝卡没看见他。她把箱子封好，贴上标签，送到了贝尔富什的 UPS 门店。", "words": [{"w": "One", "t": 55.34}, {"w": "day,", "t": 55.78}, {"w": "Rebekah", "t": 56.22}, {"w": "was", "t": 56.66}, {"w": "sending", "t": 57.1}, {"w": "back", "t": 57.54}, {"w": "her", "t": 57.98}, {"w": "daughter's", "t": 58.42}, {"w": "violin", "t": 58.86}, {"w": "in", "t": 59.3}, {"w": "an", "t": 59.74}, {"w": "Amazon", "t": 60.18}, {"w": "return", "t": 60.62}, {"w": "box.", "t": 61.06}, {"w": "Blueberry", "t": 61.5}, {"w": "climbed", "t": 61.94}, {"w": "inside", "t": 62.38}, {"w": "and", "t": 62.82}, {"w": "hid", "t": 63.26}, {"w": "under", "t": 63.7}, {"w": "the", "t": 64.14}, {"w": "packing", "t": 64.58}, {"w": "paper", "t": 65.02}, {"w": "—", "t": 65.46}, {"w": "he", "t": 65.9}, {"w": "could", "t": 66.34}, {"w": "not", "t": 66.78}, {"w": "resist", "t": 67.22}, {"w": "a", "t": 67.66}, {"w": "quiet", "t": 68.09}, {"w": "box.", "t": 68.53}, {"w": "Rebekah", "t": 68.97}, {"w": "did", "t": 69.41}, {"w": "not", "t": 69.85}, {"w": "see", "t": 70.29}, {"w": "him.", "t": 70.73}, {"w": "She", "t": 71.17}, {"w": "taped", "t": 71.61}, {"w": "the", "t": 72.05}, {"w": "box", "t": 72.49}, {"w": "shut,", "t": 72.93}, {"w": "stuck", "t": 73.37}, {"w": "the", "t": 73.81}, {"w": "label", "t": 74.25}, {"w": "on", "t": 74.69}, {"w": "it,", "t": 75.13}, {"w": "and", "t": 75.57}, {"w": "took", "t": 76.01}, {"w": "it", "t": 76.45}, {"w": "to", "t": 76.89}, {"w": "the", "t": 77.33}, {"w": "UPS", "t": 77.77}, {"w": "Store", "t": 78.21}, {"w": "in", "t": 78.65}, {"w": "Belle", "t": 79.09}, {"w": "Fourche.", "t": 79.53}]}, {"start": 79.97, "end": 97.13, "en": "Nearly a day later, a worker in Omaha, Nebraska, eventually heard a faint meow from inside a package. It was Blueberry! He had travelled nearly 600 miles — across two states — in a box. Can you believe it?", "title": "猫的快递之旅", "cn": "将近一天后，内布拉斯加州奥马哈的一名工人终于听到一个包裹里传出微弱的喵叫声。竟然是蓝莓！他坐着箱子旅行了将近 600 英里——穿越了两个州。你敢相信吗？", "words": [{"w": "Nearly", "t": 79.97}, {"w": "a", "t": 80.41}, {"w": "day", "t": 80.85}, {"w": "later,", "t": 81.29}, {"w": "a", "t": 81.73}, {"w": "worker", "t": 82.17}, {"w": "in", "t": 82.61}, {"w": "Omaha,", "t": 83.05}, {"w": "Nebraska,", "t": 83.49}, {"w": "eventually", "t": 83.93}, {"w": "heard", "t": 84.37}, {"w": "a", "t": 84.81}, {"w": "faint", "t": 85.25}, {"w": "meow", "t": 85.69}, {"w": "from", "t": 86.13}, {"w": "inside", "t": 86.57}, {"w": "a", "t": 87.01}, {"w": "package.", "t": 87.45}, {"w": "It", "t": 87.89}, {"w": "was", "t": 88.33}, {"w": "Blueberry!", "t": 88.77}, {"w": "He", "t": 89.21}, {"w": "had", "t": 89.65}, {"w": "travelled", "t": 90.09}, {"w": "nearly", "t": 90.53}, {"w": "600", "t": 90.97}, {"w": "miles", "t": 91.41}, {"w": "—", "t": 91.85}, {"w": "across", "t": 92.29}, {"w": "two", "t": 92.73}, {"w": "states", "t": 93.17}, {"w": "—", "t": 93.61}, {"w": "in", "t": 94.05}, {"w": "a", "t": 94.49}, {"w": "box.", "t": 94.93}, {"w": "Can", "t": 95.37}, {"w": "you", "t": 95.81}, {"w": "believe", "t": 96.25}, {"w": "it?", "t": 96.69}]}, {"start": 97.13, "end": 121.32, "en": "Rebekah called for help. Khloe and Kristy Campbell, a mother and daughter who run a cat rescue in Hettinger, North Dakota, posted on Facebook. Then a veterinarian driving home to Hettinger took Blueberry along for the ride. A few days later, Blueberry was home again, unhurt and completely unfazed, as if nothing strange had happened.", "title": "猫的快递之旅", "cn": "丽贝卡求助了。克洛伊和克里斯蒂·坎贝尔——一对在北达科他州黑廷格经营猫咪救助站的母女——在脸书上发了帖。接着，一位正开车回黑廷格的兽医顺路把蓝莓带上了。几天后，蓝莓又回到了家，毫发无损、完全若无其事，好像什么奇怪的事都没发生过。", "words": [{"w": "Rebekah", "t": 97.13}, {"w": "called", "t": 97.57}, {"w": "for", "t": 98.01}, {"w": "help.", "t": 98.45}, {"w": "Khloe", "t": 98.89}, {"w": "and", "t": 99.33}, {"w": "Kristy", "t": 99.77}, {"w": "Campbell,", "t": 100.21}, {"w": "a", "t": 100.65}, {"w": "mother", "t": 101.09}, {"w": "and", "t": 101.53}, {"w": "daughter", "t": 101.97}, {"w": "who", "t": 102.41}, {"w": "run", "t": 102.85}, {"w": "a", "t": 103.29}, {"w": "cat", "t": 103.73}, {"w": "rescue", "t": 104.17}, {"w": "in", "t": 104.61}, {"w": "Hettinger,", "t": 105.05}, {"w": "North", "t": 105.49}, {"w": "Dakota,", "t": 105.93}, {"w": "posted", "t": 106.37}, {"w": "on", "t": 106.81}, {"w": "Facebook.", "t": 107.25}, {"w": "Then", "t": 107.69}, {"w": "a", "t": 108.13}, {"w": "veterinarian", "t": 108.57}, {"w": "driving", "t": 109.01}, {"w": "home", "t": 109.44}, {"w": "to", "t": 109.88}, {"w": "Hettinger", "t": 110.32}, {"w": "took", "t": 110.76}, {"w": "Blueberry", "t": 111.2}, {"w": "along", "t": 111.64}, {"w": "for", "t": 112.08}, {"w": "the", "t": 112.52}, {"w": "ride.", "t": 112.96}, {"w": "A", "t": 113.4}, {"w": "few", "t": 113.84}, {"w": "days", "t": 114.28}, {"w": "later,", "t": 114.72}, {"w": "Blueberry", "t": 115.16}, {"w": "was", "t": 115.6}, {"w": "home", "t": 116.04}, {"w": "again,", "t": 116.48}, {"w": "unhurt", "t": 116.92}, {"w": "and", "t": 117.36}, {"w": "completely", "t": 117.8}, {"w": "unfazed,", "t": 118.24}, {"w": "as", "t": 118.68}, {"w": "if", "t": 119.12}, {"w": "nothing", "t": 119.56}, {"w": "strange", "t": 120.0}, {"w": "had", "t": 120.44}, {"w": "happened.", "t": 120.88}]}, {"start": 121.32, "end": 133.19, "en": "Here is the funny part: neither Rebekah nor Khloe had ever been to Omaha. A house cat has now visited a city his owner has never seen!", "title": "猫的快递之旅", "cn": "有意思的是：丽贝卡和克洛伊都没去过奥马哈。一只家猫如今去过了一个主人从没见过的城市！", "words": [{"w": "Here", "t": 121.32}, {"w": "is", "t": 121.76}, {"w": "the", "t": 122.2}, {"w": "funny", "t": 122.64}, {"w": "part:", "t": 123.08}, {"w": "neither", "t": 123.52}, {"w": "Rebekah", "t": 123.96}, {"w": "nor", "t": 124.4}, {"w": "Khloe", "t": 124.84}, {"w": "had", "t": 125.28}, {"w": "ever", "t": 125.72}, {"w": "been", "t": 126.16}, {"w": "to", "t": 126.6}, {"w": "Omaha.", "t": 127.04}, {"w": "A", "t": 127.47}, {"w": "house", "t": 127.91}, {"w": "cat", "t": 128.35}, {"w": "has", "t": 128.79}, {"w": "now", "t": 129.23}, {"w": "visited", "t": 129.67}, {"w": "a", "t": 130.11}, {"w": "city", "t": 130.55}, {"w": "his", "t": 130.99}, {"w": "owner", "t": 131.43}, {"w": "has", "t": 131.87}, {"w": "never", "t": 132.31}, {"w": "seen!", "t": 132.75}]}, {"start": 141.01, "end": 161.02, "en": "Now, from a cat in a box to dolphins at sea. In Shark Bay, in Western Australia, scientists watched 457 wild dolphins for nearly 40 years — about 65,000 observations! Kelley Meehan of the University of Queensland led the study, in the journal PLOS Biology.", "title": "海豚的友谊", "cn": "现在，从箱子里的猫来到海里的海豚。在西澳大利亚的鲨鱼湾，科学家们观察了 457 头野生海豚将近 40 年——大约 65,000 次观察！昆士兰大学的凯利·米汉领导了这项研究，发表在《公共科学图书馆·生物学》期刊上。", "words": [{"w": "Now,", "t": 141.01}, {"w": "from", "t": 141.45}, {"w": "a", "t": 141.9}, {"w": "cat", "t": 142.34}, {"w": "in", "t": 142.79}, {"w": "a", "t": 143.23}, {"w": "box", "t": 143.68}, {"w": "to", "t": 144.12}, {"w": "dolphins", "t": 144.57}, {"w": "at", "t": 145.01}, {"w": "sea.", "t": 145.46}, {"w": "In", "t": 145.9}, {"w": "Shark", "t": 146.35}, {"w": "Bay,", "t": 146.79}, {"w": "in", "t": 147.24}, {"w": "Western", "t": 147.68}, {"w": "Australia,", "t": 148.12}, {"w": "scientists", "t": 148.57}, {"w": "watched", "t": 149.01}, {"w": "457", "t": 149.46}, {"w": "wild", "t": 149.9}, {"w": "dolphins", "t": 150.35}, {"w": "for", "t": 150.79}, {"w": "nearly", "t": 151.24}, {"w": "40", "t": 151.68}, {"w": "years", "t": 152.13}, {"w": "—", "t": 152.57}, {"w": "about", "t": 153.02}, {"w": "65,000", "t": 153.46}, {"w": "observations!", "t": 153.91}, {"w": "Kelley", "t": 154.35}, {"w": "Meehan", "t": 154.79}, {"w": "of", "t": 155.24}, {"w": "the", "t": 155.68}, {"w": "University", "t": 156.13}, {"w": "of", "t": 156.57}, {"w": "Queensland", "t": 157.02}, {"w": "led", "t": 157.46}, {"w": "the", "t": 157.91}, {"w": "study,", "t": 158.35}, {"w": "in", "t": 158.8}, {"w": "the", "t": 159.24}, {"w": "journal", "t": 159.69}, {"w": "PLOS", "t": 160.13}, {"w": "Biology.", "t": 160.58}]}, {"start": 161.02, "end": 178.36, "en": "Dolphins live in groups, and group life helps them in many ways. It gives them protection from predators, helps them share information, and find mates. But a question arises: what kind of social life helps a dolphin live longest?", "title": "海豚的友谊", "cn": "海豚群居生活，群居在很多方面帮助它们：能保护它们免受捕食者伤害，帮助它们分享信息、寻找伴侣。但问题来了：什么样的社交生活能让海豚活得最久？", "words": [{"w": "Dolphins", "t": 161.02}, {"w": "live", "t": 161.46}, {"w": "in", "t": 161.91}, {"w": "groups,", "t": 162.35}, {"w": "and", "t": 162.8}, {"w": "group", "t": 163.24}, {"w": "life", "t": 163.69}, {"w": "helps", "t": 164.13}, {"w": "them", "t": 164.58}, {"w": "in", "t": 165.02}, {"w": "many", "t": 165.47}, {"w": "ways.", "t": 165.91}, {"w": "It", "t": 166.36}, {"w": "gives", "t": 166.8}, {"w": "them", "t": 167.24}, {"w": "protection", "t": 167.69}, {"w": "from", "t": 168.13}, {"w": "predators,", "t": 168.58}, {"w": "helps", "t": 169.02}, {"w": "them", "t": 169.47}, {"w": "share", "t": 169.91}, {"w": "information,", "t": 170.36}, {"w": "and", "t": 170.8}, {"w": "find", "t": 171.25}, {"w": "mates.", "t": 171.69}, {"w": "But", "t": 172.14}, {"w": "a", "t": 172.58}, {"w": "question", "t": 173.02}, {"w": "arises:", "t": 173.47}, {"w": "what", "t": 173.91}, {"w": "kind", "t": 174.36}, {"w": "of", "t": 174.8}, {"w": "social", "t": 175.25}, {"w": "life", "t": 175.69}, {"w": "helps", "t": 176.14}, {"w": "a", "t": 176.58}, {"w": "dolphin", "t": 177.03}, {"w": "live", "t": 177.47}, {"w": "longest?", "t": 177.92}]}, {"start": 178.36, "end": 201.04, "en": "Here is the surprising answer: it is not about having the most friends. What mattered most was consistency. Dolphins that kept a steady social style — the same group size, the same companions — tended to live the longest. Some lived to 53 years; a typical dolphin lives 40 to 50.", "title": "海豚的友谊", "cn": "令人惊讶的答案是：不是朋友越多越好。最重要的是稳定性。那些保持稳定社交方式的海豚——同样的群体规模、同样的伙伴——往往活得最久。有的活到了 53 岁；一头普通海豚能活 40 到 50 岁。", "words": [{"w": "Here", "t": 178.36}, {"w": "is", "t": 178.8}, {"w": "the", "t": 179.25}, {"w": "surprising", "t": 179.69}, {"w": "answer:", "t": 180.14}, {"w": "it", "t": 180.58}, {"w": "is", "t": 181.03}, {"w": "not", "t": 181.47}, {"w": "about", "t": 181.92}, {"w": "having", "t": 182.36}, {"w": "the", "t": 182.81}, {"w": "most", "t": 183.25}, {"w": "friends.", "t": 183.7}, {"w": "What", "t": 184.14}, {"w": "mattered", "t": 184.59}, {"w": "most", "t": 185.03}, {"w": "was", "t": 185.48}, {"w": "consistency.", "t": 185.92}, {"w": "Dolphins", "t": 186.36}, {"w": "that", "t": 186.81}, {"w": "kept", "t": 187.25}, {"w": "a", "t": 187.7}, {"w": "steady", "t": 188.14}, {"w": "social", "t": 188.59}, {"w": "style", "t": 189.03}, {"w": "—", "t": 189.48}, {"w": "the", "t": 189.92}, {"w": "same", "t": 190.37}, {"w": "group", "t": 190.81}, {"w": "size,", "t": 191.26}, {"w": "the", "t": 191.7}, {"w": "same", "t": 192.15}, {"w": "companions", "t": 192.59}, {"w": "—", "t": 193.04}, {"w": "tended", "t": 193.48}, {"w": "to", "t": 193.92}, {"w": "live", "t": 194.37}, {"w": "the", "t": 194.81}, {"w": "longest.", "t": 195.26}, {"w": "Some", "t": 195.7}, {"w": "lived", "t": 196.15}, {"w": "to", "t": 196.59}, {"w": "53", "t": 197.04}, {"w": "years;", "t": 197.48}, {"w": "a", "t": 197.93}, {"w": "typical", "t": 198.37}, {"w": "dolphin", "t": 198.82}, {"w": "lives", "t": 199.26}, {"w": "40", "t": 199.71}, {"w": "to", "t": 200.15}, {"w": "50.", "t": 200.6}]}, {"start": 201.04, "end": 221.93, "en": "A dolphin's group first grows with age, then shrinks. Males swim in larger groups — about six companions, while females have about five. Males are also more predictable: they form long alliances with other males — old friends who connect in the same place, year after year.", "title": "海豚的友谊", "cn": "海豚的群体先是随年龄增长而变大，然后缩小。雄性游在更大的群体里——大约六个同伴，雌性大约五个。雄性也更可预测：它们会和其他雄性结成长期联盟——老朋友，年复一年在同一个地方相聚。", "words": [{"w": "A", "t": 201.04}, {"w": "dolphin's", "t": 201.48}, {"w": "group", "t": 201.93}, {"w": "first", "t": 202.37}, {"w": "grows", "t": 202.82}, {"w": "with", "t": 203.26}, {"w": "age,", "t": 203.71}, {"w": "then", "t": 204.15}, {"w": "shrinks.", "t": 204.6}, {"w": "Males", "t": 205.04}, {"w": "swim", "t": 205.48}, {"w": "in", "t": 205.93}, {"w": "larger", "t": 206.37}, {"w": "groups", "t": 206.82}, {"w": "—", "t": 207.26}, {"w": "about", "t": 207.71}, {"w": "six", "t": 208.15}, {"w": "companions,", "t": 208.6}, {"w": "while", "t": 209.04}, {"w": "females", "t": 209.48}, {"w": "have", "t": 209.93}, {"w": "about", "t": 210.37}, {"w": "five.", "t": 210.82}, {"w": "Males", "t": 211.26}, {"w": "are", "t": 211.71}, {"w": "also", "t": 212.15}, {"w": "more", "t": 212.6}, {"w": "predictable:", "t": 213.04}, {"w": "they", "t": 213.49}, {"w": "form", "t": 213.93}, {"w": "long", "t": 214.37}, {"w": "alliances", "t": 214.82}, {"w": "with", "t": 215.26}, {"w": "other", "t": 215.71}, {"w": "males", "t": 216.15}, {"w": "—", "t": 216.6}, {"w": "old", "t": 217.04}, {"w": "friends", "t": 217.49}, {"w": "who", "t": 217.93}, {"w": "connect", "t": 218.37}, {"w": "in", "t": 218.82}, {"w": "the", "t": 219.26}, {"w": "same", "t": 219.71}, {"w": "place,", "t": 220.15}, {"w": "year", "t": 220.6}, {"w": "after", "t": 221.04}, {"w": "year.", "t": 221.49}]}, {"start": 221.93, "end": 245.5, "en": "This is an observational study, so it shows a link, not proof of cause. Still, it tells us something lovely: a steady circle of friends may be worth more than a big, changing crowd. The dolphins' world is a living ecology, where the water flows and the friends who surround you matter most.", "title": "海豚的友谊", "cn": "这是一项观察性研究，所以它显示的是一种关联，而不是因果证明。不过，它告诉我们一件美好的事：一个稳定的朋友圈，可能比一个庞大而善变的群体更有价值。海豚的世界是一个生机勃勃的生态系统，水在流动，而围绕在你身边的朋友最重要。", "words": [{"w": "This", "t": 221.93}, {"w": "is", "t": 222.37}, {"w": "an", "t": 222.82}, {"w": "observational", "t": 223.26}, {"w": "study,", "t": 223.71}, {"w": "so", "t": 224.15}, {"w": "it", "t": 224.6}, {"w": "shows", "t": 225.04}, {"w": "a", "t": 225.49}, {"w": "link,", "t": 225.93}, {"w": "not", "t": 226.38}, {"w": "proof", "t": 226.82}, {"w": "of", "t": 227.27}, {"w": "cause.", "t": 227.71}, {"w": "Still,", "t": 228.16}, {"w": "it", "t": 228.6}, {"w": "tells", "t": 229.05}, {"w": "us", "t": 229.49}, {"w": "something", "t": 229.93}, {"w": "lovely:", "t": 230.38}, {"w": "a", "t": 230.82}, {"w": "steady", "t": 231.27}, {"w": "circle", "t": 231.71}, {"w": "of", "t": 232.16}, {"w": "friends", "t": 232.6}, {"w": "may", "t": 233.05}, {"w": "be", "t": 233.49}, {"w": "worth", "t": 233.94}, {"w": "more", "t": 234.38}, {"w": "than", "t": 234.83}, {"w": "a", "t": 235.27}, {"w": "big,", "t": 235.72}, {"w": "changing", "t": 236.16}, {"w": "crowd.", "t": 236.61}, {"w": "The", "t": 237.05}, {"w": "dolphins'", "t": 237.5}, {"w": "world", "t": 237.94}, {"w": "is", "t": 238.38}, {"w": "a", "t": 238.83}, {"w": "living", "t": 239.27}, {"w": "ecology,", "t": 239.72}, {"w": "where", "t": 240.16}, {"w": "the", "t": 240.61}, {"w": "water", "t": 241.05}, {"w": "flows", "t": 241.5}, {"w": "and", "t": 241.94}, {"w": "the", "t": 242.39}, {"w": "friends", "t": 242.83}, {"w": "who", "t": 243.28}, {"w": "surround", "t": 243.72}, {"w": "you", "t": 244.17}, {"w": "matter", "t": 244.61}, {"w": "most.", "t": 245.06}]}, {"start": 260.36, "end": 285.67, "en": "Today's idiom is \"curiosity killed the cat.\" It means being too curious can get you into trouble. For example: Blueberry's curiosity about the box sent him 600 miles! But it is only a warning — Blueberry came home safe. Contrary to the saying, curiosity did not kill this cat — it gave him a great adventure.", "title": "今日俚语", "cn": "今天的俚语是 \"curiosity killed the cat\"，意思是“好奇心害死猫”，其实是说“太好奇会惹麻烦”。举个例子：蓝莓对盒子的好奇把他送到了 600 英里外！但这只是一个警告——蓝莓平安回了家。与这句俗语相反，好奇心没有害死这只猫——它给了他一场精彩的冒险。", "words": [{"w": "Today's", "t": 260.36}, {"w": "idiom", "t": 260.81}, {"w": "is", "t": 261.26}, {"w": "\"curiosity", "t": 261.72}, {"w": "killed", "t": 262.17}, {"w": "the", "t": 262.62}, {"w": "cat.\"", "t": 263.07}, {"w": "It", "t": 263.52}, {"w": "means", "t": 263.98}, {"w": "being", "t": 264.43}, {"w": "too", "t": 264.88}, {"w": "curious", "t": 265.33}, {"w": "can", "t": 265.78}, {"w": "get", "t": 266.24}, {"w": "you", "t": 266.69}, {"w": "into", "t": 267.14}, {"w": "trouble.", "t": 267.59}, {"w": "For", "t": 268.04}, {"w": "example:", "t": 268.5}, {"w": "Blueberry's", "t": 268.95}, {"w": "curiosity", "t": 269.4}, {"w": "about", "t": 269.85}, {"w": "the", "t": 270.3}, {"w": "box", "t": 270.76}, {"w": "sent", "t": 271.21}, {"w": "him", "t": 271.66}, {"w": "600", "t": 272.11}, {"w": "miles!", "t": 272.56}, {"w": "But", "t": 273.01}, {"w": "it", "t": 273.47}, {"w": "is", "t": 273.92}, {"w": "only", "t": 274.37}, {"w": "a", "t": 274.82}, {"w": "warning", "t": 275.27}, {"w": "—", "t": 275.73}, {"w": "Blueberry", "t": 276.18}, {"w": "came", "t": 276.63}, {"w": "home", "t": 277.08}, {"w": "safe.", "t": 277.53}, {"w": "Contrary", "t": 277.99}, {"w": "to", "t": 278.44}, {"w": "the", "t": 278.89}, {"w": "saying,", "t": 279.34}, {"w": "curiosity", "t": 279.79}, {"w": "did", "t": 280.25}, {"w": "not", "t": 280.7}, {"w": "kill", "t": 281.15}, {"w": "this", "t": 281.6}, {"w": "cat", "t": 282.05}, {"w": "—", "t": 282.51}, {"w": "it", "t": 282.96}, {"w": "gave", "t": 283.41}, {"w": "him", "t": 283.86}, {"w": "a", "t": 284.31}, {"w": "great", "t": 284.77}, {"w": "adventure.", "t": 285.22}]}, {"start": 299.41, "end": 319.94, "en": "Now it is your turn! One: Rebekah did not need to hire anyone — kind strangers helped for free, and we owe them a debt of thanks. Who helped you once? Two: which steady friend in your life would you applaud? We acknowledge every good friend — tell us about yours!", "title": "结束语与互动问题", "cn": "现在轮到你啦！第一：丽贝卡不需要雇任何人——好心的陌生人免费帮忙，我们欠他们一份感谢。你曾经得到过谁的帮助？第二：你生活中哪位稳定的朋友值得你鼓掌？我们感谢每一位好朋友——跟我们讲讲你的朋友吧！", "words": [{"w": "Now", "t": 299.41}, {"w": "it", "t": 299.81}, {"w": "is", "t": 300.22}, {"w": "your", "t": 300.62}, {"w": "turn!", "t": 301.02}, {"w": "One:", "t": 301.42}, {"w": "Rebekah", "t": 301.83}, {"w": "did", "t": 302.23}, {"w": "not", "t": 302.63}, {"w": "need", "t": 303.03}, {"w": "to", "t": 303.44}, {"w": "hire", "t": 303.84}, {"w": "anyone", "t": 304.24}, {"w": "—", "t": 304.64}, {"w": "kind", "t": 305.05}, {"w": "strangers", "t": 305.45}, {"w": "helped", "t": 305.85}, {"w": "for", "t": 306.25}, {"w": "free,", "t": 306.66}, {"w": "and", "t": 307.06}, {"w": "we", "t": 307.46}, {"w": "owe", "t": 307.86}, {"w": "them", "t": 308.27}, {"w": "a", "t": 308.67}, {"w": "debt", "t": 309.07}, {"w": "of", "t": 309.47}, {"w": "thanks.", "t": 309.88}, {"w": "Who", "t": 310.28}, {"w": "helped", "t": 310.68}, {"w": "you", "t": 311.08}, {"w": "once?", "t": 311.49}, {"w": "Two:", "t": 311.89}, {"w": "which", "t": 312.29}, {"w": "steady", "t": 312.69}, {"w": "friend", "t": 313.1}, {"w": "in", "t": 313.5}, {"w": "your", "t": 313.9}, {"w": "life", "t": 314.3}, {"w": "would", "t": 314.71}, {"w": "you", "t": 315.11}, {"w": "applaud?", "t": 315.51}, {"w": "We", "t": 315.91}, {"w": "acknowledge", "t": 316.32}, {"w": "every", "t": 316.72}, {"w": "good", "t": 317.12}, {"w": "friend", "t": 317.52}, {"w": "—", "t": 317.93}, {"w": "tell", "t": 318.33}, {"w": "us", "t": 318.73}, {"w": "about", "t": 319.13}, {"w": "yours!", "t": 319.54}]}, {"start": 329.76, "end": 338.25, "en": "That is all for today — thank you for listening! Keep your ears open, and we will meet tomorrow morning. Goodbye!", "title": "告别", "cn": "今天的节目就到这里——谢谢你的收听！竖起耳朵，我们明天早上再见。再见！", "words": [{"w": "That", "t": 329.76}, {"w": "is", "t": 330.16}, {"w": "all", "t": 330.57}, {"w": "for", "t": 330.97}, {"w": "today", "t": 331.38}, {"w": "—", "t": 331.78}, {"w": "thank", "t": 332.19}, {"w": "you", "t": 332.59}, {"w": "for", "t": 332.99}, {"w": "listening!", "t": 333.4}, {"w": "Keep", "t": 333.8}, {"w": "your", "t": 334.21}, {"w": "ears", "t": 334.61}, {"w": "open,", "t": 335.02}, {"w": "and", "t": 335.42}, {"w": "we", "t": 335.82}, {"w": "will", "t": 336.23}, {"w": "meet", "t": 336.63}, {"w": "tomorrow", "t": 337.04}, {"w": "morning.", "t": 337.44}, {"w": "Goodbye!", "t": 337.85}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol53/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
