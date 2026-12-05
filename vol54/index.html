@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.54 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol54/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol54/cover.png" controls playsinline preload="metadata"></video>
+<h1>⚖️ Vol.54 · 学校该不该禁手机？</h1>
+<div class="meta">英文 1332 词 ｜ 音频 10分26秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol54/story-for.png" alt="支持禁手机的一方">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol54/story-against.png" alt="反对禁手机的一方">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">a double-edged sword</span> <span class="phon">/ə ˌdʌblˈedʒd sɔːrd/</span> (习语) 双刃剑；同时有好处和坏处的东西<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Social media is a <b>double-edged sword</b> — it connects us, but it also distracts us.</div>
+</div>
+<div class="vocab">
+  <span class="word">arise</span> <span class="phon">/əˈraɪz/</span> (v.) 出现；产生（过去式 arose）<br>
+  
+  <div class="example">Example: Problems <b>arise</b> when a phone is always in your pocket.</div>
+</div>
+<div class="vocab">
+  <span class="word">flow</span> <span class="phon">/floʊ/</span> (n.) 流动；流量<br>
+  
+  <div class="example">Example: The <b>flow</b> of messages stopped, but the grades did not jump.</div>
+</div>
+<div class="vocab">
+  <span class="word">condemn</span> <span class="phon">/kənˈdem/</span> (v.) 谴责；指责<br>
+  
+  <div class="example">Example: Critics <b>condemn</b> the ban as a shortcut.</div>
+</div>
+<div class="vocab">
+  <span class="word">correspond</span> <span class="phon">/ˌkɔːrəˈspɑːnd/</span> (v.) 符合；相一致<br>
+  
+  <div class="example">Example: does the rule <b>correspond</b> to what students really need?</div>
+</div>
+<div class="vocab">
+  <span class="word">extraordinary</span> <span class="phon">/ɪkˈstrɔːrdəneri/</span> (adj.) 非凡的；惊人的<br>
+  
+  <div class="example">Example: more and more school systems are taking this <b>extraordinary</b> step.</div>
+</div>
+<div class="vocab">
+  <span class="word">advertise</span> <span class="phon">/ˈædvərtaɪz/</span> (v.) 做广告；推销<br>
+  
+  <div class="example">Example: Every app is built to <b>advertise</b> itself to you.</div>
+</div>
+<div class="vocab">
+  <span class="word">cautious</span> <span class="phon">/ˈkɔːʃəs/</span> (adj.) 谨慎的；小心的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Many parents are <b>cautious</b> about a total ban.</div>
+</div>
+<div class="vocab">
+  <span class="word">dimension</span> <span class="phon">/dɪˈmenʃn/</span> (n.) 方面；层面；维度<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: there is another <b>dimension</b> to this debate.</div>
+</div>
+<div class="vocab">
+  <span class="word">divorce</span> <span class="phon">/dɪˈvɔːrs/</span> (v.) 使分离；离婚<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: it <b>divorces</b> students from their devices for a few hours a day.</div>
+</div>
+<div class="vocab">
+  <span class="word">expand</span> <span class="phon">/ɪkˈspænd/</span> (v.) 扩大；增长<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: That is 114 school systems — and the number is <b>expanding</b> fast.</div>
+</div>
+<div class="vocab">
+  <span class="word">optimistic</span> <span class="phon">/ˌɑːptəˈmɪstɪk/</span> (adj.) 乐观的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Supporters are <b>optimistic</b>.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3 class="p3h">A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 10, "ncols": 18, "words": [{"word": "SWORD", "row": 0, "col": 0, "dir": "D", "num": 1, "cn": "剑", "clue": "A long, sharp blade. Example: a double-edged ___ has two sharp sides."}, {"word": "DIVORCE", "row": 1, "col": 8, "dir": "D", "num": 2, "cn": "分离", "clue": "To separate from something. Example: it ___s students from their devices for a few hours a day."}, {"word": "ADVERTISE", "row": 1, "col": 11, "dir": "D", "num": 3, "cn": "推销", "clue": "To tell people about something so they will buy or use it. Example: Every app is built to ___ itself to you."}, {"word": "DIMENSION", "row": 1, "col": 15, "dir": "D", "num": 4, "cn": "层面", "clue": "One side or part of a situation. Example: there is another ___ to this debate."}, {"word": "OPTIMISTIC", "row": 2, "col": 0, "dir": "A", "num": 5, "cn": "乐观的", "clue": "Feeling sure that good things will happen. Example: Supporters are ___."}, {"word": "ARISE", "row": 2, "col": 13, "dir": "A", "num": 6, "cn": "出现", "clue": "To appear or start to happen. Example: Problems ___ when a phone is always in your pocket."}, {"word": "EXPAND", "row": 2, "col": 17, "dir": "D", "num": 7, "cn": "扩大", "clue": "To grow bigger or faster. Example: That is 114 school systems — and the number is ___ing fast."}, {"word": "CONDEMN", "row": 4, "col": 7, "dir": "A", "num": 8, "cn": "谴责", "clue": "To say very strongly that something is wrong. Example: Critics ___ the ban as a shortcut."}, {"word": "CAUTIOUS", "row": 6, "col": 8, "dir": "A", "num": 9, "cn": "谨慎的", "clue": "Careful not to take risks. Example: Many parents are ___ about a total ban."}, {"word": "CORRESPOND", "row": 9, "col": 7, "dir": "A", "num": 10, "cn": "符合", "clue": "To match or agree with something. Example: does the rule ___ to what students really need?"}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. How many school systems around the world now ban phones in class?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. Fewer than half of them</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. More than half — 114 school systems</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. Only the schools in England</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Every school in the world</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. What did the American study find about school phone bans?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. Test scores jumped a lot</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. Students slept much worse</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Phone use fell a lot, but test scores barely moved</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. Students stopped using phones at home too</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. Why do critics say a ban is a shortcut?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. It takes too long to put in place</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Taking a phone away does not teach students how to use it well</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. It costs schools too much money</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Parents always disagree with it</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does &quot;a double-edged sword&quot; mean?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. A sword with two sharp sides</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. Something that has both good and bad effects at the same time</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. A very old and heavy sword</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. A sword that can only cut once</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：B</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 2, 1, 1];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Every app is built to advertise itself to you — bright colours, endless videos, little red dots that beg to be tapped.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>is built</i> 是 <b>被动语态</b>：be（is）+ built（build 的过去分词）。主语是 app，动作是"被设计、被造出来"——每个应用都是被造出来向你推销自己的，不是它自己在推销。</li>
+  <li>破折号后面的 <i>bright colours, endless videos, little red dots</i> 是<b>补充说明</b>，列出应用"推销自己"的手段：鲜艳的色彩、无尽的视频、求你去点的小红点。</li>
+  <li><i>that beg to be tapped</i> 是 <b>that 引导的定语从句</b>，修饰 little red dots：that（指代小红点）+ beg（乞求）+ to be tapped（被点）。to be tapped 又是被动不定式——小红点是"被点"的对象。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">The real question, then, is not just "ban or not ban." It is: does the rule correspond to what students really need — focus in class, safety on the way home, and the skill to control the device instead of being controlled by it?</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>is not just "ban or not ban"</i> 是 <b>not just……（不只是……）</b>结构：真正的问题不只是"禁还是不禁"这么简单，后面马上给出真正的问题是什么。</li>
+  <li><i>does the rule correspond to what students really need</i> 是冒号后面的解释，形式上是一个疑问句：does（助动词提前）+ the rule（主语）+ correspond to（符合）+ what students really need（what 引导的宾语从句，作 correspond to 的宾语）。</li>
+  <li>破折号后面的三个并列成分 <i>focus in class, safety on the way home, and the skill to control the device instead of being controlled by it</i> 具体说明学生真正需要什么；最后一个成分里的 <i>instead of being controlled by it</i> 是 instead of + 动名词被动式（being controlled），表示"而不是被它控制"。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 3：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">A ban changes where the phone is used, not whether it is used.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>where the phone is used</i> 是 <b>where 引导的宾语从句</b>，作 changes 的宾语：where（在哪里）+ the phone is used（手机被使用，被动语态）。</li>
+  <li><i>not whether it is used</i> 是<b>对比成分</b>：not（不是）+ whether（是否）+ it is used（它被使用）。whether 引导的也是宾语从句。</li>
+  <li>整句结构是"改变 A，而不是 B"：禁令改变的是手机在哪里用，而不是用不用。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. 被动语态 be + 过去分词：用括号里的词补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">Every app ____ to advertise itself to you.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">is built</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">is build</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">builds</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：is built</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">A ban changes where the phone ____.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">is use</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">is used</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">uses</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：is used</p>
+</div>
+<p class="p4-gname">B. that 定语从句 / where、whether 宾语从句：用括号里的词补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Every app has little red dots ____ beg to be tapped.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">which</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">who</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">that</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：that</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">A ban changes ____ the phone is used, not whether it is used.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">where</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">that</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">what</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：where</p>
+</div>
+<p class="p4-gname">C. correspond to 与 instead of being + 过去分词：用括号里的短语补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">The real question is: does the rule ____ to what students really need?</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">corresponds</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">correspond</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">corresponding</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：correspond</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">the skill to control the device instead of ____ by it.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">is controlled</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">be controlled</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">being controlled</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：being controlled</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>Every app is built to advertise itself to you — bright colours, endless videos, little red dots that beg to be tapped.</li>
+<li>A ban changes where the phone is used, not whether it is used.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1], [2, 0], [1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwc"><span class="cwn">1</span><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">W</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">2</span><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">5</span><span class="cwl">O</span></td><td class="cwc"><span class="cwl">P</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwn">7</span><span class="cwl">E</span></td></tr><tr><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">V</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">V</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">X</span></td></tr><tr><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">P</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">9</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">P</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td></tr></table></div>1 竖 → <b>SWORD</b>（剑）<br>2 竖 → <b>DIVORCE</b>（分离）<br>3 竖 → <b>ADVERTISE</b>（推销）<br>4 竖 → <b>DIMENSION</b>（层面）<br>5 横 → <b>OPTIMISTIC</b>（乐观的）<br>6 横 → <b>ARISE</b>（出现）<br>7 竖 → <b>EXPAND</b>（扩大）<br>8 横 → <b>CONDEMN</b>（谴责）<br>9 横 → <b>CAUTIOUS</b>（谨慎的）<br>10 横 → <b>CORRESPOND</b>（符合）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says: <i>"More than half of the world's school systems now ban phones in class. That is 114 school systems."</i><br>
+2 → <b>C</b>. The text says: <i>"a recent American study found that school phone bans cut phone use a lot — but test scores barely moved at all."</i><br>
+3 → <b>B</b>. The text says: <i>"Critics condemn the ban as a shortcut. Taking a phone away does not teach anyone how to use it well, they say."</i><br>
+4 → <b>B</b>. The text says: <i>"We use this idiom for something that has both good and bad effects at the same time."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. is built&nbsp;&nbsp;2. is used<br>
+B. 1. that&nbsp;&nbsp;2. where<br>
+C. 1. correspond&nbsp;&nbsp;2. being controlled<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 2pt;">🌟 全部答对就是今日 MVP！<br>下期节目同一时间，继续《Michael的早听晚读》～</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol54/Vol54_晚读讲义_学校该不该禁手机_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 23.23, "end": 37.68, "en": "Hello, and welcome to Michael's Morning Listening — our weekend special! Today we are going to talk about a question that is dividing schools all over the world: should schools ban mobile phones?", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读——周末特别节目！今天我们要聊一个正在让全世界学校争论不休的问题：学校该不该禁手机？", "words": [{"w": "Hello,", "t": 23.23}, {"w": "and", "t": 23.67}, {"w": "welcome", "t": 24.11}, {"w": "to", "t": 24.54}, {"w": "Michael's", "t": 24.98}, {"w": "Morning", "t": 25.42}, {"w": "Listening", "t": 25.86}, {"w": "—", "t": 26.3}, {"w": "our", "t": 26.73}, {"w": "weekend", "t": 27.17}, {"w": "special!", "t": 27.61}, {"w": "Today", "t": 28.05}, {"w": "we", "t": 28.48}, {"w": "are", "t": 28.92}, {"w": "going", "t": 29.36}, {"w": "to", "t": 29.8}, {"w": "talk", "t": 30.24}, {"w": "about", "t": 30.67}, {"w": "a", "t": 31.11}, {"w": "question", "t": 31.55}, {"w": "that", "t": 31.99}, {"w": "is", "t": 32.43}, {"w": "dividing", "t": 32.86}, {"w": "schools", "t": 33.3}, {"w": "all", "t": 33.74}, {"w": "over", "t": 34.18}, {"w": "the", "t": 34.61}, {"w": "world:", "t": 35.05}, {"w": "should", "t": 35.49}, {"w": "schools", "t": 35.93}, {"w": "ban", "t": 36.37}, {"w": "mobile", "t": 36.8}, {"w": "phones?", "t": 37.24}]}, {"start": 37.68, "end": 63.52, "en": "Here is the big picture. More than half of the world's school systems now ban phones in class. That is 114 school systems — and the number is expanding fast. In England, schools are now legally required to be phone-free. In the Chinese city of Chongqing, a new law lets schools ban phones, tablets, and smartwatches from the campus.", "title": "开场白", "cn": "先看大局。全世界一半以上的学校系统现在都在课堂上禁手机——一共 114 个学校系统，而且这个数字还在快速增长。在英格兰，学校现在依法必须做到无手机。在中国重庆，一项新法律允许学校禁止手机、平板电脑和智能手表进入校园。", "words": [{"w": "Here", "t": 37.68}, {"w": "is", "t": 38.12}, {"w": "the", "t": 38.56}, {"w": "big", "t": 38.99}, {"w": "picture.", "t": 39.43}, {"w": "More", "t": 39.87}, {"w": "than", "t": 40.31}, {"w": "half", "t": 40.75}, {"w": "of", "t": 41.18}, {"w": "the", "t": 41.62}, {"w": "world's", "t": 42.06}, {"w": "school", "t": 42.5}, {"w": "systems", "t": 42.94}, {"w": "now", "t": 43.37}, {"w": "ban", "t": 43.81}, {"w": "phones", "t": 44.25}, {"w": "in", "t": 44.69}, {"w": "class.", "t": 45.13}, {"w": "That", "t": 45.56}, {"w": "is", "t": 46.0}, {"w": "114", "t": 46.44}, {"w": "school", "t": 46.88}, {"w": "systems", "t": 47.32}, {"w": "—", "t": 47.75}, {"w": "and", "t": 48.19}, {"w": "the", "t": 48.63}, {"w": "number", "t": 49.07}, {"w": "is", "t": 49.51}, {"w": "expanding", "t": 49.94}, {"w": "fast.", "t": 50.38}, {"w": "In", "t": 50.82}, {"w": "England,", "t": 51.26}, {"w": "schools", "t": 51.69}, {"w": "are", "t": 52.13}, {"w": "now", "t": 52.57}, {"w": "legally", "t": 53.01}, {"w": "required", "t": 53.45}, {"w": "to", "t": 53.88}, {"w": "be", "t": 54.32}, {"w": "phone-free.", "t": 54.76}, {"w": "In", "t": 55.2}, {"w": "the", "t": 55.64}, {"w": "Chinese", "t": 56.07}, {"w": "city", "t": 56.51}, {"w": "of", "t": 56.95}, {"w": "Chongqing,", "t": 57.39}, {"w": "a", "t": 57.83}, {"w": "new", "t": 58.26}, {"w": "law", "t": 58.7}, {"w": "lets", "t": 59.14}, {"w": "schools", "t": 59.58}, {"w": "ban", "t": 60.02}, {"w": "phones,", "t": 60.45}, {"w": "tablets,", "t": 60.89}, {"w": "and", "t": 61.33}, {"w": "smartwatches", "t": 61.77}, {"w": "from", "t": 62.21}, {"w": "the", "t": 62.64}, {"w": "campus.", "t": 63.08}]}, {"start": 63.52, "end": 84.1, "en": "So this is no longer just an idea. It is happening. And people feel very strongly about it — on both sides. Today, we will hear the best argument for the ban, and the best argument against it. Then you can decide for yourself. Ready? Let's go!", "title": "开场白", "cn": "所以这不再只是一个想法，它正在发生。而且双方的人对此都感受强烈。今天，我们将听到支持禁令的最有力论点，也听到反对禁令的最有力论点。然后你自己来做决定。准备好了吗？出发！", "words": [{"w": "So", "t": 63.52}, {"w": "this", "t": 63.96}, {"w": "is", "t": 64.4}, {"w": "no", "t": 64.83}, {"w": "longer", "t": 65.27}, {"w": "just", "t": 65.71}, {"w": "an", "t": 66.15}, {"w": "idea.", "t": 66.59}, {"w": "It", "t": 67.02}, {"w": "is", "t": 67.46}, {"w": "happening.", "t": 67.9}, {"w": "And", "t": 68.34}, {"w": "people", "t": 68.77}, {"w": "feel", "t": 69.21}, {"w": "very", "t": 69.65}, {"w": "strongly", "t": 70.09}, {"w": "about", "t": 70.53}, {"w": "it", "t": 70.96}, {"w": "—", "t": 71.4}, {"w": "on", "t": 71.84}, {"w": "both", "t": 72.28}, {"w": "sides.", "t": 72.72}, {"w": "Today,", "t": 73.15}, {"w": "we", "t": 73.59}, {"w": "will", "t": 74.03}, {"w": "hear", "t": 74.47}, {"w": "the", "t": 74.9}, {"w": "best", "t": 75.34}, {"w": "argument", "t": 75.78}, {"w": "for", "t": 76.22}, {"w": "the", "t": 76.66}, {"w": "ban,", "t": 77.09}, {"w": "and", "t": 77.53}, {"w": "the", "t": 77.97}, {"w": "best", "t": 78.41}, {"w": "argument", "t": 78.85}, {"w": "against", "t": 79.28}, {"w": "it.", "t": 79.72}, {"w": "Then", "t": 80.16}, {"w": "you", "t": 80.6}, {"w": "can", "t": 81.03}, {"w": "decide", "t": 81.47}, {"w": "for", "t": 81.91}, {"w": "yourself.", "t": 82.35}, {"w": "Ready?", "t": 82.79}, {"w": "Let's", "t": 83.22}, {"w": "go!", "t": 83.66}]}, {"start": 90.48, "end": 133.72, "en": "Let's start with the case for the ban. The first argument is about focus. A phone is a machine that is designed to grab your attention. Every buzz, every message, every short video pulls your eyes away from the lesson. Every app is built to advertise itself to you — bright colours, endless videos, little red dots that beg to be tapped. Teachers say the noise of notifications never really stops. Even a silent phone on the desk is a temptation. Take the phone away, supporters say, and the classroom gets quiet. Students listen. They talk to each other again.", "title": "支持禁手机的一方", "cn": "先听支持禁手机的一方。第一个论点是关于专注力。手机是一台专门用来抓住你注意力的机器。每一次震动、每一条消息、每一个短视频，都会把你的目光从课堂上拉走。每个应用都是为了向你推销自己而设计的——鲜艳的色彩、无尽的视频、求你去点的小红点。老师们说，通知的声音从来没有真正停过。即使是一部静音放在桌上的手机，也是一种诱惑。支持者说，把手机拿走，教室就安静了。学生们认真听讲，又开始彼此交谈了。", "words": [{"w": "Let's", "t": 90.48}, {"w": "start", "t": 90.91}, {"w": "with", "t": 91.34}, {"w": "the", "t": 91.78}, {"w": "case", "t": 92.21}, {"w": "for", "t": 92.64}, {"w": "the", "t": 93.07}, {"w": "ban.", "t": 93.51}, {"w": "The", "t": 93.94}, {"w": "first", "t": 94.37}, {"w": "argument", "t": 94.8}, {"w": "is", "t": 95.24}, {"w": "about", "t": 95.67}, {"w": "focus.", "t": 96.1}, {"w": "A", "t": 96.53}, {"w": "phone", "t": 96.97}, {"w": "is", "t": 97.4}, {"w": "a", "t": 97.83}, {"w": "machine", "t": 98.26}, {"w": "that", "t": 98.7}, {"w": "is", "t": 99.13}, {"w": "designed", "t": 99.56}, {"w": "to", "t": 99.99}, {"w": "grab", "t": 100.43}, {"w": "your", "t": 100.86}, {"w": "attention.", "t": 101.29}, {"w": "Every", "t": 101.72}, {"w": "buzz,", "t": 102.15}, {"w": "every", "t": 102.59}, {"w": "message,", "t": 103.02}, {"w": "every", "t": 103.45}, {"w": "short", "t": 103.88}, {"w": "video", "t": 104.32}, {"w": "pulls", "t": 104.75}, {"w": "your", "t": 105.18}, {"w": "eyes", "t": 105.61}, {"w": "away", "t": 106.05}, {"w": "from", "t": 106.48}, {"w": "the", "t": 106.91}, {"w": "lesson.", "t": 107.34}, {"w": "Every", "t": 107.78}, {"w": "app", "t": 108.21}, {"w": "is", "t": 108.64}, {"w": "built", "t": 109.07}, {"w": "to", "t": 109.51}, {"w": "advertise", "t": 109.94}, {"w": "itself", "t": 110.37}, {"w": "to", "t": 110.8}, {"w": "you", "t": 111.24}, {"w": "—", "t": 111.67}, {"w": "bright", "t": 112.1}, {"w": "colours,", "t": 112.53}, {"w": "endless", "t": 112.96}, {"w": "videos,", "t": 113.4}, {"w": "little", "t": 113.83}, {"w": "red", "t": 114.26}, {"w": "dots", "t": 114.69}, {"w": "that", "t": 115.13}, {"w": "beg", "t": 115.56}, {"w": "to", "t": 115.99}, {"w": "be", "t": 116.42}, {"w": "tapped.", "t": 116.86}, {"w": "Teachers", "t": 117.29}, {"w": "say", "t": 117.72}, {"w": "the", "t": 118.15}, {"w": "noise", "t": 118.59}, {"w": "of", "t": 119.02}, {"w": "notifications", "t": 119.45}, {"w": "never", "t": 119.88}, {"w": "really", "t": 120.32}, {"w": "stops.", "t": 120.75}, {"w": "Even", "t": 121.18}, {"w": "a", "t": 121.61}, {"w": "silent", "t": 122.05}, {"w": "phone", "t": 122.48}, {"w": "on", "t": 122.91}, {"w": "the", "t": 123.34}, {"w": "desk", "t": 123.77}, {"w": "is", "t": 124.21}, {"w": "a", "t": 124.64}, {"w": "temptation.", "t": 125.07}, {"w": "Take", "t": 125.5}, {"w": "the", "t": 125.94}, {"w": "phone", "t": 126.37}, {"w": "away,", "t": 126.8}, {"w": "supporters", "t": 127.23}, {"w": "say,", "t": 127.67}, {"w": "and", "t": 128.1}, {"w": "the", "t": 128.53}, {"w": "classroom", "t": 128.96}, {"w": "gets", "t": 129.4}, {"w": "quiet.", "t": 129.83}, {"w": "Students", "t": 130.26}, {"w": "listen.", "t": 130.69}, {"w": "They", "t": 131.13}, {"w": "talk", "t": 131.56}, {"w": "to", "t": 131.99}, {"w": "each", "t": 132.42}, {"w": "other", "t": 132.86}, {"w": "again.", "t": 133.29}]}, {"start": 133.72, "end": 167.02, "en": "The second argument is about health. When phones are gone, students sleep better, argue less online, and spend less time comparing themselves to others. The world's education experts at UNESCO warn that social media can be especially hard on girls. And here is an extraordinary number: one study found that a popular video app shows teenagers a video about body image every 39 seconds. That is not an accident. The app is built to keep you watching.", "title": "支持禁手机的一方", "cn": "第二个论点是关于健康。没有手机后，学生睡得更好，在网上吵架少了，花在和别人比较上的时间也少了。联合国教科文组织的世界教育专家警告说，社交媒体对女孩子尤其不友好。还有一个惊人的数字：一项研究发现，一个热门视频应用每 39 秒就给青少年推送一个关于身材外貌的视频。这不是偶然，这个应用就是为了让你一直看下去而设计的。", "words": [{"w": "The", "t": 133.72}, {"w": "second", "t": 134.15}, {"w": "argument", "t": 134.58}, {"w": "is", "t": 135.02}, {"w": "about", "t": 135.45}, {"w": "health.", "t": 135.88}, {"w": "When", "t": 136.31}, {"w": "phones", "t": 136.75}, {"w": "are", "t": 137.18}, {"w": "gone,", "t": 137.61}, {"w": "students", "t": 138.04}, {"w": "sleep", "t": 138.48}, {"w": "better,", "t": 138.91}, {"w": "argue", "t": 139.34}, {"w": "less", "t": 139.77}, {"w": "online,", "t": 140.21}, {"w": "and", "t": 140.64}, {"w": "spend", "t": 141.07}, {"w": "less", "t": 141.5}, {"w": "time", "t": 141.94}, {"w": "comparing", "t": 142.37}, {"w": "themselves", "t": 142.8}, {"w": "to", "t": 143.23}, {"w": "others.", "t": 143.67}, {"w": "The", "t": 144.1}, {"w": "world's", "t": 144.53}, {"w": "education", "t": 144.96}, {"w": "experts", "t": 145.4}, {"w": "at", "t": 145.83}, {"w": "UNESCO", "t": 146.26}, {"w": "warn", "t": 146.69}, {"w": "that", "t": 147.13}, {"w": "social", "t": 147.56}, {"w": "media", "t": 147.99}, {"w": "can", "t": 148.42}, {"w": "be", "t": 148.86}, {"w": "especially", "t": 149.29}, {"w": "hard", "t": 149.72}, {"w": "on", "t": 150.15}, {"w": "girls.", "t": 150.59}, {"w": "And", "t": 151.02}, {"w": "here", "t": 151.45}, {"w": "is", "t": 151.88}, {"w": "an", "t": 152.32}, {"w": "extraordinary", "t": 152.75}, {"w": "number:", "t": 153.18}, {"w": "one", "t": 153.61}, {"w": "study", "t": 154.05}, {"w": "found", "t": 154.48}, {"w": "that", "t": 154.91}, {"w": "a", "t": 155.34}, {"w": "popular", "t": 155.78}, {"w": "video", "t": 156.21}, {"w": "app", "t": 156.64}, {"w": "shows", "t": 157.07}, {"w": "teenagers", "t": 157.51}, {"w": "a", "t": 157.94}, {"w": "video", "t": 158.37}, {"w": "about", "t": 158.8}, {"w": "body", "t": 159.24}, {"w": "image", "t": 159.67}, {"w": "every", "t": 160.1}, {"w": "39", "t": 160.53}, {"w": "seconds.", "t": 160.97}, {"w": "That", "t": 161.4}, {"w": "is", "t": 161.83}, {"w": "not", "t": 162.26}, {"w": "an", "t": 162.7}, {"w": "accident.", "t": 163.13}, {"w": "The", "t": 163.56}, {"w": "app", "t": 163.99}, {"w": "is", "t": 164.43}, {"w": "built", "t": 164.86}, {"w": "to", "t": 165.29}, {"w": "keep", "t": 165.72}, {"w": "you", "t": 166.16}, {"w": "watching.", "t": 166.59}]}, {"start": 167.02, "end": 183.02, "en": "Listen to one student in Chongqing, where phones are now banned by law. He said, \"We would secretly take out the phone and surf online when class was on.\" A ban, he says, finally stopped that game.", "title": "支持禁手机的一方", "cn": "听听重庆的一位学生怎么说，那里的手机现在已被法律禁止。他说：\"上课的时候，我们会偷偷拿出手机上网。\"他说，禁令终于让这个游戏停了下来。", "words": [{"w": "Listen", "t": 167.02}, {"w": "to", "t": 167.45}, {"w": "one", "t": 167.88}, {"w": "student", "t": 168.32}, {"w": "in", "t": 168.75}, {"w": "Chongqing,", "t": 169.18}, {"w": "where", "t": 169.61}, {"w": "phones", "t": 170.05}, {"w": "are", "t": 170.48}, {"w": "now", "t": 170.91}, {"w": "banned", "t": 171.34}, {"w": "by", "t": 171.78}, {"w": "law.", "t": 172.21}, {"w": "He", "t": 172.64}, {"w": "said,", "t": 173.07}, {"w": "\"We", "t": 173.51}, {"w": "would", "t": 173.94}, {"w": "secretly", "t": 174.37}, {"w": "take", "t": 174.8}, {"w": "out", "t": 175.24}, {"w": "the", "t": 175.67}, {"w": "phone", "t": 176.1}, {"w": "and", "t": 176.53}, {"w": "surf", "t": 176.97}, {"w": "online", "t": 177.4}, {"w": "when", "t": 177.83}, {"w": "class", "t": 178.26}, {"w": "was", "t": 178.7}, {"w": "on.\"", "t": 179.13}, {"w": "A", "t": 179.56}, {"w": "ban,", "t": 179.99}, {"w": "he", "t": 180.43}, {"w": "says,", "t": 180.86}, {"w": "finally", "t": 181.29}, {"w": "stopped", "t": 181.72}, {"w": "that", "t": 182.16}, {"w": "game.", "t": 182.59}]}, {"start": 183.02, "end": 211.56, "en": "Supporters are optimistic. They say a ban does something simple and powerful: it divorces students from their devices for a few hours a day, and gives their brains room to breathe. Problems arise when a phone is always in your pocket. Take it out of the pocket, and the problems shrink. That, they say, is why more and more school systems are taking this extraordinary step.", "title": "支持禁手机的一方", "cn": "支持者很乐观。他们说，禁令做了一件简单而有力的事：每天让学生和设备分开几个小时，让他们的大脑有喘息的空间。问题出现在手机一直揣在口袋里的时候。把它从口袋里拿出来，问题就变小了。他们说，这就是越来越多学校系统采取这一非凡举措的原因。", "words": [{"w": "Supporters", "t": 183.02}, {"w": "are", "t": 183.45}, {"w": "optimistic.", "t": 183.88}, {"w": "They", "t": 184.32}, {"w": "say", "t": 184.75}, {"w": "a", "t": 185.18}, {"w": "ban", "t": 185.61}, {"w": "does", "t": 186.05}, {"w": "something", "t": 186.48}, {"w": "simple", "t": 186.91}, {"w": "and", "t": 187.34}, {"w": "powerful:", "t": 187.78}, {"w": "it", "t": 188.21}, {"w": "divorces", "t": 188.64}, {"w": "students", "t": 189.07}, {"w": "from", "t": 189.51}, {"w": "their", "t": 189.94}, {"w": "devices", "t": 190.37}, {"w": "for", "t": 190.8}, {"w": "a", "t": 191.24}, {"w": "few", "t": 191.67}, {"w": "hours", "t": 192.1}, {"w": "a", "t": 192.53}, {"w": "day,", "t": 192.97}, {"w": "and", "t": 193.4}, {"w": "gives", "t": 193.83}, {"w": "their", "t": 194.26}, {"w": "brains", "t": 194.7}, {"w": "room", "t": 195.13}, {"w": "to", "t": 195.56}, {"w": "breathe.", "t": 195.99}, {"w": "Problems", "t": 196.43}, {"w": "arise", "t": 196.86}, {"w": "when", "t": 197.29}, {"w": "a", "t": 197.72}, {"w": "phone", "t": 198.15}, {"w": "is", "t": 198.59}, {"w": "always", "t": 199.02}, {"w": "in", "t": 199.45}, {"w": "your", "t": 199.88}, {"w": "pocket.", "t": 200.32}, {"w": "Take", "t": 200.75}, {"w": "it", "t": 201.18}, {"w": "out", "t": 201.61}, {"w": "of", "t": 202.05}, {"w": "the", "t": 202.48}, {"w": "pocket,", "t": 202.91}, {"w": "and", "t": 203.34}, {"w": "the", "t": 203.78}, {"w": "problems", "t": 204.21}, {"w": "shrink.", "t": 204.64}, {"w": "That,", "t": 205.07}, {"w": "they", "t": 205.51}, {"w": "say,", "t": 205.94}, {"w": "is", "t": 206.37}, {"w": "why", "t": 206.8}, {"w": "more", "t": 207.24}, {"w": "and", "t": 207.67}, {"w": "more", "t": 208.1}, {"w": "school", "t": 208.53}, {"w": "systems", "t": 208.97}, {"w": "are", "t": 209.4}, {"w": "taking", "t": 209.83}, {"w": "this", "t": 210.26}, {"w": "extraordinary", "t": 210.7}, {"w": "step.", "t": 211.13}]}, {"start": 218.1, "end": 249.73, "en": "Now the other side. The first argument against the ban is about learning self-control. Critics condemn the ban as a shortcut. Taking a phone away does not teach anyone how to use it well, they say. Sooner or later, students will get their phones back — after school, at home, for the rest of their lives. If school never teaches them to handle the temptation, who will? A ban hides the problem. It does not solve it.", "title": "反对禁手机的一方", "cn": "现在听另一方。反对禁令的第一个论点是关于学会自控。批评者谴责禁令是一种走捷径的做法。他们说，拿走手机并不能教会任何人如何好好使用它。迟早有一天，学生们会拿回手机——放学后、在家里、以及往后余生。如果学校从来不教他们如何应对诱惑，那还有谁会教呢？禁令只是把问题藏起来，并没有解决它。", "words": [{"w": "Now", "t": 218.1}, {"w": "the", "t": 218.51}, {"w": "other", "t": 218.92}, {"w": "side.", "t": 219.33}, {"w": "The", "t": 219.74}, {"w": "first", "t": 220.15}, {"w": "argument", "t": 220.56}, {"w": "against", "t": 220.98}, {"w": "the", "t": 221.39}, {"w": "ban", "t": 221.8}, {"w": "is", "t": 222.21}, {"w": "about", "t": 222.62}, {"w": "learning", "t": 223.03}, {"w": "self-control.", "t": 223.44}, {"w": "Critics", "t": 223.85}, {"w": "condemn", "t": 224.26}, {"w": "the", "t": 224.67}, {"w": "ban", "t": 225.08}, {"w": "as", "t": 225.49}, {"w": "a", "t": 225.9}, {"w": "shortcut.", "t": 226.32}, {"w": "Taking", "t": 226.73}, {"w": "a", "t": 227.14}, {"w": "phone", "t": 227.55}, {"w": "away", "t": 227.96}, {"w": "does", "t": 228.37}, {"w": "not", "t": 228.78}, {"w": "teach", "t": 229.19}, {"w": "anyone", "t": 229.6}, {"w": "how", "t": 230.01}, {"w": "to", "t": 230.42}, {"w": "use", "t": 230.83}, {"w": "it", "t": 231.24}, {"w": "well,", "t": 231.66}, {"w": "they", "t": 232.07}, {"w": "say.", "t": 232.48}, {"w": "Sooner", "t": 232.89}, {"w": "or", "t": 233.3}, {"w": "later,", "t": 233.71}, {"w": "students", "t": 234.12}, {"w": "will", "t": 234.53}, {"w": "get", "t": 234.94}, {"w": "their", "t": 235.35}, {"w": "phones", "t": 235.76}, {"w": "back", "t": 236.17}, {"w": "—", "t": 236.59}, {"w": "after", "t": 237.0}, {"w": "school,", "t": 237.41}, {"w": "at", "t": 237.82}, {"w": "home,", "t": 238.23}, {"w": "for", "t": 238.64}, {"w": "the", "t": 239.05}, {"w": "rest", "t": 239.46}, {"w": "of", "t": 239.87}, {"w": "their", "t": 240.28}, {"w": "lives.", "t": 240.69}, {"w": "If", "t": 241.1}, {"w": "school", "t": 241.51}, {"w": "never", "t": 241.93}, {"w": "teaches", "t": 242.34}, {"w": "them", "t": 242.75}, {"w": "to", "t": 243.16}, {"w": "handle", "t": 243.57}, {"w": "the", "t": 243.98}, {"w": "temptation,", "t": 244.39}, {"w": "who", "t": 244.8}, {"w": "will?", "t": 245.21}, {"w": "A", "t": 245.62}, {"w": "ban", "t": 246.03}, {"w": "hides", "t": 246.44}, {"w": "the", "t": 246.85}, {"w": "problem.", "t": 247.27}, {"w": "It", "t": 247.68}, {"w": "does", "t": 248.09}, {"w": "not", "t": 248.5}, {"w": "solve", "t": 248.91}, {"w": "it.", "t": 249.32}]}, {"start": 249.73, "end": 282.18, "en": "The second argument is about safety and common sense. Many parents are cautious about a total ban. What if there is an emergency? What if a child travels alone and needs to call home? Even the new law in Chongqing has an answer for this: parents can apply in writing if a child really needs a phone at school. And in England, students with medical needs can still use their phones. A good rule, critics say, needs good exceptions.", "title": "反对禁手机的一方", "cn": "第二个论点是关于安全和常识。许多家长对全面禁令持谨慎态度。万一有紧急情况怎么办？万一孩子独自出行、需要打电话回家怎么办？就连重庆的新法律对此也有回应：如果孩子确实需要在学校带手机，家长可以书面申请。而在英格兰，有医疗需求的学生仍然可以使用手机。批评者说，一条好规则需要好的例外。", "words": [{"w": "The", "t": 249.73}, {"w": "second", "t": 250.14}, {"w": "argument", "t": 250.55}, {"w": "is", "t": 250.96}, {"w": "about", "t": 251.37}, {"w": "safety", "t": 251.78}, {"w": "and", "t": 252.19}, {"w": "common", "t": 252.61}, {"w": "sense.", "t": 253.02}, {"w": "Many", "t": 253.43}, {"w": "parents", "t": 253.84}, {"w": "are", "t": 254.25}, {"w": "cautious", "t": 254.66}, {"w": "about", "t": 255.07}, {"w": "a", "t": 255.48}, {"w": "total", "t": 255.89}, {"w": "ban.", "t": 256.3}, {"w": "What", "t": 256.71}, {"w": "if", "t": 257.12}, {"w": "there", "t": 257.53}, {"w": "is", "t": 257.95}, {"w": "an", "t": 258.36}, {"w": "emergency?", "t": 258.77}, {"w": "What", "t": 259.18}, {"w": "if", "t": 259.59}, {"w": "a", "t": 260.0}, {"w": "child", "t": 260.41}, {"w": "travels", "t": 260.82}, {"w": "alone", "t": 261.23}, {"w": "and", "t": 261.64}, {"w": "needs", "t": 262.05}, {"w": "to", "t": 262.46}, {"w": "call", "t": 262.87}, {"w": "home?", "t": 263.29}, {"w": "Even", "t": 263.7}, {"w": "the", "t": 264.11}, {"w": "new", "t": 264.52}, {"w": "law", "t": 264.93}, {"w": "in", "t": 265.34}, {"w": "Chongqing", "t": 265.75}, {"w": "has", "t": 266.16}, {"w": "an", "t": 266.57}, {"w": "answer", "t": 266.98}, {"w": "for", "t": 267.39}, {"w": "this:", "t": 267.8}, {"w": "parents", "t": 268.21}, {"w": "can", "t": 268.62}, {"w": "apply", "t": 269.04}, {"w": "in", "t": 269.45}, {"w": "writing", "t": 269.86}, {"w": "if", "t": 270.27}, {"w": "a", "t": 270.68}, {"w": "child", "t": 271.09}, {"w": "really", "t": 271.5}, {"w": "needs", "t": 271.91}, {"w": "a", "t": 272.32}, {"w": "phone", "t": 272.73}, {"w": "at", "t": 273.14}, {"w": "school.", "t": 273.55}, {"w": "And", "t": 273.96}, {"w": "in", "t": 274.38}, {"w": "England,", "t": 274.79}, {"w": "students", "t": 275.2}, {"w": "with", "t": 275.61}, {"w": "medical", "t": 276.02}, {"w": "needs", "t": 276.43}, {"w": "can", "t": 276.84}, {"w": "still", "t": 277.25}, {"w": "use", "t": 277.66}, {"w": "their", "t": 278.07}, {"w": "phones.", "t": 278.48}, {"w": "A", "t": 278.89}, {"w": "good", "t": 279.3}, {"w": "rule,", "t": 279.72}, {"w": "critics", "t": 280.13}, {"w": "say,", "t": 280.54}, {"w": "needs", "t": 280.95}, {"w": "good", "t": 281.36}, {"w": "exceptions.", "t": 281.77}]}, {"start": 282.18, "end": 314.63, "en": "The third argument is about learning itself. A phone is not only a toy. It is a dictionary, a camera, a map, and a library in your pocket. Teachers use phones for quizzes, photos of the board, and quick research. And here is a surprising fact: a recent American study found that school phone bans cut phone use a lot — but test scores barely moved at all. The flow of messages stopped, but the grades did not jump.", "title": "反对禁手机的一方", "cn": "第三个论点是关于学习本身。手机不只是一个玩具。它是你口袋里的一本词典、一台相机、一张地图、一个图书馆。老师们用手机做测验、拍黑板、快速查资料。还有一个令人惊讶的事实：最近一项美国研究发现，学校禁手机大幅减少了手机使用——但考试成绩几乎没有变化。消息流停了，分数却没有上去。", "words": [{"w": "The", "t": 282.18}, {"w": "third", "t": 282.59}, {"w": "argument", "t": 283.0}, {"w": "is", "t": 283.41}, {"w": "about", "t": 283.82}, {"w": "learning", "t": 284.23}, {"w": "itself.", "t": 284.64}, {"w": "A", "t": 285.06}, {"w": "phone", "t": 285.47}, {"w": "is", "t": 285.88}, {"w": "not", "t": 286.29}, {"w": "only", "t": 286.7}, {"w": "a", "t": 287.11}, {"w": "toy.", "t": 287.52}, {"w": "It", "t": 287.93}, {"w": "is", "t": 288.34}, {"w": "a", "t": 288.75}, {"w": "dictionary,", "t": 289.16}, {"w": "a", "t": 289.57}, {"w": "camera,", "t": 289.98}, {"w": "a", "t": 290.4}, {"w": "map,", "t": 290.81}, {"w": "and", "t": 291.22}, {"w": "a", "t": 291.63}, {"w": "library", "t": 292.04}, {"w": "in", "t": 292.45}, {"w": "your", "t": 292.86}, {"w": "pocket.", "t": 293.27}, {"w": "Teachers", "t": 293.68}, {"w": "use", "t": 294.09}, {"w": "phones", "t": 294.5}, {"w": "for", "t": 294.91}, {"w": "quizzes,", "t": 295.32}, {"w": "photos", "t": 295.74}, {"w": "of", "t": 296.15}, {"w": "the", "t": 296.56}, {"w": "board,", "t": 296.97}, {"w": "and", "t": 297.38}, {"w": "quick", "t": 297.79}, {"w": "research.", "t": 298.2}, {"w": "And", "t": 298.61}, {"w": "here", "t": 299.02}, {"w": "is", "t": 299.43}, {"w": "a", "t": 299.84}, {"w": "surprising", "t": 300.25}, {"w": "fact:", "t": 300.66}, {"w": "a", "t": 301.07}, {"w": "recent", "t": 301.49}, {"w": "American", "t": 301.9}, {"w": "study", "t": 302.31}, {"w": "found", "t": 302.72}, {"w": "that", "t": 303.13}, {"w": "school", "t": 303.54}, {"w": "phone", "t": 303.95}, {"w": "bans", "t": 304.36}, {"w": "cut", "t": 304.77}, {"w": "phone", "t": 305.18}, {"w": "use", "t": 305.59}, {"w": "a", "t": 306.0}, {"w": "lot", "t": 306.41}, {"w": "—", "t": 306.83}, {"w": "but", "t": 307.24}, {"w": "test", "t": 307.65}, {"w": "scores", "t": 308.06}, {"w": "barely", "t": 308.47}, {"w": "moved", "t": 308.88}, {"w": "at", "t": 309.29}, {"w": "all.", "t": 309.7}, {"w": "The", "t": 310.11}, {"w": "flow", "t": 310.52}, {"w": "of", "t": 310.93}, {"w": "messages", "t": 311.34}, {"w": "stopped,", "t": 311.75}, {"w": "but", "t": 312.17}, {"w": "the", "t": 312.58}, {"w": "grades", "t": 312.99}, {"w": "did", "t": 313.4}, {"w": "not", "t": 313.81}, {"w": "jump.", "t": 314.22}]}, {"start": 314.63, "end": 327.36, "en": "So the critics ask: if a ban does not lift grades, what exactly are we banning for? Maybe the problem is not the phone. Maybe it is how we use it.", "title": "反对禁手机的一方", "cn": "所以批评者问：如果禁令不能提高成绩，那我们到底在禁什么？也许问题不在手机，而在于我们怎么使用它。", "words": [{"w": "So", "t": 314.63}, {"w": "the", "t": 315.04}, {"w": "critics", "t": 315.45}, {"w": "ask:", "t": 315.86}, {"w": "if", "t": 316.27}, {"w": "a", "t": 316.68}, {"w": "ban", "t": 317.09}, {"w": "does", "t": 317.5}, {"w": "not", "t": 317.92}, {"w": "lift", "t": 318.33}, {"w": "grades,", "t": 318.74}, {"w": "what", "t": 319.15}, {"w": "exactly", "t": 319.56}, {"w": "are", "t": 319.97}, {"w": "we", "t": 320.38}, {"w": "banning", "t": 320.79}, {"w": "for?", "t": 321.2}, {"w": "Maybe", "t": 321.61}, {"w": "the", "t": 322.02}, {"w": "problem", "t": 322.43}, {"w": "is", "t": 322.84}, {"w": "not", "t": 323.25}, {"w": "the", "t": 323.66}, {"w": "phone.", "t": 324.07}, {"w": "Maybe", "t": 324.49}, {"w": "it", "t": 324.9}, {"w": "is", "t": 325.31}, {"w": "how", "t": 325.72}, {"w": "we", "t": 326.13}, {"w": "use", "t": 326.54}, {"w": "it.", "t": 326.95}]}, {"start": 338.86, "end": 358.54, "en": "Today's idiom is \"a double-edged sword.\" A sword is a long, sharp blade. A double-edged sword has two sharp sides — it can cut in both directions. We use this idiom for something that has both good and bad effects at the same time.", "title": "今日俚语", "cn": "今天的俚语是 \"a double-edged sword\"，双刃剑。剑是一种又长又锋利的刀刃。双刃剑有两面锋利的刃——两边都能伤人。我们用这个俚语来形容同时有好处和坏处的东西。", "words": [{"w": "Today's", "t": 338.86}, {"w": "idiom", "t": 339.31}, {"w": "is", "t": 339.75}, {"w": "\"a", "t": 340.2}, {"w": "double-edged", "t": 340.65}, {"w": "sword.\"", "t": 341.1}, {"w": "A", "t": 341.54}, {"w": "sword", "t": 341.99}, {"w": "is", "t": 342.44}, {"w": "a", "t": 342.89}, {"w": "long,", "t": 343.33}, {"w": "sharp", "t": 343.78}, {"w": "blade.", "t": 344.23}, {"w": "A", "t": 344.67}, {"w": "double-edged", "t": 345.12}, {"w": "sword", "t": 345.57}, {"w": "has", "t": 346.02}, {"w": "two", "t": 346.46}, {"w": "sharp", "t": 346.91}, {"w": "sides", "t": 347.36}, {"w": "—", "t": 347.81}, {"w": "it", "t": 348.25}, {"w": "can", "t": 348.7}, {"w": "cut", "t": 349.15}, {"w": "in", "t": 349.59}, {"w": "both", "t": 350.04}, {"w": "directions.", "t": 350.49}, {"w": "We", "t": 350.94}, {"w": "use", "t": 351.38}, {"w": "this", "t": 351.83}, {"w": "idiom", "t": 352.28}, {"w": "for", "t": 352.73}, {"w": "something", "t": 353.17}, {"w": "that", "t": 353.62}, {"w": "has", "t": 354.07}, {"w": "both", "t": 354.51}, {"w": "good", "t": 354.96}, {"w": "and", "t": 355.41}, {"w": "bad", "t": 355.86}, {"w": "effects", "t": 356.3}, {"w": "at", "t": 356.75}, {"w": "the", "t": 357.2}, {"w": "same", "t": 357.65}, {"w": "time.", "t": 358.09}]}, {"start": 358.54, "end": 393.42, "en": "A phone is a perfect example. It is a double-edged sword. One edge gives you knowledge, friends, and fun. The other edge steals your time, your sleep, and your focus. For example: \"Social media is a double-edged sword — it connects us, but it also distracts us.\" So, is a school phone ban a good idea, or is it just swinging the sword the other way? Keep that question in mind — we will come back to it.", "title": "今日俚语", "cn": "手机就是一个完美的例子。它是一把双刃剑。一面给你知识、朋友和乐趣。另一面偷走你的时间、睡眠和专注力。比如：\"社交媒体是一把双刃剑——它把我们连接起来，但也让我们分心。\"那么，学校禁手机是个好主意，还是只不过是把剑挥向了另一边？记住这个问题——我们还会回来谈它。", "words": [{"w": "A", "t": 358.54}, {"w": "phone", "t": 358.99}, {"w": "is", "t": 359.43}, {"w": "a", "t": 359.88}, {"w": "perfect", "t": 360.33}, {"w": "example.", "t": 360.78}, {"w": "It", "t": 361.22}, {"w": "is", "t": 361.67}, {"w": "a", "t": 362.12}, {"w": "double-edged", "t": 362.56}, {"w": "sword.", "t": 363.01}, {"w": "One", "t": 363.46}, {"w": "edge", "t": 363.91}, {"w": "gives", "t": 364.35}, {"w": "you", "t": 364.8}, {"w": "knowledge,", "t": 365.25}, {"w": "friends,", "t": 365.69}, {"w": "and", "t": 366.14}, {"w": "fun.", "t": 366.59}, {"w": "The", "t": 367.04}, {"w": "other", "t": 367.48}, {"w": "edge", "t": 367.93}, {"w": "steals", "t": 368.38}, {"w": "your", "t": 368.83}, {"w": "time,", "t": 369.27}, {"w": "your", "t": 369.72}, {"w": "sleep,", "t": 370.17}, {"w": "and", "t": 370.61}, {"w": "your", "t": 371.06}, {"w": "focus.", "t": 371.51}, {"w": "For", "t": 371.96}, {"w": "example:", "t": 372.4}, {"w": "\"Social", "t": 372.85}, {"w": "media", "t": 373.3}, {"w": "is", "t": 373.74}, {"w": "a", "t": 374.19}, {"w": "double-edged", "t": 374.64}, {"w": "sword", "t": 375.09}, {"w": "—", "t": 375.53}, {"w": "it", "t": 375.98}, {"w": "connects", "t": 376.43}, {"w": "us,", "t": 376.87}, {"w": "but", "t": 377.32}, {"w": "it", "t": 377.77}, {"w": "also", "t": 378.22}, {"w": "distracts", "t": 378.66}, {"w": "us.\"", "t": 379.11}, {"w": "So,", "t": 379.56}, {"w": "is", "t": 380.0}, {"w": "a", "t": 380.45}, {"w": "school", "t": 380.9}, {"w": "phone", "t": 381.35}, {"w": "ban", "t": 381.79}, {"w": "a", "t": 382.24}, {"w": "good", "t": 382.69}, {"w": "idea,", "t": 383.13}, {"w": "or", "t": 383.58}, {"w": "is", "t": 384.03}, {"w": "it", "t": 384.48}, {"w": "just", "t": 384.92}, {"w": "swinging", "t": 385.37}, {"w": "the", "t": 385.82}, {"w": "sword", "t": 386.27}, {"w": "the", "t": 386.71}, {"w": "other", "t": 387.16}, {"w": "way?", "t": 387.61}, {"w": "Keep", "t": 388.05}, {"w": "that", "t": 388.5}, {"w": "question", "t": 388.95}, {"w": "in", "t": 389.4}, {"w": "mind", "t": 389.84}, {"w": "—", "t": 390.29}, {"w": "we", "t": 390.74}, {"w": "will", "t": 391.18}, {"w": "come", "t": 391.63}, {"w": "back", "t": 392.08}, {"w": "to", "t": 392.53}, {"w": "it.", "t": 392.97}]}, {"start": 398.44, "end": 404.48, "en": "So, both sides have strong points. What does the evidence actually say? Let's look carefully.", "title": "结束语与互动问题", "cn": "那么，双方都有很强的论点。证据到底怎么说？我们仔细看一看。", "words": [{"w": "So,", "t": 398.44}, {"w": "both", "t": 398.84}, {"w": "sides", "t": 399.25}, {"w": "have", "t": 399.65}, {"w": "strong", "t": 400.05}, {"w": "points.", "t": 400.45}, {"w": "What", "t": 400.86}, {"w": "does", "t": 401.26}, {"w": "the", "t": 401.66}, {"w": "evidence", "t": 402.06}, {"w": "actually", "t": 402.47}, {"w": "say?", "t": 402.87}, {"w": "Let's", "t": 403.27}, {"w": "look", "t": 403.67}, {"w": "carefully.", "t": 404.08}]}, {"start": 404.48, "end": 432.69, "en": "First, the American study we just heard about. Phone bans did cut phone use a lot. Students spent far less time on their phones at school. But their test scores barely moved. That tells us something important: a phone ban is very good at removing phones. It is not, by itself, a magic fix for learning. Grades depend on teaching, on sleep, on practice — on many things at once.", "title": "结束语与互动问题", "cn": "首先，是我们刚才听到的那项美国研究。禁手机确实大幅减少了手机使用。学生在学校花在手机上的时间少了很多。但他们的考试成绩几乎没有变化。这告诉我们一件重要的事：禁手机在\"去掉手机\"这件事上非常有效，但它本身并不是学习的万能药。成绩取决于教学、睡眠、练习——同时取决于很多因素。", "words": [{"w": "First,", "t": 404.48}, {"w": "the", "t": 404.88}, {"w": "American", "t": 405.29}, {"w": "study", "t": 405.69}, {"w": "we", "t": 406.09}, {"w": "just", "t": 406.5}, {"w": "heard", "t": 406.9}, {"w": "about.", "t": 407.3}, {"w": "Phone", "t": 407.7}, {"w": "bans", "t": 408.11}, {"w": "did", "t": 408.51}, {"w": "cut", "t": 408.91}, {"w": "phone", "t": 409.32}, {"w": "use", "t": 409.72}, {"w": "a", "t": 410.12}, {"w": "lot.", "t": 410.53}, {"w": "Students", "t": 410.93}, {"w": "spent", "t": 411.33}, {"w": "far", "t": 411.73}, {"w": "less", "t": 412.14}, {"w": "time", "t": 412.54}, {"w": "on", "t": 412.94}, {"w": "their", "t": 413.35}, {"w": "phones", "t": 413.75}, {"w": "at", "t": 414.15}, {"w": "school.", "t": 414.56}, {"w": "But", "t": 414.96}, {"w": "their", "t": 415.36}, {"w": "test", "t": 415.76}, {"w": "scores", "t": 416.17}, {"w": "barely", "t": 416.57}, {"w": "moved.", "t": 416.97}, {"w": "That", "t": 417.38}, {"w": "tells", "t": 417.78}, {"w": "us", "t": 418.18}, {"w": "something", "t": 418.59}, {"w": "important:", "t": 418.99}, {"w": "a", "t": 419.39}, {"w": "phone", "t": 419.79}, {"w": "ban", "t": 420.2}, {"w": "is", "t": 420.6}, {"w": "very", "t": 421.0}, {"w": "good", "t": 421.41}, {"w": "at", "t": 421.81}, {"w": "removing", "t": 422.21}, {"w": "phones.", "t": 422.62}, {"w": "It", "t": 423.02}, {"w": "is", "t": 423.42}, {"w": "not,", "t": 423.82}, {"w": "by", "t": 424.23}, {"w": "itself,", "t": 424.63}, {"w": "a", "t": 425.03}, {"w": "magic", "t": 425.44}, {"w": "fix", "t": 425.84}, {"w": "for", "t": 426.24}, {"w": "learning.", "t": 426.64}, {"w": "Grades", "t": 427.05}, {"w": "depend", "t": 427.45}, {"w": "on", "t": 427.85}, {"w": "teaching,", "t": 428.26}, {"w": "on", "t": 428.66}, {"w": "sleep,", "t": 429.06}, {"w": "on", "t": 429.47}, {"w": "practice", "t": 429.87}, {"w": "—", "t": 430.27}, {"w": "on", "t": 430.68}, {"w": "many", "t": 431.08}, {"w": "things", "t": 431.48}, {"w": "at", "t": 431.88}, {"w": "once.", "t": 432.29}]}, {"start": 432.69, "end": 456.46, "en": "Second, there is another dimension to this debate: the ban does not stop at the school gate. Students still have their phones at home, on the bus, and late at night. A ban changes where the phone is used, not whether it is used. So if the goal is to teach healthy habits, the rule alone is not enough.", "title": "结束语与互动问题", "cn": "其次，这场辩论还有另一个层面：禁令在校门口就停住了。学生们在家里、在公交车上、深夜里仍然有手机。禁令改变的是手机在哪里用，而不是用不用。所以，如果目标是培养健康的习惯，光靠规则是不够的。", "words": [{"w": "Second,", "t": 432.69}, {"w": "there", "t": 433.09}, {"w": "is", "t": 433.5}, {"w": "another", "t": 433.9}, {"w": "dimension", "t": 434.3}, {"w": "to", "t": 434.7}, {"w": "this", "t": 435.11}, {"w": "debate:", "t": 435.51}, {"w": "the", "t": 435.91}, {"w": "ban", "t": 436.32}, {"w": "does", "t": 436.72}, {"w": "not", "t": 437.12}, {"w": "stop", "t": 437.52}, {"w": "at", "t": 437.93}, {"w": "the", "t": 438.33}, {"w": "school", "t": 438.73}, {"w": "gate.", "t": 439.14}, {"w": "Students", "t": 439.54}, {"w": "still", "t": 439.94}, {"w": "have", "t": 440.34}, {"w": "their", "t": 440.75}, {"w": "phones", "t": 441.15}, {"w": "at", "t": 441.55}, {"w": "home,", "t": 441.96}, {"w": "on", "t": 442.36}, {"w": "the", "t": 442.76}, {"w": "bus,", "t": 443.16}, {"w": "and", "t": 443.57}, {"w": "late", "t": 443.97}, {"w": "at", "t": 444.37}, {"w": "night.", "t": 444.78}, {"w": "A", "t": 445.18}, {"w": "ban", "t": 445.58}, {"w": "changes", "t": 445.99}, {"w": "where", "t": 446.39}, {"w": "the", "t": 446.79}, {"w": "phone", "t": 447.19}, {"w": "is", "t": 447.6}, {"w": "used,", "t": 448.0}, {"w": "not", "t": 448.4}, {"w": "whether", "t": 448.81}, {"w": "it", "t": 449.21}, {"w": "is", "t": 449.61}, {"w": "used.", "t": 450.01}, {"w": "So", "t": 450.42}, {"w": "if", "t": 450.82}, {"w": "the", "t": 451.22}, {"w": "goal", "t": 451.63}, {"w": "is", "t": 452.03}, {"w": "to", "t": 452.43}, {"w": "teach", "t": 452.83}, {"w": "healthy", "t": 453.24}, {"w": "habits,", "t": 453.64}, {"w": "the", "t": 454.04}, {"w": "rule", "t": 454.45}, {"w": "alone", "t": 454.85}, {"w": "is", "t": 455.25}, {"w": "not", "t": 455.65}, {"w": "enough.", "t": 456.06}]}, {"start": 456.46, "end": 485.47, "en": "That is why many schools are looking for a middle ground. Some use lockers or sealed pouches: the phone stays locked away during lessons and comes back at the end of the day. Some ban phones only in class, not at lunch. And many add lessons about digital life — how to spot a trick, how to put the phone down, how to tell the difference between a tool and a trap.", "title": "结束语与互动问题", "cn": "这就是为什么许多学校在寻找中间路线。有的用储物柜或密封袋：上课时手机锁起来，放学后再还回来。有的只在课堂上禁手机，午饭时不禁。还有许多学校增加了关于数字生活的课程——如何识别陷阱、如何放下手机、如何分辨工具和陷阱。", "words": [{"w": "That", "t": 456.46}, {"w": "is", "t": 456.86}, {"w": "why", "t": 457.27}, {"w": "many", "t": 457.67}, {"w": "schools", "t": 458.07}, {"w": "are", "t": 458.47}, {"w": "looking", "t": 458.88}, {"w": "for", "t": 459.28}, {"w": "a", "t": 459.68}, {"w": "middle", "t": 460.09}, {"w": "ground.", "t": 460.49}, {"w": "Some", "t": 460.89}, {"w": "use", "t": 461.29}, {"w": "lockers", "t": 461.7}, {"w": "or", "t": 462.1}, {"w": "sealed", "t": 462.5}, {"w": "pouches:", "t": 462.91}, {"w": "the", "t": 463.31}, {"w": "phone", "t": 463.71}, {"w": "stays", "t": 464.12}, {"w": "locked", "t": 464.52}, {"w": "away", "t": 464.92}, {"w": "during", "t": 465.32}, {"w": "lessons", "t": 465.73}, {"w": "and", "t": 466.13}, {"w": "comes", "t": 466.53}, {"w": "back", "t": 466.94}, {"w": "at", "t": 467.34}, {"w": "the", "t": 467.74}, {"w": "end", "t": 468.14}, {"w": "of", "t": 468.55}, {"w": "the", "t": 468.95}, {"w": "day.", "t": 469.35}, {"w": "Some", "t": 469.76}, {"w": "ban", "t": 470.16}, {"w": "phones", "t": 470.56}, {"w": "only", "t": 470.97}, {"w": "in", "t": 471.37}, {"w": "class,", "t": 471.77}, {"w": "not", "t": 472.17}, {"w": "at", "t": 472.58}, {"w": "lunch.", "t": 472.98}, {"w": "And", "t": 473.38}, {"w": "many", "t": 473.79}, {"w": "add", "t": 474.19}, {"w": "lessons", "t": 474.59}, {"w": "about", "t": 474.99}, {"w": "digital", "t": 475.4}, {"w": "life", "t": 475.8}, {"w": "—", "t": 476.2}, {"w": "how", "t": 476.61}, {"w": "to", "t": 477.01}, {"w": "spot", "t": 477.41}, {"w": "a", "t": 477.81}, {"w": "trick,", "t": 478.22}, {"w": "how", "t": 478.62}, {"w": "to", "t": 479.02}, {"w": "put", "t": 479.43}, {"w": "the", "t": 479.83}, {"w": "phone", "t": 480.23}, {"w": "down,", "t": 480.63}, {"w": "how", "t": 481.04}, {"w": "to", "t": 481.44}, {"w": "tell", "t": 481.84}, {"w": "the", "t": 482.25}, {"w": "difference", "t": 482.65}, {"w": "between", "t": 483.05}, {"w": "a", "t": 483.46}, {"w": "tool", "t": 483.86}, {"w": "and", "t": 484.26}, {"w": "a", "t": 484.66}, {"w": "trap.", "t": 485.07}]}, {"start": 485.47, "end": 525.36, "en": "And here is something interesting: in schools that tried the ban, the first weeks are the hardest. Students complain. They reach for a phone that is not there. But after a month or two, many teachers report the same thing — the lunchroom gets louder, in a good way. Students talk to each other instead of staring at screens. Some students even admit, quietly, that they feel calmer without the constant buzz. That does not prove the ban is right. But it shows the change is not only about grades. It is about what a school day feels like.", "title": "结束语与互动问题", "cn": "还有一件有意思的事：在试行禁令的学校里，头几周是最难熬的。学生们抱怨连连，伸手去摸那个已经不在那里的手机。但过了一两个月，许多老师都报告了同样的情况——午餐室变得更热闹了，而且是往好的方向。学生们彼此交谈，而不是盯着屏幕。有些学生甚至悄悄承认，没有了不停的提示音，他们感觉更平静了。这并不能证明禁令就是对的。但它表明，变化不只是关于成绩，而是关于一个上学日给人的感觉。", "words": [{"w": "And", "t": 485.47}, {"w": "here", "t": 485.87}, {"w": "is", "t": 486.28}, {"w": "something", "t": 486.68}, {"w": "interesting:", "t": 487.08}, {"w": "in", "t": 487.48}, {"w": "schools", "t": 487.89}, {"w": "that", "t": 488.29}, {"w": "tried", "t": 488.69}, {"w": "the", "t": 489.1}, {"w": "ban,", "t": 489.5}, {"w": "the", "t": 489.9}, {"w": "first", "t": 490.31}, {"w": "weeks", "t": 490.71}, {"w": "are", "t": 491.11}, {"w": "the", "t": 491.51}, {"w": "hardest.", "t": 491.92}, {"w": "Students", "t": 492.32}, {"w": "complain.", "t": 492.72}, {"w": "They", "t": 493.13}, {"w": "reach", "t": 493.53}, {"w": "for", "t": 493.93}, {"w": "a", "t": 494.33}, {"w": "phone", "t": 494.74}, {"w": "that", "t": 495.14}, {"w": "is", "t": 495.54}, {"w": "not", "t": 495.95}, {"w": "there.", "t": 496.35}, {"w": "But", "t": 496.75}, {"w": "after", "t": 497.15}, {"w": "a", "t": 497.56}, {"w": "month", "t": 497.96}, {"w": "or", "t": 498.36}, {"w": "two,", "t": 498.77}, {"w": "many", "t": 499.17}, {"w": "teachers", "t": 499.57}, {"w": "report", "t": 499.98}, {"w": "the", "t": 500.38}, {"w": "same", "t": 500.78}, {"w": "thing", "t": 501.18}, {"w": "—", "t": 501.59}, {"w": "the", "t": 501.99}, {"w": "lunchroom", "t": 502.39}, {"w": "gets", "t": 502.8}, {"w": "louder,", "t": 503.2}, {"w": "in", "t": 503.6}, {"w": "a", "t": 504.0}, {"w": "good", "t": 504.41}, {"w": "way.", "t": 504.81}, {"w": "Students", "t": 505.21}, {"w": "talk", "t": 505.62}, {"w": "to", "t": 506.02}, {"w": "each", "t": 506.42}, {"w": "other", "t": 506.83}, {"w": "instead", "t": 507.23}, {"w": "of", "t": 507.63}, {"w": "staring", "t": 508.03}, {"w": "at", "t": 508.44}, {"w": "screens.", "t": 508.84}, {"w": "Some", "t": 509.24}, {"w": "students", "t": 509.65}, {"w": "even", "t": 510.05}, {"w": "admit,", "t": 510.45}, {"w": "quietly,", "t": 510.85}, {"w": "that", "t": 511.26}, {"w": "they", "t": 511.66}, {"w": "feel", "t": 512.06}, {"w": "calmer", "t": 512.47}, {"w": "without", "t": 512.87}, {"w": "the", "t": 513.27}, {"w": "constant", "t": 513.68}, {"w": "buzz.", "t": 514.08}, {"w": "That", "t": 514.48}, {"w": "does", "t": 514.88}, {"w": "not", "t": 515.29}, {"w": "prove", "t": 515.69}, {"w": "the", "t": 516.09}, {"w": "ban", "t": 516.5}, {"w": "is", "t": 516.9}, {"w": "right.", "t": 517.3}, {"w": "But", "t": 517.7}, {"w": "it", "t": 518.11}, {"w": "shows", "t": 518.51}, {"w": "the", "t": 518.91}, {"w": "change", "t": 519.32}, {"w": "is", "t": 519.72}, {"w": "not", "t": 520.12}, {"w": "only", "t": 520.52}, {"w": "about", "t": 520.93}, {"w": "grades.", "t": 521.33}, {"w": "It", "t": 521.73}, {"w": "is", "t": 522.14}, {"w": "about", "t": 522.54}, {"w": "what", "t": 522.94}, {"w": "a", "t": 523.35}, {"w": "school", "t": 523.75}, {"w": "day", "t": 524.15}, {"w": "feels", "t": 524.55}, {"w": "like.", "t": 524.96}]}, {"start": 525.36, "end": 548.33, "en": "The real question, then, is not just \"ban or not ban.\" It is: does the rule correspond to what students really need — focus in class, safety on the way home, and the skill to control the device instead of being controlled by it? The best answer may not be a wall. It may be a balance.", "title": "结束语与互动问题", "cn": "那么，真正的问题就不只是\"禁还是不禁\"。而是：这条规则是否符合学生真正需要的东西——课堂上的专注力、回家路上的安全，以及控制设备而不是被设备控制的本领？最好的答案也许不是一堵墙，而是一种平衡。", "words": [{"w": "The", "t": 525.36}, {"w": "real", "t": 525.76}, {"w": "question,", "t": 526.17}, {"w": "then,", "t": 526.57}, {"w": "is", "t": 526.97}, {"w": "not", "t": 527.37}, {"w": "just", "t": 527.78}, {"w": "\"ban", "t": 528.18}, {"w": "or", "t": 528.58}, {"w": "not", "t": 528.99}, {"w": "ban.\"", "t": 529.39}, {"w": "It", "t": 529.79}, {"w": "is:", "t": 530.2}, {"w": "does", "t": 530.6}, {"w": "the", "t": 531.0}, {"w": "rule", "t": 531.4}, {"w": "correspond", "t": 531.81}, {"w": "to", "t": 532.21}, {"w": "what", "t": 532.61}, {"w": "students", "t": 533.02}, {"w": "really", "t": 533.42}, {"w": "need", "t": 533.82}, {"w": "—", "t": 534.23}, {"w": "focus", "t": 534.63}, {"w": "in", "t": 535.03}, {"w": "class,", "t": 535.43}, {"w": "safety", "t": 535.84}, {"w": "on", "t": 536.24}, {"w": "the", "t": 536.64}, {"w": "way", "t": 537.05}, {"w": "home,", "t": 537.45}, {"w": "and", "t": 537.85}, {"w": "the", "t": 538.26}, {"w": "skill", "t": 538.66}, {"w": "to", "t": 539.06}, {"w": "control", "t": 539.46}, {"w": "the", "t": 539.87}, {"w": "device", "t": 540.27}, {"w": "instead", "t": 540.67}, {"w": "of", "t": 541.08}, {"w": "being", "t": 541.48}, {"w": "controlled", "t": 541.88}, {"w": "by", "t": 542.29}, {"w": "it?", "t": 542.69}, {"w": "The", "t": 543.09}, {"w": "best", "t": 543.49}, {"w": "answer", "t": 543.9}, {"w": "may", "t": 544.3}, {"w": "not", "t": 544.7}, {"w": "be", "t": 545.11}, {"w": "a", "t": 545.51}, {"w": "wall.", "t": 545.91}, {"w": "It", "t": 546.32}, {"w": "may", "t": 546.72}, {"w": "be", "t": 547.12}, {"w": "a", "t": 547.52}, {"w": "balance.", "t": 547.93}]}, {"start": 554.31, "end": 569.03, "en": "Now it is your turn! We heard the case for the ban: quieter classrooms, better focus, less bullying. And the case against it: self-control cannot be learned by hiding the phone, and a phone can also be a tool.", "title": "告别", "cn": "现在轮到你啦！我们听到了支持禁令的理由：更安静的教室、更好的专注力、更少的欺凌。也听到了反对的理由：藏起手机学不会自控，而且手机也可以是一种工具。", "words": [{"w": "Now", "t": 554.31}, {"w": "it", "t": 554.69}, {"w": "is", "t": 555.06}, {"w": "your", "t": 555.44}, {"w": "turn!", "t": 555.82}, {"w": "We", "t": 556.2}, {"w": "heard", "t": 556.57}, {"w": "the", "t": 556.95}, {"w": "case", "t": 557.33}, {"w": "for", "t": 557.71}, {"w": "the", "t": 558.08}, {"w": "ban:", "t": 558.46}, {"w": "quieter", "t": 558.84}, {"w": "classrooms,", "t": 559.22}, {"w": "better", "t": 559.59}, {"w": "focus,", "t": 559.97}, {"w": "less", "t": 560.35}, {"w": "bullying.", "t": 560.73}, {"w": "And", "t": 561.1}, {"w": "the", "t": 561.48}, {"w": "case", "t": 561.86}, {"w": "against", "t": 562.24}, {"w": "it:", "t": 562.61}, {"w": "self-control", "t": 562.99}, {"w": "cannot", "t": 563.37}, {"w": "be", "t": 563.75}, {"w": "learned", "t": 564.12}, {"w": "by", "t": 564.5}, {"w": "hiding", "t": 564.88}, {"w": "the", "t": 565.26}, {"w": "phone,", "t": 565.63}, {"w": "and", "t": 566.01}, {"w": "a", "t": 566.39}, {"w": "phone", "t": 566.77}, {"w": "can", "t": 567.14}, {"w": "also", "t": 567.52}, {"w": "be", "t": 567.9}, {"w": "a", "t": 568.28}, {"w": "tool.", "t": 568.65}]}, {"start": 569.03, "end": 584.88, "en": "So, what do YOU think? Should schools ban phones — or should they teach students to use them well? Is there a middle ground that works? Tell us what you think — we would love to hear your side of the debate.", "title": "告别", "cn": "那么，你怎么想？你认为学校应该禁手机——还是应该教学生好好使用它们？有没有一条行得通的中间路线？告诉我们你的想法——我们很想听听你在辩论中的立场。", "words": [{"w": "So,", "t": 569.03}, {"w": "what", "t": 569.41}, {"w": "do", "t": 569.78}, {"w": "YOU", "t": 570.16}, {"w": "think?", "t": 570.54}, {"w": "Should", "t": 570.92}, {"w": "schools", "t": 571.29}, {"w": "ban", "t": 571.67}, {"w": "phones", "t": 572.05}, {"w": "—", "t": 572.43}, {"w": "or", "t": 572.8}, {"w": "should", "t": 573.18}, {"w": "they", "t": 573.56}, {"w": "teach", "t": 573.94}, {"w": "students", "t": 574.31}, {"w": "to", "t": 574.69}, {"w": "use", "t": 575.07}, {"w": "them", "t": 575.45}, {"w": "well?", "t": 575.82}, {"w": "Is", "t": 576.2}, {"w": "there", "t": 576.58}, {"w": "a", "t": 576.95}, {"w": "middle", "t": 577.33}, {"w": "ground", "t": 577.71}, {"w": "that", "t": 578.09}, {"w": "works?", "t": 578.46}, {"w": "Tell", "t": 578.84}, {"w": "us", "t": 579.22}, {"w": "what", "t": 579.6}, {"w": "you", "t": 579.97}, {"w": "think", "t": 580.35}, {"w": "—", "t": 580.73}, {"w": "we", "t": 581.11}, {"w": "would", "t": 581.48}, {"w": "love", "t": 581.86}, {"w": "to", "t": 582.24}, {"w": "hear", "t": 582.62}, {"w": "your", "t": 582.99}, {"w": "side", "t": 583.37}, {"w": "of", "t": 583.75}, {"w": "the", "t": 584.13}, {"w": "debate.", "t": 584.5}]}, {"start": 584.88, "end": 604.13, "en": "Think about your own day, too. When does your phone help you — and when does it steal your time? There is no single right answer, and that is what makes this debate worth having. The best ideas often come from listening to both sides, not from shouting one side down.", "title": "告别", "cn": "也想想你自己的一天。你的手机什么时候在帮你——又在什么时候偷走了你的时间？这个问题没有唯一的正确答案，而这正是这场辩论值得进行的原因。最好的想法往往来自倾听双方，而不是只顾着大声压过对方。", "words": [{"w": "Think", "t": 584.88}, {"w": "about", "t": 585.26}, {"w": "your", "t": 585.63}, {"w": "own", "t": 586.01}, {"w": "day,", "t": 586.39}, {"w": "too.", "t": 586.77}, {"w": "When", "t": 587.14}, {"w": "does", "t": 587.52}, {"w": "your", "t": 587.9}, {"w": "phone", "t": 588.28}, {"w": "help", "t": 588.65}, {"w": "you", "t": 589.03}, {"w": "—", "t": 589.41}, {"w": "and", "t": 589.79}, {"w": "when", "t": 590.16}, {"w": "does", "t": 590.54}, {"w": "it", "t": 590.92}, {"w": "steal", "t": 591.3}, {"w": "your", "t": 591.67}, {"w": "time?", "t": 592.05}, {"w": "There", "t": 592.43}, {"w": "is", "t": 592.81}, {"w": "no", "t": 593.18}, {"w": "single", "t": 593.56}, {"w": "right", "t": 593.94}, {"w": "answer,", "t": 594.32}, {"w": "and", "t": 594.69}, {"w": "that", "t": 595.07}, {"w": "is", "t": 595.45}, {"w": "what", "t": 595.83}, {"w": "makes", "t": 596.2}, {"w": "this", "t": 596.58}, {"w": "debate", "t": 596.96}, {"w": "worth", "t": 597.34}, {"w": "having.", "t": 597.71}, {"w": "The", "t": 598.09}, {"w": "best", "t": 598.47}, {"w": "ideas", "t": 598.85}, {"w": "often", "t": 599.22}, {"w": "come", "t": 599.6}, {"w": "from", "t": 599.98}, {"w": "listening", "t": 600.36}, {"w": "to", "t": 600.73}, {"w": "both", "t": 601.11}, {"w": "sides,", "t": 601.49}, {"w": "not", "t": 601.87}, {"w": "from", "t": 602.24}, {"w": "shouting", "t": 602.62}, {"w": "one", "t": 603.0}, {"w": "side", "t": 603.38}, {"w": "down.", "t": 603.75}]}, {"start": 604.13, "end": 616.58, "en": "That is all for our weekend special. Thank you for listening, and thank you for thinking with us. Keep asking big questions — and we will see you in the next episode. Goodbye!", "title": "告别", "cn": "周末特别节目就到这里。谢谢你的收听，也谢谢你和我们一起思考。继续提出大问题——我们下期再见。再见！", "words": [{"w": "That", "t": 604.13}, {"w": "is", "t": 604.51}, {"w": "all", "t": 604.88}, {"w": "for", "t": 605.26}, {"w": "our", "t": 605.64}, {"w": "weekend", "t": 606.02}, {"w": "special.", "t": 606.39}, {"w": "Thank", "t": 606.77}, {"w": "you", "t": 607.15}, {"w": "for", "t": 607.53}, {"w": "listening,", "t": 607.9}, {"w": "and", "t": 608.28}, {"w": "thank", "t": 608.66}, {"w": "you", "t": 609.03}, {"w": "for", "t": 609.41}, {"w": "thinking", "t": 609.79}, {"w": "with", "t": 610.17}, {"w": "us.", "t": 610.54}, {"w": "Keep", "t": 610.92}, {"w": "asking", "t": 611.3}, {"w": "big", "t": 611.68}, {"w": "questions", "t": 612.05}, {"w": "—", "t": 612.43}, {"w": "and", "t": 612.81}, {"w": "we", "t": 613.18}, {"w": "will", "t": 613.56}, {"w": "see", "t": 613.94}, {"w": "you", "t": 614.32}, {"w": "in", "t": 614.69}, {"w": "the", "t": 615.07}, {"w": "next", "t": 615.45}, {"w": "episode.", "t": 615.83}, {"w": "Goodbye!", "t": 616.2}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol54/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
