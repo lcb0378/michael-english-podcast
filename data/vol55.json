@@ -1,0 +1,3765 @@
+{
+ "id": "vol55",
+ "title": "破纪录泳将与吸血鬼骆驼",
+ "words": 592,
+ "duration": "5分28秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol55/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol55/audio.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol55/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol55/Vol55_晚读讲义_破纪录泳将与吸血鬼骆驼_v1.pdf",
+ "pdfName": "Vol55_晚读讲义_破纪录泳将与吸血鬼骆驼_v1.pdf",
+ "blocks": [
+  {
+   "start": 21.55,
+   "end": 44.64,
+   "en": "Hello, and welcome to Michael's Morning Listening! Today we have two stories that could not be more different, and yet they belong together. One is about speed in the water. The other is about teeth from the ancient past. One broke a world record; the other waited 13 million years to get a name. Ready? Let's dive in!",
+   "title": "开场白",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！今天有两个故事，截然不同，却又彼此相连。一个是关于水中的速度，另一个是关于远古的牙齿。一个打破了世界纪录，另一个等了 1300 万年才有了名字。准备好了吗？让我们跳进去吧！",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 21.55
+    },
+    {
+     "w": "and",
+     "t": 21.95
+    },
+    {
+     "w": "welcome",
+     "t": 22.35
+    },
+    {
+     "w": "to",
+     "t": 22.74
+    },
+    {
+     "w": "Michael's",
+     "t": 23.14
+    },
+    {
+     "w": "Morning",
+     "t": 23.54
+    },
+    {
+     "w": "Listening!",
+     "t": 23.94
+    },
+    {
+     "w": "Today",
+     "t": 24.34
+    },
+    {
+     "w": "we",
+     "t": 24.73
+    },
+    {
+     "w": "have",
+     "t": 25.13
+    },
+    {
+     "w": "two",
+     "t": 25.53
+    },
+    {
+     "w": "stories",
+     "t": 25.93
+    },
+    {
+     "w": "that",
+     "t": 26.33
+    },
+    {
+     "w": "could",
+     "t": 26.73
+    },
+    {
+     "w": "not",
+     "t": 27.12
+    },
+    {
+     "w": "be",
+     "t": 27.52
+    },
+    {
+     "w": "more",
+     "t": 27.92
+    },
+    {
+     "w": "different,",
+     "t": 28.32
+    },
+    {
+     "w": "and",
+     "t": 28.72
+    },
+    {
+     "w": "yet",
+     "t": 29.11
+    },
+    {
+     "w": "they",
+     "t": 29.51
+    },
+    {
+     "w": "belong",
+     "t": 29.91
+    },
+    {
+     "w": "together.",
+     "t": 30.31
+    },
+    {
+     "w": "One",
+     "t": 30.71
+    },
+    {
+     "w": "is",
+     "t": 31.1
+    },
+    {
+     "w": "about",
+     "t": 31.5
+    },
+    {
+     "w": "speed",
+     "t": 31.9
+    },
+    {
+     "w": "in",
+     "t": 32.3
+    },
+    {
+     "w": "the",
+     "t": 32.7
+    },
+    {
+     "w": "water.",
+     "t": 33.09
+    },
+    {
+     "w": "The",
+     "t": 33.49
+    },
+    {
+     "w": "other",
+     "t": 33.89
+    },
+    {
+     "w": "is",
+     "t": 34.29
+    },
+    {
+     "w": "about",
+     "t": 34.69
+    },
+    {
+     "w": "teeth",
+     "t": 35.09
+    },
+    {
+     "w": "from",
+     "t": 35.48
+    },
+    {
+     "w": "the",
+     "t": 35.88
+    },
+    {
+     "w": "ancient",
+     "t": 36.28
+    },
+    {
+     "w": "past.",
+     "t": 36.68
+    },
+    {
+     "w": "One",
+     "t": 37.08
+    },
+    {
+     "w": "broke",
+     "t": 37.47
+    },
+    {
+     "w": "a",
+     "t": 37.87
+    },
+    {
+     "w": "world",
+     "t": 38.27
+    },
+    {
+     "w": "record;",
+     "t": 38.67
+    },
+    {
+     "w": "the",
+     "t": 39.07
+    },
+    {
+     "w": "other",
+     "t": 39.46
+    },
+    {
+     "w": "waited",
+     "t": 39.86
+    },
+    {
+     "w": "13",
+     "t": 40.26
+    },
+    {
+     "w": "million",
+     "t": 40.66
+    },
+    {
+     "w": "years",
+     "t": 41.06
+    },
+    {
+     "w": "to",
+     "t": 41.46
+    },
+    {
+     "w": "get",
+     "t": 41.85
+    },
+    {
+     "w": "a",
+     "t": 42.25
+    },
+    {
+     "w": "name.",
+     "t": 42.65
+    },
+    {
+     "w": "Ready?",
+     "t": 43.05
+    },
+    {
+     "w": "Let's",
+     "t": 43.45
+    },
+    {
+     "w": "dive",
+     "t": 43.84
+    },
+    {
+     "w": "in!",
+     "t": 44.24
+    }
+   ]
+  },
+  {
+   "start": 54.62,
+   "end": 94.87,
+   "en": "Let's start in the swimming pool — in Beijing, at the World Short Course Championships. The race is the men's 100-metre backstroke. In lane four: Pieter Coetzee, a 22-year-old from South Africa. The gun goes off, and Coetzee leads from the very first stroke. He never lets go. At halfway, he is already inside world-record pace. He touches the wall. The clock stops at 47.89 seconds. A new world record — the first man ever under 48 seconds in a short-course pool.",
+   "title": "破纪录的泳将",
+   "cn": "让我们从游泳池开始——在北京，短池游泳世锦赛上。比赛项目是男子 100 米仰泳，第四泳道是 22 岁的南非选手彼得·库切。发令枪响，库切从第一划起就领先，一直没有松手。游到一半时，他已经快于世界纪录的配速。他触壁了，时钟停在 47.89 秒。新的世界纪录——短池比赛中，第一个游进 48 秒的男子选手。",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 54.62
+    },
+    {
+     "w": "start",
+     "t": 55.11
+    },
+    {
+     "w": "in",
+     "t": 55.6
+    },
+    {
+     "w": "the",
+     "t": 56.09
+    },
+    {
+     "w": "swimming",
+     "t": 56.58
+    },
+    {
+     "w": "pool",
+     "t": 57.07
+    },
+    {
+     "w": "—",
+     "t": 57.57
+    },
+    {
+     "w": "in",
+     "t": 58.06
+    },
+    {
+     "w": "Beijing,",
+     "t": 58.55
+    },
+    {
+     "w": "at",
+     "t": 59.04
+    },
+    {
+     "w": "the",
+     "t": 59.53
+    },
+    {
+     "w": "World",
+     "t": 60.02
+    },
+    {
+     "w": "Short",
+     "t": 60.51
+    },
+    {
+     "w": "Course",
+     "t": 61.0
+    },
+    {
+     "w": "Championships.",
+     "t": 61.49
+    },
+    {
+     "w": "The",
+     "t": 61.98
+    },
+    {
+     "w": "race",
+     "t": 62.47
+    },
+    {
+     "w": "is",
+     "t": 62.96
+    },
+    {
+     "w": "the",
+     "t": 63.46
+    },
+    {
+     "w": "men's",
+     "t": 63.95
+    },
+    {
+     "w": "100-metre",
+     "t": 64.44
+    },
+    {
+     "w": "backstroke.",
+     "t": 64.93
+    },
+    {
+     "w": "In",
+     "t": 65.42
+    },
+    {
+     "w": "lane",
+     "t": 65.91
+    },
+    {
+     "w": "four:",
+     "t": 66.4
+    },
+    {
+     "w": "Pieter",
+     "t": 66.89
+    },
+    {
+     "w": "Coetzee,",
+     "t": 67.38
+    },
+    {
+     "w": "a",
+     "t": 67.87
+    },
+    {
+     "w": "22-year-old",
+     "t": 68.36
+    },
+    {
+     "w": "from",
+     "t": 68.85
+    },
+    {
+     "w": "South",
+     "t": 69.35
+    },
+    {
+     "w": "Africa.",
+     "t": 69.84
+    },
+    {
+     "w": "The",
+     "t": 70.33
+    },
+    {
+     "w": "gun",
+     "t": 70.82
+    },
+    {
+     "w": "goes",
+     "t": 71.31
+    },
+    {
+     "w": "off,",
+     "t": 71.8
+    },
+    {
+     "w": "and",
+     "t": 72.29
+    },
+    {
+     "w": "Coetzee",
+     "t": 72.78
+    },
+    {
+     "w": "leads",
+     "t": 73.27
+    },
+    {
+     "w": "from",
+     "t": 73.76
+    },
+    {
+     "w": "the",
+     "t": 74.25
+    },
+    {
+     "w": "very",
+     "t": 74.75
+    },
+    {
+     "w": "first",
+     "t": 75.24
+    },
+    {
+     "w": "stroke.",
+     "t": 75.73
+    },
+    {
+     "w": "He",
+     "t": 76.22
+    },
+    {
+     "w": "never",
+     "t": 76.71
+    },
+    {
+     "w": "lets",
+     "t": 77.2
+    },
+    {
+     "w": "go.",
+     "t": 77.69
+    },
+    {
+     "w": "At",
+     "t": 78.18
+    },
+    {
+     "w": "halfway,",
+     "t": 78.67
+    },
+    {
+     "w": "he",
+     "t": 79.16
+    },
+    {
+     "w": "is",
+     "t": 79.65
+    },
+    {
+     "w": "already",
+     "t": 80.14
+    },
+    {
+     "w": "inside",
+     "t": 80.64
+    },
+    {
+     "w": "world-record",
+     "t": 81.13
+    },
+    {
+     "w": "pace.",
+     "t": 81.62
+    },
+    {
+     "w": "He",
+     "t": 82.11
+    },
+    {
+     "w": "touches",
+     "t": 82.6
+    },
+    {
+     "w": "the",
+     "t": 83.09
+    },
+    {
+     "w": "wall.",
+     "t": 83.58
+    },
+    {
+     "w": "The",
+     "t": 84.07
+    },
+    {
+     "w": "clock",
+     "t": 84.56
+    },
+    {
+     "w": "stops",
+     "t": 85.05
+    },
+    {
+     "w": "at",
+     "t": 85.54
+    },
+    {
+     "w": "47.89",
+     "t": 86.03
+    },
+    {
+     "w": "seconds.",
+     "t": 86.53
+    },
+    {
+     "w": "A",
+     "t": 87.02
+    },
+    {
+     "w": "new",
+     "t": 87.51
+    },
+    {
+     "w": "world",
+     "t": 88.0
+    },
+    {
+     "w": "record",
+     "t": 88.49
+    },
+    {
+     "w": "—",
+     "t": 88.98
+    },
+    {
+     "w": "the",
+     "t": 89.47
+    },
+    {
+     "w": "first",
+     "t": 89.96
+    },
+    {
+     "w": "man",
+     "t": 90.45
+    },
+    {
+     "w": "ever",
+     "t": 90.94
+    },
+    {
+     "w": "under",
+     "t": 91.43
+    },
+    {
+     "w": "48",
+     "t": 91.92
+    },
+    {
+     "w": "seconds",
+     "t": 92.42
+    },
+    {
+     "w": "in",
+     "t": 92.91
+    },
+    {
+     "w": "a",
+     "t": 93.4
+    },
+    {
+     "w": "short-course",
+     "t": 93.89
+    },
+    {
+     "w": "pool.",
+     "t": 94.38
+    }
+   ]
+  },
+  {
+   "start": 94.87,
+   "end": 126.29,
+   "en": "A quick analysis shows why. In brief: he led from the start, never slowed, and finished 0.27 seconds ahead of the old record. The old record, 48.16, belonged to Hungary's Hubert Kos, who finished second in 48.36. He already holds the long-course title. Now he has the short-course crown too. One swimmer, two world titles, and a barrier broken in less than 48 seconds.",
+   "title": "破纪录的泳将",
+   "cn": "快速分析一下就知道原因了。简单说：他从出发就领先，从未减速，最终比旧纪录快了 0.27 秒。旧纪录 48.16 秒属于匈牙利选手胡贝特·科斯，他这次以 48.36 秒获得第二。库切已经是长池冠军，现在又拿下了短池王冠。一名泳将、两项世界冠军头衔，还有一道尘封多年的 48 秒大关，在不到 48 秒里被打破了。",
+   "words": [
+    {
+     "w": "A",
+     "t": 94.87
+    },
+    {
+     "w": "quick",
+     "t": 95.36
+    },
+    {
+     "w": "analysis",
+     "t": 95.85
+    },
+    {
+     "w": "shows",
+     "t": 96.34
+    },
+    {
+     "w": "why.",
+     "t": 96.83
+    },
+    {
+     "w": "In",
+     "t": 97.32
+    },
+    {
+     "w": "brief:",
+     "t": 97.82
+    },
+    {
+     "w": "he",
+     "t": 98.31
+    },
+    {
+     "w": "led",
+     "t": 98.8
+    },
+    {
+     "w": "from",
+     "t": 99.29
+    },
+    {
+     "w": "the",
+     "t": 99.78
+    },
+    {
+     "w": "start,",
+     "t": 100.27
+    },
+    {
+     "w": "never",
+     "t": 100.76
+    },
+    {
+     "w": "slowed,",
+     "t": 101.25
+    },
+    {
+     "w": "and",
+     "t": 101.74
+    },
+    {
+     "w": "finished",
+     "t": 102.23
+    },
+    {
+     "w": "0.27",
+     "t": 102.73
+    },
+    {
+     "w": "seconds",
+     "t": 103.22
+    },
+    {
+     "w": "ahead",
+     "t": 103.71
+    },
+    {
+     "w": "of",
+     "t": 104.2
+    },
+    {
+     "w": "the",
+     "t": 104.69
+    },
+    {
+     "w": "old",
+     "t": 105.18
+    },
+    {
+     "w": "record.",
+     "t": 105.67
+    },
+    {
+     "w": "The",
+     "t": 106.16
+    },
+    {
+     "w": "old",
+     "t": 106.65
+    },
+    {
+     "w": "record,",
+     "t": 107.14
+    },
+    {
+     "w": "48.16,",
+     "t": 107.63
+    },
+    {
+     "w": "belonged",
+     "t": 108.13
+    },
+    {
+     "w": "to",
+     "t": 108.62
+    },
+    {
+     "w": "Hungary's",
+     "t": 109.11
+    },
+    {
+     "w": "Hubert",
+     "t": 109.6
+    },
+    {
+     "w": "Kos,",
+     "t": 110.09
+    },
+    {
+     "w": "who",
+     "t": 110.58
+    },
+    {
+     "w": "finished",
+     "t": 111.07
+    },
+    {
+     "w": "second",
+     "t": 111.56
+    },
+    {
+     "w": "in",
+     "t": 112.05
+    },
+    {
+     "w": "48.36.",
+     "t": 112.54
+    },
+    {
+     "w": "He",
+     "t": 113.03
+    },
+    {
+     "w": "already",
+     "t": 113.53
+    },
+    {
+     "w": "holds",
+     "t": 114.02
+    },
+    {
+     "w": "the",
+     "t": 114.51
+    },
+    {
+     "w": "long-course",
+     "t": 115.0
+    },
+    {
+     "w": "title.",
+     "t": 115.49
+    },
+    {
+     "w": "Now",
+     "t": 115.98
+    },
+    {
+     "w": "he",
+     "t": 116.47
+    },
+    {
+     "w": "has",
+     "t": 116.96
+    },
+    {
+     "w": "the",
+     "t": 117.45
+    },
+    {
+     "w": "short-course",
+     "t": 117.94
+    },
+    {
+     "w": "crown",
+     "t": 118.44
+    },
+    {
+     "w": "too.",
+     "t": 118.93
+    },
+    {
+     "w": "One",
+     "t": 119.42
+    },
+    {
+     "w": "swimmer,",
+     "t": 119.91
+    },
+    {
+     "w": "two",
+     "t": 120.4
+    },
+    {
+     "w": "world",
+     "t": 120.89
+    },
+    {
+     "w": "titles,",
+     "t": 121.38
+    },
+    {
+     "w": "and",
+     "t": 121.87
+    },
+    {
+     "w": "a",
+     "t": 122.36
+    },
+    {
+     "w": "barrier",
+     "t": 122.85
+    },
+    {
+     "w": "broken",
+     "t": 123.34
+    },
+    {
+     "w": "in",
+     "t": 123.84
+    },
+    {
+     "w": "less",
+     "t": 124.33
+    },
+    {
+     "w": "than",
+     "t": 124.82
+    },
+    {
+     "w": "48",
+     "t": 125.31
+    },
+    {
+     "w": "seconds.",
+     "t": 125.8
+    }
+   ]
+  },
+  {
+   "start": 136.51,
+   "end": 165.89,
+   "en": "Now we travel back in time — about 13 million years — to the Great Plains of North America. Meet the vampire camel. Its real name is Vampyrocamelus welshi, a brand-new species. It lived in what is now Texas and Oklahoma, on four long legs, its neck like a giraffe. And in its mouth: four hooked fangs, each up to five centimetres long, curved like little blades.",
+   "title": "吸血鬼骆驼",
+   "cn": "现在，我们穿越回大约 1300 万年前的北美大草原。来认识吸血鬼骆驼吧。它的真名是 Vampyrocamelus welshi，是一个全新的物种。它生活在今天的得克萨斯州和俄克拉何马州一带，四条长腿，脖子像长颈鹿一样。而它的嘴里藏着惊喜：四颗钩状獠牙，每颗长达五厘米，像小刀片一样弯曲。",
+   "words": [
+    {
+     "w": "Now",
+     "t": 136.51
+    },
+    {
+     "w": "we",
+     "t": 136.95
+    },
+    {
+     "w": "travel",
+     "t": 137.39
+    },
+    {
+     "w": "back",
+     "t": 137.83
+    },
+    {
+     "w": "in",
+     "t": 138.26
+    },
+    {
+     "w": "time",
+     "t": 138.7
+    },
+    {
+     "w": "—",
+     "t": 139.14
+    },
+    {
+     "w": "about",
+     "t": 139.58
+    },
+    {
+     "w": "13",
+     "t": 140.02
+    },
+    {
+     "w": "million",
+     "t": 140.46
+    },
+    {
+     "w": "years",
+     "t": 140.9
+    },
+    {
+     "w": "—",
+     "t": 141.33
+    },
+    {
+     "w": "to",
+     "t": 141.77
+    },
+    {
+     "w": "the",
+     "t": 142.21
+    },
+    {
+     "w": "Great",
+     "t": 142.65
+    },
+    {
+     "w": "Plains",
+     "t": 143.09
+    },
+    {
+     "w": "of",
+     "t": 143.53
+    },
+    {
+     "w": "North",
+     "t": 143.96
+    },
+    {
+     "w": "America.",
+     "t": 144.4
+    },
+    {
+     "w": "Meet",
+     "t": 144.84
+    },
+    {
+     "w": "the",
+     "t": 145.28
+    },
+    {
+     "w": "vampire",
+     "t": 145.72
+    },
+    {
+     "w": "camel.",
+     "t": 146.16
+    },
+    {
+     "w": "Its",
+     "t": 146.6
+    },
+    {
+     "w": "real",
+     "t": 147.03
+    },
+    {
+     "w": "name",
+     "t": 147.47
+    },
+    {
+     "w": "is",
+     "t": 147.91
+    },
+    {
+     "w": "Vampyrocamelus",
+     "t": 148.35
+    },
+    {
+     "w": "welshi,",
+     "t": 148.79
+    },
+    {
+     "w": "a",
+     "t": 149.23
+    },
+    {
+     "w": "brand-new",
+     "t": 149.67
+    },
+    {
+     "w": "species.",
+     "t": 150.1
+    },
+    {
+     "w": "It",
+     "t": 150.54
+    },
+    {
+     "w": "lived",
+     "t": 150.98
+    },
+    {
+     "w": "in",
+     "t": 151.42
+    },
+    {
+     "w": "what",
+     "t": 151.86
+    },
+    {
+     "w": "is",
+     "t": 152.3
+    },
+    {
+     "w": "now",
+     "t": 152.73
+    },
+    {
+     "w": "Texas",
+     "t": 153.17
+    },
+    {
+     "w": "and",
+     "t": 153.61
+    },
+    {
+     "w": "Oklahoma,",
+     "t": 154.05
+    },
+    {
+     "w": "on",
+     "t": 154.49
+    },
+    {
+     "w": "four",
+     "t": 154.93
+    },
+    {
+     "w": "long",
+     "t": 155.37
+    },
+    {
+     "w": "legs,",
+     "t": 155.8
+    },
+    {
+     "w": "its",
+     "t": 156.24
+    },
+    {
+     "w": "neck",
+     "t": 156.68
+    },
+    {
+     "w": "like",
+     "t": 157.12
+    },
+    {
+     "w": "a",
+     "t": 157.56
+    },
+    {
+     "w": "giraffe.",
+     "t": 158.0
+    },
+    {
+     "w": "And",
+     "t": 158.44
+    },
+    {
+     "w": "in",
+     "t": 158.87
+    },
+    {
+     "w": "its",
+     "t": 159.31
+    },
+    {
+     "w": "mouth:",
+     "t": 159.75
+    },
+    {
+     "w": "four",
+     "t": 160.19
+    },
+    {
+     "w": "hooked",
+     "t": 160.63
+    },
+    {
+     "w": "fangs,",
+     "t": 161.07
+    },
+    {
+     "w": "each",
+     "t": 161.5
+    },
+    {
+     "w": "up",
+     "t": 161.94
+    },
+    {
+     "w": "to",
+     "t": 162.38
+    },
+    {
+     "w": "five",
+     "t": 162.82
+    },
+    {
+     "w": "centimetres",
+     "t": 163.26
+    },
+    {
+     "w": "long,",
+     "t": 163.7
+    },
+    {
+     "w": "curved",
+     "t": 164.14
+    },
+    {
+     "w": "like",
+     "t": 164.57
+    },
+    {
+     "w": "little",
+     "t": 165.01
+    },
+    {
+     "w": "blades.",
+     "t": 165.45
+    }
+   ]
+  },
+  {
+   "start": 165.89,
+   "end": 191.33,
+   "en": "But the vampire camel was not a vampire at all. It was a gentle plant eater. So why the fangs? Scientists think the males used them to impress females — or to warn off enemies. The females had only tiny pegs. There is no conflict between the scary teeth and the gentle diet. In nature, looks can lie.",
+   "title": "吸血鬼骆驼",
+   "cn": "但吸血鬼骆驼根本不是吸血鬼，它是个温顺的素食者。那为什么长獠牙呢？科学家认为，雄性用獠牙来吸引雌性——或者吓退敌人。雌性的獠牙位置只有小小的牙钉。吓人的牙齿和温和的食性之间并没有矛盾。在大自然里，外表是会骗人的。",
+   "words": [
+    {
+     "w": "But",
+     "t": 165.89
+    },
+    {
+     "w": "the",
+     "t": 166.33
+    },
+    {
+     "w": "vampire",
+     "t": 166.77
+    },
+    {
+     "w": "camel",
+     "t": 167.21
+    },
+    {
+     "w": "was",
+     "t": 167.64
+    },
+    {
+     "w": "not",
+     "t": 168.08
+    },
+    {
+     "w": "a",
+     "t": 168.52
+    },
+    {
+     "w": "vampire",
+     "t": 168.96
+    },
+    {
+     "w": "at",
+     "t": 169.4
+    },
+    {
+     "w": "all.",
+     "t": 169.84
+    },
+    {
+     "w": "It",
+     "t": 170.28
+    },
+    {
+     "w": "was",
+     "t": 170.71
+    },
+    {
+     "w": "a",
+     "t": 171.15
+    },
+    {
+     "w": "gentle",
+     "t": 171.59
+    },
+    {
+     "w": "plant",
+     "t": 172.03
+    },
+    {
+     "w": "eater.",
+     "t": 172.47
+    },
+    {
+     "w": "So",
+     "t": 172.91
+    },
+    {
+     "w": "why",
+     "t": 173.35
+    },
+    {
+     "w": "the",
+     "t": 173.79
+    },
+    {
+     "w": "fangs?",
+     "t": 174.22
+    },
+    {
+     "w": "Scientists",
+     "t": 174.66
+    },
+    {
+     "w": "think",
+     "t": 175.1
+    },
+    {
+     "w": "the",
+     "t": 175.54
+    },
+    {
+     "w": "males",
+     "t": 175.98
+    },
+    {
+     "w": "used",
+     "t": 176.42
+    },
+    {
+     "w": "them",
+     "t": 176.86
+    },
+    {
+     "w": "to",
+     "t": 177.29
+    },
+    {
+     "w": "impress",
+     "t": 177.73
+    },
+    {
+     "w": "females",
+     "t": 178.17
+    },
+    {
+     "w": "—",
+     "t": 178.61
+    },
+    {
+     "w": "or",
+     "t": 179.05
+    },
+    {
+     "w": "to",
+     "t": 179.49
+    },
+    {
+     "w": "warn",
+     "t": 179.93
+    },
+    {
+     "w": "off",
+     "t": 180.36
+    },
+    {
+     "w": "enemies.",
+     "t": 180.8
+    },
+    {
+     "w": "The",
+     "t": 181.24
+    },
+    {
+     "w": "females",
+     "t": 181.68
+    },
+    {
+     "w": "had",
+     "t": 182.12
+    },
+    {
+     "w": "only",
+     "t": 182.56
+    },
+    {
+     "w": "tiny",
+     "t": 183.0
+    },
+    {
+     "w": "pegs.",
+     "t": 183.43
+    },
+    {
+     "w": "There",
+     "t": 183.87
+    },
+    {
+     "w": "is",
+     "t": 184.31
+    },
+    {
+     "w": "no",
+     "t": 184.75
+    },
+    {
+     "w": "conflict",
+     "t": 185.19
+    },
+    {
+     "w": "between",
+     "t": 185.63
+    },
+    {
+     "w": "the",
+     "t": 186.07
+    },
+    {
+     "w": "scary",
+     "t": 186.51
+    },
+    {
+     "w": "teeth",
+     "t": 186.94
+    },
+    {
+     "w": "and",
+     "t": 187.38
+    },
+    {
+     "w": "the",
+     "t": 187.82
+    },
+    {
+     "w": "gentle",
+     "t": 188.26
+    },
+    {
+     "w": "diet.",
+     "t": 188.7
+    },
+    {
+     "w": "In",
+     "t": 189.14
+    },
+    {
+     "w": "nature,",
+     "t": 189.58
+    },
+    {
+     "w": "looks",
+     "t": 190.01
+    },
+    {
+     "w": "can",
+     "t": 190.45
+    },
+    {
+     "w": "lie.",
+     "t": 190.89
+    }
+   ]
+  },
+  {
+   "start": 191.33,
+   "end": 229.48,
+   "en": "And here is my favourite part. Nobody dug these bones up recently — they sat in museum drawers for decades, almost forgotten. Scientists took a fresh look and found new information in old bones. They put the animal in a brand-new category and gave it its name. The ecology of the ancient plains helps scientists picture the camel's world. These fossils are a link between the ancient plains and our world today. It waited 13 million years for an introduction — and it was worth the wait.",
+   "title": "吸血鬼骆驼",
+   "cn": "还有我最喜欢的部分：这些化石不是最近才挖出来的——它们在博物馆的抽屉里躺了几十年，几乎被人遗忘。科学家们重新审视它们，从旧骨头里发现了新信息。他们把这种动物归入一个全新的类别，并给它起了名字。远古草原的生态环境帮助科学家想象出骆驼生活的世界。这些化石是连接远古草原和我们今天世界的纽带。它等了 1300 万年才被介绍给世人——值得等待。",
+   "words": [
+    {
+     "w": "And",
+     "t": 191.33
+    },
+    {
+     "w": "here",
+     "t": 191.77
+    },
+    {
+     "w": "is",
+     "t": 192.21
+    },
+    {
+     "w": "my",
+     "t": 192.65
+    },
+    {
+     "w": "favourite",
+     "t": 193.08
+    },
+    {
+     "w": "part.",
+     "t": 193.52
+    },
+    {
+     "w": "Nobody",
+     "t": 193.96
+    },
+    {
+     "w": "dug",
+     "t": 194.4
+    },
+    {
+     "w": "these",
+     "t": 194.84
+    },
+    {
+     "w": "bones",
+     "t": 195.28
+    },
+    {
+     "w": "up",
+     "t": 195.72
+    },
+    {
+     "w": "recently",
+     "t": 196.15
+    },
+    {
+     "w": "—",
+     "t": 196.59
+    },
+    {
+     "w": "they",
+     "t": 197.03
+    },
+    {
+     "w": "sat",
+     "t": 197.47
+    },
+    {
+     "w": "in",
+     "t": 197.91
+    },
+    {
+     "w": "museum",
+     "t": 198.35
+    },
+    {
+     "w": "drawers",
+     "t": 198.78
+    },
+    {
+     "w": "for",
+     "t": 199.22
+    },
+    {
+     "w": "decades,",
+     "t": 199.66
+    },
+    {
+     "w": "almost",
+     "t": 200.1
+    },
+    {
+     "w": "forgotten.",
+     "t": 200.54
+    },
+    {
+     "w": "Scientists",
+     "t": 200.98
+    },
+    {
+     "w": "took",
+     "t": 201.42
+    },
+    {
+     "w": "a",
+     "t": 201.85
+    },
+    {
+     "w": "fresh",
+     "t": 202.29
+    },
+    {
+     "w": "look",
+     "t": 202.73
+    },
+    {
+     "w": "and",
+     "t": 203.17
+    },
+    {
+     "w": "found",
+     "t": 203.61
+    },
+    {
+     "w": "new",
+     "t": 204.05
+    },
+    {
+     "w": "information",
+     "t": 204.49
+    },
+    {
+     "w": "in",
+     "t": 204.92
+    },
+    {
+     "w": "old",
+     "t": 205.36
+    },
+    {
+     "w": "bones.",
+     "t": 205.8
+    },
+    {
+     "w": "They",
+     "t": 206.24
+    },
+    {
+     "w": "put",
+     "t": 206.68
+    },
+    {
+     "w": "the",
+     "t": 207.12
+    },
+    {
+     "w": "animal",
+     "t": 207.55
+    },
+    {
+     "w": "in",
+     "t": 207.99
+    },
+    {
+     "w": "a",
+     "t": 208.43
+    },
+    {
+     "w": "brand-new",
+     "t": 208.87
+    },
+    {
+     "w": "category",
+     "t": 209.31
+    },
+    {
+     "w": "and",
+     "t": 209.75
+    },
+    {
+     "w": "gave",
+     "t": 210.19
+    },
+    {
+     "w": "it",
+     "t": 210.62
+    },
+    {
+     "w": "its",
+     "t": 211.06
+    },
+    {
+     "w": "name.",
+     "t": 211.5
+    },
+    {
+     "w": "The",
+     "t": 211.94
+    },
+    {
+     "w": "ecology",
+     "t": 212.38
+    },
+    {
+     "w": "of",
+     "t": 212.82
+    },
+    {
+     "w": "the",
+     "t": 213.26
+    },
+    {
+     "w": "ancient",
+     "t": 213.69
+    },
+    {
+     "w": "plains",
+     "t": 214.13
+    },
+    {
+     "w": "helps",
+     "t": 214.57
+    },
+    {
+     "w": "scientists",
+     "t": 215.01
+    },
+    {
+     "w": "picture",
+     "t": 215.45
+    },
+    {
+     "w": "the",
+     "t": 215.89
+    },
+    {
+     "w": "camel's",
+     "t": 216.32
+    },
+    {
+     "w": "world.",
+     "t": 216.76
+    },
+    {
+     "w": "These",
+     "t": 217.2
+    },
+    {
+     "w": "fossils",
+     "t": 217.64
+    },
+    {
+     "w": "are",
+     "t": 218.08
+    },
+    {
+     "w": "a",
+     "t": 218.52
+    },
+    {
+     "w": "link",
+     "t": 218.96
+    },
+    {
+     "w": "between",
+     "t": 219.39
+    },
+    {
+     "w": "the",
+     "t": 219.83
+    },
+    {
+     "w": "ancient",
+     "t": 220.27
+    },
+    {
+     "w": "plains",
+     "t": 220.71
+    },
+    {
+     "w": "and",
+     "t": 221.15
+    },
+    {
+     "w": "our",
+     "t": 221.59
+    },
+    {
+     "w": "world",
+     "t": 222.03
+    },
+    {
+     "w": "today.",
+     "t": 222.46
+    },
+    {
+     "w": "It",
+     "t": 222.9
+    },
+    {
+     "w": "waited",
+     "t": 223.34
+    },
+    {
+     "w": "13",
+     "t": 223.78
+    },
+    {
+     "w": "million",
+     "t": 224.22
+    },
+    {
+     "w": "years",
+     "t": 224.66
+    },
+    {
+     "w": "for",
+     "t": 225.09
+    },
+    {
+     "w": "an",
+     "t": 225.53
+    },
+    {
+     "w": "introduction",
+     "t": 225.97
+    },
+    {
+     "w": "—",
+     "t": 226.41
+    },
+    {
+     "w": "and",
+     "t": 226.85
+    },
+    {
+     "w": "it",
+     "t": 227.29
+    },
+    {
+     "w": "was",
+     "t": 227.73
+    },
+    {
+     "w": "worth",
+     "t": 228.16
+    },
+    {
+     "w": "the",
+     "t": 228.6
+    },
+    {
+     "w": "wait.",
+     "t": 229.04
+    }
+   ]
+  },
+  {
+   "start": 238.58,
+   "end": 270.54,
+   "en": "Today's idiom is \"make a splash.\" A splash is the sound and the spray when something hits the water. To make a splash means to attract a lot of attention — to arrive in a big way. Pieter Coetzee certainly made a splash in Beijing. And so did our vampire camel — 13 million years late, but still a star. For example: \"Her first song made a real splash.\" So next time you do something bold — make a splash!",
+   "title": "今日俚语",
+   "cn": "今天的俚语是 \"make a splash\"。splash 是东西落入水中时发出的声音和溅起的水花。make a splash 的意思是引起很多关注——以一种引人注目的方式登场。彼得·库切在北京确实引起了轰动。我们的吸血鬼骆驼也是如此——迟到了 1300 万年，但依然是个明星。举个例子：\"Her first song made a real splash.\"（她的第一首歌就引起了轰动。）所以，下次你要做一件大胆的事——make a splash！",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 238.58
+    },
+    {
+     "w": "idiom",
+     "t": 238.98
+    },
+    {
+     "w": "is",
+     "t": 239.38
+    },
+    {
+     "w": "\"make",
+     "t": 239.78
+    },
+    {
+     "w": "a",
+     "t": 240.18
+    },
+    {
+     "w": "splash.\"",
+     "t": 240.58
+    },
+    {
+     "w": "A",
+     "t": 240.98
+    },
+    {
+     "w": "splash",
+     "t": 241.38
+    },
+    {
+     "w": "is",
+     "t": 241.78
+    },
+    {
+     "w": "the",
+     "t": 242.18
+    },
+    {
+     "w": "sound",
+     "t": 242.58
+    },
+    {
+     "w": "and",
+     "t": 242.97
+    },
+    {
+     "w": "the",
+     "t": 243.37
+    },
+    {
+     "w": "spray",
+     "t": 243.77
+    },
+    {
+     "w": "when",
+     "t": 244.17
+    },
+    {
+     "w": "something",
+     "t": 244.57
+    },
+    {
+     "w": "hits",
+     "t": 244.97
+    },
+    {
+     "w": "the",
+     "t": 245.37
+    },
+    {
+     "w": "water.",
+     "t": 245.77
+    },
+    {
+     "w": "To",
+     "t": 246.17
+    },
+    {
+     "w": "make",
+     "t": 246.57
+    },
+    {
+     "w": "a",
+     "t": 246.97
+    },
+    {
+     "w": "splash",
+     "t": 247.37
+    },
+    {
+     "w": "means",
+     "t": 247.77
+    },
+    {
+     "w": "to",
+     "t": 248.17
+    },
+    {
+     "w": "attract",
+     "t": 248.57
+    },
+    {
+     "w": "a",
+     "t": 248.97
+    },
+    {
+     "w": "lot",
+     "t": 249.37
+    },
+    {
+     "w": "of",
+     "t": 249.77
+    },
+    {
+     "w": "attention",
+     "t": 250.17
+    },
+    {
+     "w": "—",
+     "t": 250.57
+    },
+    {
+     "w": "to",
+     "t": 250.96
+    },
+    {
+     "w": "arrive",
+     "t": 251.36
+    },
+    {
+     "w": "in",
+     "t": 251.76
+    },
+    {
+     "w": "a",
+     "t": 252.16
+    },
+    {
+     "w": "big",
+     "t": 252.56
+    },
+    {
+     "w": "way.",
+     "t": 252.96
+    },
+    {
+     "w": "Pieter",
+     "t": 253.36
+    },
+    {
+     "w": "Coetzee",
+     "t": 253.76
+    },
+    {
+     "w": "certainly",
+     "t": 254.16
+    },
+    {
+     "w": "made",
+     "t": 254.56
+    },
+    {
+     "w": "a",
+     "t": 254.96
+    },
+    {
+     "w": "splash",
+     "t": 255.36
+    },
+    {
+     "w": "in",
+     "t": 255.76
+    },
+    {
+     "w": "Beijing.",
+     "t": 256.16
+    },
+    {
+     "w": "And",
+     "t": 256.56
+    },
+    {
+     "w": "so",
+     "t": 256.96
+    },
+    {
+     "w": "did",
+     "t": 257.36
+    },
+    {
+     "w": "our",
+     "t": 257.76
+    },
+    {
+     "w": "vampire",
+     "t": 258.16
+    },
+    {
+     "w": "camel",
+     "t": 258.56
+    },
+    {
+     "w": "—",
+     "t": 258.95
+    },
+    {
+     "w": "13",
+     "t": 259.35
+    },
+    {
+     "w": "million",
+     "t": 259.75
+    },
+    {
+     "w": "years",
+     "t": 260.15
+    },
+    {
+     "w": "late,",
+     "t": 260.55
+    },
+    {
+     "w": "but",
+     "t": 260.95
+    },
+    {
+     "w": "still",
+     "t": 261.35
+    },
+    {
+     "w": "a",
+     "t": 261.75
+    },
+    {
+     "w": "star.",
+     "t": 262.15
+    },
+    {
+     "w": "For",
+     "t": 262.55
+    },
+    {
+     "w": "example:",
+     "t": 262.95
+    },
+    {
+     "w": "\"Her",
+     "t": 263.35
+    },
+    {
+     "w": "first",
+     "t": 263.75
+    },
+    {
+     "w": "song",
+     "t": 264.15
+    },
+    {
+     "w": "made",
+     "t": 264.55
+    },
+    {
+     "w": "a",
+     "t": 264.95
+    },
+    {
+     "w": "real",
+     "t": 265.35
+    },
+    {
+     "w": "splash.\"",
+     "t": 265.75
+    },
+    {
+     "w": "So",
+     "t": 266.15
+    },
+    {
+     "w": "next",
+     "t": 266.55
+    },
+    {
+     "w": "time",
+     "t": 266.94
+    },
+    {
+     "w": "you",
+     "t": 267.34
+    },
+    {
+     "w": "do",
+     "t": 267.74
+    },
+    {
+     "w": "something",
+     "t": 268.14
+    },
+    {
+     "w": "bold",
+     "t": 268.54
+    },
+    {
+     "w": "—",
+     "t": 268.94
+    },
+    {
+     "w": "make",
+     "t": 269.34
+    },
+    {
+     "w": "a",
+     "t": 269.74
+    },
+    {
+     "w": "splash!",
+     "t": 270.14
+    }
+   ]
+  },
+  {
+   "start": 277.0,
+   "end": 290.81,
+   "en": "So, what connects a swimmer and a camel? Both stories are about breaking through. Coetzee broke a barrier that stood for years. The vampire camel broke out of a museum drawer and into the history books.",
+   "title": "结束语与互动问题",
+   "cn": "那么，是什么把一名泳将和一头骆驼联系在一起呢？两个故事都关于突破。库切打破了一道尘封多年的大关，吸血鬼骆驼则从博物馆的抽屉里走出来，走进了历史书。",
+   "words": [
+    {
+     "w": "So,",
+     "t": 277.0
+    },
+    {
+     "w": "what",
+     "t": 277.38
+    },
+    {
+     "w": "connects",
+     "t": 277.77
+    },
+    {
+     "w": "a",
+     "t": 278.15
+    },
+    {
+     "w": "swimmer",
+     "t": 278.53
+    },
+    {
+     "w": "and",
+     "t": 278.92
+    },
+    {
+     "w": "a",
+     "t": 279.3
+    },
+    {
+     "w": "camel?",
+     "t": 279.69
+    },
+    {
+     "w": "Both",
+     "t": 280.07
+    },
+    {
+     "w": "stories",
+     "t": 280.45
+    },
+    {
+     "w": "are",
+     "t": 280.84
+    },
+    {
+     "w": "about",
+     "t": 281.22
+    },
+    {
+     "w": "breaking",
+     "t": 281.6
+    },
+    {
+     "w": "through.",
+     "t": 281.99
+    },
+    {
+     "w": "Coetzee",
+     "t": 282.37
+    },
+    {
+     "w": "broke",
+     "t": 282.75
+    },
+    {
+     "w": "a",
+     "t": 283.14
+    },
+    {
+     "w": "barrier",
+     "t": 283.52
+    },
+    {
+     "w": "that",
+     "t": 283.9
+    },
+    {
+     "w": "stood",
+     "t": 284.29
+    },
+    {
+     "w": "for",
+     "t": 284.67
+    },
+    {
+     "w": "years.",
+     "t": 285.06
+    },
+    {
+     "w": "The",
+     "t": 285.44
+    },
+    {
+     "w": "vampire",
+     "t": 285.82
+    },
+    {
+     "w": "camel",
+     "t": 286.21
+    },
+    {
+     "w": "broke",
+     "t": 286.59
+    },
+    {
+     "w": "out",
+     "t": 286.97
+    },
+    {
+     "w": "of",
+     "t": 287.36
+    },
+    {
+     "w": "a",
+     "t": 287.74
+    },
+    {
+     "w": "museum",
+     "t": 288.12
+    },
+    {
+     "w": "drawer",
+     "t": 288.51
+    },
+    {
+     "w": "and",
+     "t": 288.89
+    },
+    {
+     "w": "into",
+     "t": 289.28
+    },
+    {
+     "w": "the",
+     "t": 289.66
+    },
+    {
+     "w": "history",
+     "t": 290.04
+    },
+    {
+     "w": "books.",
+     "t": 290.43
+    }
+   ]
+  },
+  {
+   "start": 290.81,
+   "end": 303.46,
+   "en": "Now it is your turn. Which would you tell a friend first — the swimmer, or the camel with fangs? Share this episode with a friend — friendship grows when you learn together.",
+   "title": "结束语与互动问题",
+   "cn": "现在轮到你啦！你会先给朋友讲哪个故事——是破纪录的泳将，还是长獠牙的骆驼？把这期节目分享给一位朋友吧——一起学习，友谊会更深厚。",
+   "words": [
+    {
+     "w": "Now",
+     "t": 290.81
+    },
+    {
+     "w": "it",
+     "t": 291.19
+    },
+    {
+     "w": "is",
+     "t": 291.58
+    },
+    {
+     "w": "your",
+     "t": 291.96
+    },
+    {
+     "w": "turn.",
+     "t": 292.34
+    },
+    {
+     "w": "Which",
+     "t": 292.73
+    },
+    {
+     "w": "would",
+     "t": 293.11
+    },
+    {
+     "w": "you",
+     "t": 293.49
+    },
+    {
+     "w": "tell",
+     "t": 293.88
+    },
+    {
+     "w": "a",
+     "t": 294.26
+    },
+    {
+     "w": "friend",
+     "t": 294.64
+    },
+    {
+     "w": "first",
+     "t": 295.03
+    },
+    {
+     "w": "—",
+     "t": 295.41
+    },
+    {
+     "w": "the",
+     "t": 295.79
+    },
+    {
+     "w": "swimmer,",
+     "t": 296.18
+    },
+    {
+     "w": "or",
+     "t": 296.56
+    },
+    {
+     "w": "the",
+     "t": 296.94
+    },
+    {
+     "w": "camel",
+     "t": 297.33
+    },
+    {
+     "w": "with",
+     "t": 297.71
+    },
+    {
+     "w": "fangs?",
+     "t": 298.09
+    },
+    {
+     "w": "Share",
+     "t": 298.48
+    },
+    {
+     "w": "this",
+     "t": 298.86
+    },
+    {
+     "w": "episode",
+     "t": 299.24
+    },
+    {
+     "w": "with",
+     "t": 299.63
+    },
+    {
+     "w": "a",
+     "t": 300.01
+    },
+    {
+     "w": "friend",
+     "t": 300.39
+    },
+    {
+     "w": "—",
+     "t": 300.78
+    },
+    {
+     "w": "friendship",
+     "t": 301.16
+    },
+    {
+     "w": "grows",
+     "t": 301.54
+    },
+    {
+     "w": "when",
+     "t": 301.93
+    },
+    {
+     "w": "you",
+     "t": 302.31
+    },
+    {
+     "w": "learn",
+     "t": 302.69
+    },
+    {
+     "w": "together.",
+     "t": 303.08
+    }
+   ]
+  },
+  {
+   "start": 308.72,
+   "end": 319.04,
+   "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions, keep making a splash — see you in the next episode. Goodbye!",
+   "title": "告别",
+   "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问，继续 make a splash——下期再见！再见！",
+   "words": [
+    {
+     "w": "That's",
+     "t": 308.72
+    },
+    {
+     "w": "all",
+     "t": 309.1
+    },
+    {
+     "w": "for",
+     "t": 309.48
+    },
+    {
+     "w": "today.",
+     "t": 309.87
+    },
+    {
+     "w": "Thank",
+     "t": 310.25
+    },
+    {
+     "w": "you",
+     "t": 310.63
+    },
+    {
+     "w": "for",
+     "t": 311.01
+    },
+    {
+     "w": "listening",
+     "t": 311.4
+    },
+    {
+     "w": "and",
+     "t": 311.78
+    },
+    {
+     "w": "learning",
+     "t": 312.16
+    },
+    {
+     "w": "with",
+     "t": 312.54
+    },
+    {
+     "w": "us.",
+     "t": 312.92
+    },
+    {
+     "w": "Keep",
+     "t": 313.31
+    },
+    {
+     "w": "asking",
+     "t": 313.69
+    },
+    {
+     "w": "questions,",
+     "t": 314.07
+    },
+    {
+     "w": "keep",
+     "t": 314.45
+    },
+    {
+     "w": "making",
+     "t": 314.84
+    },
+    {
+     "w": "a",
+     "t": 315.22
+    },
+    {
+     "w": "splash",
+     "t": 315.6
+    },
+    {
+     "w": "—",
+     "t": 315.98
+    },
+    {
+     "w": "see",
+     "t": 316.36
+    },
+    {
+     "w": "you",
+     "t": 316.75
+    },
+    {
+     "w": "in",
+     "t": 317.13
+    },
+    {
+     "w": "the",
+     "t": 317.51
+    },
+    {
+     "w": "next",
+     "t": 317.89
+    },
+    {
+     "w": "episode.",
+     "t": 318.28
+    },
+    {
+     "w": "Goodbye!",
+     "t": 318.66
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "make a splash",
+    "phon": "/meɪk ə splæʃ/",
+    "meaning": "(习语) 引起轰动；引人注目",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: Pieter Coetzee certainly made a splash in Beijing."
+   },
+   {
+    "word": "analysis",
+    "phon": "/əˈnæləsɪs/",
+    "meaning": "(n.) 分析",
+    "tags": [],
+    "example": "Example: A quick analysis shows why."
+   },
+   {
+    "word": "brief",
+    "phon": "/briːf/",
+    "meaning": "(短语 in brief) 简单说；简言之",
+    "tags": [],
+    "example": "Example: In brief: he led from the start, never slowed."
+   },
+   {
+    "word": "category",
+    "phon": "/ˈkætəɡɔːri/",
+    "meaning": "(n.) 类别；种类",
+    "tags": [],
+    "example": "Example: They put the animal in a brand-new category and gave it its name."
+   },
+   {
+    "word": "conflict",
+    "phon": "/ˈkɑːnflɪkt/",
+    "meaning": "(n.) 冲突；矛盾",
+    "tags": [],
+    "example": "Example: There is no conflict between the scary teeth and the gentle diet."
+   },
+   {
+    "word": "connect",
+    "phon": "/kəˈnekt/",
+    "meaning": "(v.) 连接；联系",
+    "tags": [],
+    "example": "Example: So, what connects a swimmer and a camel?"
+   },
+   {
+    "word": "link",
+    "phon": "/lɪŋk/",
+    "meaning": "(n.) 联系；纽带",
+    "tags": [],
+    "example": "Example: These fossils are a link between the ancient plains and our world today."
+   },
+   {
+    "word": "ecology",
+    "phon": "/iˈkɑːlədʒi/",
+    "meaning": "(n.) 生态；生态学",
+    "tags": [],
+    "example": "Example: The ecology of the ancient plains helps scientists picture the camel's world."
+   },
+   {
+    "word": "enemy",
+    "phon": "/ˈenəmi/",
+    "meaning": "(n.) 敌人；对手（复数 enemies）",
+    "tags": [],
+    "example": "Example: Scientists think the males used them to impress females — or to warn off enemies."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "What was Pieter Coetzee's winning time in the men's 100-metre backstroke?\nA. 48.16 seconds\nB. 47.89 seconds\nC. 48.36 seconds\nD. 48.00 seconds",
+     "Who held the old world record before Coetzee broke it?\nA. Pieter Coetzee\nB. A swimmer from South Africa\nC. Hubert Kos from Hungary\nD. Nobody — Coetzee set the first record",
+     "What did scientists think the male vampire camels used their fangs for?\nA. To catch fish in rivers\nB. To impress females — or to warn off enemies\nC. To dig their food out of the ground\nD. To drink blood like a vampire",
+     "Where did the vampire camel's bones sit for decades before scientists took a fresh look?\nA. In a swimming pool in Beijing\nB. In the Great Plains of North America\nC. In a library in Texas\nD. In museum drawers"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "The old record, 48.16, belonged to Hungary's Hubert Kos, who finished second in 48.36."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "48.16"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "同位语"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，解释 the old record 到底是多少：the old record（旧纪录）+ 48.16（48.16 秒）。同位语和它说明的词是同一个东西，拿掉它句子仍然完整。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "who finished second in 48.36"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是 "
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "who 引导的定语从句"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，修饰 Hubert Kos：who（指代科斯）+ finished second（获得第二名）+ in 48.36（成绩 48.36 秒）。它告诉我们这位旧纪录保持者这次游了第几名。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "belonged to"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主句谓语：belong to（属于）。整句的意思是：旧纪录 48.16 秒属于匈牙利选手胡贝特·科斯，他这次以 48.36 秒获得第二。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Scientists think the males used them to impress females — or to warn off enemies."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Scientists think"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 后面跟一个"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "宾语从句"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：the males used them（雄性用獠牙……）。从句前面的 that 省略了，这是口语和新闻英语里很常见的做法。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "to impress females"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 和 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "to warn off enemies"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是两个"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "不定式表目的"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，回答\"为什么用獠牙\"：to impress（为了吸引）+ females（雌性）；to warn off（为了吓退）+ enemies（敌人）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "中间的 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "or"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 连接两个并列的目的：吸引雌性，或者吓退敌人——科学家也不完全确定是哪一个，所以用 or 把两种可能并列起来。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 3："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "These fossils are a link between the ancient plains and our world today."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "a link"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是表语：are（是）+ a link（一条纽带）。link 在这里是名词，意思是\"连接两件事物的东西\"。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "between the ancient plains and our world today"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是 "
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "between A and B"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 结构：between（在……之间）+ the ancient plains（远古草原）+ and（和）+ our world today（我们今天的世界）。between 后面必须跟两个并列的东西，中间用 and 连接。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "our world today"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 里，today 修饰 world：不是泛指世界，而是\"我们今天的世界\"，和 1300 万年前的草原形成对照。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CONFLICT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（矛盾）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "SPLASH"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（水花；轰动）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ECOLOGY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（生态）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CONNECT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（连接）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "RECORD"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（纪录）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CAMEL"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（骆驼）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CATEGORY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（类别）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ENEMY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（敌人）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BRIEF"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（简短的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ANALYSIS"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（分析）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The clock stops at 47.89 seconds.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The old record, 48.16, belonged to Hungary's Hubert Kos, who finished second in 48.36.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Scientists think the males used them to impress females — or to warn off enemies.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "D"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"they sat in museum drawers for decades, almost forgotten.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. who  2. which"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. to impress  2. to warn"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. between  2. ahead of"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "B",
+    "C",
+    "B",
+    "D"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. who / which 定语从句：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "The old record belonged to Hubert Kos, ____ finished second in 48.36.",
+       "options": [
+        "who",
+        "which",
+        "that"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "The vampire camel had four fangs, ____ were up to five centimetres long.",
+       "options": [
+        "who",
+        "which",
+        "that"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. 不定式表目的 to do：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "Scientists think the males used their fangs ____ females.",
+       "options": [
+        "impress",
+        "impressing",
+        "to impress"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "The camel's fangs were also there ____ off enemies.",
+       "options": [
+        "to warn",
+        "warn",
+        "warning"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "C. between … and … 与 ahead of：用括号里的短语补全",
+     "items": [
+      {
+       "prompt": "These fossils are a link ____ the ancient plains and our world today.",
+       "options": [
+        "among",
+        "between",
+        "beside"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Coetzee finished 0.27 seconds ____ the old record.",
+       "options": [
+        "behind",
+        "after",
+        "ahead of"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "The old record, 48.16, belonged to Hungary's Hubert Kos, who finished second in 48.36.",
+    "These fossils are a link between the ancient plains and our world today."
+   ]
+  },
+  "crossword": {
+   "nrows": 13,
+   "ncols": 9,
+   "words": [
+    {
+     "word": "CONFLICT",
+     "row": 0,
+     "col": 0,
+     "dir": "D",
+     "num": 1,
+     "cn": "矛盾",
+     "clue": "A disagreement between two things. Example: There is no ___ between the scary teeth and the gentle diet."
+    },
+    {
+     "word": "SPLASH",
+     "row": 0,
+     "col": 5,
+     "dir": "D",
+     "num": 2,
+     "cn": "水花；轰动",
+     "clue": "The sound and the spray when something hits the water. Example: Pieter Coetzee certainly made a ___ in Beijing."
+    },
+    {
+     "word": "ECOLOGY",
+     "row": 2,
+     "col": 2,
+     "dir": "A",
+     "num": 3,
+     "cn": "生态",
+     "clue": "Living things and how they fit together. Example: The ___ of the ancient plains helps scientists picture the camel's world."
+    },
+    {
+     "word": "CONNECT",
+     "row": 2,
+     "col": 3,
+     "dir": "D",
+     "num": 4,
+     "cn": "连接",
+     "clue": "To join two things together. Example: So, what ___s a swimmer and a camel?"
+    },
+    {
+     "word": "RECORD",
+     "row": 4,
+     "col": 7,
+     "dir": "D",
+     "num": 5,
+     "cn": "纪录",
+     "clue": "The best result ever. Example: A new world ___ — the first man ever under 48 seconds."
+    },
+    {
+     "word": "CAMEL",
+     "row": 6,
+     "col": 0,
+     "dir": "A",
+     "num": 6,
+     "cn": "骆驼",
+     "clue": "An animal with a long neck that lives in dry places. Example: Meet the vampire ___."
+    },
+    {
+     "word": "CATEGORY",
+     "row": 8,
+     "col": 1,
+     "dir": "A",
+     "num": 7,
+     "cn": "类别",
+     "clue": "A group of things of the same kind. Example: They put the animal in a brand-new ___."
+    },
+    {
+     "word": "ENEMY",
+     "row": 8,
+     "col": 4,
+     "dir": "D",
+     "num": 8,
+     "cn": "敌人",
+     "clue": "A person or animal that fights against you. Example: The males used their fangs to warn off ___ (plural: enemies)."
+    },
+    {
+     "word": "BRIEF",
+     "row": 10,
+     "col": 1,
+     "dir": "A",
+     "num": 9,
+     "cn": "简短的",
+     "clue": "Short and to the point. Example: In ___: he led from the start, never slowed."
+    },
+    {
+     "word": "ANALYSIS",
+     "row": 12,
+     "col": 0,
+     "dir": "A",
+     "num": 10,
+     "cn": "分析",
+     "clue": "A careful look at something to understand it. Example: A quick ___ shows why."
+    }
+   ]
+  }
+ }
+}
