@@ -1,0 +1,243 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 22.75,
+    "end": 25.67,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 25.67,
+    "end": 30.26,
+    "en": "Today we have two stories that could not be more different."
+   },
+   {
+    "start": 30.26,
+    "end": 34.85,
+    "en": "One is about the biggest rubber band ball in the world."
+   },
+   {
+    "start": 34.85,
+    "end": 41.11,
+    "en": "The other is about small animals on a very long boat ride, 42,000 years ago."
+   },
+   {
+    "start": 41.11,
+    "end": 45.7,
+    "en": "One is brand-new; the other is the oldest of its kind."
+   },
+   {
+    "start": 45.7,
+    "end": 46.12,
+    "en": "Ready?"
+   },
+   {
+    "start": 46.12,
+    "end": 46.95,
+    "en": "Let's begin!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "橡皮筋球",
+  "blocks": [
+   {
+    "start": 57.33,
+    "end": 68.2,
+    "en": "Let's start in Johannesburg, in the Republic of South Africa, at Fourways Mall — home of the biggest rubber band ball in the world."
+   },
+   {
+    "start": 68.2,
+    "end": 75.0,
+    "en": "It weighs 6,045 kilograms — more than 7.6 million rubber bands in one giant ball."
+   },
+   {
+    "start": 75.0,
+    "end": 86.32,
+    "en": "Rubber bands are common in South Africa: Chicken Licken, a fast-food chain, puts one on every takeaway box, and that little band advertises the brand."
+   },
+   {
+    "start": 86.32,
+    "end": 92.67,
+    "en": "So the chain had a big idea: a ball of bands, a world record."
+   },
+   {
+    "start": 92.67,
+    "end": 99.91,
+    "en": "People across South Africa and Botswana gave bands — each band corresponds to one person's gift."
+   },
+   {
+    "start": 99.91,
+    "end": 103.54,
+    "en": "Comedian Tyson Ngubeni led the team for weeks."
+   },
+   {
+    "start": 103.54,
+    "end": 111.69,
+    "en": "In reality, one rubber band weighs almost nothing — but 7.6 million of them weigh over six tonnes."
+   },
+   {
+    "start": 111.69,
+    "end": 120.3,
+    "en": "Claude P. Moore of the United States made the old record, 5,251.69 kilograms, spending 11 years on his ball."
+   },
+   {
+    "start": 120.3,
+    "end": 129.81,
+    "en": "To move it, the team built a two-tonne rolling machine to keep it under control — two months in the design."
+   },
+   {
+    "start": 129.81,
+    "end": 136.16,
+    "en": "Guinness judge Mbali Nkosi weighed the ball and gave Chicken Licken the official certificate."
+   },
+   {
+    "start": 136.16,
+    "end": 141.14,
+    "en": "A new world record — made of millions of tiny bands."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "袋鼠运海",
+  "blocks": [
+   {
+    "start": 153.84,
+    "end": 160.13,
+    "en": "Now we travel back about 42,000 years to an island called Fordata, in Indonesia."
+   },
+   {
+    "start": 160.13,
+    "end": 174.51,
+    "en": "In a rock shelter named Elivavan, archaeologists found hundreds of bones from at least six animals of two species: the agile wallaby and the pademelon — a wallaby is a small kangaroo."
+   },
+   {
+    "start": 174.51,
+    "end": 186.19,
+    "en": "At first, the team thought the bones came from goats — until Shimona Kealy, from the Australian National University, looked at the teeth: these were wallabies."
+   },
+   {
+    "start": 186.19,
+    "end": 190.24,
+    "en": "A question arises: how did they get to Fordata?"
+   },
+   {
+    "start": 190.24,
+    "end": 198.78,
+    "en": "The island was more than 100 kilometres from the nearest land, the edge of an ancient land called Sahul."
+   },
+   {
+    "start": 198.78,
+    "end": 211.36,
+    "en": "Even in the Ice Age, when the sea was lower, over 100 kilometres of sea stood between them — and a wallaby can swim only about 10 kilometres."
+   },
+   {
+    "start": 211.36,
+    "end": 214.95,
+    "en": "So people must have carried them by boat."
+   },
+   {
+    "start": 214.95,
+    "end": 219.0,
+    "en": "Why take live animals on such a long trip?"
+   },
+   {
+    "start": 219.0,
+    "end": 233.38,
+    "en": "The team, led by Hendri Kaharudin and Shimona Kealy, thinks they were a living larder — live food for an island with nothing large to hunt and no large enemies to fear."
+   },
+   {
+    "start": 233.38,
+    "end": 245.51,
+    "en": "Published in Science, it is the oldest known case of people moving animals across the sea on purpose — about 20,000 years earlier than the old record."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 254.93,
+    "end": 257.52,
+    "en": "Today's idiom is \"in the same boat.\""
+   },
+   {
+    "start": 257.52,
+    "end": 263.81,
+    "en": "To be in the same boat means to be in the same difficult situation as someone else."
+   },
+   {
+    "start": 263.81,
+    "end": 268.98,
+    "en": "The wallabies and the people who carried them were literally in the same boat!"
+   },
+   {
+    "start": 268.98,
+    "end": 274.16,
+    "en": "For example: \"We are all in the same boat, so let's help each other.\""
+   },
+   {
+    "start": 274.16,
+    "end": 280.82,
+    "en": "So next time you face a problem with a friend, remember — you are in the same boat!"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 287.2,
+    "end": 291.13,
+    "en": "So, what connects a giant ball and a small wallaby?"
+   },
+   {
+    "start": 291.13,
+    "end": 304.48,
+    "en": "Both stories are about small things adding up to something huge: millions of tiny bands became a world record, and a few small animals on a boat changed what we know about ancient people."
+   },
+   {
+    "start": 304.48,
+    "end": 311.54,
+    "en": "If you could take one animal on a long boat trip, which would you choose — and why?"
+   },
+   {
+    "start": 311.54,
+    "end": 313.9,
+    "en": "Share this episode with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 319.32,
+    "end": 320.86,
+    "en": "That's all for today."
+   },
+   {
+    "start": 320.86,
+    "end": 323.93,
+    "en": "Thank you for listening and learning with us."
+   },
+   {
+    "start": 323.93,
+    "end": 327.77,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 327.77,
+    "end": 328.15,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]
