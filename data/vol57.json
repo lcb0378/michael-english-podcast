@@ -1,0 +1,3599 @@
+{
+ "id": "vol57",
+ "title": "54 秒破门与消失的行星",
+ "words": 581,
+ "duration": "5分31秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol57/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol57/audio.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol57/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol57/Vol57_晚读讲义_54 秒破门与消失的行星_v1.pdf",
+ "pdfName": "Vol57_晚读讲义_54 秒破门与消失的行星_v1.pdf",
+ "blocks": [
+  {
+   "start": 26.43,
+   "end": 48.99,
+   "en": "Hello, and welcome to Michael's Morning Listening! Today we have two stories about speed. One is about a teenager who changed a football match in less than a minute. The other is about a planet that slowly disappeared from our telescopes. One took 54 seconds. The other took seven years. Ready? Let's begin!",
+   "title": "开场白",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！今天有两个关于速度的故事。一个讲的是一位少年，在不到一分钟的时间里改变了一场足球比赛。另一个讲的是一颗行星，慢慢地从我们的望远镜里消失了。一个用了 54 秒，另一个用了七年。准备好了吗？开始吧！",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 26.43
+    },
+    {
+     "w": "and",
+     "t": 26.86
+    },
+    {
+     "w": "welcome",
+     "t": 27.28
+    },
+    {
+     "w": "to",
+     "t": 27.71
+    },
+    {
+     "w": "Michael's",
+     "t": 28.13
+    },
+    {
+     "w": "Morning",
+     "t": 28.56
+    },
+    {
+     "w": "Listening!",
+     "t": 28.98
+    },
+    {
+     "w": "Today",
+     "t": 29.41
+    },
+    {
+     "w": "we",
+     "t": 29.84
+    },
+    {
+     "w": "have",
+     "t": 30.26
+    },
+    {
+     "w": "two",
+     "t": 30.69
+    },
+    {
+     "w": "stories",
+     "t": 31.11
+    },
+    {
+     "w": "about",
+     "t": 31.54
+    },
+    {
+     "w": "speed.",
+     "t": 31.96
+    },
+    {
+     "w": "One",
+     "t": 32.39
+    },
+    {
+     "w": "is",
+     "t": 32.81
+    },
+    {
+     "w": "about",
+     "t": 33.24
+    },
+    {
+     "w": "a",
+     "t": 33.67
+    },
+    {
+     "w": "teenager",
+     "t": 34.09
+    },
+    {
+     "w": "who",
+     "t": 34.52
+    },
+    {
+     "w": "changed",
+     "t": 34.94
+    },
+    {
+     "w": "a",
+     "t": 35.37
+    },
+    {
+     "w": "football",
+     "t": 35.79
+    },
+    {
+     "w": "match",
+     "t": 36.22
+    },
+    {
+     "w": "in",
+     "t": 36.65
+    },
+    {
+     "w": "less",
+     "t": 37.07
+    },
+    {
+     "w": "than",
+     "t": 37.5
+    },
+    {
+     "w": "a",
+     "t": 37.92
+    },
+    {
+     "w": "minute.",
+     "t": 38.35
+    },
+    {
+     "w": "The",
+     "t": 38.77
+    },
+    {
+     "w": "other",
+     "t": 39.2
+    },
+    {
+     "w": "is",
+     "t": 39.63
+    },
+    {
+     "w": "about",
+     "t": 40.05
+    },
+    {
+     "w": "a",
+     "t": 40.48
+    },
+    {
+     "w": "planet",
+     "t": 40.9
+    },
+    {
+     "w": "that",
+     "t": 41.33
+    },
+    {
+     "w": "slowly",
+     "t": 41.75
+    },
+    {
+     "w": "disappeared",
+     "t": 42.18
+    },
+    {
+     "w": "from",
+     "t": 42.61
+    },
+    {
+     "w": "our",
+     "t": 43.03
+    },
+    {
+     "w": "telescopes.",
+     "t": 43.46
+    },
+    {
+     "w": "One",
+     "t": 43.88
+    },
+    {
+     "w": "took",
+     "t": 44.31
+    },
+    {
+     "w": "54",
+     "t": 44.73
+    },
+    {
+     "w": "seconds.",
+     "t": 45.16
+    },
+    {
+     "w": "The",
+     "t": 45.58
+    },
+    {
+     "w": "other",
+     "t": 46.01
+    },
+    {
+     "w": "took",
+     "t": 46.44
+    },
+    {
+     "w": "seven",
+     "t": 46.86
+    },
+    {
+     "w": "years.",
+     "t": 47.29
+    },
+    {
+     "w": "Ready?",
+     "t": 47.71
+    },
+    {
+     "w": "Let's",
+     "t": 48.14
+    },
+    {
+     "w": "begin!",
+     "t": 48.56
+    }
+   ]
+  },
+  {
+   "start": 61.53,
+   "end": 144.14,
+   "en": "Let's start at Villa Park, the home of Aston Villa. Aston Villa were losing 1-0 to Everton, and the fans were nervous. The manager, Unai Emery, looked at his bench and called on a 17-year-old called Brian Madjo. Madjo was new to the club, and this was his first taste of the Premier League. In football academies around the world, thousands of teenagers train every day, dreaming of one moment like this. Madjo got his moment — and his heart was pounding. He ran on in the 74th minute. Fifty-four seconds later — a brief moment of history — Emiliano Buendía sent in a low cross at ankle height. Madjo met it with his first touch: a backheel flick past goalkeeper Jordan Pickford, into the net! One touch arrested the attention of 35,000 people. Villa won 2-1, ending seven games without a win. And at 17 years and 324 days, Madjo became Villa's youngest-ever Premier League scorer, breaking a record that had stood for 28 years. No rule prohibits a teenager from making history — Madjo just proved it.",
+   "title": "54 秒破门",
+   "cn": "让我们从维拉公园开始，这里是阿斯顿维拉队的主场。阿斯顿维拉队正以 0 比 1 落后于埃弗顿队，球迷们都很紧张。主教练乌奈·埃梅里看了看替补席，叫上了一位 17 岁的少年，名叫布莱恩·马乔。马乔刚加入这家俱乐部，这是他第一次尝到英超联赛的滋味。在世界各地的足球青训学院里，成千上万的少年每天都在训练，梦想着这样的一刻。马乔等到了属于他的时刻——他的心怦怦直跳。他在第 74 分钟替补上场。54 秒之后——一个短暂的历史瞬间——埃米利亚诺·布恩迪亚送出一记贴地的低平传中，球的高度刚到脚踝。马乔第一脚触球就用脚后跟一磕，皮球越过门将乔丹·皮克福德，飞进了球网！一脚触球就吸引了 35000 人的目光。维拉队以 2 比 1 获胜，终结了七场不胜。而年仅 17 岁 324 天的马乔，成为了维拉队史上最年轻的英超进球者，打破了一项保持了 28 年的纪录。没有规则禁止少年创造历史——马乔刚刚证明了这一点。",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 61.53
+    },
+    {
+     "w": "start",
+     "t": 61.99
+    },
+    {
+     "w": "at",
+     "t": 62.45
+    },
+    {
+     "w": "Villa",
+     "t": 62.91
+    },
+    {
+     "w": "Park,",
+     "t": 63.38
+    },
+    {
+     "w": "the",
+     "t": 63.84
+    },
+    {
+     "w": "home",
+     "t": 64.3
+    },
+    {
+     "w": "of",
+     "t": 64.76
+    },
+    {
+     "w": "Aston",
+     "t": 65.22
+    },
+    {
+     "w": "Villa.",
+     "t": 65.68
+    },
+    {
+     "w": "Aston",
+     "t": 66.15
+    },
+    {
+     "w": "Villa",
+     "t": 66.61
+    },
+    {
+     "w": "were",
+     "t": 67.07
+    },
+    {
+     "w": "losing",
+     "t": 67.53
+    },
+    {
+     "w": "1-0",
+     "t": 67.99
+    },
+    {
+     "w": "to",
+     "t": 68.45
+    },
+    {
+     "w": "Everton,",
+     "t": 68.91
+    },
+    {
+     "w": "and",
+     "t": 69.38
+    },
+    {
+     "w": "the",
+     "t": 69.84
+    },
+    {
+     "w": "fans",
+     "t": 70.3
+    },
+    {
+     "w": "were",
+     "t": 70.76
+    },
+    {
+     "w": "nervous.",
+     "t": 71.22
+    },
+    {
+     "w": "The",
+     "t": 71.68
+    },
+    {
+     "w": "manager,",
+     "t": 72.14
+    },
+    {
+     "w": "Unai",
+     "t": 72.61
+    },
+    {
+     "w": "Emery,",
+     "t": 73.07
+    },
+    {
+     "w": "looked",
+     "t": 73.53
+    },
+    {
+     "w": "at",
+     "t": 73.99
+    },
+    {
+     "w": "his",
+     "t": 74.45
+    },
+    {
+     "w": "bench",
+     "t": 74.91
+    },
+    {
+     "w": "and",
+     "t": 75.38
+    },
+    {
+     "w": "called",
+     "t": 75.84
+    },
+    {
+     "w": "on",
+     "t": 76.3
+    },
+    {
+     "w": "a",
+     "t": 76.76
+    },
+    {
+     "w": "17-year-old",
+     "t": 77.22
+    },
+    {
+     "w": "called",
+     "t": 77.68
+    },
+    {
+     "w": "Brian",
+     "t": 78.14
+    },
+    {
+     "w": "Madjo.",
+     "t": 78.61
+    },
+    {
+     "w": "Madjo",
+     "t": 79.07
+    },
+    {
+     "w": "was",
+     "t": 79.53
+    },
+    {
+     "w": "new",
+     "t": 79.99
+    },
+    {
+     "w": "to",
+     "t": 80.45
+    },
+    {
+     "w": "the",
+     "t": 80.91
+    },
+    {
+     "w": "club,",
+     "t": 81.37
+    },
+    {
+     "w": "and",
+     "t": 81.84
+    },
+    {
+     "w": "this",
+     "t": 82.3
+    },
+    {
+     "w": "was",
+     "t": 82.76
+    },
+    {
+     "w": "his",
+     "t": 83.22
+    },
+    {
+     "w": "first",
+     "t": 83.68
+    },
+    {
+     "w": "taste",
+     "t": 84.14
+    },
+    {
+     "w": "of",
+     "t": 84.61
+    },
+    {
+     "w": "the",
+     "t": 85.07
+    },
+    {
+     "w": "Premier",
+     "t": 85.53
+    },
+    {
+     "w": "League.",
+     "t": 85.99
+    },
+    {
+     "w": "In",
+     "t": 86.45
+    },
+    {
+     "w": "football",
+     "t": 86.91
+    },
+    {
+     "w": "academies",
+     "t": 87.37
+    },
+    {
+     "w": "around",
+     "t": 87.84
+    },
+    {
+     "w": "the",
+     "t": 88.3
+    },
+    {
+     "w": "world,",
+     "t": 88.76
+    },
+    {
+     "w": "thousands",
+     "t": 89.22
+    },
+    {
+     "w": "of",
+     "t": 89.68
+    },
+    {
+     "w": "teenagers",
+     "t": 90.14
+    },
+    {
+     "w": "train",
+     "t": 90.61
+    },
+    {
+     "w": "every",
+     "t": 91.07
+    },
+    {
+     "w": "day,",
+     "t": 91.53
+    },
+    {
+     "w": "dreaming",
+     "t": 91.99
+    },
+    {
+     "w": "of",
+     "t": 92.45
+    },
+    {
+     "w": "one",
+     "t": 92.91
+    },
+    {
+     "w": "moment",
+     "t": 93.37
+    },
+    {
+     "w": "like",
+     "t": 93.84
+    },
+    {
+     "w": "this.",
+     "t": 94.3
+    },
+    {
+     "w": "Madjo",
+     "t": 94.76
+    },
+    {
+     "w": "got",
+     "t": 95.22
+    },
+    {
+     "w": "his",
+     "t": 95.68
+    },
+    {
+     "w": "moment",
+     "t": 96.14
+    },
+    {
+     "w": "—",
+     "t": 96.6
+    },
+    {
+     "w": "and",
+     "t": 97.07
+    },
+    {
+     "w": "his",
+     "t": 97.53
+    },
+    {
+     "w": "heart",
+     "t": 97.99
+    },
+    {
+     "w": "was",
+     "t": 98.45
+    },
+    {
+     "w": "pounding.",
+     "t": 98.91
+    },
+    {
+     "w": "He",
+     "t": 99.37
+    },
+    {
+     "w": "ran",
+     "t": 99.84
+    },
+    {
+     "w": "on",
+     "t": 100.3
+    },
+    {
+     "w": "in",
+     "t": 100.76
+    },
+    {
+     "w": "the",
+     "t": 101.22
+    },
+    {
+     "w": "74th",
+     "t": 101.68
+    },
+    {
+     "w": "minute.",
+     "t": 102.14
+    },
+    {
+     "w": "Fifty-four",
+     "t": 102.6
+    },
+    {
+     "w": "seconds",
+     "t": 103.07
+    },
+    {
+     "w": "later",
+     "t": 103.53
+    },
+    {
+     "w": "—",
+     "t": 103.99
+    },
+    {
+     "w": "a",
+     "t": 104.45
+    },
+    {
+     "w": "brief",
+     "t": 104.91
+    },
+    {
+     "w": "moment",
+     "t": 105.37
+    },
+    {
+     "w": "of",
+     "t": 105.83
+    },
+    {
+     "w": "history",
+     "t": 106.3
+    },
+    {
+     "w": "—",
+     "t": 106.76
+    },
+    {
+     "w": "Emiliano",
+     "t": 107.22
+    },
+    {
+     "w": "Buendía",
+     "t": 107.68
+    },
+    {
+     "w": "sent",
+     "t": 108.14
+    },
+    {
+     "w": "in",
+     "t": 108.6
+    },
+    {
+     "w": "a",
+     "t": 109.07
+    },
+    {
+     "w": "low",
+     "t": 109.53
+    },
+    {
+     "w": "cross",
+     "t": 109.99
+    },
+    {
+     "w": "at",
+     "t": 110.45
+    },
+    {
+     "w": "ankle",
+     "t": 110.91
+    },
+    {
+     "w": "height.",
+     "t": 111.37
+    },
+    {
+     "w": "Madjo",
+     "t": 111.83
+    },
+    {
+     "w": "met",
+     "t": 112.3
+    },
+    {
+     "w": "it",
+     "t": 112.76
+    },
+    {
+     "w": "with",
+     "t": 113.22
+    },
+    {
+     "w": "his",
+     "t": 113.68
+    },
+    {
+     "w": "first",
+     "t": 114.14
+    },
+    {
+     "w": "touch:",
+     "t": 114.6
+    },
+    {
+     "w": "a",
+     "t": 115.06
+    },
+    {
+     "w": "backheel",
+     "t": 115.53
+    },
+    {
+     "w": "flick",
+     "t": 115.99
+    },
+    {
+     "w": "past",
+     "t": 116.45
+    },
+    {
+     "w": "goalkeeper",
+     "t": 116.91
+    },
+    {
+     "w": "Jordan",
+     "t": 117.37
+    },
+    {
+     "w": "Pickford,",
+     "t": 117.83
+    },
+    {
+     "w": "into",
+     "t": 118.3
+    },
+    {
+     "w": "the",
+     "t": 118.76
+    },
+    {
+     "w": "net!",
+     "t": 119.22
+    },
+    {
+     "w": "One",
+     "t": 119.68
+    },
+    {
+     "w": "touch",
+     "t": 120.14
+    },
+    {
+     "w": "arrested",
+     "t": 120.6
+    },
+    {
+     "w": "the",
+     "t": 121.06
+    },
+    {
+     "w": "attention",
+     "t": 121.53
+    },
+    {
+     "w": "of",
+     "t": 121.99
+    },
+    {
+     "w": "35,000",
+     "t": 122.45
+    },
+    {
+     "w": "people.",
+     "t": 122.91
+    },
+    {
+     "w": "Villa",
+     "t": 123.37
+    },
+    {
+     "w": "won",
+     "t": 123.83
+    },
+    {
+     "w": "2-1,",
+     "t": 124.3
+    },
+    {
+     "w": "ending",
+     "t": 124.76
+    },
+    {
+     "w": "seven",
+     "t": 125.22
+    },
+    {
+     "w": "games",
+     "t": 125.68
+    },
+    {
+     "w": "without",
+     "t": 126.14
+    },
+    {
+     "w": "a",
+     "t": 126.6
+    },
+    {
+     "w": "win.",
+     "t": 127.06
+    },
+    {
+     "w": "And",
+     "t": 127.53
+    },
+    {
+     "w": "at",
+     "t": 127.99
+    },
+    {
+     "w": "17",
+     "t": 128.45
+    },
+    {
+     "w": "years",
+     "t": 128.91
+    },
+    {
+     "w": "and",
+     "t": 129.37
+    },
+    {
+     "w": "324",
+     "t": 129.83
+    },
+    {
+     "w": "days,",
+     "t": 130.29
+    },
+    {
+     "w": "Madjo",
+     "t": 130.76
+    },
+    {
+     "w": "became",
+     "t": 131.22
+    },
+    {
+     "w": "Villa's",
+     "t": 131.68
+    },
+    {
+     "w": "youngest-ever",
+     "t": 132.14
+    },
+    {
+     "w": "Premier",
+     "t": 132.6
+    },
+    {
+     "w": "League",
+     "t": 133.06
+    },
+    {
+     "w": "scorer,",
+     "t": 133.53
+    },
+    {
+     "w": "breaking",
+     "t": 133.99
+    },
+    {
+     "w": "a",
+     "t": 134.45
+    },
+    {
+     "w": "record",
+     "t": 134.91
+    },
+    {
+     "w": "that",
+     "t": 135.37
+    },
+    {
+     "w": "had",
+     "t": 135.83
+    },
+    {
+     "w": "stood",
+     "t": 136.29
+    },
+    {
+     "w": "for",
+     "t": 136.76
+    },
+    {
+     "w": "28",
+     "t": 137.22
+    },
+    {
+     "w": "years.",
+     "t": 137.68
+    },
+    {
+     "w": "No",
+     "t": 138.14
+    },
+    {
+     "w": "rule",
+     "t": 138.6
+    },
+    {
+     "w": "prohibits",
+     "t": 139.06
+    },
+    {
+     "w": "a",
+     "t": 139.52
+    },
+    {
+     "w": "teenager",
+     "t": 139.99
+    },
+    {
+     "w": "from",
+     "t": 140.45
+    },
+    {
+     "w": "making",
+     "t": 140.91
+    },
+    {
+     "w": "history",
+     "t": 141.37
+    },
+    {
+     "w": "—",
+     "t": 141.83
+    },
+    {
+     "w": "Madjo",
+     "t": 142.29
+    },
+    {
+     "w": "just",
+     "t": 142.76
+    },
+    {
+     "w": "proved",
+     "t": 143.22
+    },
+    {
+     "w": "it.",
+     "t": 143.68
+    }
+   ]
+  },
+  {
+   "start": 156.92,
+   "end": 245.22,
+   "en": "Now we fly about 1,000 light-years from Earth to a planet called TOI-2535b. It is a hot Jupiter, a category of giant planet that orbits very close to its star. This one races around its star in just over eight days. For nearly seven years, NASA's telescope TESS watched it pass in front of its star, blocking a little of the starlight each time. But something strange was happening. The planet's crossings arrived up to six hours early — or six hours late. The times conflict with a simple, steady orbit, and the crossings grew shorter and shallower, sliding from the middle of the star's face toward its edge. Then, in the latest data, the crossings stopped completely. The planet had vanished! Careful analysis by a team led by Samuel Yee found the answer: a hidden neighbor planet is pulling on it, tilting its orbit like a wobbling top. The planet is not bleeding gas into space. It is still there — only tilted out of our view, past an invisible barrier between seen and unseen. It is the first planet around a single star ever caught vanishing. The good news? The wobble will bring it back — in 30 to 50 years.",
+   "title": "消失的行星",
+   "cn": "现在我们飞离地球大约 1000 光年，去看一颗名叫 TOI-2535b 的行星。它是一颗热木星，是一类离恒星非常近的巨行星。这一颗只需八天多一点就能绕它的恒星跑一圈。近七年来，美国宇航局的望远镜 TESS 一直看着它从恒星前面经过，每次都挡住一点点星光。但奇怪的事情正在发生。这颗行星的凌星时间最多提前了六小时——或者推迟了六小时。这些时间与一条简单而稳定的轨道相冲突，而且凌星变得越来越短、越来越浅，从恒星表面的中央滑向边缘。然后，在最新的数据里，凌星完全停止了。这颗行星消失了！由塞缪尔·易带领的团队经过仔细分析，找到了答案：一颗隐藏的邻近行星正在拉扯它，像一只摇晃的陀螺一样倾斜它的轨道。这颗行星并没有向太空中泄漏气体。它还在那里——只是倾斜出了我们的视线，越过了一道看得见与看不见之间的无形屏障。它是第一颗被发现正在消失的、围绕单颗恒星运行的行星。好消息是？这种摇摆会把它带回来——在 30 到 50 年之后。",
+   "words": [
+    {
+     "w": "Now",
+     "t": 156.92
+    },
+    {
+     "w": "we",
+     "t": 157.35
+    },
+    {
+     "w": "fly",
+     "t": 157.79
+    },
+    {
+     "w": "about",
+     "t": 158.22
+    },
+    {
+     "w": "1,000",
+     "t": 158.66
+    },
+    {
+     "w": "light-years",
+     "t": 159.09
+    },
+    {
+     "w": "from",
+     "t": 159.53
+    },
+    {
+     "w": "Earth",
+     "t": 159.96
+    },
+    {
+     "w": "to",
+     "t": 160.4
+    },
+    {
+     "w": "a",
+     "t": 160.83
+    },
+    {
+     "w": "planet",
+     "t": 161.27
+    },
+    {
+     "w": "called",
+     "t": 161.7
+    },
+    {
+     "w": "TOI-2535b.",
+     "t": 162.14
+    },
+    {
+     "w": "It",
+     "t": 162.57
+    },
+    {
+     "w": "is",
+     "t": 163.01
+    },
+    {
+     "w": "a",
+     "t": 163.44
+    },
+    {
+     "w": "hot",
+     "t": 163.88
+    },
+    {
+     "w": "Jupiter,",
+     "t": 164.31
+    },
+    {
+     "w": "a",
+     "t": 164.75
+    },
+    {
+     "w": "category",
+     "t": 165.18
+    },
+    {
+     "w": "of",
+     "t": 165.62
+    },
+    {
+     "w": "giant",
+     "t": 166.05
+    },
+    {
+     "w": "planet",
+     "t": 166.49
+    },
+    {
+     "w": "that",
+     "t": 166.92
+    },
+    {
+     "w": "orbits",
+     "t": 167.36
+    },
+    {
+     "w": "very",
+     "t": 167.79
+    },
+    {
+     "w": "close",
+     "t": 168.23
+    },
+    {
+     "w": "to",
+     "t": 168.66
+    },
+    {
+     "w": "its",
+     "t": 169.1
+    },
+    {
+     "w": "star.",
+     "t": 169.53
+    },
+    {
+     "w": "This",
+     "t": 169.97
+    },
+    {
+     "w": "one",
+     "t": 170.4
+    },
+    {
+     "w": "races",
+     "t": 170.84
+    },
+    {
+     "w": "around",
+     "t": 171.27
+    },
+    {
+     "w": "its",
+     "t": 171.71
+    },
+    {
+     "w": "star",
+     "t": 172.14
+    },
+    {
+     "w": "in",
+     "t": 172.58
+    },
+    {
+     "w": "just",
+     "t": 173.01
+    },
+    {
+     "w": "over",
+     "t": 173.45
+    },
+    {
+     "w": "eight",
+     "t": 173.88
+    },
+    {
+     "w": "days.",
+     "t": 174.32
+    },
+    {
+     "w": "For",
+     "t": 174.75
+    },
+    {
+     "w": "nearly",
+     "t": 175.19
+    },
+    {
+     "w": "seven",
+     "t": 175.62
+    },
+    {
+     "w": "years,",
+     "t": 176.06
+    },
+    {
+     "w": "NASA's",
+     "t": 176.49
+    },
+    {
+     "w": "telescope",
+     "t": 176.93
+    },
+    {
+     "w": "TESS",
+     "t": 177.36
+    },
+    {
+     "w": "watched",
+     "t": 177.8
+    },
+    {
+     "w": "it",
+     "t": 178.23
+    },
+    {
+     "w": "pass",
+     "t": 178.67
+    },
+    {
+     "w": "in",
+     "t": 179.1
+    },
+    {
+     "w": "front",
+     "t": 179.54
+    },
+    {
+     "w": "of",
+     "t": 179.97
+    },
+    {
+     "w": "its",
+     "t": 180.41
+    },
+    {
+     "w": "star,",
+     "t": 180.84
+    },
+    {
+     "w": "blocking",
+     "t": 181.28
+    },
+    {
+     "w": "a",
+     "t": 181.71
+    },
+    {
+     "w": "little",
+     "t": 182.15
+    },
+    {
+     "w": "of",
+     "t": 182.58
+    },
+    {
+     "w": "the",
+     "t": 183.02
+    },
+    {
+     "w": "starlight",
+     "t": 183.45
+    },
+    {
+     "w": "each",
+     "t": 183.89
+    },
+    {
+     "w": "time.",
+     "t": 184.32
+    },
+    {
+     "w": "But",
+     "t": 184.76
+    },
+    {
+     "w": "something",
+     "t": 185.19
+    },
+    {
+     "w": "strange",
+     "t": 185.63
+    },
+    {
+     "w": "was",
+     "t": 186.06
+    },
+    {
+     "w": "happening.",
+     "t": 186.5
+    },
+    {
+     "w": "The",
+     "t": 186.93
+    },
+    {
+     "w": "planet's",
+     "t": 187.37
+    },
+    {
+     "w": "crossings",
+     "t": 187.8
+    },
+    {
+     "w": "arrived",
+     "t": 188.24
+    },
+    {
+     "w": "up",
+     "t": 188.67
+    },
+    {
+     "w": "to",
+     "t": 189.11
+    },
+    {
+     "w": "six",
+     "t": 189.54
+    },
+    {
+     "w": "hours",
+     "t": 189.98
+    },
+    {
+     "w": "early",
+     "t": 190.41
+    },
+    {
+     "w": "—",
+     "t": 190.85
+    },
+    {
+     "w": "or",
+     "t": 191.28
+    },
+    {
+     "w": "six",
+     "t": 191.72
+    },
+    {
+     "w": "hours",
+     "t": 192.15
+    },
+    {
+     "w": "late.",
+     "t": 192.59
+    },
+    {
+     "w": "The",
+     "t": 193.02
+    },
+    {
+     "w": "times",
+     "t": 193.46
+    },
+    {
+     "w": "conflict",
+     "t": 193.89
+    },
+    {
+     "w": "with",
+     "t": 194.33
+    },
+    {
+     "w": "a",
+     "t": 194.76
+    },
+    {
+     "w": "simple,",
+     "t": 195.2
+    },
+    {
+     "w": "steady",
+     "t": 195.63
+    },
+    {
+     "w": "orbit,",
+     "t": 196.07
+    },
+    {
+     "w": "and",
+     "t": 196.5
+    },
+    {
+     "w": "the",
+     "t": 196.94
+    },
+    {
+     "w": "crossings",
+     "t": 197.37
+    },
+    {
+     "w": "grew",
+     "t": 197.81
+    },
+    {
+     "w": "shorter",
+     "t": 198.24
+    },
+    {
+     "w": "and",
+     "t": 198.68
+    },
+    {
+     "w": "shallower,",
+     "t": 199.11
+    },
+    {
+     "w": "sliding",
+     "t": 199.55
+    },
+    {
+     "w": "from",
+     "t": 199.98
+    },
+    {
+     "w": "the",
+     "t": 200.42
+    },
+    {
+     "w": "middle",
+     "t": 200.85
+    },
+    {
+     "w": "of",
+     "t": 201.29
+    },
+    {
+     "w": "the",
+     "t": 201.72
+    },
+    {
+     "w": "star's",
+     "t": 202.16
+    },
+    {
+     "w": "face",
+     "t": 202.59
+    },
+    {
+     "w": "toward",
+     "t": 203.03
+    },
+    {
+     "w": "its",
+     "t": 203.46
+    },
+    {
+     "w": "edge.",
+     "t": 203.9
+    },
+    {
+     "w": "Then,",
+     "t": 204.33
+    },
+    {
+     "w": "in",
+     "t": 204.77
+    },
+    {
+     "w": "the",
+     "t": 205.2
+    },
+    {
+     "w": "latest",
+     "t": 205.64
+    },
+    {
+     "w": "data,",
+     "t": 206.07
+    },
+    {
+     "w": "the",
+     "t": 206.51
+    },
+    {
+     "w": "crossings",
+     "t": 206.94
+    },
+    {
+     "w": "stopped",
+     "t": 207.38
+    },
+    {
+     "w": "completely.",
+     "t": 207.81
+    },
+    {
+     "w": "The",
+     "t": 208.25
+    },
+    {
+     "w": "planet",
+     "t": 208.68
+    },
+    {
+     "w": "had",
+     "t": 209.12
+    },
+    {
+     "w": "vanished!",
+     "t": 209.55
+    },
+    {
+     "w": "Careful",
+     "t": 209.99
+    },
+    {
+     "w": "analysis",
+     "t": 210.42
+    },
+    {
+     "w": "by",
+     "t": 210.86
+    },
+    {
+     "w": "a",
+     "t": 211.29
+    },
+    {
+     "w": "team",
+     "t": 211.73
+    },
+    {
+     "w": "led",
+     "t": 212.16
+    },
+    {
+     "w": "by",
+     "t": 212.6
+    },
+    {
+     "w": "Samuel",
+     "t": 213.03
+    },
+    {
+     "w": "Yee",
+     "t": 213.47
+    },
+    {
+     "w": "found",
+     "t": 213.9
+    },
+    {
+     "w": "the",
+     "t": 214.34
+    },
+    {
+     "w": "answer:",
+     "t": 214.77
+    },
+    {
+     "w": "a",
+     "t": 215.21
+    },
+    {
+     "w": "hidden",
+     "t": 215.64
+    },
+    {
+     "w": "neighbor",
+     "t": 216.08
+    },
+    {
+     "w": "planet",
+     "t": 216.51
+    },
+    {
+     "w": "is",
+     "t": 216.95
+    },
+    {
+     "w": "pulling",
+     "t": 217.38
+    },
+    {
+     "w": "on",
+     "t": 217.82
+    },
+    {
+     "w": "it,",
+     "t": 218.25
+    },
+    {
+     "w": "tilting",
+     "t": 218.69
+    },
+    {
+     "w": "its",
+     "t": 219.12
+    },
+    {
+     "w": "orbit",
+     "t": 219.56
+    },
+    {
+     "w": "like",
+     "t": 219.99
+    },
+    {
+     "w": "a",
+     "t": 220.43
+    },
+    {
+     "w": "wobbling",
+     "t": 220.86
+    },
+    {
+     "w": "top.",
+     "t": 221.3
+    },
+    {
+     "w": "The",
+     "t": 221.73
+    },
+    {
+     "w": "planet",
+     "t": 222.17
+    },
+    {
+     "w": "is",
+     "t": 222.6
+    },
+    {
+     "w": "not",
+     "t": 223.04
+    },
+    {
+     "w": "bleeding",
+     "t": 223.47
+    },
+    {
+     "w": "gas",
+     "t": 223.91
+    },
+    {
+     "w": "into",
+     "t": 224.34
+    },
+    {
+     "w": "space.",
+     "t": 224.78
+    },
+    {
+     "w": "It",
+     "t": 225.21
+    },
+    {
+     "w": "is",
+     "t": 225.65
+    },
+    {
+     "w": "still",
+     "t": 226.08
+    },
+    {
+     "w": "there",
+     "t": 226.52
+    },
+    {
+     "w": "—",
+     "t": 226.95
+    },
+    {
+     "w": "only",
+     "t": 227.39
+    },
+    {
+     "w": "tilted",
+     "t": 227.82
+    },
+    {
+     "w": "out",
+     "t": 228.26
+    },
+    {
+     "w": "of",
+     "t": 228.69
+    },
+    {
+     "w": "our",
+     "t": 229.13
+    },
+    {
+     "w": "view,",
+     "t": 229.56
+    },
+    {
+     "w": "past",
+     "t": 230.0
+    },
+    {
+     "w": "an",
+     "t": 230.43
+    },
+    {
+     "w": "invisible",
+     "t": 230.87
+    },
+    {
+     "w": "barrier",
+     "t": 231.3
+    },
+    {
+     "w": "between",
+     "t": 231.74
+    },
+    {
+     "w": "seen",
+     "t": 232.17
+    },
+    {
+     "w": "and",
+     "t": 232.61
+    },
+    {
+     "w": "unseen.",
+     "t": 233.04
+    },
+    {
+     "w": "It",
+     "t": 233.48
+    },
+    {
+     "w": "is",
+     "t": 233.91
+    },
+    {
+     "w": "the",
+     "t": 234.35
+    },
+    {
+     "w": "first",
+     "t": 234.78
+    },
+    {
+     "w": "planet",
+     "t": 235.22
+    },
+    {
+     "w": "around",
+     "t": 235.65
+    },
+    {
+     "w": "a",
+     "t": 236.09
+    },
+    {
+     "w": "single",
+     "t": 236.52
+    },
+    {
+     "w": "star",
+     "t": 236.96
+    },
+    {
+     "w": "ever",
+     "t": 237.39
+    },
+    {
+     "w": "caught",
+     "t": 237.83
+    },
+    {
+     "w": "vanishing.",
+     "t": 238.26
+    },
+    {
+     "w": "The",
+     "t": 238.7
+    },
+    {
+     "w": "good",
+     "t": 239.13
+    },
+    {
+     "w": "news?",
+     "t": 239.57
+    },
+    {
+     "w": "The",
+     "t": 240.0
+    },
+    {
+     "w": "wobble",
+     "t": 240.44
+    },
+    {
+     "w": "will",
+     "t": 240.87
+    },
+    {
+     "w": "bring",
+     "t": 241.31
+    },
+    {
+     "w": "it",
+     "t": 241.74
+    },
+    {
+     "w": "back",
+     "t": 242.18
+    },
+    {
+     "w": "—",
+     "t": 242.61
+    },
+    {
+     "w": "in",
+     "t": 243.05
+    },
+    {
+     "w": "30",
+     "t": 243.48
+    },
+    {
+     "w": "to",
+     "t": 243.92
+    },
+    {
+     "w": "50",
+     "t": 244.35
+    },
+    {
+     "w": "years.",
+     "t": 244.79
+    }
+   ]
+  },
+  {
+   "start": 254.8,
+   "end": 281.5,
+   "en": "Today's idiom is \"in the blink of an eye.\" It means in a very short time — almost instantly. Madjo scored in the blink of an eye: 54 seconds after coming on. The planet took seven years to vanish — not in the blink of an eye. For example: \"The holiday passed in the blink of an eye.\" So next time something happens very fast, you know what to say!",
+   "title": "今日俚语",
+   "cn": "今天的俚语是 \"in the blink of an eye\"。它的意思是在非常短的时间内——几乎是瞬间。马乔在一眨眼之间就进了球：上场后 54 秒。而那颗行星花了七年才消失——可不是一眨眼的工夫。比如：\"The holiday passed in the blink of an eye.\"（假期一眨眼就过去了。）所以下次有什么事情发生得非常快，你就知道该说什么了！",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 254.8
+    },
+    {
+     "w": "idiom",
+     "t": 255.18
+    },
+    {
+     "w": "is",
+     "t": 255.56
+    },
+    {
+     "w": "\"in",
+     "t": 255.94
+    },
+    {
+     "w": "the",
+     "t": 256.33
+    },
+    {
+     "w": "blink",
+     "t": 256.71
+    },
+    {
+     "w": "of",
+     "t": 257.09
+    },
+    {
+     "w": "an",
+     "t": 257.47
+    },
+    {
+     "w": "eye.\"",
+     "t": 257.85
+    },
+    {
+     "w": "It",
+     "t": 258.23
+    },
+    {
+     "w": "means",
+     "t": 258.61
+    },
+    {
+     "w": "in",
+     "t": 259.0
+    },
+    {
+     "w": "a",
+     "t": 259.38
+    },
+    {
+     "w": "very",
+     "t": 259.76
+    },
+    {
+     "w": "short",
+     "t": 260.14
+    },
+    {
+     "w": "time",
+     "t": 260.52
+    },
+    {
+     "w": "—",
+     "t": 260.9
+    },
+    {
+     "w": "almost",
+     "t": 261.28
+    },
+    {
+     "w": "instantly.",
+     "t": 261.67
+    },
+    {
+     "w": "Madjo",
+     "t": 262.05
+    },
+    {
+     "w": "scored",
+     "t": 262.43
+    },
+    {
+     "w": "in",
+     "t": 262.81
+    },
+    {
+     "w": "the",
+     "t": 263.19
+    },
+    {
+     "w": "blink",
+     "t": 263.57
+    },
+    {
+     "w": "of",
+     "t": 263.95
+    },
+    {
+     "w": "an",
+     "t": 264.34
+    },
+    {
+     "w": "eye:",
+     "t": 264.72
+    },
+    {
+     "w": "54",
+     "t": 265.1
+    },
+    {
+     "w": "seconds",
+     "t": 265.48
+    },
+    {
+     "w": "after",
+     "t": 265.86
+    },
+    {
+     "w": "coming",
+     "t": 266.24
+    },
+    {
+     "w": "on.",
+     "t": 266.62
+    },
+    {
+     "w": "The",
+     "t": 267.01
+    },
+    {
+     "w": "planet",
+     "t": 267.39
+    },
+    {
+     "w": "took",
+     "t": 267.77
+    },
+    {
+     "w": "seven",
+     "t": 268.15
+    },
+    {
+     "w": "years",
+     "t": 268.53
+    },
+    {
+     "w": "to",
+     "t": 268.91
+    },
+    {
+     "w": "vanish",
+     "t": 269.29
+    },
+    {
+     "w": "—",
+     "t": 269.68
+    },
+    {
+     "w": "not",
+     "t": 270.06
+    },
+    {
+     "w": "in",
+     "t": 270.44
+    },
+    {
+     "w": "the",
+     "t": 270.82
+    },
+    {
+     "w": "blink",
+     "t": 271.2
+    },
+    {
+     "w": "of",
+     "t": 271.58
+    },
+    {
+     "w": "an",
+     "t": 271.96
+    },
+    {
+     "w": "eye.",
+     "t": 272.35
+    },
+    {
+     "w": "For",
+     "t": 272.73
+    },
+    {
+     "w": "example:",
+     "t": 273.11
+    },
+    {
+     "w": "\"The",
+     "t": 273.49
+    },
+    {
+     "w": "holiday",
+     "t": 273.87
+    },
+    {
+     "w": "passed",
+     "t": 274.25
+    },
+    {
+     "w": "in",
+     "t": 274.63
+    },
+    {
+     "w": "the",
+     "t": 275.02
+    },
+    {
+     "w": "blink",
+     "t": 275.4
+    },
+    {
+     "w": "of",
+     "t": 275.78
+    },
+    {
+     "w": "an",
+     "t": 276.16
+    },
+    {
+     "w": "eye.\"",
+     "t": 276.54
+    },
+    {
+     "w": "So",
+     "t": 276.92
+    },
+    {
+     "w": "next",
+     "t": 277.3
+    },
+    {
+     "w": "time",
+     "t": 277.69
+    },
+    {
+     "w": "something",
+     "t": 278.07
+    },
+    {
+     "w": "happens",
+     "t": 278.45
+    },
+    {
+     "w": "very",
+     "t": 278.83
+    },
+    {
+     "w": "fast,",
+     "t": 279.21
+    },
+    {
+     "w": "you",
+     "t": 279.59
+    },
+    {
+     "w": "know",
+     "t": 279.97
+    },
+    {
+     "w": "what",
+     "t": 280.36
+    },
+    {
+     "w": "to",
+     "t": 280.74
+    },
+    {
+     "w": "say!",
+     "t": 281.12
+    }
+   ]
+  },
+  {
+   "start": 288.04,
+   "end": 308.91,
+   "en": "So, what connects a 54-second goal and a vanishing planet? Both are about the right moment — one touch at the right second, one orbit lined up just right. If you could watch any moment in sport or in space, which would you choose — and why? Share this episode with a friend.",
+   "title": "结束语与互动问题",
+   "cn": "那么，是什么把一个 54 秒的进球和一颗消失的行星联系在一起呢？两者都关乎恰当的时刻——恰当的一秒里的一脚触球，恰当对齐的一条轨道。如果你能观看体育或太空中的任何一个时刻，你会选哪一个——为什么呢？把这期节目分享给一位朋友吧。",
+   "words": [
+    {
+     "w": "So,",
+     "t": 288.04
+    },
+    {
+     "w": "what",
+     "t": 288.43
+    },
+    {
+     "w": "connects",
+     "t": 288.83
+    },
+    {
+     "w": "a",
+     "t": 289.22
+    },
+    {
+     "w": "54-second",
+     "t": 289.62
+    },
+    {
+     "w": "goal",
+     "t": 290.01
+    },
+    {
+     "w": "and",
+     "t": 290.4
+    },
+    {
+     "w": "a",
+     "t": 290.8
+    },
+    {
+     "w": "vanishing",
+     "t": 291.19
+    },
+    {
+     "w": "planet?",
+     "t": 291.58
+    },
+    {
+     "w": "Both",
+     "t": 291.98
+    },
+    {
+     "w": "are",
+     "t": 292.37
+    },
+    {
+     "w": "about",
+     "t": 292.77
+    },
+    {
+     "w": "the",
+     "t": 293.16
+    },
+    {
+     "w": "right",
+     "t": 293.55
+    },
+    {
+     "w": "moment",
+     "t": 293.95
+    },
+    {
+     "w": "—",
+     "t": 294.34
+    },
+    {
+     "w": "one",
+     "t": 294.73
+    },
+    {
+     "w": "touch",
+     "t": 295.13
+    },
+    {
+     "w": "at",
+     "t": 295.52
+    },
+    {
+     "w": "the",
+     "t": 295.92
+    },
+    {
+     "w": "right",
+     "t": 296.31
+    },
+    {
+     "w": "second,",
+     "t": 296.7
+    },
+    {
+     "w": "one",
+     "t": 297.1
+    },
+    {
+     "w": "orbit",
+     "t": 297.49
+    },
+    {
+     "w": "lined",
+     "t": 297.88
+    },
+    {
+     "w": "up",
+     "t": 298.28
+    },
+    {
+     "w": "just",
+     "t": 298.67
+    },
+    {
+     "w": "right.",
+     "t": 299.07
+    },
+    {
+     "w": "If",
+     "t": 299.46
+    },
+    {
+     "w": "you",
+     "t": 299.85
+    },
+    {
+     "w": "could",
+     "t": 300.25
+    },
+    {
+     "w": "watch",
+     "t": 300.64
+    },
+    {
+     "w": "any",
+     "t": 301.03
+    },
+    {
+     "w": "moment",
+     "t": 301.43
+    },
+    {
+     "w": "in",
+     "t": 301.82
+    },
+    {
+     "w": "sport",
+     "t": 302.22
+    },
+    {
+     "w": "or",
+     "t": 302.61
+    },
+    {
+     "w": "in",
+     "t": 303.0
+    },
+    {
+     "w": "space,",
+     "t": 303.4
+    },
+    {
+     "w": "which",
+     "t": 303.79
+    },
+    {
+     "w": "would",
+     "t": 304.18
+    },
+    {
+     "w": "you",
+     "t": 304.58
+    },
+    {
+     "w": "choose",
+     "t": 304.97
+    },
+    {
+     "w": "—",
+     "t": 305.37
+    },
+    {
+     "w": "and",
+     "t": 305.76
+    },
+    {
+     "w": "why?",
+     "t": 306.15
+    },
+    {
+     "w": "Share",
+     "t": 306.55
+    },
+    {
+     "w": "this",
+     "t": 306.94
+    },
+    {
+     "w": "episode",
+     "t": 307.33
+    },
+    {
+     "w": "with",
+     "t": 307.73
+    },
+    {
+     "w": "a",
+     "t": 308.12
+    },
+    {
+     "w": "friend.",
+     "t": 308.52
+    }
+   ]
+  },
+  {
+   "start": 314.01,
+   "end": 322.17,
+   "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!",
+   "title": "告别",
+   "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！",
+   "words": [
+    {
+     "w": "That's",
+     "t": 314.01
+    },
+    {
+     "w": "all",
+     "t": 314.36
+    },
+    {
+     "w": "for",
+     "t": 314.72
+    },
+    {
+     "w": "today.",
+     "t": 315.07
+    },
+    {
+     "w": "Thank",
+     "t": 315.43
+    },
+    {
+     "w": "you",
+     "t": 315.78
+    },
+    {
+     "w": "for",
+     "t": 316.14
+    },
+    {
+     "w": "listening",
+     "t": 316.49
+    },
+    {
+     "w": "and",
+     "t": 316.85
+    },
+    {
+     "w": "learning",
+     "t": 317.2
+    },
+    {
+     "w": "with",
+     "t": 317.56
+    },
+    {
+     "w": "us.",
+     "t": 317.91
+    },
+    {
+     "w": "Keep",
+     "t": 318.27
+    },
+    {
+     "w": "asking",
+     "t": 318.62
+    },
+    {
+     "w": "questions",
+     "t": 318.98
+    },
+    {
+     "w": "—",
+     "t": 319.33
+    },
+    {
+     "w": "see",
+     "t": 319.69
+    },
+    {
+     "w": "you",
+     "t": 320.04
+    },
+    {
+     "w": "in",
+     "t": 320.4
+    },
+    {
+     "w": "the",
+     "t": 320.75
+    },
+    {
+     "w": "next",
+     "t": 321.11
+    },
+    {
+     "w": "episode.",
+     "t": 321.46
+    },
+    {
+     "w": "Goodbye!",
+     "t": 321.82
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "in the blink of an eye",
+    "phon": "/ɪn ðə blɪŋk əv ən aɪ/",
+    "meaning": "(习语) 一眨眼；转瞬间",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: Madjo scored in the blink of an eye: 54 seconds after coming on."
+   },
+   {
+    "word": "academy",
+    "phon": "/əˈkædəmi/",
+    "meaning": "(n.) 学院；青训学院",
+    "tags": [],
+    "example": "Example: In football academies around the world, thousands of teenagers train every day, dreaming of one moment like this."
+   },
+   {
+    "word": "height",
+    "phon": "/haɪt/",
+    "meaning": "(n.) 高度",
+    "tags": [],
+    "example": "Example: Emiliano Buendía sent in a low cross at ankle height."
+   },
+   {
+    "word": "pound",
+    "phon": "/paʊnd/",
+    "meaning": "(v.) 剧烈跳动；砰砰直跳",
+    "tags": [],
+    "example": "Example: Madjo got his moment — and his heart was pounding."
+   },
+   {
+    "word": "bleed",
+    "phon": "/bliːd/",
+    "meaning": "(v.) 流失；泄漏",
+    "tags": [],
+    "example": "Example: The planet is not bleeding gas into space."
+   },
+   {
+    "word": "prohibit",
+    "phon": "/prəˈhɪbɪt/",
+    "meaning": "(v.) 禁止",
+    "tags": [],
+    "example": "Example: No rule prohibits a teenager from making history — Madjo just proved it."
+   },
+   {
+    "word": "arrest",
+    "phon": "/əˈrest/",
+    "meaning": "(v.) 吸引（注意）",
+    "tags": [],
+    "example": "Example: One touch arrested the attention of 35,000 people."
+   },
+   {
+    "word": "analysis",
+    "phon": "/əˈnæləsɪs/",
+    "meaning": "(n.) 分析",
+    "tags": [],
+    "example": "Example: Careful analysis by a team led by Samuel Yee found the answer."
+   },
+   {
+    "word": "barrier",
+    "phon": "/ˈbæriər/",
+    "meaning": "(n.) 屏障；障碍",
+    "tags": [],
+    "example": "Example: It is still there — only tilted out of our view, past an invisible barrier between seen and unseen."
+   },
+   {
+    "word": "brief",
+    "phon": "/briːf/",
+    "meaning": "(adj.) 短暂的",
+    "tags": [],
+    "example": "Example: Fifty-four seconds later — a brief moment of history — Emiliano Buendía sent in a low cross at ankle height."
+   },
+   {
+    "word": "category",
+    "phon": "/ˈkætəɡɔːri/",
+    "meaning": "(n.) 种类；类别",
+    "tags": [],
+    "example": "Example: It is a hot Jupiter, a category of giant planet that orbits very close to its star."
+   },
+   {
+    "word": "conflict",
+    "phon": "/ˈkɒnflɪkt/",
+    "meaning": "(v.) 冲突；相矛盾",
+    "tags": [],
+    "example": "Example: The times conflict with a simple, steady orbit."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "How did Madjo score his first Premier League goal?\nA. With a header from a corner kick\nB. With a backheel flick on his first touch\nC. With a penalty in the 74th minute\nD. With a long shot from outside the box",
+     "How old was Madjo when he became Villa's youngest-ever Premier League scorer?\nA. 17 years and 324 days\nB. 17 years and 74 days\nC. 18 years and 28 days\nD. 16 years and 324 days",
+     "Why did the planet TOI-2535b seem to vanish from our telescopes?\nA. It was bleeding gas into space\nB. A hidden neighbor planet is tilting its orbit out of our view\nC. It moved too far away from its star\nD. The telescope TESS stopped working",
+     "When will the wobble bring the planet back into view?\nA. In 54 seconds\nB. In seven years\nC. In 30 to 50 years\nD. Never — it is gone for good"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "In football academies around the world, thousands of teenagers train every day, dreaming of one moment like this."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "In football academies around the world"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "介词短语前置作地点状语"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：in（在……里）+ football academies（足球青训学院）+ around the world（世界各地）。它被提前到句首，先交代地点，再说主句发生的事情。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "thousands of teenagers train every day"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主句：thousands of（成千上万的）+ teenagers（少年）+ train（训练）+ every day（每天）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "dreaming of one moment like this"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "现在分词短语作伴随状语"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：dreaming（梦想着）+ of one moment like this（这样的一刻）。训练和梦想同时发生——他们一边训练，一边梦想着这样的一刻。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：在世界各地的足球青训学院里，成千上万的少年每天都在训练，梦想着这样的一刻。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Careful analysis by a team led by Samuel Yee found the answer: a hidden neighbor planet is pulling on it, tilting its orbit like a wobbling top."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "by a team led by Samuel Yee"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "介词短语作后置定语"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，修饰 analysis：by a team（由一个团队做出）+ led by Samuel Yee（由塞缪尔·易带领）。led 是 lead 的过去分词，表示被动：团队是\"被带领\"的。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "found the answer"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主句谓语：found（找到）+ the answer（答案）。冒号后面 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "a hidden neighbor planet is pulling on it"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是对答案的"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "具体解释"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：一颗隐藏的邻近行星正在拉扯它。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "tilting its orbit like a wobbling top"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "现在分词短语作结果状语"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：tilting（倾斜）+ its orbit（它的轨道）+ like a wobbling top（像一只摇晃的陀螺）。拉扯的结果是轨道被倾斜了；like 后面跟名词，作比较。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：由塞缪尔·易带领的团队经过仔细分析，找到了答案：一颗隐藏的邻近行星正在拉扯它，像一只摇晃的陀螺一样倾斜它的轨道。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "VANISH"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（消失）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ACADEMY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（学院；青训学院）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CONFLICT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（冲突；相矛盾）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BACKHEEL"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（脚后跟磕球）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BARRIER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（屏障；障碍）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "RECORD"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（纪录）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "NEIGHBOR"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（邻近的（行星）；邻居）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "WOBBLE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（摇晃；摇摆）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ORBIT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（轨道）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "TELESCOPE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（望远镜）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Madjo met it with his first touch: a backheel flick past goalkeeper Jordan Pickford, into the net!\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"And at 17 years and 324 days, Madjo became Villa's youngest-ever Premier League scorer, breaking a record that had stood for 28 years.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"a hidden neighbor planet is pulling on it, tilting its orbit like a wobbling top.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The wobble will bring it back — in 30 to 50 years.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. dreaming of one moment like this  2. tilting its orbit like a wobbling top  3. sliding from the middle of the star's face toward its edge"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. led by Samuel Yee  2. tilted out of our view  3. caught vanishing"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. like a wobbling top  2. In football academies around the world  3. between seen and unseen"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "B",
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. 现在分词短语作伴随状语：用括号里的短语补全",
+     "items": [
+      {
+       "prompt": "Thousands of teenagers train every day, ____.",
+       "options": [
+        "dreaming of one moment like this",
+        "dreamed of one moment like this",
+        "to dream of one moment like this"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "A hidden neighbor planet is pulling on it, ____.",
+       "options": [
+        "tilted its orbit like a wobbling top",
+        "tilting its orbit like a wobbling top",
+        "to tilt its orbit like a wobbling top"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "The crossings grew shorter and shallower, ____.",
+       "options": [
+        "slid from the middle of the star's face toward its edge",
+        "to slide from the middle of the star's face toward its edge",
+        "sliding from the middle of the star's face toward its edge"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. 过去分词短语作定语：用括号里的短语补全",
+     "items": [
+      {
+       "prompt": "Careful analysis by a team ____ found the answer.",
+       "options": [
+        "led by Samuel Yee",
+        "leading by Samuel Yee",
+        "lead by Samuel Yee"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "The planet is still there — only ____.",
+       "options": [
+        "tilting out of our view",
+        "tilted out of our view",
+        "to tilt out of our view"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "It is the first planet around a single star ever ____.",
+       "options": [
+        "catching vanishing",
+        "to catch vanishing",
+        "caught vanishing"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "C. like 比较 / 介词短语：用括号里的短语补全",
+     "items": [
+      {
+       "prompt": "A hidden neighbor planet is pulling on it, tilting its orbit ____.",
+       "options": [
+        "like a wobbling top",
+        "as a wobbling top",
+        "than a wobbling top"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "____, thousands of teenagers train every day, dreaming of one moment like this.",
+       "options": [
+        "On football academies around the world",
+        "In football academies around the world",
+        "At football academies around the world"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "It is still there — only tilted out of our view, past an invisible barrier ____.",
+       "options": [
+        "among seen and unseen",
+        "beside seen and unseen",
+        "between seen and unseen"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "In football academies around the world, thousands of teenagers train every day, dreaming of one moment like this.",
+    "Careful analysis by a team led by Samuel Yee found the answer: a hidden neighbor planet is pulling on it, tilting its orbit like a wobbling top."
+   ]
+  },
+  "crossword": {
+   "nrows": 12,
+   "ncols": 13,
+   "words": [
+    {
+     "word": "VANISH",
+     "row": 0,
+     "col": 6,
+     "dir": "D",
+     "num": 1,
+     "cn": "消失",
+     "clue": "To disappear suddenly and completely. Example: The planet had ___ed!"
+    },
+    {
+     "word": "ACADEMY",
+     "row": 1,
+     "col": 4,
+     "dir": "A",
+     "num": 2,
+     "cn": "学院；青训学院",
+     "clue": "A school where young football players train. Example: In football ___ies around the world, thousands of teenagers train every day, dreaming of one moment like this."
+    },
+    {
+     "word": "CONFLICT",
+     "row": 3,
+     "col": 0,
+     "dir": "D",
+     "num": 3,
+     "cn": "冲突；相矛盾",
+     "clue": "To disagree with something, or to be different from it. Example: The times ___ with a simple, steady orbit."
+    },
+    {
+     "word": "BACKHEEL",
+     "row": 3,
+     "col": 2,
+     "dir": "D",
+     "num": 4,
+     "cn": "脚后跟磕球",
+     "clue": "A kick made with the back of the foot. Example: Madjo met it with his first touch: a ___ flick past goalkeeper Jordan Pickford, into the net!"
+    },
+    {
+     "word": "BARRIER",
+     "row": 3,
+     "col": 2,
+     "dir": "A",
+     "num": 5,
+     "cn": "屏障；障碍",
+     "clue": "Something that blocks the way, or keeps two things apart. Example: It is still there — only tilted out of our view, past an invisible ___ between seen and unseen."
+    },
+    {
+     "word": "RECORD",
+     "row": 3,
+     "col": 4,
+     "dir": "D",
+     "num": 6,
+     "cn": "纪录",
+     "clue": "The best result ever, in sport or in science. Example: Madjo became Villa's youngest-ever Premier League scorer, breaking a ___ that had stood for 28 years."
+    },
+    {
+     "word": "NEIGHBOR",
+     "row": 4,
+     "col": 11,
+     "dir": "D",
+     "num": 7,
+     "cn": "邻近的（行星）；邻居",
+     "clue": "Something that sits next to something else. Example: A hidden ___ planet is pulling on it, tilting its orbit like a wobbling top."
+    },
+    {
+     "word": "WOBBLE",
+     "row": 5,
+     "col": 8,
+     "dir": "D",
+     "num": 8,
+     "cn": "摇晃；摇摆",
+     "clue": "To move unsteadily from side to side. Example: The ___ will bring it back — in 30 to 50 years."
+    },
+    {
+     "word": "ORBIT",
+     "row": 6,
+     "col": 8,
+     "dir": "A",
+     "num": 9,
+     "cn": "轨道",
+     "clue": "The path of a planet as it goes around a star. Example: The times conflict with a simple, steady ___."
+    },
+    {
+     "word": "TELESCOPE",
+     "row": 10,
+     "col": 0,
+     "dir": "A",
+     "num": 10,
+     "cn": "望远镜",
+     "clue": "A tool that makes faraway things in the sky look closer. Example: NASA's ___ TESS watched it pass in front of its star, blocking a little of the starlight each time."
+    }
+   ]
+  }
+ }
+}

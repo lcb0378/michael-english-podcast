@@ -1,0 +1,288 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 26.43,
+    "end": 29.41,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 29.41,
+    "end": 32.39,
+    "en": "Today we have two stories about speed."
+   },
+   {
+    "start": 32.39,
+    "end": 38.77,
+    "en": "One is about a teenager who changed a football match in less than a minute."
+   },
+   {
+    "start": 38.77,
+    "end": 43.88,
+    "en": "The other is about a planet that slowly disappeared from our telescopes."
+   },
+   {
+    "start": 43.88,
+    "end": 45.58,
+    "en": "One took 54 seconds."
+   },
+   {
+    "start": 45.58,
+    "end": 47.71,
+    "en": "The other took seven years."
+   },
+   {
+    "start": 47.71,
+    "end": 48.14,
+    "en": "Ready?"
+   },
+   {
+    "start": 48.14,
+    "end": 48.99,
+    "en": "Let's begin!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "54 秒破门",
+  "blocks": [
+   {
+    "start": 61.53,
+    "end": 66.15,
+    "en": "Let's start at Villa Park, the home of Aston Villa."
+   },
+   {
+    "start": 66.15,
+    "end": 71.68,
+    "en": "Aston Villa were losing 1-0 to Everton, and the fans were nervous."
+   },
+   {
+    "start": 71.68,
+    "end": 79.07,
+    "en": "The manager, Unai Emery, looked at his bench and called on a 17-year-old called Brian Madjo."
+   },
+   {
+    "start": 79.07,
+    "end": 86.45,
+    "en": "Madjo was new to the club, and this was his first taste of the Premier League."
+   },
+   {
+    "start": 86.45,
+    "end": 94.76,
+    "en": "In football academies around the world, thousands of teenagers train every day, dreaming of one moment like this."
+   },
+   {
+    "start": 94.76,
+    "end": 99.37,
+    "en": "Madjo got his moment — and his heart was pounding."
+   },
+   {
+    "start": 99.37,
+    "end": 102.6,
+    "en": "He ran on in the 74th minute."
+   },
+   {
+    "start": 102.6,
+    "end": 111.83,
+    "en": "Fifty-four seconds later — a brief moment of history — Emiliano Buendía sent in a low cross at ankle height."
+   },
+   {
+    "start": 111.83,
+    "end": 119.68,
+    "en": "Madjo met it with his first touch: a backheel flick past goalkeeper Jordan Pickford, into the net!"
+   },
+   {
+    "start": 119.68,
+    "end": 123.37,
+    "en": "One touch arrested the attention of 35,000 people."
+   },
+   {
+    "start": 123.37,
+    "end": 127.53,
+    "en": "Villa won 2-1, ending seven games without a win."
+   },
+   {
+    "start": 127.53,
+    "end": 138.14,
+    "en": "And at 17 years and 324 days, Madjo became Villa's youngest-ever Premier League scorer, breaking a record that had stood for 28 years."
+   },
+   {
+    "start": 138.14,
+    "end": 144.14,
+    "en": "No rule prohibits a teenager from making history — Madjo just proved it."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "消失的行星",
+  "blocks": [
+   {
+    "start": 156.92,
+    "end": 162.57,
+    "en": "Now we fly about 1,000 light-years from Earth to a planet called TOI-2535b."
+   },
+   {
+    "start": 162.57,
+    "end": 169.97,
+    "en": "It is a hot Jupiter, a category of giant planet that orbits very close to its star."
+   },
+   {
+    "start": 169.97,
+    "end": 174.75,
+    "en": "This one races around its star in just over eight days."
+   },
+   {
+    "start": 174.75,
+    "end": 184.76,
+    "en": "For nearly seven years, NASA's telescope TESS watched it pass in front of its star, blocking a little of the starlight each time."
+   },
+   {
+    "start": 184.76,
+    "end": 186.93,
+    "en": "But something strange was happening."
+   },
+   {
+    "start": 186.93,
+    "end": 193.02,
+    "en": "The planet's crossings arrived up to six hours early — or six hours late."
+   },
+   {
+    "start": 193.02,
+    "end": 204.33,
+    "en": "The times conflict with a simple, steady orbit, and the crossings grew shorter and shallower, sliding from the middle of the star's face toward its edge."
+   },
+   {
+    "start": 204.33,
+    "end": 208.25,
+    "en": "Then, in the latest data, the crossings stopped completely."
+   },
+   {
+    "start": 208.25,
+    "end": 209.99,
+    "en": "The planet had vanished!"
+   },
+   {
+    "start": 209.99,
+    "end": 221.73,
+    "en": "Careful analysis by a team led by Samuel Yee found the answer: a hidden neighbor planet is pulling on it, tilting its orbit like a wobbling top."
+   },
+   {
+    "start": 221.73,
+    "end": 225.21,
+    "en": "The planet is not bleeding gas into space."
+   },
+   {
+    "start": 225.21,
+    "end": 233.48,
+    "en": "It is still there — only tilted out of our view, past an invisible barrier between seen and unseen."
+   },
+   {
+    "start": 233.48,
+    "end": 238.7,
+    "en": "It is the first planet around a single star ever caught vanishing."
+   },
+   {
+    "start": 238.7,
+    "end": 240.0,
+    "en": "The good news?"
+   },
+   {
+    "start": 240.0,
+    "end": 245.22,
+    "en": "The wobble will bring it back — in 30 to 50 years."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 254.8,
+    "end": 258.23,
+    "en": "Today's idiom is \"in the blink of an eye.\""
+   },
+   {
+    "start": 258.23,
+    "end": 262.05,
+    "en": "It means in a very short time — almost instantly."
+   },
+   {
+    "start": 262.05,
+    "end": 267.01,
+    "en": "Madjo scored in the blink of an eye: 54 seconds after coming on."
+   },
+   {
+    "start": 267.01,
+    "end": 272.73,
+    "en": "The planet took seven years to vanish — not in the blink of an eye."
+   },
+   {
+    "start": 272.73,
+    "end": 276.92,
+    "en": "For example: \"The holiday passed in the blink of an eye.\""
+   },
+   {
+    "start": 276.92,
+    "end": 281.5,
+    "en": "So next time something happens very fast, you know what to say!"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 288.04,
+    "end": 291.98,
+    "en": "So, what connects a 54-second goal and a vanishing planet?"
+   },
+   {
+    "start": 291.98,
+    "end": 299.46,
+    "en": "Both are about the right moment — one touch at the right second, one orbit lined up just right."
+   },
+   {
+    "start": 299.46,
+    "end": 306.55,
+    "en": "If you could watch any moment in sport or in space, which would you choose — and why?"
+   },
+   {
+    "start": 306.55,
+    "end": 308.91,
+    "en": "Share this episode with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 314.01,
+    "end": 315.43,
+    "en": "That's all for today."
+   },
+   {
+    "start": 315.43,
+    "end": 318.27,
+    "en": "Thank you for listening and learning with us."
+   },
+   {
+    "start": 318.27,
+    "end": 321.82,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 321.82,
+    "end": 322.17,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]
