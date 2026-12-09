@@ -1,0 +1,253 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 23.63,
+    "end": 26.36,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 26.36,
+    "end": 32.99,
+    "en": "Today we have two stories from far above — and far below — what we can see."
+   },
+   {
+    "start": 32.99,
+    "end": 37.29,
+    "en": "One is about a man who ran a marathon in space."
+   },
+   {
+    "start": 37.29,
+    "end": 43.14,
+    "en": "The other is about a tiny animal that could sleep through a trip to Mars."
+   },
+   {
+    "start": 43.14,
+    "end": 43.53,
+    "en": "Ready?"
+   },
+   {
+    "start": 43.53,
+    "end": 44.31,
+    "en": "Let's begin!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "太空马拉松",
+  "blocks": [
+   {
+    "start": 54.53,
+    "end": 58.37,
+    "en": "Let's start with a race like no other."
+   },
+   {
+    "start": 58.37,
+    "end": 66.53,
+    "en": "About 400 kilometers up, astronaut Anil Menon ran a marathon—26.2 miles—on a treadmill on the space station."
+   },
+   {
+    "start": 66.53,
+    "end": 74.68,
+    "en": "He finished in three hours and 47 minutes—the third person ever to run a marathon in orbit."
+   },
+   {
+    "start": 74.68,
+    "end": 87.64,
+    "en": "Only two before him: Sunita Williams in Boston, four hours, 23 minutes and 10 seconds, and Timothy Peake in London, three hours, 35 minutes and 21 seconds."
+   },
+   {
+    "start": 87.64,
+    "end": 92.92,
+    "en": "No rule prohibits a marathon in space—but it is not easy."
+   },
+   {
+    "start": 92.92,
+    "end": 101.56,
+    "en": "Without gravity, your body floats away, so a shoulder and waist harness and stretchy cords held him down."
+   },
+   {
+    "start": 101.56,
+    "end": 107.31,
+    "en": "His feet pound the belt with every step—the clock was his judge."
+   },
+   {
+    "start": 107.31,
+    "end": 117.87,
+    "en": "He taped energy bars and a water bag to the handrail; a box of blueberries floated away the moment he opened it!"
+   },
+   {
+    "start": 117.87,
+    "end": 124.11,
+    "en": "In 227 minutes, the station flew 65,240 miles at 28,000 kilometers an hour."
+   },
+   {
+    "start": 124.11,
+    "end": 130.35,
+    "en": "Years of training at the academy left him with no fear, only focus."
+   },
+   {
+    "start": 130.35,
+    "end": 141.38,
+    "en": "The race raises money for a large children's hospital for kids with cancer—his third time in it, the first two on the ground."
+   },
+   {
+    "start": 141.38,
+    "end": 146.18,
+    "en": "Every finisher gets a certificate—his was earned 400 kilometers up."
+   },
+   {
+    "start": 146.18,
+    "end": 152.42,
+    "en": "Menon, a colonel and emergency doctor, is spending eight months on the station."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "火星水熊虫",
+  "blocks": [
+   {
+    "start": 164.56,
+    "end": 174.63,
+    "en": "Meet an animal smaller than the pupil of your eye: the tardigrade, or water bear, no bigger than a full stop."
+   },
+   {
+    "start": 174.63,
+    "end": 180.86,
+    "en": "Dry it out, and it curls into a tiny ball called a tun."
+   },
+   {
+    "start": 180.86,
+    "end": 188.05,
+    "en": "Drying out arrests nearly all life inside it—it can skip food and water for years."
+   },
+   {
+    "start": 188.05,
+    "end": 196.2,
+    "en": "A team at Penn State Altoona, led by Professor Corien Bakermans, asked: could it survive on Mars?"
+   },
+   {
+    "start": 196.2,
+    "end": 211.06,
+    "en": "They put about 6,000 dried tardigrades into a Mars-like world for 28 days—a fine powder called MGS-1 for soil, air 95 percent carbon dioxide, pressure of 6 millibars, and ultraviolet light."
+   },
+   {
+    "start": 211.06,
+    "end": 221.61,
+    "en": "The thin air barely mattered—after four weeks, survival had not dropped, and low oxygen even helped them stay in their tun state."
+   },
+   {
+    "start": 221.61,
+    "end": 226.89,
+    "en": "But the soil and radiation hurt them—ultraviolet light is their enemy."
+   },
+   {
+    "start": 226.89,
+    "end": 237.43,
+    "en": "The model gives a surprising answer: block the ultraviolet light, and a dried tardigrade could survive on Mars for over 1,000 years."
+   },
+   {
+    "start": 237.43,
+    "end": 247.98,
+    "en": "But add water, and the waking animal struggles in the Mars soil—unless the soil is first washed clean of its toxic chemicals."
+   },
+   {
+    "start": 247.98,
+    "end": 256.13,
+    "en": "For this tiny animal, drying out is not death—it is a way of life, a strange reality."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 267.15,
+    "end": 270.07,
+    "en": "Today's idiom is \"go the extra mile.\""
+   },
+   {
+    "start": 270.07,
+    "end": 275.48,
+    "en": "It means to do more than what is expected—to put in extra effort."
+   },
+   {
+    "start": 275.48,
+    "end": 280.9,
+    "en": "Menon went the extra mile, running a full marathon 400 kilometers above Earth."
+   },
+   {
+    "start": 280.9,
+    "end": 286.32,
+    "en": "The tardigrade goes the extra mile too, surviving where almost nothing else can."
+   },
+   {
+    "start": 286.32,
+    "end": 292.15,
+    "en": "For example: \"She went the extra mile to help her friend finish the project.\""
+   },
+   {
+    "start": 292.15,
+    "end": 297.57,
+    "en": "So next time you put in extra effort, you know what to say!"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 303.95,
+    "end": 310.13,
+    "en": "So, what connects a marathon in space and a tiny animal that could sleep on Mars?"
+   },
+   {
+    "start": 310.13,
+    "end": 313.23,
+    "en": "Both are about going further than anyone expects."
+   },
+   {
+    "start": 313.23,
+    "end": 321.34,
+    "en": "If you could run anywhere in the world — or travel to any planet — where would you go, and why?"
+   },
+   {
+    "start": 321.34,
+    "end": 323.66,
+    "en": "Share this episode with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 329.32,
+    "end": 330.8,
+    "en": "That's all for today."
+   },
+   {
+    "start": 330.8,
+    "end": 333.75,
+    "en": "Thank you for listening and learning with us."
+   },
+   {
+    "start": 333.75,
+    "end": 337.44,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 337.44,
+    "end": 337.81,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]
