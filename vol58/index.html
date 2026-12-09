@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.58 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol58/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol58/cover.png" controls playsinline preload="metadata"></video>
+<h1>🚀 Vol.58 · 太空马拉松与火星水熊虫</h1>
+<div class="meta">英文 595 词 ｜ 音频 5分47秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol58/story-marathon.png" alt="太空马拉松">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol58/story-tardigrade.png" alt="火星水熊虫">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">go the extra mile</span> <span class="phon">/ɡəʊ ðə ˈekstrə maɪl/</span> (习语) 多走一步；付出格外的努力<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Menon <b>went the extra mile</b>, running a full marathon 400 kilometers above Earth.</div>
+</div>
+<div class="vocab">
+  <span class="word">prohibit</span> <span class="phon">/prəˈhɪbɪt/</span> (v.) 禁止<br>
+  
+  <div class="example">Example: No rule <b>prohibits</b> a marathon in space—but it is not easy.</div>
+</div>
+<div class="vocab">
+  <span class="word">pound</span> <span class="phon">/paʊnd/</span> (v.) 重重地踩；猛击<br>
+  
+  <div class="example">Example: His feet <b>pound</b> the belt with every step—the clock was his judge.</div>
+</div>
+<div class="vocab">
+  <span class="word">academy</span> <span class="phon">/əˈkædəmi/</span> (n.) 学院；训练学院<br>
+  
+  <div class="example">Example: Years of training at the <b>academy</b> left him with no fear, only focus.</div>
+</div>
+<div class="vocab">
+  <span class="word">certificate</span> <span class="phon">/səˈtɪfɪkət/</span> (n.) 证书<br>
+  
+  <div class="example">Example: Every finisher gets a <b>certificate</b>—his was earned 400 kilometers up.</div>
+</div>
+<div class="vocab">
+  <span class="word">pupil</span> <span class="phon">/ˈpjuːpəl/</span> (n.) 瞳孔<br>
+  
+  <div class="example">Example: Meet an animal smaller than the <b>pupil</b> of your eye: the tardigrade, or water bear, no bigger than a full stop.</div>
+</div>
+<div class="vocab">
+  <span class="word">arrest</span> <span class="phon">/əˈrest/</span> (v.) 停止；使停滞<br>
+  
+  <div class="example">Example: Drying out <b>arrests</b> nearly all life inside it—it can skip food and water for years.</div>
+</div>
+<div class="vocab">
+  <span class="word">skip</span> <span class="phon">/skɪp/</span> (v.) 跳过；不吃不喝<br>
+  
+  <div class="example">Example: Drying out arrests nearly all life inside it—it can <b>skip</b> food and water for years.</div>
+</div>
+<div class="vocab">
+  <span class="word">powder</span> <span class="phon">/ˈpaʊdər/</span> (n.) 粉末<br>
+  
+  <div class="example">Example: They put about 6,000 dried tardigrades into a Mars-like world for 28 days—a fine <b>powder</b> called MGS-1 for soil, air 95 percent carbon dioxide, pressure of 6 millibars, and ultraviolet light.</div>
+</div>
+<div class="vocab">
+  <span class="word">enemy</span> <span class="phon">/ˈenəmi/</span> (n.) 敌人；天敌<br>
+  
+  <div class="example">Example: But the soil and radiation hurt them—ultraviolet light is their <b>enemy</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">reality</span> <span class="phon">/riˈæləti/</span> (n.) 现实；真实情况<br>
+  
+  <div class="example">Example: For this tiny animal, drying out is not death—it is a way of life, a strange <b>reality</b>.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 11, "ncols": 15, "words": [{"word": "ARREST", "row": 0, "col": 0, "dir": "A", "num": 1, "cn": "停止；使停滞", "clue": "To stop something, or bring it to a standstill. Example: Drying out ___s nearly all life inside it—it can skip food and water for years."}, {"word": "TARDIGRADE", "row": 0, "col": 5, "dir": "D", "num": 2, "cn": "水熊虫", "clue": "A tiny animal, also called a water bear, that can dry out and survive. Example: Meet an animal smaller than the pupil of your eye: the ___, or water bear, no bigger than a full stop."}, {"word": "ENEMY", "row": 0, "col": 7, "dir": "D", "num": 3, "cn": "敌人；天敌", "clue": "Something that harms you or works against you. Example: But the soil and radiation hurt them—ultraviolet light is their ___."}, {"word": "PROHIBIT", "row": 0, "col": 12, "dir": "D", "num": 4, "cn": "禁止", "clue": "To officially stop something from happening. Example: No rule ___s a marathon in space—but it is not easy."}, {"word": "ACADEMY", "row": 1, "col": 10, "dir": "D", "num": 5, "cn": "学院；训练学院", "clue": "A school where people train for a special job or sport. Example: Years of training at the ___ left him with no fear, only focus."}, {"word": "POWDER", "row": 2, "col": 0, "dir": "A", "num": 6, "cn": "粉末", "clue": "Very small dry pieces of something, like dust. Example: They put about 6,000 dried tardigrades into a Mars-like world for 28 days—a fine ___ called MGS-1 for soil, air 95 percent carbon dioxide, pressure of 6 millibars, and ultraviolet light."}, {"word": "MARATHON", "row": 3, "col": 7, "dir": "A", "num": 7, "cn": "马拉松", "clue": "A very long race of 26.2 miles. Example: About 400 kilometers up, astronaut Anil Menon ran a ___—26.2 miles—on a treadmill on the space station."}, {"word": "REALITY", "row": 4, "col": 1, "dir": "A", "num": 8, "cn": "现实；真实情况", "clue": "The way things really are, not how we imagine them. Example: For this tiny animal, drying out is not death—it is a way of life, a strange ___."}, {"word": "PUPIL", "row": 6, "col": 8, "dir": "D", "num": 9, "cn": "瞳孔", "clue": "The dark round opening in the middle of your eye. Example: Meet an animal smaller than the ___ of your eye: the tardigrade, or water bear, no bigger than a full stop."}, {"word": "CERTIFICATE", "row": 9, "col": 4, "dir": "A", "num": 10, "cn": "证书", "clue": "A paper that proves you finished something. Example: Every finisher gets a ___—his was earned 400 kilometers up."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. How long did it take Anil Menon to run the marathon in space?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. Three hours and 35 minutes and 21 seconds</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. Three hours and 47 minutes</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. Four hours, 23 minutes and 10 seconds</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Two hours and 27 minutes</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. What held Menon down on the treadmill in space?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. A shoulder and waist harness and stretchy cords</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. A heavy spacesuit and strong shoes</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. A water bag and energy bars</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. A box of blueberries and a handrail</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. Why did the scientists put dried tardigrades into a Mars-like world?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. To see if they could survive on Mars</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. To teach them to run a marathon</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. To wash the soil clean of toxic chemicals</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. To block the ultraviolet light from the Sun</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does the model say a dried tardigrade needs to survive on Mars for over 1,000 years?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. More food and water</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. Thicker air and higher pressure</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. Blocking the ultraviolet light</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. Warmer soil and more oxygen</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：C</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 0, 0, 2];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Without gravity, your body floats away, so a shoulder and waist harness and stretchy cords held him down.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>Without gravity</i> 是<b>介词短语前置作条件状语</b>：without（没有）+ gravity（重力）= "在没有重力的情况下"。它被提前到句首，先说条件，再说主句里发生的事情。</li>
+  <li><i>your body floats away</i> 是主句：your body（你的身体）+ floats away（飘走）。</li>
+  <li><i>so</i> 是<b>并列连词，表结果</b>："所以"。因为身体会飘走，所以后面一件事发生了：<i>a shoulder and waist harness and stretchy cords held him down</i>（肩带、腰带和弹力绳把他固定住了）。</li>
+  <li>整句的意思是：没有重力，你的身体会飘走，所以肩带、腰带和弹力绳把他固定住了。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">The model gives a surprising answer: block the ultraviolet light, and a dried tardigrade could survive on Mars for over 1,000 years.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>The model gives a surprising answer</i> 是主句：the model（这个模型）+ gives（给出）+ a surprising answer（一个令人惊讶的答案）。冒号后面 <i>block the ultraviolet light, and a dried tardigrade could survive on Mars for over 1,000 years</i> 是对答案的<b>具体解释</b>。</li>
+  <li><i>block the ultraviolet light</i> 是<b>祈使句</b>：动词原形 block（挡住）开头，表示"做某事"；the ultraviolet light（紫外线）是宾语。</li>
+  <li><i>and</i> 在这里连接一个<b>条件关系</b>：祈使句 + and + 主句 = "如果……，就……"。主句是 <i>a dried tardigrade could survive on Mars for over 1,000 years</i>（干水熊虫能在火星上活 1000 多年）；could 表示在该条件下的可能结果。</li>
+  <li><i>a dried tardigrade</i> 中的 dried 是<b>过去分词作定语</b>：dry（弄干）的过去分词 dried 修饰 tardigrade（水熊虫），表示"被弄干的、干的"水熊虫。</li>
+  <li><i>for over 1,000 years</i> 是<b>介词短语作时间状语</b>：for（长达）+ over 1,000 years（1000 多年）。</li>
+  <li>整句的意思是：模型给出了一个令人惊讶的答案：挡住紫外线，干水熊虫就能在火星上活 1000 多年。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. 祈使句 + and 表条件：用括号里的短语补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">____, and a dried tardigrade could survive on Mars for over 1,000 years.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">Block the ultraviolet light</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">Blocking the ultraviolet light</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">Blocked the ultraviolet light</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：Block the ultraviolet light</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">____, and the waking animal struggles in the Mars soil.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">Adding water</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">Add water</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">Added water</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：Add water</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">____, and it curls into a tiny ball called a tun.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">Drying it out</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">Dried it out</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">Dry it out</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：Dry it out</p>
+</div>
+<p class="p4-gname">B. 过去分词作定语或被动语态：用括号里的短语补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">A team at Penn State Altoona, ____ Professor Corien Bakermans, asked: could it survive on Mars?</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">led by Professor Corien Bakermans</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">leading by</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">lead by</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：led by Professor Corien Bakermans</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">Every finisher gets a certificate—his was ____ 400 kilometers up.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">earning</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">earned</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">earn</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：earned</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">But add water, and the waking animal struggles in the Mars soil—unless the soil is first ____ clean of its toxic chemicals.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">washing</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">wash</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">washed</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：washed</p>
+</div>
+<p class="p4-gname">C. 介词短语作状语：用括号里的短语补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">____, the station flew 65,240 miles at 28,000 kilometers an hour.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">In 227 minutes</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">On 227 minutes</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">At 227 minutes</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：In 227 minutes</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">A dried tardigrade could survive ____ for over 1,000 years.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">in Mars</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">on Mars</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">at Mars</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：on Mars</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">The race raises money ____ a large children&#x27;s hospital for kids with cancer.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">to</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">of</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">for</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：for</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>Without gravity, your body floats away, so a shoulder and waist harness and stretchy cords held him down.</li>
+<li>The model gives a surprising answer: block the ultraviolet light, and a dried tardigrade could survive on Mars for over 1,000 years.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1, 2], [0, 1, 2], [0, 1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always; margin-top: 6pt;">✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwc"><span class="cwn">1</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwn">2</span><span class="cwl">T</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">A</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">6</span><span class="cwl">P</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">W</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">M</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">H</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">B</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">9</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">F</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr></table></div>1 横 → <b>ARREST</b>（停止；使停滞）<br>2 竖 → <b>TARDIGRADE</b>（水熊虫）<br>3 竖 → <b>ENEMY</b>（敌人；天敌）<br>4 竖 → <b>PROHIBIT</b>（禁止）<br>5 竖 → <b>ACADEMY</b>（学院；训练学院）<br>6 横 → <b>POWDER</b>（粉末）<br>7 横 → <b>MARATHON</b>（马拉松）<br>8 横 → <b>REALITY</b>（现实；真实情况）<br>9 竖 → <b>PUPIL</b>（瞳孔）<br>10 横 → <b>CERTIFICATE</b>（证书）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says: <i>"He finished in three hours and 47 minutes—the third person ever to run a marathon in orbit."</i><br>
+2 → <b>A</b>. The text says: <i>"Without gravity, your body floats away, so a shoulder and waist harness and stretchy cords held him down."</i><br>
+3 → <b>A</b>. The text says: <i>"A team at Penn State Altoona, led by Professor Corien Bakermans, asked: could it survive on Mars?"</i><br>
+4 → <b>C</b>. The text says: <i>"The model gives a surprising answer: block the ultraviolet light, and a dried tardigrade could survive on Mars for over 1,000 years."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. Block the ultraviolet light  2. Add water  3. Dry it out<br>
+B. 1. led by Professor Corien Bakermans  2. earned  3. washed<br>
+C. 1. In 227 minutes  2. on Mars  3. for<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol58/Vol58_晚读讲义_太空马拉松与火星水熊虫_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 23.63, "end": 44.31, "en": "Hello, and welcome to Michael's Morning Listening! Today we have two stories from far above — and far below — what we can see. One is about a man who ran a marathon in space. The other is about a tiny animal that could sleep through a trip to Mars. Ready? Let's begin!", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读！今天有两个故事，一个来自我们看得见的高处之上，一个来自看得见的低处之下。一个讲的是一位在太空里跑完了全程马拉松的人，另一个讲的是一只小动物，它能睡着去一趟火星。准备好了吗？开始吧！", "words": [{"w": "Hello,", "t": 23.63}, {"w": "and", "t": 24.02}, {"w": "welcome", "t": 24.41}, {"w": "to", "t": 24.8}, {"w": "Michael's", "t": 25.19}, {"w": "Morning", "t": 25.58}, {"w": "Listening!", "t": 25.97}, {"w": "Today", "t": 26.36}, {"w": "we", "t": 26.75}, {"w": "have", "t": 27.14}, {"w": "two", "t": 27.53}, {"w": "stories", "t": 27.92}, {"w": "from", "t": 28.31}, {"w": "far", "t": 28.7}, {"w": "above", "t": 29.09}, {"w": "—", "t": 29.48}, {"w": "and", "t": 29.87}, {"w": "far", "t": 30.26}, {"w": "below", "t": 30.65}, {"w": "—", "t": 31.04}, {"w": "what", "t": 31.43}, {"w": "we", "t": 31.82}, {"w": "can", "t": 32.21}, {"w": "see.", "t": 32.6}, {"w": "One", "t": 32.99}, {"w": "is", "t": 33.38}, {"w": "about", "t": 33.77}, {"w": "a", "t": 34.17}, {"w": "man", "t": 34.56}, {"w": "who", "t": 34.95}, {"w": "ran", "t": 35.34}, {"w": "a", "t": 35.73}, {"w": "marathon", "t": 36.12}, {"w": "in", "t": 36.51}, {"w": "space.", "t": 36.9}, {"w": "The", "t": 37.29}, {"w": "other", "t": 37.68}, {"w": "is", "t": 38.07}, {"w": "about", "t": 38.46}, {"w": "a", "t": 38.85}, {"w": "tiny", "t": 39.24}, {"w": "animal", "t": 39.63}, {"w": "that", "t": 40.02}, {"w": "could", "t": 40.41}, {"w": "sleep", "t": 40.8}, {"w": "through", "t": 41.19}, {"w": "a", "t": 41.58}, {"w": "trip", "t": 41.97}, {"w": "to", "t": 42.36}, {"w": "Mars.", "t": 42.75}, {"w": "Ready?", "t": 43.14}, {"w": "Let's", "t": 43.53}, {"w": "begin!", "t": 43.92}]}, {"start": 54.53, "end": 152.42, "en": "Let's start with a race like no other. About 400 kilometers up, astronaut Anil Menon ran a marathon—26.2 miles—on a treadmill on the space station. He finished in three hours and 47 minutes—the third person ever to run a marathon in orbit. Only two before him: Sunita Williams in Boston, four hours, 23 minutes and 10 seconds, and Timothy Peake in London, three hours, 35 minutes and 21 seconds. No rule prohibits a marathon in space—but it is not easy. Without gravity, your body floats away, so a shoulder and waist harness and stretchy cords held him down. His feet pound the belt with every step—the clock was his judge. He taped energy bars and a water bag to the handrail; a box of blueberries floated away the moment he opened it! In 227 minutes, the station flew 65,240 miles at 28,000 kilometers an hour. Years of training at the academy left him with no fear, only focus. The race raises money for a large children's hospital for kids with cancer—his third time in it, the first two on the ground. Every finisher gets a certificate—his was earned 400 kilometers up. Menon, a colonel and emergency doctor, is spending eight months on the station.", "title": "太空马拉松", "cn": "让我们从一场与众不同的比赛开始讲起。在大约 400 公里高的地方，宇航员阿尼尔·梅农在空间站的跑步机上跑完了全程马拉松——26.2 英里。他用时 3 小时 47 分钟——是史上第三位在轨道上跑完马拉松的人。在他之前只有两位：波士顿的苏尼塔·威廉姆斯，用时 4 小时 23 分 10 秒；伦敦的蒂莫西·皮克，用时 3 小时 35 分 21 秒。没有规则禁止在太空跑马拉松——但这并不容易。没有重力，你的身体会飘走，所以肩带、腰带和弹力绳把他固定住。他的双脚每一步都重重地踩在跑带上——时钟就是他的裁判。他把能量棒和水袋用胶带固定在扶手上；一盒蓝莓刚一打开就飘走了！在 227 分钟里，空间站以每小时 28000 公里的速度飞行了 65240 英里。多年的学院训练让他毫无畏惧，只有专注。这场比赛为一家大型儿童医院筹款，帮助患癌症的孩子们——这是他第三次参赛，前两次是在地面上。每位完赛者都会得到一张证书——他的证书是在 400 公里高空赢得的。梅农是一名上校，也是一名急诊医生，他将在空间站待上八个月。", "words": [{"w": "Let's", "t": 54.53}, {"w": "start", "t": 55.01}, {"w": "with", "t": 55.49}, {"w": "a", "t": 55.97}, {"w": "race", "t": 56.45}, {"w": "like", "t": 56.93}, {"w": "no", "t": 57.41}, {"w": "other.", "t": 57.89}, {"w": "About", "t": 58.37}, {"w": "400", "t": 58.85}, {"w": "kilometers", "t": 59.33}, {"w": "up,", "t": 59.81}, {"w": "astronaut", "t": 60.29}, {"w": "Anil", "t": 60.77}, {"w": "Menon", "t": 61.25}, {"w": "ran", "t": 61.73}, {"w": "a", "t": 62.21}, {"w": "marathon—26.2", "t": 62.69}, {"w": "miles—on", "t": 63.17}, {"w": "a", "t": 63.65}, {"w": "treadmill", "t": 64.13}, {"w": "on", "t": 64.61}, {"w": "the", "t": 65.09}, {"w": "space", "t": 65.57}, {"w": "station.", "t": 66.05}, {"w": "He", "t": 66.53}, {"w": "finished", "t": 67.01}, {"w": "in", "t": 67.49}, {"w": "three", "t": 67.97}, {"w": "hours", "t": 68.45}, {"w": "and", "t": 68.93}, {"w": "47", "t": 69.41}, {"w": "minutes—the", "t": 69.89}, {"w": "third", "t": 70.37}, {"w": "person", "t": 70.84}, {"w": "ever", "t": 71.32}, {"w": "to", "t": 71.8}, {"w": "run", "t": 72.28}, {"w": "a", "t": 72.76}, {"w": "marathon", "t": 73.24}, {"w": "in", "t": 73.72}, {"w": "orbit.", "t": 74.2}, {"w": "Only", "t": 74.68}, {"w": "two", "t": 75.16}, {"w": "before", "t": 75.64}, {"w": "him:", "t": 76.12}, {"w": "Sunita", "t": 76.6}, {"w": "Williams", "t": 77.08}, {"w": "in", "t": 77.56}, {"w": "Boston,", "t": 78.04}, {"w": "four", "t": 78.52}, {"w": "hours,", "t": 79.0}, {"w": "23", "t": 79.48}, {"w": "minutes", "t": 79.96}, {"w": "and", "t": 80.44}, {"w": "10", "t": 80.92}, {"w": "seconds,", "t": 81.4}, {"w": "and", "t": 81.88}, {"w": "Timothy", "t": 82.36}, {"w": "Peake", "t": 82.84}, {"w": "in", "t": 83.32}, {"w": "London,", "t": 83.8}, {"w": "three", "t": 84.28}, {"w": "hours,", "t": 84.76}, {"w": "35", "t": 85.24}, {"w": "minutes", "t": 85.72}, {"w": "and", "t": 86.2}, {"w": "21", "t": 86.68}, {"w": "seconds.", "t": 87.16}, {"w": "No", "t": 87.64}, {"w": "rule", "t": 88.12}, {"w": "prohibits", "t": 88.6}, {"w": "a", "t": 89.08}, {"w": "marathon", "t": 89.56}, {"w": "in", "t": 90.04}, {"w": "space—but", "t": 90.52}, {"w": "it", "t": 91.0}, {"w": "is", "t": 91.48}, {"w": "not", "t": 91.96}, {"w": "easy.", "t": 92.44}, {"w": "Without", "t": 92.92}, {"w": "gravity,", "t": 93.4}, {"w": "your", "t": 93.88}, {"w": "body", "t": 94.36}, {"w": "floats", "t": 94.84}, {"w": "away,", "t": 95.32}, {"w": "so", "t": 95.8}, {"w": "a", "t": 96.28}, {"w": "shoulder", "t": 96.76}, {"w": "and", "t": 97.24}, {"w": "waist", "t": 97.72}, {"w": "harness", "t": 98.2}, {"w": "and", "t": 98.68}, {"w": "stretchy", "t": 99.16}, {"w": "cords", "t": 99.64}, {"w": "held", "t": 100.12}, {"w": "him", "t": 100.6}, {"w": "down.", "t": 101.08}, {"w": "His", "t": 101.56}, {"w": "feet", "t": 102.04}, {"w": "pound", "t": 102.52}, {"w": "the", "t": 103.0}, {"w": "belt", "t": 103.47}, {"w": "with", "t": 103.95}, {"w": "every", "t": 104.43}, {"w": "step—the", "t": 104.91}, {"w": "clock", "t": 105.39}, {"w": "was", "t": 105.87}, {"w": "his", "t": 106.35}, {"w": "judge.", "t": 106.83}, {"w": "He", "t": 107.31}, {"w": "taped", "t": 107.79}, {"w": "energy", "t": 108.27}, {"w": "bars", "t": 108.75}, {"w": "and", "t": 109.23}, {"w": "a", "t": 109.71}, {"w": "water", "t": 110.19}, {"w": "bag", "t": 110.67}, {"w": "to", "t": 111.15}, {"w": "the", "t": 111.63}, {"w": "handrail;", "t": 112.11}, {"w": "a", "t": 112.59}, {"w": "box", "t": 113.07}, {"w": "of", "t": 113.55}, {"w": "blueberries", "t": 114.03}, {"w": "floated", "t": 114.51}, {"w": "away", "t": 114.99}, {"w": "the", "t": 115.47}, {"w": "moment", "t": 115.95}, {"w": "he", "t": 116.43}, {"w": "opened", "t": 116.91}, {"w": "it!", "t": 117.39}, {"w": "In", "t": 117.87}, {"w": "227", "t": 118.35}, {"w": "minutes,", "t": 118.83}, {"w": "the", "t": 119.31}, {"w": "station", "t": 119.79}, {"w": "flew", "t": 120.27}, {"w": "65,240", "t": 120.75}, {"w": "miles", "t": 121.23}, {"w": "at", "t": 121.71}, {"w": "28,000", "t": 122.19}, {"w": "kilometers", "t": 122.67}, {"w": "an", "t": 123.15}, {"w": "hour.", "t": 123.63}, {"w": "Years", "t": 124.11}, {"w": "of", "t": 124.59}, {"w": "training", "t": 125.07}, {"w": "at", "t": 125.55}, {"w": "the", "t": 126.03}, {"w": "academy", "t": 126.51}, {"w": "left", "t": 126.99}, {"w": "him", "t": 127.47}, {"w": "with", "t": 127.95}, {"w": "no", "t": 128.43}, {"w": "fear,", "t": 128.91}, {"w": "only", "t": 129.39}, {"w": "focus.", "t": 129.87}, {"w": "The", "t": 130.35}, {"w": "race", "t": 130.83}, {"w": "raises", "t": 131.31}, {"w": "money", "t": 131.79}, {"w": "for", "t": 132.27}, {"w": "a", "t": 132.75}, {"w": "large", "t": 133.23}, {"w": "children's", "t": 133.71}, {"w": "hospital", "t": 134.19}, {"w": "for", "t": 134.67}, {"w": "kids", "t": 135.15}, {"w": "with", "t": 135.63}, {"w": "cancer—his", "t": 136.1}, {"w": "third", "t": 136.58}, {"w": "time", "t": 137.06}, {"w": "in", "t": 137.54}, {"w": "it,", "t": 138.02}, {"w": "the", "t": 138.5}, {"w": "first", "t": 138.98}, {"w": "two", "t": 139.46}, {"w": "on", "t": 139.94}, {"w": "the", "t": 140.42}, {"w": "ground.", "t": 140.9}, {"w": "Every", "t": 141.38}, {"w": "finisher", "t": 141.86}, {"w": "gets", "t": 142.34}, {"w": "a", "t": 142.82}, {"w": "certificate—his", "t": 143.3}, {"w": "was", "t": 143.78}, {"w": "earned", "t": 144.26}, {"w": "400", "t": 144.74}, {"w": "kilometers", "t": 145.22}, {"w": "up.", "t": 145.7}, {"w": "Menon,", "t": 146.18}, {"w": "a", "t": 146.66}, {"w": "colonel", "t": 147.14}, {"w": "and", "t": 147.62}, {"w": "emergency", "t": 148.1}, {"w": "doctor,", "t": 148.58}, {"w": "is", "t": 149.06}, {"w": "spending", "t": 149.54}, {"w": "eight", "t": 150.02}, {"w": "months", "t": 150.5}, {"w": "on", "t": 150.98}, {"w": "the", "t": 151.46}, {"w": "station.", "t": 151.94}]}, {"start": 164.56, "end": 256.13, "en": "Meet an animal smaller than the pupil of your eye: the tardigrade, or water bear, no bigger than a full stop. Dry it out, and it curls into a tiny ball called a tun. Drying out arrests nearly all life inside it—it can skip food and water for years. A team at Penn State Altoona, led by Professor Corien Bakermans, asked: could it survive on Mars? They put about 6,000 dried tardigrades into a Mars-like world for 28 days—a fine powder called MGS-1 for soil, air 95 percent carbon dioxide, pressure of 6 millibars, and ultraviolet light. The thin air barely mattered—after four weeks, survival had not dropped, and low oxygen even helped them stay in their tun state. But the soil and radiation hurt them—ultraviolet light is their enemy. The model gives a surprising answer: block the ultraviolet light, and a dried tardigrade could survive on Mars for over 1,000 years. But add water, and the waking animal struggles in the Mars soil—unless the soil is first washed clean of its toxic chemicals. For this tiny animal, drying out is not death—it is a way of life, a strange reality.", "title": "火星水熊虫", "cn": "来认识一种比你眼睛的瞳孔还小的动物：水熊虫，又叫缓步动物，不比一个句号大。把它弄干，它会缩成一个叫作 tun 的小球。变干几乎让它体内的生命活动全部停止——它可以多年不吃不喝。宾夕法尼亚州立大学阿尔图纳分校的一个团队，在科琳·贝克曼斯教授的带领下问道：它能在火星上活下来吗？他们把大约 6000 只干水熊虫放进一个模拟火星的世界里，待了 28 天——用作土壤的是一种叫作 MGS-1 的细粉，空气中 95% 是二氧化碳，气压 6 毫巴，还有紫外线。稀薄的空气几乎没有影响——四周之后，存活率没有下降，低氧甚至帮助它们保持在 tun 状态。但土壤和辐射伤害了它们——紫外线是它们的天敌。模型给出了一个令人惊讶的答案：挡住紫外线，干水熊虫就能在火星上活 1000 多年。但一加水，苏醒过来的动物就在火星土壤里挣扎——除非先把土壤里的有毒化学物质洗干净。对这只小动物来说，变干不是死亡——而是一种生活方式，一种奇特的现实。", "words": [{"w": "Meet", "t": 164.56}, {"w": "an", "t": 165.04}, {"w": "animal", "t": 165.52}, {"w": "smaller", "t": 166.0}, {"w": "than", "t": 166.48}, {"w": "the", "t": 166.96}, {"w": "pupil", "t": 167.44}, {"w": "of", "t": 167.92}, {"w": "your", "t": 168.4}, {"w": "eye:", "t": 168.87}, {"w": "the", "t": 169.35}, {"w": "tardigrade,", "t": 169.83}, {"w": "or", "t": 170.31}, {"w": "water", "t": 170.79}, {"w": "bear,", "t": 171.27}, {"w": "no", "t": 171.75}, {"w": "bigger", "t": 172.23}, {"w": "than", "t": 172.71}, {"w": "a", "t": 173.19}, {"w": "full", "t": 173.67}, {"w": "stop.", "t": 174.15}, {"w": "Dry", "t": 174.63}, {"w": "it", "t": 175.11}, {"w": "out,", "t": 175.59}, {"w": "and", "t": 176.07}, {"w": "it", "t": 176.55}, {"w": "curls", "t": 177.03}, {"w": "into", "t": 177.5}, {"w": "a", "t": 177.98}, {"w": "tiny", "t": 178.46}, {"w": "ball", "t": 178.94}, {"w": "called", "t": 179.42}, {"w": "a", "t": 179.9}, {"w": "tun.", "t": 180.38}, {"w": "Drying", "t": 180.86}, {"w": "out", "t": 181.34}, {"w": "arrests", "t": 181.82}, {"w": "nearly", "t": 182.3}, {"w": "all", "t": 182.78}, {"w": "life", "t": 183.26}, {"w": "inside", "t": 183.74}, {"w": "it—it", "t": 184.22}, {"w": "can", "t": 184.7}, {"w": "skip", "t": 185.18}, {"w": "food", "t": 185.65}, {"w": "and", "t": 186.13}, {"w": "water", "t": 186.61}, {"w": "for", "t": 187.09}, {"w": "years.", "t": 187.57}, {"w": "A", "t": 188.05}, {"w": "team", "t": 188.53}, {"w": "at", "t": 189.01}, {"w": "Penn", "t": 189.49}, {"w": "State", "t": 189.97}, {"w": "Altoona,", "t": 190.45}, {"w": "led", "t": 190.93}, {"w": "by", "t": 191.41}, {"w": "Professor", "t": 191.89}, {"w": "Corien", "t": 192.37}, {"w": "Bakermans,", "t": 192.85}, {"w": "asked:", "t": 193.33}, {"w": "could", "t": 193.8}, {"w": "it", "t": 194.28}, {"w": "survive", "t": 194.76}, {"w": "on", "t": 195.24}, {"w": "Mars?", "t": 195.72}, {"w": "They", "t": 196.2}, {"w": "put", "t": 196.68}, {"w": "about", "t": 197.16}, {"w": "6,000", "t": 197.64}, {"w": "dried", "t": 198.12}, {"w": "tardigrades", "t": 198.6}, {"w": "into", "t": 199.08}, {"w": "a", "t": 199.56}, {"w": "Mars-like", "t": 200.04}, {"w": "world", "t": 200.52}, {"w": "for", "t": 201.0}, {"w": "28", "t": 201.48}, {"w": "days—a", "t": 201.96}, {"w": "fine", "t": 202.43}, {"w": "powder", "t": 202.91}, {"w": "called", "t": 203.39}, {"w": "MGS-1", "t": 203.87}, {"w": "for", "t": 204.35}, {"w": "soil,", "t": 204.83}, {"w": "air", "t": 205.31}, {"w": "95", "t": 205.79}, {"w": "percent", "t": 206.27}, {"w": "carbon", "t": 206.75}, {"w": "dioxide,", "t": 207.23}, {"w": "pressure", "t": 207.71}, {"w": "of", "t": 208.19}, {"w": "6", "t": 208.67}, {"w": "millibars,", "t": 209.15}, {"w": "and", "t": 209.63}, {"w": "ultraviolet", "t": 210.11}, {"w": "light.", "t": 210.58}, {"w": "The", "t": 211.06}, {"w": "thin", "t": 211.54}, {"w": "air", "t": 212.02}, {"w": "barely", "t": 212.5}, {"w": "mattered—after", "t": 212.98}, {"w": "four", "t": 213.46}, {"w": "weeks,", "t": 213.94}, {"w": "survival", "t": 214.42}, {"w": "had", "t": 214.9}, {"w": "not", "t": 215.38}, {"w": "dropped,", "t": 215.86}, {"w": "and", "t": 216.34}, {"w": "low", "t": 216.82}, {"w": "oxygen", "t": 217.3}, {"w": "even", "t": 217.78}, {"w": "helped", "t": 218.26}, {"w": "them", "t": 218.73}, {"w": "stay", "t": 219.21}, {"w": "in", "t": 219.69}, {"w": "their", "t": 220.17}, {"w": "tun", "t": 220.65}, {"w": "state.", "t": 221.13}, {"w": "But", "t": 221.61}, {"w": "the", "t": 222.09}, {"w": "soil", "t": 222.57}, {"w": "and", "t": 223.05}, {"w": "radiation", "t": 223.53}, {"w": "hurt", "t": 224.01}, {"w": "them—ultraviolet", "t": 224.49}, {"w": "light", "t": 224.97}, {"w": "is", "t": 225.45}, {"w": "their", "t": 225.93}, {"w": "enemy.", "t": 226.41}, {"w": "The", "t": 226.89}, {"w": "model", "t": 227.36}, {"w": "gives", "t": 227.84}, {"w": "a", "t": 228.32}, {"w": "surprising", "t": 228.8}, {"w": "answer:", "t": 229.28}, {"w": "block", "t": 229.76}, {"w": "the", "t": 230.24}, {"w": "ultraviolet", "t": 230.72}, {"w": "light,", "t": 231.2}, {"w": "and", "t": 231.68}, {"w": "a", "t": 232.16}, {"w": "dried", "t": 232.64}, {"w": "tardigrade", "t": 233.12}, {"w": "could", "t": 233.6}, {"w": "survive", "t": 234.08}, {"w": "on", "t": 234.56}, {"w": "Mars", "t": 235.04}, {"w": "for", "t": 235.51}, {"w": "over", "t": 235.99}, {"w": "1,000", "t": 236.47}, {"w": "years.", "t": 236.95}, {"w": "But", "t": 237.43}, {"w": "add", "t": 237.91}, {"w": "water,", "t": 238.39}, {"w": "and", "t": 238.87}, {"w": "the", "t": 239.35}, {"w": "waking", "t": 239.83}, {"w": "animal", "t": 240.31}, {"w": "struggles", "t": 240.79}, {"w": "in", "t": 241.27}, {"w": "the", "t": 241.75}, {"w": "Mars", "t": 242.23}, {"w": "soil—unless", "t": 242.71}, {"w": "the", "t": 243.19}, {"w": "soil", "t": 243.66}, {"w": "is", "t": 244.14}, {"w": "first", "t": 244.62}, {"w": "washed", "t": 245.1}, {"w": "clean", "t": 245.58}, {"w": "of", "t": 246.06}, {"w": "its", "t": 246.54}, {"w": "toxic", "t": 247.02}, {"w": "chemicals.", "t": 247.5}, {"w": "For", "t": 247.98}, {"w": "this", "t": 248.46}, {"w": "tiny", "t": 248.94}, {"w": "animal,", "t": 249.42}, {"w": "drying", "t": 249.9}, {"w": "out", "t": 250.38}, {"w": "is", "t": 250.86}, {"w": "not", "t": 251.34}, {"w": "death—it", "t": 251.82}, {"w": "is", "t": 252.29}, {"w": "a", "t": 252.77}, {"w": "way", "t": 253.25}, {"w": "of", "t": 253.73}, {"w": "life,", "t": 254.21}, {"w": "a", "t": 254.69}, {"w": "strange", "t": 255.17}, {"w": "reality.", "t": 255.65}]}, {"start": 267.15, "end": 297.57, "en": "Today's idiom is \"go the extra mile.\" It means to do more than what is expected—to put in extra effort. Menon went the extra mile, running a full marathon 400 kilometers above Earth. The tardigrade goes the extra mile too, surviving where almost nothing else can. For example: \"She went the extra mile to help her friend finish the project.\" So next time you put in extra effort, you know what to say!", "title": "今日俚语", "cn": "今天的俚语是 \"go the extra mile\"。它的意思是比预期的做得更多——付出格外的努力。梅农多走了一步，在地球上方 400 公里处跑完了全程马拉松。水熊虫也多走了一步，在几乎什么都活不下去的地方活了下来。比如：\"She went the extra mile to help her friend finish the project.\"（她多走了一步，帮助朋友完成了项目。）所以下次你付出了格外的努力，你就知道该说什么了！", "words": [{"w": "Today's", "t": 267.15}, {"w": "idiom", "t": 267.57}, {"w": "is", "t": 267.98}, {"w": "\"go", "t": 268.4}, {"w": "the", "t": 268.82}, {"w": "extra", "t": 269.23}, {"w": "mile.\"", "t": 269.65}, {"w": "It", "t": 270.07}, {"w": "means", "t": 270.48}, {"w": "to", "t": 270.9}, {"w": "do", "t": 271.32}, {"w": "more", "t": 271.73}, {"w": "than", "t": 272.15}, {"w": "what", "t": 272.57}, {"w": "is", "t": 272.98}, {"w": "expected—to", "t": 273.4}, {"w": "put", "t": 273.82}, {"w": "in", "t": 274.23}, {"w": "extra", "t": 274.65}, {"w": "effort.", "t": 275.07}, {"w": "Menon", "t": 275.48}, {"w": "went", "t": 275.9}, {"w": "the", "t": 276.32}, {"w": "extra", "t": 276.73}, {"w": "mile,", "t": 277.15}, {"w": "running", "t": 277.57}, {"w": "a", "t": 277.98}, {"w": "full", "t": 278.4}, {"w": "marathon", "t": 278.82}, {"w": "400", "t": 279.23}, {"w": "kilometers", "t": 279.65}, {"w": "above", "t": 280.07}, {"w": "Earth.", "t": 280.48}, {"w": "The", "t": 280.9}, {"w": "tardigrade", "t": 281.32}, {"w": "goes", "t": 281.73}, {"w": "the", "t": 282.15}, {"w": "extra", "t": 282.57}, {"w": "mile", "t": 282.99}, {"w": "too,", "t": 283.4}, {"w": "surviving", "t": 283.82}, {"w": "where", "t": 284.24}, {"w": "almost", "t": 284.65}, {"w": "nothing", "t": 285.07}, {"w": "else", "t": 285.49}, {"w": "can.", "t": 285.9}, {"w": "For", "t": 286.32}, {"w": "example:", "t": 286.74}, {"w": "\"She", "t": 287.15}, {"w": "went", "t": 287.57}, {"w": "the", "t": 287.99}, {"w": "extra", "t": 288.4}, {"w": "mile", "t": 288.82}, {"w": "to", "t": 289.24}, {"w": "help", "t": 289.65}, {"w": "her", "t": 290.07}, {"w": "friend", "t": 290.49}, {"w": "finish", "t": 290.9}, {"w": "the", "t": 291.32}, {"w": "project.\"", "t": 291.74}, {"w": "So", "t": 292.15}, {"w": "next", "t": 292.57}, {"w": "time", "t": 292.99}, {"w": "you", "t": 293.4}, {"w": "put", "t": 293.82}, {"w": "in", "t": 294.24}, {"w": "extra", "t": 294.65}, {"w": "effort,", "t": 295.07}, {"w": "you", "t": 295.49}, {"w": "know", "t": 295.9}, {"w": "what", "t": 296.32}, {"w": "to", "t": 296.74}, {"w": "say!", "t": 297.15}]}, {"start": 303.95, "end": 323.66, "en": "So, what connects a marathon in space and a tiny animal that could sleep on Mars? Both are about going further than anyone expects. If you could run anywhere in the world — or travel to any planet — where would you go, and why? Share this episode with a friend.", "title": "结束语与互动问题", "cn": "那么，是什么把太空马拉松和一只可能在火星上睡觉的小动物联系在一起呢？两者都是关于比任何人预期的走得更远。如果你能在世界上的任何地方跑步——或者去任何一颗行星旅行——你会去哪里，为什么呢？把这期节目分享给一位朋友吧。", "words": [{"w": "So,", "t": 303.95}, {"w": "what", "t": 304.34}, {"w": "connects", "t": 304.72}, {"w": "a", "t": 305.11}, {"w": "marathon", "t": 305.5}, {"w": "in", "t": 305.88}, {"w": "space", "t": 306.27}, {"w": "and", "t": 306.66}, {"w": "a", "t": 307.04}, {"w": "tiny", "t": 307.43}, {"w": "animal", "t": 307.81}, {"w": "that", "t": 308.2}, {"w": "could", "t": 308.59}, {"w": "sleep", "t": 308.97}, {"w": "on", "t": 309.36}, {"w": "Mars?", "t": 309.75}, {"w": "Both", "t": 310.13}, {"w": "are", "t": 310.52}, {"w": "about", "t": 310.91}, {"w": "going", "t": 311.29}, {"w": "further", "t": 311.68}, {"w": "than", "t": 312.07}, {"w": "anyone", "t": 312.45}, {"w": "expects.", "t": 312.84}, {"w": "If", "t": 313.23}, {"w": "you", "t": 313.61}, {"w": "could", "t": 314.0}, {"w": "run", "t": 314.38}, {"w": "anywhere", "t": 314.77}, {"w": "in", "t": 315.16}, {"w": "the", "t": 315.54}, {"w": "world", "t": 315.93}, {"w": "—", "t": 316.32}, {"w": "or", "t": 316.7}, {"w": "travel", "t": 317.09}, {"w": "to", "t": 317.48}, {"w": "any", "t": 317.86}, {"w": "planet", "t": 318.25}, {"w": "—", "t": 318.64}, {"w": "where", "t": 319.02}, {"w": "would", "t": 319.41}, {"w": "you", "t": 319.8}, {"w": "go,", "t": 320.18}, {"w": "and", "t": 320.57}, {"w": "why?", "t": 320.95}, {"w": "Share", "t": 321.34}, {"w": "this", "t": 321.73}, {"w": "episode", "t": 322.11}, {"w": "with", "t": 322.5}, {"w": "a", "t": 322.89}, {"w": "friend.", "t": 323.27}]}, {"start": 329.32, "end": 337.81, "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!", "title": "告别", "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！", "words": [{"w": "That's", "t": 329.32}, {"w": "all", "t": 329.69}, {"w": "for", "t": 330.06}, {"w": "today.", "t": 330.43}, {"w": "Thank", "t": 330.8}, {"w": "you", "t": 331.17}, {"w": "for", "t": 331.53}, {"w": "listening", "t": 331.9}, {"w": "and", "t": 332.27}, {"w": "learning", "t": 332.64}, {"w": "with", "t": 333.01}, {"w": "us.", "t": 333.38}, {"w": "Keep", "t": 333.75}, {"w": "asking", "t": 334.12}, {"w": "questions", "t": 334.49}, {"w": "—", "t": 334.86}, {"w": "see", "t": 335.23}, {"w": "you", "t": 335.6}, {"w": "in", "t": 335.96}, {"w": "the", "t": 336.33}, {"w": "next", "t": 336.7}, {"w": "episode.", "t": 337.07}, {"w": "Goodbye!", "t": 337.44}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol58/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
