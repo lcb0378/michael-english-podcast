@@ -1,0 +1,3779 @@
+{
+ "id": "vol59",
+ "title": "姆巴佩破纪录与新生外月",
+ "words": 606,
+ "duration": "5分36秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/audio.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/Vol59_晚读讲义_姆巴佩破纪录与新生外月_v1.pdf",
+ "pdfName": "Vol59_晚读讲义_姆巴佩破纪录与新生外月_v1.pdf",
+ "blocks": [
+  {
+   "start": 25.07,
+   "end": 50.38,
+   "en": "Hello, and welcome to Michael's Morning Listening! Today we have two stories, both out of this world — one on a football field, and one far above it. First, a striker who scored so fast the popcorn wasn't even ready. Then, three baby moons — maybe the first moons ever found outside our solar system. Ready? Let's kick off!",
+   "title": "开场白",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！今天有两个故事，都“不属于这个世界”——一个在绿茵场上，一个在高高的天上。首先，一位前锋进球快得连爆米花都还没准备好。然后，三颗小月亮——可能是人类第一次在太阳系外发现的卫星。准备好了吗？开球吧！",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 25.07
+    },
+    {
+     "w": "and",
+     "t": 25.5
+    },
+    {
+     "w": "welcome",
+     "t": 25.93
+    },
+    {
+     "w": "to",
+     "t": 26.36
+    },
+    {
+     "w": "Michael's",
+     "t": 26.79
+    },
+    {
+     "w": "Morning",
+     "t": 27.21
+    },
+    {
+     "w": "Listening!",
+     "t": 27.64
+    },
+    {
+     "w": "Today",
+     "t": 28.07
+    },
+    {
+     "w": "we",
+     "t": 28.5
+    },
+    {
+     "w": "have",
+     "t": 28.93
+    },
+    {
+     "w": "two",
+     "t": 29.36
+    },
+    {
+     "w": "stories,",
+     "t": 29.79
+    },
+    {
+     "w": "both",
+     "t": 30.22
+    },
+    {
+     "w": "out",
+     "t": 30.65
+    },
+    {
+     "w": "of",
+     "t": 31.08
+    },
+    {
+     "w": "this",
+     "t": 31.5
+    },
+    {
+     "w": "world",
+     "t": 31.93
+    },
+    {
+     "w": "—",
+     "t": 32.36
+    },
+    {
+     "w": "one",
+     "t": 32.79
+    },
+    {
+     "w": "on",
+     "t": 33.22
+    },
+    {
+     "w": "a",
+     "t": 33.65
+    },
+    {
+     "w": "football",
+     "t": 34.08
+    },
+    {
+     "w": "field,",
+     "t": 34.51
+    },
+    {
+     "w": "and",
+     "t": 34.94
+    },
+    {
+     "w": "one",
+     "t": 35.37
+    },
+    {
+     "w": "far",
+     "t": 35.79
+    },
+    {
+     "w": "above",
+     "t": 36.22
+    },
+    {
+     "w": "it.",
+     "t": 36.65
+    },
+    {
+     "w": "First,",
+     "t": 37.08
+    },
+    {
+     "w": "a",
+     "t": 37.51
+    },
+    {
+     "w": "striker",
+     "t": 37.94
+    },
+    {
+     "w": "who",
+     "t": 38.37
+    },
+    {
+     "w": "scored",
+     "t": 38.8
+    },
+    {
+     "w": "so",
+     "t": 39.23
+    },
+    {
+     "w": "fast",
+     "t": 39.66
+    },
+    {
+     "w": "the",
+     "t": 40.08
+    },
+    {
+     "w": "popcorn",
+     "t": 40.51
+    },
+    {
+     "w": "wasn't",
+     "t": 40.94
+    },
+    {
+     "w": "even",
+     "t": 41.37
+    },
+    {
+     "w": "ready.",
+     "t": 41.8
+    },
+    {
+     "w": "Then,",
+     "t": 42.23
+    },
+    {
+     "w": "three",
+     "t": 42.66
+    },
+    {
+     "w": "baby",
+     "t": 43.09
+    },
+    {
+     "w": "moons",
+     "t": 43.52
+    },
+    {
+     "w": "—",
+     "t": 43.95
+    },
+    {
+     "w": "maybe",
+     "t": 44.37
+    },
+    {
+     "w": "the",
+     "t": 44.8
+    },
+    {
+     "w": "first",
+     "t": 45.23
+    },
+    {
+     "w": "moons",
+     "t": 45.66
+    },
+    {
+     "w": "ever",
+     "t": 46.09
+    },
+    {
+     "w": "found",
+     "t": 46.52
+    },
+    {
+     "w": "outside",
+     "t": 46.95
+    },
+    {
+     "w": "our",
+     "t": 47.38
+    },
+    {
+     "w": "solar",
+     "t": 47.81
+    },
+    {
+     "w": "system.",
+     "t": 48.24
+    },
+    {
+     "w": "Ready?",
+     "t": 48.66
+    },
+    {
+     "w": "Let's",
+     "t": 49.09
+    },
+    {
+     "w": "kick",
+     "t": 49.52
+    },
+    {
+     "w": "off!",
+     "t": 49.95
+    }
+   ]
+  },
+  {
+   "start": 60.92,
+   "end": 146.23,
+   "en": "Let's start in Madrid, where Kylian Mbappé turned a football match into his own magic show. Real Madrid beat Arsenal four-two — and Mbappé scored the first two goals. The first came after just eighty-eight seconds — the goalkeeper had barely said hello. The second arrived in the nineteenth minute. No rule prohibits scoring that fast — the rulebook has no speed limit! Fifty thousand hearts were pounding, and Arsenal's defenders were nervous — nothing could arrest Mbappé that night. He skipped past them like puddles, leaving defenders grabbing at his ankles. The big number: those two goals took Mbappé to seventy-eight Champions League goals before his twenty-eighth birthday. The old record belonged to Lionel Messi, with seventy-seven. So Mbappé, the merchant of goals, has opened a bigger shop than the greatest player of all time. He learned his trade at France's famous Clairefontaine academy, and now, at the height of his powers, he is rewriting the record books — one very fast goal at a time. The Arsenal manager could only shake his head. When a striker scores after eighty-eight seconds, just sit down and enjoy the show.",
+   "title": "姆巴佩破纪录",
+   "cn": "让我们从马德里开始讲起，在那里，基利安·姆巴佩把一场足球比赛变成了他自己的魔术表演。皇家马德里 4 比 2 战胜阿森纳——姆巴佩打进了前两个球。第一个球只用了 88 秒——门将连招呼都还没来得及打。第二个球在第 19 分钟到来。没有规则禁止进这么快的球——规则手册里没有限速！五万颗心脏在怦怦直跳，阿森纳的后卫们已经紧张起来——那天晚上什么都拦不住姆巴佩。他像趟过水洼一样晃过他们，留下一群后卫抓着他的脚踝。大数字来了：这两个进球让姆巴佩在 28 岁生日前打进了 78 个欧冠进球。旧纪录属于利昂内尔·梅西，77 个。所以，姆巴佩，这位进球商人，开了一家比史上最伟大球员更大的店。他在法国著名的克莱枫丹学院学艺，如今正值巅峰，一次一个飞快的进球，改写着纪录册。阿森纳的主教练只能摇摇头。当一名前锋在 88 秒就进球时，你只管坐下来欣赏表演吧。",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 60.92
+    },
+    {
+     "w": "start",
+     "t": 61.37
+    },
+    {
+     "w": "in",
+     "t": 61.82
+    },
+    {
+     "w": "Madrid,",
+     "t": 62.27
+    },
+    {
+     "w": "where",
+     "t": 62.73
+    },
+    {
+     "w": "Kylian",
+     "t": 63.18
+    },
+    {
+     "w": "Mbappé",
+     "t": 63.63
+    },
+    {
+     "w": "turned",
+     "t": 64.08
+    },
+    {
+     "w": "a",
+     "t": 64.53
+    },
+    {
+     "w": "football",
+     "t": 64.98
+    },
+    {
+     "w": "match",
+     "t": 65.43
+    },
+    {
+     "w": "into",
+     "t": 65.89
+    },
+    {
+     "w": "his",
+     "t": 66.34
+    },
+    {
+     "w": "own",
+     "t": 66.79
+    },
+    {
+     "w": "magic",
+     "t": 67.24
+    },
+    {
+     "w": "show.",
+     "t": 67.69
+    },
+    {
+     "w": "Real",
+     "t": 68.14
+    },
+    {
+     "w": "Madrid",
+     "t": 68.59
+    },
+    {
+     "w": "beat",
+     "t": 69.04
+    },
+    {
+     "w": "Arsenal",
+     "t": 69.5
+    },
+    {
+     "w": "four-two",
+     "t": 69.95
+    },
+    {
+     "w": "—",
+     "t": 70.4
+    },
+    {
+     "w": "and",
+     "t": 70.85
+    },
+    {
+     "w": "Mbappé",
+     "t": 71.3
+    },
+    {
+     "w": "scored",
+     "t": 71.75
+    },
+    {
+     "w": "the",
+     "t": 72.2
+    },
+    {
+     "w": "first",
+     "t": 72.66
+    },
+    {
+     "w": "two",
+     "t": 73.11
+    },
+    {
+     "w": "goals.",
+     "t": 73.56
+    },
+    {
+     "w": "The",
+     "t": 74.01
+    },
+    {
+     "w": "first",
+     "t": 74.46
+    },
+    {
+     "w": "came",
+     "t": 74.91
+    },
+    {
+     "w": "after",
+     "t": 75.36
+    },
+    {
+     "w": "just",
+     "t": 75.82
+    },
+    {
+     "w": "eighty-eight",
+     "t": 76.27
+    },
+    {
+     "w": "seconds",
+     "t": 76.72
+    },
+    {
+     "w": "—",
+     "t": 77.17
+    },
+    {
+     "w": "the",
+     "t": 77.62
+    },
+    {
+     "w": "goalkeeper",
+     "t": 78.07
+    },
+    {
+     "w": "had",
+     "t": 78.52
+    },
+    {
+     "w": "barely",
+     "t": 78.98
+    },
+    {
+     "w": "said",
+     "t": 79.43
+    },
+    {
+     "w": "hello.",
+     "t": 79.88
+    },
+    {
+     "w": "The",
+     "t": 80.33
+    },
+    {
+     "w": "second",
+     "t": 80.78
+    },
+    {
+     "w": "arrived",
+     "t": 81.23
+    },
+    {
+     "w": "in",
+     "t": 81.68
+    },
+    {
+     "w": "the",
+     "t": 82.13
+    },
+    {
+     "w": "nineteenth",
+     "t": 82.59
+    },
+    {
+     "w": "minute.",
+     "t": 83.04
+    },
+    {
+     "w": "No",
+     "t": 83.49
+    },
+    {
+     "w": "rule",
+     "t": 83.94
+    },
+    {
+     "w": "prohibits",
+     "t": 84.39
+    },
+    {
+     "w": "scoring",
+     "t": 84.84
+    },
+    {
+     "w": "that",
+     "t": 85.29
+    },
+    {
+     "w": "fast",
+     "t": 85.75
+    },
+    {
+     "w": "—",
+     "t": 86.2
+    },
+    {
+     "w": "the",
+     "t": 86.65
+    },
+    {
+     "w": "rulebook",
+     "t": 87.1
+    },
+    {
+     "w": "has",
+     "t": 87.55
+    },
+    {
+     "w": "no",
+     "t": 88.0
+    },
+    {
+     "w": "speed",
+     "t": 88.45
+    },
+    {
+     "w": "limit!",
+     "t": 88.91
+    },
+    {
+     "w": "Fifty",
+     "t": 89.36
+    },
+    {
+     "w": "thousand",
+     "t": 89.81
+    },
+    {
+     "w": "hearts",
+     "t": 90.26
+    },
+    {
+     "w": "were",
+     "t": 90.71
+    },
+    {
+     "w": "pounding,",
+     "t": 91.16
+    },
+    {
+     "w": "and",
+     "t": 91.61
+    },
+    {
+     "w": "Arsenal's",
+     "t": 92.06
+    },
+    {
+     "w": "defenders",
+     "t": 92.52
+    },
+    {
+     "w": "were",
+     "t": 92.97
+    },
+    {
+     "w": "nervous",
+     "t": 93.42
+    },
+    {
+     "w": "—",
+     "t": 93.87
+    },
+    {
+     "w": "nothing",
+     "t": 94.32
+    },
+    {
+     "w": "could",
+     "t": 94.77
+    },
+    {
+     "w": "arrest",
+     "t": 95.22
+    },
+    {
+     "w": "Mbappé",
+     "t": 95.68
+    },
+    {
+     "w": "that",
+     "t": 96.13
+    },
+    {
+     "w": "night.",
+     "t": 96.58
+    },
+    {
+     "w": "He",
+     "t": 97.03
+    },
+    {
+     "w": "skipped",
+     "t": 97.48
+    },
+    {
+     "w": "past",
+     "t": 97.93
+    },
+    {
+     "w": "them",
+     "t": 98.38
+    },
+    {
+     "w": "like",
+     "t": 98.84
+    },
+    {
+     "w": "puddles,",
+     "t": 99.29
+    },
+    {
+     "w": "leaving",
+     "t": 99.74
+    },
+    {
+     "w": "defenders",
+     "t": 100.19
+    },
+    {
+     "w": "grabbing",
+     "t": 100.64
+    },
+    {
+     "w": "at",
+     "t": 101.09
+    },
+    {
+     "w": "his",
+     "t": 101.54
+    },
+    {
+     "w": "ankles.",
+     "t": 102.0
+    },
+    {
+     "w": "The",
+     "t": 102.45
+    },
+    {
+     "w": "big",
+     "t": 102.9
+    },
+    {
+     "w": "number:",
+     "t": 103.35
+    },
+    {
+     "w": "those",
+     "t": 103.8
+    },
+    {
+     "w": "two",
+     "t": 104.25
+    },
+    {
+     "w": "goals",
+     "t": 104.7
+    },
+    {
+     "w": "took",
+     "t": 105.15
+    },
+    {
+     "w": "Mbappé",
+     "t": 105.61
+    },
+    {
+     "w": "to",
+     "t": 106.06
+    },
+    {
+     "w": "seventy-eight",
+     "t": 106.51
+    },
+    {
+     "w": "Champions",
+     "t": 106.96
+    },
+    {
+     "w": "League",
+     "t": 107.41
+    },
+    {
+     "w": "goals",
+     "t": 107.86
+    },
+    {
+     "w": "before",
+     "t": 108.31
+    },
+    {
+     "w": "his",
+     "t": 108.77
+    },
+    {
+     "w": "twenty-eighth",
+     "t": 109.22
+    },
+    {
+     "w": "birthday.",
+     "t": 109.67
+    },
+    {
+     "w": "The",
+     "t": 110.12
+    },
+    {
+     "w": "old",
+     "t": 110.57
+    },
+    {
+     "w": "record",
+     "t": 111.02
+    },
+    {
+     "w": "belonged",
+     "t": 111.47
+    },
+    {
+     "w": "to",
+     "t": 111.93
+    },
+    {
+     "w": "Lionel",
+     "t": 112.38
+    },
+    {
+     "w": "Messi,",
+     "t": 112.83
+    },
+    {
+     "w": "with",
+     "t": 113.28
+    },
+    {
+     "w": "seventy-seven.",
+     "t": 113.73
+    },
+    {
+     "w": "So",
+     "t": 114.18
+    },
+    {
+     "w": "Mbappé,",
+     "t": 114.63
+    },
+    {
+     "w": "the",
+     "t": 115.09
+    },
+    {
+     "w": "merchant",
+     "t": 115.54
+    },
+    {
+     "w": "of",
+     "t": 115.99
+    },
+    {
+     "w": "goals,",
+     "t": 116.44
+    },
+    {
+     "w": "has",
+     "t": 116.89
+    },
+    {
+     "w": "opened",
+     "t": 117.34
+    },
+    {
+     "w": "a",
+     "t": 117.79
+    },
+    {
+     "w": "bigger",
+     "t": 118.24
+    },
+    {
+     "w": "shop",
+     "t": 118.7
+    },
+    {
+     "w": "than",
+     "t": 119.15
+    },
+    {
+     "w": "the",
+     "t": 119.6
+    },
+    {
+     "w": "greatest",
+     "t": 120.05
+    },
+    {
+     "w": "player",
+     "t": 120.5
+    },
+    {
+     "w": "of",
+     "t": 120.95
+    },
+    {
+     "w": "all",
+     "t": 121.4
+    },
+    {
+     "w": "time.",
+     "t": 121.86
+    },
+    {
+     "w": "He",
+     "t": 122.31
+    },
+    {
+     "w": "learned",
+     "t": 122.76
+    },
+    {
+     "w": "his",
+     "t": 123.21
+    },
+    {
+     "w": "trade",
+     "t": 123.66
+    },
+    {
+     "w": "at",
+     "t": 124.11
+    },
+    {
+     "w": "France's",
+     "t": 124.56
+    },
+    {
+     "w": "famous",
+     "t": 125.02
+    },
+    {
+     "w": "Clairefontaine",
+     "t": 125.47
+    },
+    {
+     "w": "academy,",
+     "t": 125.92
+    },
+    {
+     "w": "and",
+     "t": 126.37
+    },
+    {
+     "w": "now,",
+     "t": 126.82
+    },
+    {
+     "w": "at",
+     "t": 127.27
+    },
+    {
+     "w": "the",
+     "t": 127.72
+    },
+    {
+     "w": "height",
+     "t": 128.17
+    },
+    {
+     "w": "of",
+     "t": 128.63
+    },
+    {
+     "w": "his",
+     "t": 129.08
+    },
+    {
+     "w": "powers,",
+     "t": 129.53
+    },
+    {
+     "w": "he",
+     "t": 129.98
+    },
+    {
+     "w": "is",
+     "t": 130.43
+    },
+    {
+     "w": "rewriting",
+     "t": 130.88
+    },
+    {
+     "w": "the",
+     "t": 131.33
+    },
+    {
+     "w": "record",
+     "t": 131.79
+    },
+    {
+     "w": "books",
+     "t": 132.24
+    },
+    {
+     "w": "—",
+     "t": 132.69
+    },
+    {
+     "w": "one",
+     "t": 133.14
+    },
+    {
+     "w": "very",
+     "t": 133.59
+    },
+    {
+     "w": "fast",
+     "t": 134.04
+    },
+    {
+     "w": "goal",
+     "t": 134.49
+    },
+    {
+     "w": "at",
+     "t": 134.95
+    },
+    {
+     "w": "a",
+     "t": 135.4
+    },
+    {
+     "w": "time.",
+     "t": 135.85
+    },
+    {
+     "w": "The",
+     "t": 136.3
+    },
+    {
+     "w": "Arsenal",
+     "t": 136.75
+    },
+    {
+     "w": "manager",
+     "t": 137.2
+    },
+    {
+     "w": "could",
+     "t": 137.65
+    },
+    {
+     "w": "only",
+     "t": 138.11
+    },
+    {
+     "w": "shake",
+     "t": 138.56
+    },
+    {
+     "w": "his",
+     "t": 139.01
+    },
+    {
+     "w": "head.",
+     "t": 139.46
+    },
+    {
+     "w": "When",
+     "t": 139.91
+    },
+    {
+     "w": "a",
+     "t": 140.36
+    },
+    {
+     "w": "striker",
+     "t": 140.81
+    },
+    {
+     "w": "scores",
+     "t": 141.26
+    },
+    {
+     "w": "after",
+     "t": 141.72
+    },
+    {
+     "w": "eighty-eight",
+     "t": 142.17
+    },
+    {
+     "w": "seconds,",
+     "t": 142.62
+    },
+    {
+     "w": "just",
+     "t": 143.07
+    },
+    {
+     "w": "sit",
+     "t": 143.52
+    },
+    {
+     "w": "down",
+     "t": 143.97
+    },
+    {
+     "w": "and",
+     "t": 144.42
+    },
+    {
+     "w": "enjoy",
+     "t": 144.88
+    },
+    {
+     "w": "the",
+     "t": 145.33
+    },
+    {
+     "w": "show.",
+     "t": 145.78
+    }
+   ]
+  },
+  {
+   "start": 158.05,
+   "end": 251.26,
+   "en": "Now let's fly far, far away — to the Orion Nebula, where the James Webb telescope opened its giant golden eye — a pupil six meters wide — and stared into a cloud of gas and powder. And there it spotted something nobody has ever seen: three baby moons. Not around a star, but around a planet. This planet is eight times heavier than Jupiter, and still young — about a million years old. And around it, astronomers think they can see three tiny moons, also a million years old. The data is still fresh, and the moons are only candidates for now — but if confirmed, these would be the first moons ever found outside our solar system. The first exomoons! Our own Moon is four and a half billion years old. These three are just babies — they have been on holiday for a million years and they are still in diapers. Their biggest enemy is their own planet's gravity — it could pull them in or fling them away. And the young planet is bleeding heat into space, glowing like a hot coal. Astronomers are basically baby photographers now — pointing the most powerful telescope ever built at a nursery and whispering, \"Smile!\" What will they find next? The universe, it seems, loves surprises.",
+   "title": "新生外月",
+   "cn": "现在让我们飞向远方——飞向猎户座星云，在那里，詹姆斯·韦伯望远镜睁开了它巨大的金色眼睛——一个六米宽的瞳孔——凝视着一片气体与尘粉组成的云。然后它发现了以前从未有人见过的东西：三颗小月亮。不是围绕恒星，而是围绕一颗行星。这颗行星比木星重八倍，而且还很年轻——大约只有一百万岁。在它周围，天文学家认为能看到三颗小月亮，也大约一百万岁。数据还很新，这些月亮目前只是候选者——但如果得到证实，它们将是人类第一次在太阳系外发现的卫星。第一批系外卫星！我们的月亮已经有 45 亿岁了。这三颗只是小宝宝——它们已经度假一百万年了，现在还穿着尿布。它们最大的敌人是它们自己行星的引力——它可能把它们拉进去，也可能把它们甩出去。而这颗年轻的行星本身正在向太空散发热量，像一块烧红的煤。天文学家现在基本上是婴儿摄影师了——把人类历史上最强大的望远镜对准一个育婴室，轻声说：“笑一个！”接下来他们会发现什么呢？宇宙似乎很喜欢给人惊喜。",
+   "words": [
+    {
+     "w": "Now",
+     "t": 158.05
+    },
+    {
+     "w": "let's",
+     "t": 158.48
+    },
+    {
+     "w": "fly",
+     "t": 158.91
+    },
+    {
+     "w": "far,",
+     "t": 159.34
+    },
+    {
+     "w": "far",
+     "t": 159.77
+    },
+    {
+     "w": "away",
+     "t": 160.2
+    },
+    {
+     "w": "—",
+     "t": 160.63
+    },
+    {
+     "w": "to",
+     "t": 161.06
+    },
+    {
+     "w": "the",
+     "t": 161.49
+    },
+    {
+     "w": "Orion",
+     "t": 161.92
+    },
+    {
+     "w": "Nebula,",
+     "t": 162.35
+    },
+    {
+     "w": "where",
+     "t": 162.77
+    },
+    {
+     "w": "the",
+     "t": 163.2
+    },
+    {
+     "w": "James",
+     "t": 163.63
+    },
+    {
+     "w": "Webb",
+     "t": 164.06
+    },
+    {
+     "w": "telescope",
+     "t": 164.49
+    },
+    {
+     "w": "opened",
+     "t": 164.92
+    },
+    {
+     "w": "its",
+     "t": 165.35
+    },
+    {
+     "w": "giant",
+     "t": 165.78
+    },
+    {
+     "w": "golden",
+     "t": 166.21
+    },
+    {
+     "w": "eye",
+     "t": 166.64
+    },
+    {
+     "w": "—",
+     "t": 167.07
+    },
+    {
+     "w": "a",
+     "t": 167.5
+    },
+    {
+     "w": "pupil",
+     "t": 167.93
+    },
+    {
+     "w": "six",
+     "t": 168.36
+    },
+    {
+     "w": "meters",
+     "t": 168.79
+    },
+    {
+     "w": "wide",
+     "t": 169.22
+    },
+    {
+     "w": "—",
+     "t": 169.65
+    },
+    {
+     "w": "and",
+     "t": 170.08
+    },
+    {
+     "w": "stared",
+     "t": 170.51
+    },
+    {
+     "w": "into",
+     "t": 170.94
+    },
+    {
+     "w": "a",
+     "t": 171.37
+    },
+    {
+     "w": "cloud",
+     "t": 171.8
+    },
+    {
+     "w": "of",
+     "t": 172.22
+    },
+    {
+     "w": "gas",
+     "t": 172.65
+    },
+    {
+     "w": "and",
+     "t": 173.08
+    },
+    {
+     "w": "powder.",
+     "t": 173.51
+    },
+    {
+     "w": "And",
+     "t": 173.94
+    },
+    {
+     "w": "there",
+     "t": 174.37
+    },
+    {
+     "w": "it",
+     "t": 174.8
+    },
+    {
+     "w": "spotted",
+     "t": 175.23
+    },
+    {
+     "w": "something",
+     "t": 175.66
+    },
+    {
+     "w": "nobody",
+     "t": 176.09
+    },
+    {
+     "w": "has",
+     "t": 176.52
+    },
+    {
+     "w": "ever",
+     "t": 176.95
+    },
+    {
+     "w": "seen:",
+     "t": 177.38
+    },
+    {
+     "w": "three",
+     "t": 177.81
+    },
+    {
+     "w": "baby",
+     "t": 178.24
+    },
+    {
+     "w": "moons.",
+     "t": 178.67
+    },
+    {
+     "w": "Not",
+     "t": 179.1
+    },
+    {
+     "w": "around",
+     "t": 179.53
+    },
+    {
+     "w": "a",
+     "t": 179.96
+    },
+    {
+     "w": "star,",
+     "t": 180.39
+    },
+    {
+     "w": "but",
+     "t": 180.82
+    },
+    {
+     "w": "around",
+     "t": 181.25
+    },
+    {
+     "w": "a",
+     "t": 181.67
+    },
+    {
+     "w": "planet.",
+     "t": 182.1
+    },
+    {
+     "w": "This",
+     "t": 182.53
+    },
+    {
+     "w": "planet",
+     "t": 182.96
+    },
+    {
+     "w": "is",
+     "t": 183.39
+    },
+    {
+     "w": "eight",
+     "t": 183.82
+    },
+    {
+     "w": "times",
+     "t": 184.25
+    },
+    {
+     "w": "heavier",
+     "t": 184.68
+    },
+    {
+     "w": "than",
+     "t": 185.11
+    },
+    {
+     "w": "Jupiter,",
+     "t": 185.54
+    },
+    {
+     "w": "and",
+     "t": 185.97
+    },
+    {
+     "w": "still",
+     "t": 186.4
+    },
+    {
+     "w": "young",
+     "t": 186.83
+    },
+    {
+     "w": "—",
+     "t": 187.26
+    },
+    {
+     "w": "about",
+     "t": 187.69
+    },
+    {
+     "w": "a",
+     "t": 188.12
+    },
+    {
+     "w": "million",
+     "t": 188.55
+    },
+    {
+     "w": "years",
+     "t": 188.98
+    },
+    {
+     "w": "old.",
+     "t": 189.41
+    },
+    {
+     "w": "And",
+     "t": 189.84
+    },
+    {
+     "w": "around",
+     "t": 190.27
+    },
+    {
+     "w": "it,",
+     "t": 190.69
+    },
+    {
+     "w": "astronomers",
+     "t": 191.12
+    },
+    {
+     "w": "think",
+     "t": 191.55
+    },
+    {
+     "w": "they",
+     "t": 191.98
+    },
+    {
+     "w": "can",
+     "t": 192.41
+    },
+    {
+     "w": "see",
+     "t": 192.84
+    },
+    {
+     "w": "three",
+     "t": 193.27
+    },
+    {
+     "w": "tiny",
+     "t": 193.7
+    },
+    {
+     "w": "moons,",
+     "t": 194.13
+    },
+    {
+     "w": "also",
+     "t": 194.56
+    },
+    {
+     "w": "a",
+     "t": 194.99
+    },
+    {
+     "w": "million",
+     "t": 195.42
+    },
+    {
+     "w": "years",
+     "t": 195.85
+    },
+    {
+     "w": "old.",
+     "t": 196.28
+    },
+    {
+     "w": "The",
+     "t": 196.71
+    },
+    {
+     "w": "data",
+     "t": 197.14
+    },
+    {
+     "w": "is",
+     "t": 197.57
+    },
+    {
+     "w": "still",
+     "t": 198.0
+    },
+    {
+     "w": "fresh,",
+     "t": 198.43
+    },
+    {
+     "w": "and",
+     "t": 198.86
+    },
+    {
+     "w": "the",
+     "t": 199.29
+    },
+    {
+     "w": "moons",
+     "t": 199.72
+    },
+    {
+     "w": "are",
+     "t": 200.14
+    },
+    {
+     "w": "only",
+     "t": 200.57
+    },
+    {
+     "w": "candidates",
+     "t": 201.0
+    },
+    {
+     "w": "for",
+     "t": 201.43
+    },
+    {
+     "w": "now",
+     "t": 201.86
+    },
+    {
+     "w": "—",
+     "t": 202.29
+    },
+    {
+     "w": "but",
+     "t": 202.72
+    },
+    {
+     "w": "if",
+     "t": 203.15
+    },
+    {
+     "w": "confirmed,",
+     "t": 203.58
+    },
+    {
+     "w": "these",
+     "t": 204.01
+    },
+    {
+     "w": "would",
+     "t": 204.44
+    },
+    {
+     "w": "be",
+     "t": 204.87
+    },
+    {
+     "w": "the",
+     "t": 205.3
+    },
+    {
+     "w": "first",
+     "t": 205.73
+    },
+    {
+     "w": "moons",
+     "t": 206.16
+    },
+    {
+     "w": "ever",
+     "t": 206.59
+    },
+    {
+     "w": "found",
+     "t": 207.02
+    },
+    {
+     "w": "outside",
+     "t": 207.45
+    },
+    {
+     "w": "our",
+     "t": 207.88
+    },
+    {
+     "w": "solar",
+     "t": 208.31
+    },
+    {
+     "w": "system.",
+     "t": 208.74
+    },
+    {
+     "w": "The",
+     "t": 209.17
+    },
+    {
+     "w": "first",
+     "t": 209.59
+    },
+    {
+     "w": "exomoons!",
+     "t": 210.02
+    },
+    {
+     "w": "Our",
+     "t": 210.45
+    },
+    {
+     "w": "own",
+     "t": 210.88
+    },
+    {
+     "w": "Moon",
+     "t": 211.31
+    },
+    {
+     "w": "is",
+     "t": 211.74
+    },
+    {
+     "w": "four",
+     "t": 212.17
+    },
+    {
+     "w": "and",
+     "t": 212.6
+    },
+    {
+     "w": "a",
+     "t": 213.03
+    },
+    {
+     "w": "half",
+     "t": 213.46
+    },
+    {
+     "w": "billion",
+     "t": 213.89
+    },
+    {
+     "w": "years",
+     "t": 214.32
+    },
+    {
+     "w": "old.",
+     "t": 214.75
+    },
+    {
+     "w": "These",
+     "t": 215.18
+    },
+    {
+     "w": "three",
+     "t": 215.61
+    },
+    {
+     "w": "are",
+     "t": 216.04
+    },
+    {
+     "w": "just",
+     "t": 216.47
+    },
+    {
+     "w": "babies",
+     "t": 216.9
+    },
+    {
+     "w": "—",
+     "t": 217.33
+    },
+    {
+     "w": "they",
+     "t": 217.76
+    },
+    {
+     "w": "have",
+     "t": 218.19
+    },
+    {
+     "w": "been",
+     "t": 218.62
+    },
+    {
+     "w": "on",
+     "t": 219.04
+    },
+    {
+     "w": "holiday",
+     "t": 219.47
+    },
+    {
+     "w": "for",
+     "t": 219.9
+    },
+    {
+     "w": "a",
+     "t": 220.33
+    },
+    {
+     "w": "million",
+     "t": 220.76
+    },
+    {
+     "w": "years",
+     "t": 221.19
+    },
+    {
+     "w": "and",
+     "t": 221.62
+    },
+    {
+     "w": "they",
+     "t": 222.05
+    },
+    {
+     "w": "are",
+     "t": 222.48
+    },
+    {
+     "w": "still",
+     "t": 222.91
+    },
+    {
+     "w": "in",
+     "t": 223.34
+    },
+    {
+     "w": "diapers.",
+     "t": 223.77
+    },
+    {
+     "w": "Their",
+     "t": 224.2
+    },
+    {
+     "w": "biggest",
+     "t": 224.63
+    },
+    {
+     "w": "enemy",
+     "t": 225.06
+    },
+    {
+     "w": "is",
+     "t": 225.49
+    },
+    {
+     "w": "their",
+     "t": 225.92
+    },
+    {
+     "w": "own",
+     "t": 226.35
+    },
+    {
+     "w": "planet's",
+     "t": 226.78
+    },
+    {
+     "w": "gravity",
+     "t": 227.21
+    },
+    {
+     "w": "—",
+     "t": 227.64
+    },
+    {
+     "w": "it",
+     "t": 228.06
+    },
+    {
+     "w": "could",
+     "t": 228.49
+    },
+    {
+     "w": "pull",
+     "t": 228.92
+    },
+    {
+     "w": "them",
+     "t": 229.35
+    },
+    {
+     "w": "in",
+     "t": 229.78
+    },
+    {
+     "w": "or",
+     "t": 230.21
+    },
+    {
+     "w": "fling",
+     "t": 230.64
+    },
+    {
+     "w": "them",
+     "t": 231.07
+    },
+    {
+     "w": "away.",
+     "t": 231.5
+    },
+    {
+     "w": "And",
+     "t": 231.93
+    },
+    {
+     "w": "the",
+     "t": 232.36
+    },
+    {
+     "w": "young",
+     "t": 232.79
+    },
+    {
+     "w": "planet",
+     "t": 233.22
+    },
+    {
+     "w": "is",
+     "t": 233.65
+    },
+    {
+     "w": "bleeding",
+     "t": 234.08
+    },
+    {
+     "w": "heat",
+     "t": 234.51
+    },
+    {
+     "w": "into",
+     "t": 234.94
+    },
+    {
+     "w": "space,",
+     "t": 235.37
+    },
+    {
+     "w": "glowing",
+     "t": 235.8
+    },
+    {
+     "w": "like",
+     "t": 236.23
+    },
+    {
+     "w": "a",
+     "t": 236.66
+    },
+    {
+     "w": "hot",
+     "t": 237.09
+    },
+    {
+     "w": "coal.",
+     "t": 237.51
+    },
+    {
+     "w": "Astronomers",
+     "t": 237.94
+    },
+    {
+     "w": "are",
+     "t": 238.37
+    },
+    {
+     "w": "basically",
+     "t": 238.8
+    },
+    {
+     "w": "baby",
+     "t": 239.23
+    },
+    {
+     "w": "photographers",
+     "t": 239.66
+    },
+    {
+     "w": "now",
+     "t": 240.09
+    },
+    {
+     "w": "—",
+     "t": 240.52
+    },
+    {
+     "w": "pointing",
+     "t": 240.95
+    },
+    {
+     "w": "the",
+     "t": 241.38
+    },
+    {
+     "w": "most",
+     "t": 241.81
+    },
+    {
+     "w": "powerful",
+     "t": 242.24
+    },
+    {
+     "w": "telescope",
+     "t": 242.67
+    },
+    {
+     "w": "ever",
+     "t": 243.1
+    },
+    {
+     "w": "built",
+     "t": 243.53
+    },
+    {
+     "w": "at",
+     "t": 243.96
+    },
+    {
+     "w": "a",
+     "t": 244.39
+    },
+    {
+     "w": "nursery",
+     "t": 244.82
+    },
+    {
+     "w": "and",
+     "t": 245.25
+    },
+    {
+     "w": "whispering,",
+     "t": 245.68
+    },
+    {
+     "w": "\"Smile!\"",
+     "t": 246.11
+    },
+    {
+     "w": "What",
+     "t": 246.54
+    },
+    {
+     "w": "will",
+     "t": 246.96
+    },
+    {
+     "w": "they",
+     "t": 247.39
+    },
+    {
+     "w": "find",
+     "t": 247.82
+    },
+    {
+     "w": "next?",
+     "t": 248.25
+    },
+    {
+     "w": "The",
+     "t": 248.68
+    },
+    {
+     "w": "universe,",
+     "t": 249.11
+    },
+    {
+     "w": "it",
+     "t": 249.54
+    },
+    {
+     "w": "seems,",
+     "t": 249.97
+    },
+    {
+     "w": "loves",
+     "t": 250.4
+    },
+    {
+     "w": "surprises.",
+     "t": 250.83
+    }
+   ]
+  },
+  {
+   "start": 261.0,
+   "end": 286.69,
+   "en": "Today's idiom is \"out of this world.\" It means amazing — so good it seems from another planet. Mbappé's night was out of this world — two goals before most fans found their seats. And those three baby moons are literally out of this world! For example: \"That chocolate cake was out of this world!\" So next time you're amazed, you know what to say!",
+   "title": "今日俚语",
+   "cn": "今天的俚语是 \"out of this world\"。它的意思是太棒了——好得好像来自另一个星球。姆巴佩的那晚真是 out of this world——大多数球迷还没找到座位，他就进了两个球。而那三颗小月亮简直就是 out of this world！比如：\"That chocolate cake was out of this world!\"（那块巧克力蛋糕真是棒极了！）所以下次有什么让你惊叹的东西，你就知道该说什么了！",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 261.0
+    },
+    {
+     "w": "idiom",
+     "t": 261.4
+    },
+    {
+     "w": "is",
+     "t": 261.79
+    },
+    {
+     "w": "\"out",
+     "t": 262.19
+    },
+    {
+     "w": "of",
+     "t": 262.58
+    },
+    {
+     "w": "this",
+     "t": 262.98
+    },
+    {
+     "w": "world.\"",
+     "t": 263.37
+    },
+    {
+     "w": "It",
+     "t": 263.77
+    },
+    {
+     "w": "means",
+     "t": 264.16
+    },
+    {
+     "w": "amazing",
+     "t": 264.56
+    },
+    {
+     "w": "—",
+     "t": 264.95
+    },
+    {
+     "w": "so",
+     "t": 265.35
+    },
+    {
+     "w": "good",
+     "t": 265.74
+    },
+    {
+     "w": "it",
+     "t": 266.14
+    },
+    {
+     "w": "seems",
+     "t": 266.53
+    },
+    {
+     "w": "from",
+     "t": 266.93
+    },
+    {
+     "w": "another",
+     "t": 267.32
+    },
+    {
+     "w": "planet.",
+     "t": 267.72
+    },
+    {
+     "w": "Mbappé's",
+     "t": 268.11
+    },
+    {
+     "w": "night",
+     "t": 268.51
+    },
+    {
+     "w": "was",
+     "t": 268.9
+    },
+    {
+     "w": "out",
+     "t": 269.3
+    },
+    {
+     "w": "of",
+     "t": 269.7
+    },
+    {
+     "w": "this",
+     "t": 270.09
+    },
+    {
+     "w": "world",
+     "t": 270.49
+    },
+    {
+     "w": "—",
+     "t": 270.88
+    },
+    {
+     "w": "two",
+     "t": 271.28
+    },
+    {
+     "w": "goals",
+     "t": 271.67
+    },
+    {
+     "w": "before",
+     "t": 272.07
+    },
+    {
+     "w": "most",
+     "t": 272.46
+    },
+    {
+     "w": "fans",
+     "t": 272.86
+    },
+    {
+     "w": "found",
+     "t": 273.25
+    },
+    {
+     "w": "their",
+     "t": 273.65
+    },
+    {
+     "w": "seats.",
+     "t": 274.04
+    },
+    {
+     "w": "And",
+     "t": 274.44
+    },
+    {
+     "w": "those",
+     "t": 274.83
+    },
+    {
+     "w": "three",
+     "t": 275.23
+    },
+    {
+     "w": "baby",
+     "t": 275.62
+    },
+    {
+     "w": "moons",
+     "t": 276.02
+    },
+    {
+     "w": "are",
+     "t": 276.41
+    },
+    {
+     "w": "literally",
+     "t": 276.81
+    },
+    {
+     "w": "out",
+     "t": 277.2
+    },
+    {
+     "w": "of",
+     "t": 277.6
+    },
+    {
+     "w": "this",
+     "t": 277.99
+    },
+    {
+     "w": "world!",
+     "t": 278.39
+    },
+    {
+     "w": "For",
+     "t": 278.79
+    },
+    {
+     "w": "example:",
+     "t": 279.18
+    },
+    {
+     "w": "\"That",
+     "t": 279.58
+    },
+    {
+     "w": "chocolate",
+     "t": 279.97
+    },
+    {
+     "w": "cake",
+     "t": 280.37
+    },
+    {
+     "w": "was",
+     "t": 280.76
+    },
+    {
+     "w": "out",
+     "t": 281.16
+    },
+    {
+     "w": "of",
+     "t": 281.55
+    },
+    {
+     "w": "this",
+     "t": 281.95
+    },
+    {
+     "w": "world!\"",
+     "t": 282.34
+    },
+    {
+     "w": "So",
+     "t": 282.74
+    },
+    {
+     "w": "next",
+     "t": 283.13
+    },
+    {
+     "w": "time",
+     "t": 283.53
+    },
+    {
+     "w": "you're",
+     "t": 283.92
+    },
+    {
+     "w": "amazed,",
+     "t": 284.32
+    },
+    {
+     "w": "you",
+     "t": 284.71
+    },
+    {
+     "w": "know",
+     "t": 285.11
+    },
+    {
+     "w": "what",
+     "t": 285.5
+    },
+    {
+     "w": "to",
+     "t": 285.9
+    },
+    {
+     "w": "say!",
+     "t": 286.29
+    }
+   ]
+  },
+  {
+   "start": 292.75,
+   "end": 313.34,
+   "en": "So, what connects a striker who scores in eighty-eight seconds and three baby moons a million years old? Both are out of this world. If you could watch any match in history — or visit any moon in the universe — which would you pick, and why? Share this episode with a friend.",
+   "title": "结束语与互动问题",
+   "cn": "那么，是什么把一位 88 秒就进球的前锋和三颗一百万岁的小月亮联系在一起呢？两者都是 out of this world。如果你能观看历史上的任何一场比赛——或者造访宇宙中的任何一个月亮——你会选哪一个，为什么呢？把这期节目分享给一位朋友吧。",
+   "words": [
+    {
+     "w": "So,",
+     "t": 292.75
+    },
+    {
+     "w": "what",
+     "t": 293.14
+    },
+    {
+     "w": "connects",
+     "t": 293.53
+    },
+    {
+     "w": "a",
+     "t": 293.92
+    },
+    {
+     "w": "striker",
+     "t": 294.3
+    },
+    {
+     "w": "who",
+     "t": 294.69
+    },
+    {
+     "w": "scores",
+     "t": 295.08
+    },
+    {
+     "w": "in",
+     "t": 295.47
+    },
+    {
+     "w": "eighty-eight",
+     "t": 295.86
+    },
+    {
+     "w": "seconds",
+     "t": 296.25
+    },
+    {
+     "w": "and",
+     "t": 296.63
+    },
+    {
+     "w": "three",
+     "t": 297.02
+    },
+    {
+     "w": "baby",
+     "t": 297.41
+    },
+    {
+     "w": "moons",
+     "t": 297.8
+    },
+    {
+     "w": "a",
+     "t": 298.19
+    },
+    {
+     "w": "million",
+     "t": 298.58
+    },
+    {
+     "w": "years",
+     "t": 298.97
+    },
+    {
+     "w": "old?",
+     "t": 299.35
+    },
+    {
+     "w": "Both",
+     "t": 299.74
+    },
+    {
+     "w": "are",
+     "t": 300.13
+    },
+    {
+     "w": "out",
+     "t": 300.52
+    },
+    {
+     "w": "of",
+     "t": 300.91
+    },
+    {
+     "w": "this",
+     "t": 301.3
+    },
+    {
+     "w": "world.",
+     "t": 301.69
+    },
+    {
+     "w": "If",
+     "t": 302.07
+    },
+    {
+     "w": "you",
+     "t": 302.46
+    },
+    {
+     "w": "could",
+     "t": 302.85
+    },
+    {
+     "w": "watch",
+     "t": 303.24
+    },
+    {
+     "w": "any",
+     "t": 303.63
+    },
+    {
+     "w": "match",
+     "t": 304.02
+    },
+    {
+     "w": "in",
+     "t": 304.4
+    },
+    {
+     "w": "history",
+     "t": 304.79
+    },
+    {
+     "w": "—",
+     "t": 305.18
+    },
+    {
+     "w": "or",
+     "t": 305.57
+    },
+    {
+     "w": "visit",
+     "t": 305.96
+    },
+    {
+     "w": "any",
+     "t": 306.35
+    },
+    {
+     "w": "moon",
+     "t": 306.74
+    },
+    {
+     "w": "in",
+     "t": 307.12
+    },
+    {
+     "w": "the",
+     "t": 307.51
+    },
+    {
+     "w": "universe",
+     "t": 307.9
+    },
+    {
+     "w": "—",
+     "t": 308.29
+    },
+    {
+     "w": "which",
+     "t": 308.68
+    },
+    {
+     "w": "would",
+     "t": 309.07
+    },
+    {
+     "w": "you",
+     "t": 309.46
+    },
+    {
+     "w": "pick,",
+     "t": 309.84
+    },
+    {
+     "w": "and",
+     "t": 310.23
+    },
+    {
+     "w": "why?",
+     "t": 310.62
+    },
+    {
+     "w": "Share",
+     "t": 311.01
+    },
+    {
+     "w": "this",
+     "t": 311.4
+    },
+    {
+     "w": "episode",
+     "t": 311.79
+    },
+    {
+     "w": "with",
+     "t": 312.17
+    },
+    {
+     "w": "a",
+     "t": 312.56
+    },
+    {
+     "w": "friend.",
+     "t": 312.95
+    }
+   ]
+  },
+  {
+   "start": 319.32,
+   "end": 327.32,
+   "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!",
+   "title": "告别",
+   "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！",
+   "words": [
+    {
+     "w": "That's",
+     "t": 319.32
+    },
+    {
+     "w": "all",
+     "t": 319.67
+    },
+    {
+     "w": "for",
+     "t": 320.02
+    },
+    {
+     "w": "today.",
+     "t": 320.36
+    },
+    {
+     "w": "Thank",
+     "t": 320.71
+    },
+    {
+     "w": "you",
+     "t": 321.06
+    },
+    {
+     "w": "for",
+     "t": 321.41
+    },
+    {
+     "w": "listening",
+     "t": 321.75
+    },
+    {
+     "w": "and",
+     "t": 322.1
+    },
+    {
+     "w": "learning",
+     "t": 322.45
+    },
+    {
+     "w": "with",
+     "t": 322.8
+    },
+    {
+     "w": "us.",
+     "t": 323.15
+    },
+    {
+     "w": "Keep",
+     "t": 323.49
+    },
+    {
+     "w": "asking",
+     "t": 323.84
+    },
+    {
+     "w": "questions",
+     "t": 324.19
+    },
+    {
+     "w": "—",
+     "t": 324.54
+    },
+    {
+     "w": "see",
+     "t": 324.89
+    },
+    {
+     "w": "you",
+     "t": 325.23
+    },
+    {
+     "w": "in",
+     "t": 325.58
+    },
+    {
+     "w": "the",
+     "t": 325.93
+    },
+    {
+     "w": "next",
+     "t": 326.28
+    },
+    {
+     "w": "episode.",
+     "t": 326.62
+    },
+    {
+     "w": "Goodbye!",
+     "t": 326.97
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "out of this world",
+    "phon": "/aʊt əv ðɪs wɜːld/",
+    "meaning": "(习语) 好得不得了；棒极了",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: Mbappé's night was out of this world—two goals before most fans found their seats."
+   },
+   {
+    "word": "prohibit",
+    "phon": "/prəˈhɪbɪt/",
+    "meaning": "(v.) 禁止",
+    "tags": [],
+    "example": "Example: No rule prohibits scoring that fast—the rulebook has no speed limit!"
+   },
+   {
+    "word": "pound",
+    "phon": "/paʊnd/",
+    "meaning": "(v.) 怦怦直跳；重重地跳",
+    "tags": [],
+    "example": "Example: Fifty thousand hearts were pounding, and Arsenal's defenders were nervous—nothing could arrest Mbappé that night."
+   },
+   {
+    "word": "arrest",
+    "phon": "/əˈrest/",
+    "meaning": "(v.) 阻止；拦住",
+    "tags": [],
+    "example": "Example: Fifty thousand hearts were pounding, and Arsenal's defenders were nervous—nothing could arrest Mbappé that night."
+   },
+   {
+    "word": "skip",
+    "phon": "/skɪp/",
+    "meaning": "(v.) 轻快地掠过；跳过",
+    "tags": [],
+    "example": "Example: He skipped past them like puddles, leaving defenders grabbing at his ankles."
+   },
+   {
+    "word": "ankle",
+    "phon": "/ˈæŋkəl/",
+    "meaning": "(n.) 脚踝",
+    "tags": [],
+    "example": "Example: He skipped past them like puddles, leaving defenders grabbing at his ankles."
+   },
+   {
+    "word": "academy",
+    "phon": "/əˈkædəmi/",
+    "meaning": "(n.) 学院；训练学院",
+    "tags": [],
+    "example": "Example: He learned his trade at France's famous Clairefontaine academy, and now, at the height of his powers, he is rewriting the record books—one very fast goal at a time."
+   },
+   {
+    "word": "merchant",
+    "phon": "/ˈmɜːtʃənt/",
+    "meaning": "(n.) 商人",
+    "tags": [],
+    "example": "Example: So Mbappé, the merchant of goals, has opened a bigger shop than the greatest player of all time."
+   },
+   {
+    "word": "height",
+    "phon": "/haɪt/",
+    "meaning": "(n.) 巅峰；高度",
+    "tags": [],
+    "example": "Example: He learned his trade at France's famous Clairefontaine academy, and now, at the height of his powers, he is rewriting the record books—one very fast goal at a time."
+   },
+   {
+    "word": "manager",
+    "phon": "/ˈmænɪdʒər/",
+    "meaning": "(n.) 主教练；经理",
+    "tags": [],
+    "example": "Example: The Arsenal manager could only shake his head."
+   },
+   {
+    "word": "nervous",
+    "phon": "/ˈnɜːvəs/",
+    "meaning": "(adj.) 紧张的",
+    "tags": [],
+    "example": "Example: Fifty thousand hearts were pounding, and Arsenal's defenders were nervous—nothing could arrest Mbappé that night."
+   },
+   {
+    "word": "pupil",
+    "phon": "/ˈpjuːpəl/",
+    "meaning": "(n.) 瞳孔",
+    "tags": [],
+    "example": "Example: The James Webb telescope opened its giant golden eye—a pupil six meters wide—and stared into a cloud of gas and powder."
+   },
+   {
+    "word": "powder",
+    "phon": "/ˈpaʊdər/",
+    "meaning": "(n.) 粉末；尘粉",
+    "tags": [],
+    "example": "Example: The James Webb telescope opened its giant golden eye—a pupil six meters wide—and stared into a cloud of gas and powder."
+   },
+   {
+    "word": "bleed",
+    "phon": "/bliːd/",
+    "meaning": "(v.) 流失；散发（热量）",
+    "tags": [],
+    "example": "Example: And the young planet is bleeding heat into space, glowing like a hot coal."
+   },
+   {
+    "word": "enemy",
+    "phon": "/ˈenəmi/",
+    "meaning": "(n.) 敌人",
+    "tags": [],
+    "example": "Example: Their biggest enemy is their own planet's gravity—it could pull them in or fling them away."
+   },
+   {
+    "word": "data",
+    "phon": "/ˈdeɪtə/",
+    "meaning": "(n.) 数据；资料",
+    "tags": [],
+    "example": "Example: The data is still fresh, and the moons are only candidates for now—but if confirmed, these would be the first moons ever found outside our solar system."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "How fast did Mbappé score his first goal against Arsenal?\nA. After eighty-eight seconds\nB. In the nineteenth minute\nC. After twenty-eight minutes\nD. Before the match started",
+     "How many Champions League goals had Mbappé scored before his twenty-eighth birthday?\nA. Seventy-seven\nB. Seventy-eight\nC. Eighty-eight\nD. Nineteen",
+     "What did the James Webb telescope find around the young planet?\nA. Three baby moons\nB. A new star\nC. A hot coal\nD. A baby photographer",
+     "What does \"out of this world\" mean?\nA. Very far away from Earth\nB. Amazing — so good it seems from another planet\nC. Too big to see\nD. Made of gas and powder"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "He skipped past them like puddles, leaving defenders grabbing at his ankles."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "He skipped past them"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主句：he（他）+ skipped past（轻快地掠过）+ them（他们，指后卫）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "like puddles"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "比喻"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：like（像）+ puddles（水洼）——把后卫比作路上的水洼，轻轻一跳就过去了。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "leaving defenders grabbing at his ankles"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "现在分词短语作结果状语"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：leaving（留下）+ defenders（后卫）+ grabbing at his ankles（抓着他的脚踝）。它表示主句动作带来的结果：他跳过去之后，后卫们只能留在原地抓他的脚踝。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "grabbing at his ankles"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 中的 grabbing 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "现在分词作定语"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，修饰 defenders（抓着他脚踝的后卫们）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：他像趟过水洼一样晃过他们，留下一群后卫抓着他的脚踝。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Their biggest enemy is their own planet's gravity — it could pull them in or fling them away."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Their biggest enemy is their own planet's gravity"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主句：their biggest enemy（它们最大的敌人）+ is（是）+ their own planet's gravity（它们自己行星的引力）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "破折号后面的 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "it could pull them in or fling them away"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是对主句的"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "具体解释"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：it（它，指引力）+ could（可能）+ pull them in（把它们拉进去）+ or（或者）+ fling them away（把它们甩出去）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "could"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是情态动词，表示\"可能发生的结果\"，语气比 will 弱——不是一定会发生，而是可能会。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "pull in"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 和 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "fling away"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 都是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "短语动词"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：动词 + 小品词（in / away），小品词表示动作的方向；them（它们）放在动词和小品词之间。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：它们最大的敌人是它们自己行星的引力——它可能把它们拉进去，也可能把它们甩出去。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ENEMY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（敌人）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "MERCHANT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（商人；店主）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "NERVOUS"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（紧张的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "POWDER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（粉末；尘粉）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "HEIGHT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（巅峰；高度）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ACADEMY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（学院；训练学院）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PROHIBIT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（禁止）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PUPIL"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（瞳孔）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BLEED"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（流失；散发）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ARREST"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（阻止；使停滞）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The first came after just eighty-eight seconds—the goalkeeper had barely said hello.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Those two goals took Mbappé to seventy-eight Champions League goals before his twenty-eighth birthday.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"And there it spotted something nobody has ever seen: three baby moons.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It means amazing—so good it seems from another planet.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. leaving defenders grabbing at his ankles  2. glowing like a hot coal  3. whispering, \"Smile!\""
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. pull them in  2. fling them away  3. skipped past"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. like  2. like  3. than"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "A",
+    "B",
+    "A",
+    "B"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. 现在分词作结果状语：用括号里的短语补全",
+     "items": [
+      {
+       "prompt": "He skipped past them like puddles, ____.",
+       "options": [
+        "leaving defenders grabbing at his ankles",
+        "left defenders grabbing at his ankles",
+        "leave defenders grabbing at his ankles"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "The young planet is bleeding heat into space, ____.",
+       "options": [
+        "glowed like a hot coal",
+        "glowing like a hot coal",
+        "to glow like a hot coal"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Astronomers are pointing the most powerful telescope at a nursery, ____.",
+       "options": [
+        "whispered, \"Smile!\"",
+        "to whisper, \"Smile!\"",
+        "whispering, \"Smile!\""
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. 短语动词 + 小品词：用括号里的短语补全",
+     "items": [
+      {
+       "prompt": "Their biggest enemy is gravity—it could ____ or fling them away.",
+       "options": [
+        "pull them in",
+        "pull them into",
+        "pull them on"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "Their biggest enemy is gravity—it could pull them in or ____.",
+       "options": [
+        "fling them in",
+        "fling them away",
+        "fling them up"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "He ____ them like puddles, leaving defenders grabbing at his ankles.",
+       "options": [
+        "skipped over",
+        "skipped across",
+        "skipped past"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "C. 比较词 like / than：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "He skipped past them ____ puddles.",
+       "options": [
+        "like",
+        "as",
+        "than"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "The young planet is bleeding heat into space, glowing ____ a hot coal.",
+       "options": [
+        "as",
+        "like",
+        "than"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "This planet is eight times heavier ____ Jupiter.",
+       "options": [
+        "like",
+        "as",
+        "than"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "He skipped past them like puddles, leaving defenders grabbing at his ankles.",
+    "Their biggest enemy is their own planet's gravity—it could pull them in or fling them away."
+   ]
+  },
+  "crossword": {
+   "nrows": 14,
+   "ncols": 10,
+   "words": [
+    {
+     "word": "ENEMY",
+     "row": 0,
+     "col": 0,
+     "dir": "A",
+     "num": 1,
+     "cn": "敌人",
+     "clue": "Something that harms you or works against you. Example: Their biggest ___ is their own planet's gravity."
+    },
+    {
+     "word": "MERCHANT",
+     "row": 0,
+     "col": 3,
+     "dir": "D",
+     "num": 2,
+     "cn": "商人；店主",
+     "clue": "A person who buys and sells things. Example: So Mbappé, the ___ of goals, has opened a bigger shop than the greatest player of all time."
+    },
+    {
+     "word": "NERVOUS",
+     "row": 2,
+     "col": 1,
+     "dir": "A",
+     "num": 3,
+     "cn": "紧张的",
+     "clue": "Worried and a little afraid. Example: Fifty thousand hearts were pounding, and Arsenal's defenders were ___."
+    },
+    {
+     "word": "POWDER",
+     "row": 4,
+     "col": 1,
+     "dir": "D",
+     "num": 4,
+     "cn": "粉末；尘粉",
+     "clue": "Very small dry pieces of something, like dust. Example: The telescope stared into a cloud of gas and ___."
+    },
+    {
+     "word": "HEIGHT",
+     "row": 4,
+     "col": 7,
+     "dir": "D",
+     "num": 5,
+     "cn": "巅峰；高度",
+     "clue": "The highest point of something, like power or success. Example: He is rewriting the record books, now at the ___ of his powers."
+    },
+    {
+     "word": "ACADEMY",
+     "row": 5,
+     "col": 3,
+     "dir": "A",
+     "num": 6,
+     "cn": "学院；训练学院",
+     "clue": "A school where people train for a special job or sport. Example: He learned his trade at France's famous Clairefontaine ___."
+    },
+    {
+     "word": "PROHIBIT",
+     "row": 9,
+     "col": 0,
+     "dir": "A",
+     "num": 7,
+     "cn": "禁止",
+     "clue": "To officially stop something from happening. Example: No rule ___s scoring that fast—the rulebook has no speed limit!"
+    },
+    {
+     "word": "PUPIL",
+     "row": 9,
+     "col": 0,
+     "dir": "D",
+     "num": 8,
+     "cn": "瞳孔",
+     "clue": "The dark round opening in the middle of your eye. Example: The telescope opened its giant golden eye—a ___ six meters wide."
+    },
+    {
+     "word": "BLEED",
+     "row": 9,
+     "col": 5,
+     "dir": "D",
+     "num": 9,
+     "cn": "流失；散发",
+     "clue": "To lose something, like heat or blood, slowly. Example: And the young planet is ___ing heat into space, glowing like a hot coal."
+    },
+    {
+     "word": "ARREST",
+     "row": 11,
+     "col": 2,
+     "dir": "A",
+     "num": 10,
+     "cn": "阻止；使停滞",
+     "clue": "To stop something, or bring it to a standstill. Example: Nothing could ___ Mbappé that night."
+    }
+   ]
+  }
+ }
+}

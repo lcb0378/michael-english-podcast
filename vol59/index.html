@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.59 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/cover.png" controls playsinline preload="metadata"></video>
+<h1>⚽ Vol.59 · 姆巴佩破纪录与新生外月</h1>
+<div class="meta">英文 606 词 ｜ 音频 5分36秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/story-mbappe.png" alt="姆巴佩破纪录">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/story-exomoon.png" alt="新生外月">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">out of this world</span> <span class="phon">/aʊt əv ðɪs wɜːld/</span> (习语) 好得不得了；棒极了<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Mbappé's night was <b>out of this world</b>—two goals before most fans found their seats.</div>
+</div>
+<div class="vocab">
+  <span class="word">prohibit</span> <span class="phon">/prəˈhɪbɪt/</span> (v.) 禁止<br>
+  
+  <div class="example">Example: No rule <b>prohibits</b> scoring that fast—the rulebook has no speed limit!</div>
+</div>
+<div class="vocab">
+  <span class="word">pound</span> <span class="phon">/paʊnd/</span> (v.) 怦怦直跳；重重地跳<br>
+  
+  <div class="example">Example: Fifty thousand hearts were <b>pounding</b>, and Arsenal's defenders were nervous—nothing could arrest Mbappé that night.</div>
+</div>
+<div class="vocab">
+  <span class="word">arrest</span> <span class="phon">/əˈrest/</span> (v.) 阻止；拦住<br>
+  
+  <div class="example">Example: Fifty thousand hearts were pounding, and Arsenal's defenders were nervous—nothing could <b>arrest</b> Mbappé that night.</div>
+</div>
+<div class="vocab">
+  <span class="word">skip</span> <span class="phon">/skɪp/</span> (v.) 轻快地掠过；跳过<br>
+  
+  <div class="example">Example: He <b>skipped</b> past them like puddles, leaving defenders grabbing at his ankles.</div>
+</div>
+<div class="vocab">
+  <span class="word">ankle</span> <span class="phon">/ˈæŋkəl/</span> (n.) 脚踝<br>
+  
+  <div class="example">Example: He skipped past them like puddles, leaving defenders grabbing at his <b>ankles</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">academy</span> <span class="phon">/əˈkædəmi/</span> (n.) 学院；训练学院<br>
+  
+  <div class="example">Example: He learned his trade at France's famous Clairefontaine <b>academy</b>, and now, at the height of his powers, he is rewriting the record books—one very fast goal at a time.</div>
+</div>
+<div class="vocab">
+  <span class="word">merchant</span> <span class="phon">/ˈmɜːtʃənt/</span> (n.) 商人<br>
+  
+  <div class="example">Example: So Mbappé, the <b>merchant</b> of goals, has opened a bigger shop than the greatest player of all time.</div>
+</div>
+<div class="vocab">
+  <span class="word">height</span> <span class="phon">/haɪt/</span> (n.) 巅峰；高度<br>
+  
+  <div class="example">Example: He learned his trade at France's famous Clairefontaine academy, and now, at the <b>height</b> of his powers, he is rewriting the record books—one very fast goal at a time.</div>
+</div>
+<div class="vocab">
+  <span class="word">manager</span> <span class="phon">/ˈmænɪdʒər/</span> (n.) 主教练；经理<br>
+  
+  <div class="example">Example: The Arsenal <b>manager</b> could only shake his head.</div>
+</div>
+<div class="vocab">
+  <span class="word">nervous</span> <span class="phon">/ˈnɜːvəs/</span> (adj.) 紧张的<br>
+  
+  <div class="example">Example: Fifty thousand hearts were pounding, and Arsenal's defenders were <b>nervous</b>—nothing could arrest Mbappé that night.</div>
+</div>
+<div class="vocab">
+  <span class="word">pupil</span> <span class="phon">/ˈpjuːpəl/</span> (n.) 瞳孔<br>
+  
+  <div class="example">Example: The James Webb telescope opened its giant golden eye—a <b>pupil</b> six meters wide—and stared into a cloud of gas and powder.</div>
+</div>
+<div class="vocab">
+  <span class="word">powder</span> <span class="phon">/ˈpaʊdər/</span> (n.) 粉末；尘粉<br>
+  
+  <div class="example">Example: The James Webb telescope opened its giant golden eye—a pupil six meters wide—and stared into a cloud of gas and <b>powder</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">bleed</span> <span class="phon">/bliːd/</span> (v.) 流失；散发（热量）<br>
+  
+  <div class="example">Example: And the young planet is <b>bleeding</b> heat into space, glowing like a hot coal.</div>
+</div>
+<div class="vocab">
+  <span class="word">enemy</span> <span class="phon">/ˈenəmi/</span> (n.) 敌人<br>
+  
+  <div class="example">Example: Their biggest <b>enemy</b> is their own planet's gravity—it could pull them in or fling them away.</div>
+</div>
+<div class="vocab">
+  <span class="word">data</span> <span class="phon">/ˈdeɪtə/</span> (n.) 数据；资料<br>
+  
+  <div class="example">Example: The <b>data</b> is still fresh, and the moons are only candidates for now—but if confirmed, these would be the first moons ever found outside our solar system.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 14, "ncols": 10, "words": [{"word": "ENEMY", "row": 0, "col": 0, "dir": "A", "num": 1, "cn": "敌人", "clue": "Something that harms you or works against you. Example: Their biggest ___ is their own planet's gravity."}, {"word": "MERCHANT", "row": 0, "col": 3, "dir": "D", "num": 2, "cn": "商人；店主", "clue": "A person who buys and sells things. Example: So Mbappé, the ___ of goals, has opened a bigger shop than the greatest player of all time."}, {"word": "NERVOUS", "row": 2, "col": 1, "dir": "A", "num": 3, "cn": "紧张的", "clue": "Worried and a little afraid. Example: Fifty thousand hearts were pounding, and Arsenal's defenders were ___."}, {"word": "POWDER", "row": 4, "col": 1, "dir": "D", "num": 4, "cn": "粉末；尘粉", "clue": "Very small dry pieces of something, like dust. Example: The telescope stared into a cloud of gas and ___."}, {"word": "HEIGHT", "row": 4, "col": 7, "dir": "D", "num": 5, "cn": "巅峰；高度", "clue": "The highest point of something, like power or success. Example: He is rewriting the record books, now at the ___ of his powers."}, {"word": "ACADEMY", "row": 5, "col": 3, "dir": "A", "num": 6, "cn": "学院；训练学院", "clue": "A school where people train for a special job or sport. Example: He learned his trade at France's famous Clairefontaine ___."}, {"word": "PROHIBIT", "row": 9, "col": 0, "dir": "A", "num": 7, "cn": "禁止", "clue": "To officially stop something from happening. Example: No rule ___s scoring that fast—the rulebook has no speed limit!"}, {"word": "PUPIL", "row": 9, "col": 0, "dir": "D", "num": 8, "cn": "瞳孔", "clue": "The dark round opening in the middle of your eye. Example: The telescope opened its giant golden eye—a ___ six meters wide."}, {"word": "BLEED", "row": 9, "col": 5, "dir": "D", "num": 9, "cn": "流失；散发", "clue": "To lose something, like heat or blood, slowly. Example: And the young planet is ___ing heat into space, glowing like a hot coal."}, {"word": "ARREST", "row": 11, "col": 2, "dir": "A", "num": 10, "cn": "阻止；使停滞", "clue": "To stop something, or bring it to a standstill. Example: Nothing could ___ Mbappé that night."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. How fast did Mbappé score his first goal against Arsenal?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. After eighty-eight seconds</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. In the nineteenth minute</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. After twenty-eight minutes</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Before the match started</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. How many Champions League goals had Mbappé scored before his twenty-eighth birthday?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. Seventy-seven</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. Seventy-eight</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Eighty-eight</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. Nineteen</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What did the James Webb telescope find around the young planet?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. Three baby moons</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. A new star</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. A hot coal</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. A baby photographer</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does &quot;out of this world&quot; mean?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. Very far away from Earth</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. Amazing — so good it seems from another planet</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. Too big to see</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. Made of gas and powder</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：B</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [0, 1, 0, 1];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">He skipped past them like puddles, leaving defenders grabbing at his ankles.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>He skipped past them</i> 是主句：he（他）+ skipped past（轻快地掠过）+ them（他们，指后卫）。</li>
+  <li><i>like puddles</i> 是<b>比喻</b>：like（像）+ puddles（水洼）——把后卫比作路上的水洼，轻轻一跳就过去了。</li>
+  <li><i>leaving defenders grabbing at his ankles</i> 是<b>现在分词短语作结果状语</b>：leaving（留下）+ defenders（后卫）+ grabbing at his ankles（抓着他的脚踝）。它表示主句动作带来的结果：他跳过去之后，后卫们只能留在原地抓他的脚踝。</li>
+  <li><i>grabbing at his ankles</i> 中的 grabbing 是<b>现在分词作定语</b>，修饰 defenders（抓着他脚踝的后卫们）。</li>
+  <li>整句的意思是：他像趟过水洼一样晃过他们，留下一群后卫抓着他的脚踝。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Their biggest enemy is their own planet's gravity — it could pull them in or fling them away.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>Their biggest enemy is their own planet's gravity</i> 是主句：their biggest enemy（它们最大的敌人）+ is（是）+ their own planet's gravity（它们自己行星的引力）。</li>
+  <li>破折号后面的 <i>it could pull them in or fling them away</i> 是对主句的<b>具体解释</b>：it（它，指引力）+ could（可能）+ pull them in（把它们拉进去）+ or（或者）+ fling them away（把它们甩出去）。</li>
+  <li><i>could</i> 是情态动词，表示"可能发生的结果"，语气比 will 弱——不是一定会发生，而是可能会。</li>
+  <li><i>pull in</i> 和 <i>fling away</i> 都是<b>短语动词</b>：动词 + 小品词（in / away），小品词表示动作的方向；them（它们）放在动词和小品词之间。</li>
+  <li>整句的意思是：它们最大的敌人是它们自己行星的引力——它可能把它们拉进去，也可能把它们甩出去。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. 现在分词作结果状语：用括号里的短语补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">He skipped past them like puddles, ____.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">leaving defenders grabbing at his ankles</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">left defenders grabbing at his ankles</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">leave defenders grabbing at his ankles</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：leaving defenders grabbing at his ankles</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">The young planet is bleeding heat into space, ____.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">glowed like a hot coal</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">glowing like a hot coal</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">to glow like a hot coal</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：glowing like a hot coal</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">Astronomers are pointing the most powerful telescope at a nursery, ____.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">whispered, &quot;Smile!&quot;</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">to whisper, &quot;Smile!&quot;</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">whispering, &quot;Smile!&quot;</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：whispering, &quot;Smile!&quot;</p>
+</div>
+<p class="p4-gname">B. 短语动词 + 小品词：用括号里的短语补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Their biggest enemy is gravity—it could ____ or fling them away.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">pull them in</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">pull them into</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">pull them on</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：pull them in</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">Their biggest enemy is gravity—it could pull them in or ____.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">fling them in</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">fling them away</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">fling them up</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：fling them away</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">He ____ them like puddles, leaving defenders grabbing at his ankles.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">skipped over</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">skipped across</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">skipped past</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：skipped past</p>
+</div>
+<p class="p4-gname">C. 比较词 like / than：用括号里的词补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">He skipped past them ____ puddles.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">like</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">as</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">than</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：like</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">The young planet is bleeding heat into space, glowing ____ a hot coal.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">as</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">like</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">than</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：like</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">This planet is eight times heavier ____ Jupiter.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">like</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">as</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">than</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：than</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>He skipped past them like puddles, leaving defenders grabbing at his ankles.</li>
+<li>Their biggest enemy is their own planet&#x27;s gravity—it could pull them in or fling them away.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1, 2], [0, 1, 2], [0, 1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always; margin-top: 6pt;">✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwc"><span class="cwn">1</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwn">2</span><span class="cwl">M</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">N</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">V</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">H</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">Y</span></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">W</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">8</span><span class="cwl">P</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">H</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwn">9</span><span class="cwl">B</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">P</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr></table></div>1 横 → <b>ENEMY</b>（敌人）<br>2 竖 → <b>MERCHANT</b>（商人；店主）<br>3 横 → <b>NERVOUS</b>（紧张的）<br>4 竖 → <b>POWDER</b>（粉末；尘粉）<br>5 竖 → <b>HEIGHT</b>（巅峰；高度）<br>6 横 → <b>ACADEMY</b>（学院；训练学院）<br>7 横 → <b>PROHIBIT</b>（禁止）<br>8 竖 → <b>PUPIL</b>（瞳孔）<br>9 竖 → <b>BLEED</b>（流失；散发）<br>10 横 → <b>ARREST</b>（阻止；使停滞）<br><br><b>B. Single Choice:</b><br>
+1 → <b>A</b>. The text says: <i>"The first came after just eighty-eight seconds—the goalkeeper had barely said hello."</i><br>
+2 → <b>B</b>. The text says: <i>"Those two goals took Mbappé to seventy-eight Champions League goals before his twenty-eighth birthday."</i><br>
+3 → <b>A</b>. The text says: <i>"And there it spotted something nobody has ever seen: three baby moons."</i><br>
+4 → <b>B</b>. The text says: <i>"It means amazing—so good it seems from another planet."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. leaving defenders grabbing at his ankles  2. glowing like a hot coal  3. whispering, "Smile!"<br>
+B. 1. pull them in  2. fling them away  3. skipped past<br>
+C. 1. like  2. like  3. than<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/Vol59_晚读讲义_姆巴佩破纪录与新生外月_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 25.07, "end": 50.38, "en": "Hello, and welcome to Michael's Morning Listening! Today we have two stories, both out of this world — one on a football field, and one far above it. First, a striker who scored so fast the popcorn wasn't even ready. Then, three baby moons — maybe the first moons ever found outside our solar system. Ready? Let's kick off!", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读！今天有两个故事，都“不属于这个世界”——一个在绿茵场上，一个在高高的天上。首先，一位前锋进球快得连爆米花都还没准备好。然后，三颗小月亮——可能是人类第一次在太阳系外发现的卫星。准备好了吗？开球吧！", "words": [{"w": "Hello,", "t": 25.07}, {"w": "and", "t": 25.5}, {"w": "welcome", "t": 25.93}, {"w": "to", "t": 26.36}, {"w": "Michael's", "t": 26.79}, {"w": "Morning", "t": 27.21}, {"w": "Listening!", "t": 27.64}, {"w": "Today", "t": 28.07}, {"w": "we", "t": 28.5}, {"w": "have", "t": 28.93}, {"w": "two", "t": 29.36}, {"w": "stories,", "t": 29.79}, {"w": "both", "t": 30.22}, {"w": "out", "t": 30.65}, {"w": "of", "t": 31.08}, {"w": "this", "t": 31.5}, {"w": "world", "t": 31.93}, {"w": "—", "t": 32.36}, {"w": "one", "t": 32.79}, {"w": "on", "t": 33.22}, {"w": "a", "t": 33.65}, {"w": "football", "t": 34.08}, {"w": "field,", "t": 34.51}, {"w": "and", "t": 34.94}, {"w": "one", "t": 35.37}, {"w": "far", "t": 35.79}, {"w": "above", "t": 36.22}, {"w": "it.", "t": 36.65}, {"w": "First,", "t": 37.08}, {"w": "a", "t": 37.51}, {"w": "striker", "t": 37.94}, {"w": "who", "t": 38.37}, {"w": "scored", "t": 38.8}, {"w": "so", "t": 39.23}, {"w": "fast", "t": 39.66}, {"w": "the", "t": 40.08}, {"w": "popcorn", "t": 40.51}, {"w": "wasn't", "t": 40.94}, {"w": "even", "t": 41.37}, {"w": "ready.", "t": 41.8}, {"w": "Then,", "t": 42.23}, {"w": "three", "t": 42.66}, {"w": "baby", "t": 43.09}, {"w": "moons", "t": 43.52}, {"w": "—", "t": 43.95}, {"w": "maybe", "t": 44.37}, {"w": "the", "t": 44.8}, {"w": "first", "t": 45.23}, {"w": "moons", "t": 45.66}, {"w": "ever", "t": 46.09}, {"w": "found", "t": 46.52}, {"w": "outside", "t": 46.95}, {"w": "our", "t": 47.38}, {"w": "solar", "t": 47.81}, {"w": "system.", "t": 48.24}, {"w": "Ready?", "t": 48.66}, {"w": "Let's", "t": 49.09}, {"w": "kick", "t": 49.52}, {"w": "off!", "t": 49.95}]}, {"start": 60.92, "end": 146.23, "en": "Let's start in Madrid, where Kylian Mbappé turned a football match into his own magic show. Real Madrid beat Arsenal four-two — and Mbappé scored the first two goals. The first came after just eighty-eight seconds — the goalkeeper had barely said hello. The second arrived in the nineteenth minute. No rule prohibits scoring that fast — the rulebook has no speed limit! Fifty thousand hearts were pounding, and Arsenal's defenders were nervous — nothing could arrest Mbappé that night. He skipped past them like puddles, leaving defenders grabbing at his ankles. The big number: those two goals took Mbappé to seventy-eight Champions League goals before his twenty-eighth birthday. The old record belonged to Lionel Messi, with seventy-seven. So Mbappé, the merchant of goals, has opened a bigger shop than the greatest player of all time. He learned his trade at France's famous Clairefontaine academy, and now, at the height of his powers, he is rewriting the record books — one very fast goal at a time. The Arsenal manager could only shake his head. When a striker scores after eighty-eight seconds, just sit down and enjoy the show.", "title": "姆巴佩破纪录", "cn": "让我们从马德里开始讲起，在那里，基利安·姆巴佩把一场足球比赛变成了他自己的魔术表演。皇家马德里 4 比 2 战胜阿森纳——姆巴佩打进了前两个球。第一个球只用了 88 秒——门将连招呼都还没来得及打。第二个球在第 19 分钟到来。没有规则禁止进这么快的球——规则手册里没有限速！五万颗心脏在怦怦直跳，阿森纳的后卫们已经紧张起来——那天晚上什么都拦不住姆巴佩。他像趟过水洼一样晃过他们，留下一群后卫抓着他的脚踝。大数字来了：这两个进球让姆巴佩在 28 岁生日前打进了 78 个欧冠进球。旧纪录属于利昂内尔·梅西，77 个。所以，姆巴佩，这位进球商人，开了一家比史上最伟大球员更大的店。他在法国著名的克莱枫丹学院学艺，如今正值巅峰，一次一个飞快的进球，改写着纪录册。阿森纳的主教练只能摇摇头。当一名前锋在 88 秒就进球时，你只管坐下来欣赏表演吧。", "words": [{"w": "Let's", "t": 60.92}, {"w": "start", "t": 61.37}, {"w": "in", "t": 61.82}, {"w": "Madrid,", "t": 62.27}, {"w": "where", "t": 62.73}, {"w": "Kylian", "t": 63.18}, {"w": "Mbappé", "t": 63.63}, {"w": "turned", "t": 64.08}, {"w": "a", "t": 64.53}, {"w": "football", "t": 64.98}, {"w": "match", "t": 65.43}, {"w": "into", "t": 65.89}, {"w": "his", "t": 66.34}, {"w": "own", "t": 66.79}, {"w": "magic", "t": 67.24}, {"w": "show.", "t": 67.69}, {"w": "Real", "t": 68.14}, {"w": "Madrid", "t": 68.59}, {"w": "beat", "t": 69.04}, {"w": "Arsenal", "t": 69.5}, {"w": "four-two", "t": 69.95}, {"w": "—", "t": 70.4}, {"w": "and", "t": 70.85}, {"w": "Mbappé", "t": 71.3}, {"w": "scored", "t": 71.75}, {"w": "the", "t": 72.2}, {"w": "first", "t": 72.66}, {"w": "two", "t": 73.11}, {"w": "goals.", "t": 73.56}, {"w": "The", "t": 74.01}, {"w": "first", "t": 74.46}, {"w": "came", "t": 74.91}, {"w": "after", "t": 75.36}, {"w": "just", "t": 75.82}, {"w": "eighty-eight", "t": 76.27}, {"w": "seconds", "t": 76.72}, {"w": "—", "t": 77.17}, {"w": "the", "t": 77.62}, {"w": "goalkeeper", "t": 78.07}, {"w": "had", "t": 78.52}, {"w": "barely", "t": 78.98}, {"w": "said", "t": 79.43}, {"w": "hello.", "t": 79.88}, {"w": "The", "t": 80.33}, {"w": "second", "t": 80.78}, {"w": "arrived", "t": 81.23}, {"w": "in", "t": 81.68}, {"w": "the", "t": 82.13}, {"w": "nineteenth", "t": 82.59}, {"w": "minute.", "t": 83.04}, {"w": "No", "t": 83.49}, {"w": "rule", "t": 83.94}, {"w": "prohibits", "t": 84.39}, {"w": "scoring", "t": 84.84}, {"w": "that", "t": 85.29}, {"w": "fast", "t": 85.75}, {"w": "—", "t": 86.2}, {"w": "the", "t": 86.65}, {"w": "rulebook", "t": 87.1}, {"w": "has", "t": 87.55}, {"w": "no", "t": 88.0}, {"w": "speed", "t": 88.45}, {"w": "limit!", "t": 88.91}, {"w": "Fifty", "t": 89.36}, {"w": "thousand", "t": 89.81}, {"w": "hearts", "t": 90.26}, {"w": "were", "t": 90.71}, {"w": "pounding,", "t": 91.16}, {"w": "and", "t": 91.61}, {"w": "Arsenal's", "t": 92.06}, {"w": "defenders", "t": 92.52}, {"w": "were", "t": 92.97}, {"w": "nervous", "t": 93.42}, {"w": "—", "t": 93.87}, {"w": "nothing", "t": 94.32}, {"w": "could", "t": 94.77}, {"w": "arrest", "t": 95.22}, {"w": "Mbappé", "t": 95.68}, {"w": "that", "t": 96.13}, {"w": "night.", "t": 96.58}, {"w": "He", "t": 97.03}, {"w": "skipped", "t": 97.48}, {"w": "past", "t": 97.93}, {"w": "them", "t": 98.38}, {"w": "like", "t": 98.84}, {"w": "puddles,", "t": 99.29}, {"w": "leaving", "t": 99.74}, {"w": "defenders", "t": 100.19}, {"w": "grabbing", "t": 100.64}, {"w": "at", "t": 101.09}, {"w": "his", "t": 101.54}, {"w": "ankles.", "t": 102.0}, {"w": "The", "t": 102.45}, {"w": "big", "t": 102.9}, {"w": "number:", "t": 103.35}, {"w": "those", "t": 103.8}, {"w": "two", "t": 104.25}, {"w": "goals", "t": 104.7}, {"w": "took", "t": 105.15}, {"w": "Mbappé", "t": 105.61}, {"w": "to", "t": 106.06}, {"w": "seventy-eight", "t": 106.51}, {"w": "Champions", "t": 106.96}, {"w": "League", "t": 107.41}, {"w": "goals", "t": 107.86}, {"w": "before", "t": 108.31}, {"w": "his", "t": 108.77}, {"w": "twenty-eighth", "t": 109.22}, {"w": "birthday.", "t": 109.67}, {"w": "The", "t": 110.12}, {"w": "old", "t": 110.57}, {"w": "record", "t": 111.02}, {"w": "belonged", "t": 111.47}, {"w": "to", "t": 111.93}, {"w": "Lionel", "t": 112.38}, {"w": "Messi,", "t": 112.83}, {"w": "with", "t": 113.28}, {"w": "seventy-seven.", "t": 113.73}, {"w": "So", "t": 114.18}, {"w": "Mbappé,", "t": 114.63}, {"w": "the", "t": 115.09}, {"w": "merchant", "t": 115.54}, {"w": "of", "t": 115.99}, {"w": "goals,", "t": 116.44}, {"w": "has", "t": 116.89}, {"w": "opened", "t": 117.34}, {"w": "a", "t": 117.79}, {"w": "bigger", "t": 118.24}, {"w": "shop", "t": 118.7}, {"w": "than", "t": 119.15}, {"w": "the", "t": 119.6}, {"w": "greatest", "t": 120.05}, {"w": "player", "t": 120.5}, {"w": "of", "t": 120.95}, {"w": "all", "t": 121.4}, {"w": "time.", "t": 121.86}, {"w": "He", "t": 122.31}, {"w": "learned", "t": 122.76}, {"w": "his", "t": 123.21}, {"w": "trade", "t": 123.66}, {"w": "at", "t": 124.11}, {"w": "France's", "t": 124.56}, {"w": "famous", "t": 125.02}, {"w": "Clairefontaine", "t": 125.47}, {"w": "academy,", "t": 125.92}, {"w": "and", "t": 126.37}, {"w": "now,", "t": 126.82}, {"w": "at", "t": 127.27}, {"w": "the", "t": 127.72}, {"w": "height", "t": 128.17}, {"w": "of", "t": 128.63}, {"w": "his", "t": 129.08}, {"w": "powers,", "t": 129.53}, {"w": "he", "t": 129.98}, {"w": "is", "t": 130.43}, {"w": "rewriting", "t": 130.88}, {"w": "the", "t": 131.33}, {"w": "record", "t": 131.79}, {"w": "books", "t": 132.24}, {"w": "—", "t": 132.69}, {"w": "one", "t": 133.14}, {"w": "very", "t": 133.59}, {"w": "fast", "t": 134.04}, {"w": "goal", "t": 134.49}, {"w": "at", "t": 134.95}, {"w": "a", "t": 135.4}, {"w": "time.", "t": 135.85}, {"w": "The", "t": 136.3}, {"w": "Arsenal", "t": 136.75}, {"w": "manager", "t": 137.2}, {"w": "could", "t": 137.65}, {"w": "only", "t": 138.11}, {"w": "shake", "t": 138.56}, {"w": "his", "t": 139.01}, {"w": "head.", "t": 139.46}, {"w": "When", "t": 139.91}, {"w": "a", "t": 140.36}, {"w": "striker", "t": 140.81}, {"w": "scores", "t": 141.26}, {"w": "after", "t": 141.72}, {"w": "eighty-eight", "t": 142.17}, {"w": "seconds,", "t": 142.62}, {"w": "just", "t": 143.07}, {"w": "sit", "t": 143.52}, {"w": "down", "t": 143.97}, {"w": "and", "t": 144.42}, {"w": "enjoy", "t": 144.88}, {"w": "the", "t": 145.33}, {"w": "show.", "t": 145.78}]}, {"start": 158.05, "end": 251.26, "en": "Now let's fly far, far away — to the Orion Nebula, where the James Webb telescope opened its giant golden eye — a pupil six meters wide — and stared into a cloud of gas and powder. And there it spotted something nobody has ever seen: three baby moons. Not around a star, but around a planet. This planet is eight times heavier than Jupiter, and still young — about a million years old. And around it, astronomers think they can see three tiny moons, also a million years old. The data is still fresh, and the moons are only candidates for now — but if confirmed, these would be the first moons ever found outside our solar system. The first exomoons! Our own Moon is four and a half billion years old. These three are just babies — they have been on holiday for a million years and they are still in diapers. Their biggest enemy is their own planet's gravity — it could pull them in or fling them away. And the young planet is bleeding heat into space, glowing like a hot coal. Astronomers are basically baby photographers now — pointing the most powerful telescope ever built at a nursery and whispering, \"Smile!\" What will they find next? The universe, it seems, loves surprises.", "title": "新生外月", "cn": "现在让我们飞向远方——飞向猎户座星云，在那里，詹姆斯·韦伯望远镜睁开了它巨大的金色眼睛——一个六米宽的瞳孔——凝视着一片气体与尘粉组成的云。然后它发现了以前从未有人见过的东西：三颗小月亮。不是围绕恒星，而是围绕一颗行星。这颗行星比木星重八倍，而且还很年轻——大约只有一百万岁。在它周围，天文学家认为能看到三颗小月亮，也大约一百万岁。数据还很新，这些月亮目前只是候选者——但如果得到证实，它们将是人类第一次在太阳系外发现的卫星。第一批系外卫星！我们的月亮已经有 45 亿岁了。这三颗只是小宝宝——它们已经度假一百万年了，现在还穿着尿布。它们最大的敌人是它们自己行星的引力——它可能把它们拉进去，也可能把它们甩出去。而这颗年轻的行星本身正在向太空散发热量，像一块烧红的煤。天文学家现在基本上是婴儿摄影师了——把人类历史上最强大的望远镜对准一个育婴室，轻声说：“笑一个！”接下来他们会发现什么呢？宇宙似乎很喜欢给人惊喜。", "words": [{"w": "Now", "t": 158.05}, {"w": "let's", "t": 158.48}, {"w": "fly", "t": 158.91}, {"w": "far,", "t": 159.34}, {"w": "far", "t": 159.77}, {"w": "away", "t": 160.2}, {"w": "—", "t": 160.63}, {"w": "to", "t": 161.06}, {"w": "the", "t": 161.49}, {"w": "Orion", "t": 161.92}, {"w": "Nebula,", "t": 162.35}, {"w": "where", "t": 162.77}, {"w": "the", "t": 163.2}, {"w": "James", "t": 163.63}, {"w": "Webb", "t": 164.06}, {"w": "telescope", "t": 164.49}, {"w": "opened", "t": 164.92}, {"w": "its", "t": 165.35}, {"w": "giant", "t": 165.78}, {"w": "golden", "t": 166.21}, {"w": "eye", "t": 166.64}, {"w": "—", "t": 167.07}, {"w": "a", "t": 167.5}, {"w": "pupil", "t": 167.93}, {"w": "six", "t": 168.36}, {"w": "meters", "t": 168.79}, {"w": "wide", "t": 169.22}, {"w": "—", "t": 169.65}, {"w": "and", "t": 170.08}, {"w": "stared", "t": 170.51}, {"w": "into", "t": 170.94}, {"w": "a", "t": 171.37}, {"w": "cloud", "t": 171.8}, {"w": "of", "t": 172.22}, {"w": "gas", "t": 172.65}, {"w": "and", "t": 173.08}, {"w": "powder.", "t": 173.51}, {"w": "And", "t": 173.94}, {"w": "there", "t": 174.37}, {"w": "it", "t": 174.8}, {"w": "spotted", "t": 175.23}, {"w": "something", "t": 175.66}, {"w": "nobody", "t": 176.09}, {"w": "has", "t": 176.52}, {"w": "ever", "t": 176.95}, {"w": "seen:", "t": 177.38}, {"w": "three", "t": 177.81}, {"w": "baby", "t": 178.24}, {"w": "moons.", "t": 178.67}, {"w": "Not", "t": 179.1}, {"w": "around", "t": 179.53}, {"w": "a", "t": 179.96}, {"w": "star,", "t": 180.39}, {"w": "but", "t": 180.82}, {"w": "around", "t": 181.25}, {"w": "a", "t": 181.67}, {"w": "planet.", "t": 182.1}, {"w": "This", "t": 182.53}, {"w": "planet", "t": 182.96}, {"w": "is", "t": 183.39}, {"w": "eight", "t": 183.82}, {"w": "times", "t": 184.25}, {"w": "heavier", "t": 184.68}, {"w": "than", "t": 185.11}, {"w": "Jupiter,", "t": 185.54}, {"w": "and", "t": 185.97}, {"w": "still", "t": 186.4}, {"w": "young", "t": 186.83}, {"w": "—", "t": 187.26}, {"w": "about", "t": 187.69}, {"w": "a", "t": 188.12}, {"w": "million", "t": 188.55}, {"w": "years", "t": 188.98}, {"w": "old.", "t": 189.41}, {"w": "And", "t": 189.84}, {"w": "around", "t": 190.27}, {"w": "it,", "t": 190.69}, {"w": "astronomers", "t": 191.12}, {"w": "think", "t": 191.55}, {"w": "they", "t": 191.98}, {"w": "can", "t": 192.41}, {"w": "see", "t": 192.84}, {"w": "three", "t": 193.27}, {"w": "tiny", "t": 193.7}, {"w": "moons,", "t": 194.13}, {"w": "also", "t": 194.56}, {"w": "a", "t": 194.99}, {"w": "million", "t": 195.42}, {"w": "years", "t": 195.85}, {"w": "old.", "t": 196.28}, {"w": "The", "t": 196.71}, {"w": "data", "t": 197.14}, {"w": "is", "t": 197.57}, {"w": "still", "t": 198.0}, {"w": "fresh,", "t": 198.43}, {"w": "and", "t": 198.86}, {"w": "the", "t": 199.29}, {"w": "moons", "t": 199.72}, {"w": "are", "t": 200.14}, {"w": "only", "t": 200.57}, {"w": "candidates", "t": 201.0}, {"w": "for", "t": 201.43}, {"w": "now", "t": 201.86}, {"w": "—", "t": 202.29}, {"w": "but", "t": 202.72}, {"w": "if", "t": 203.15}, {"w": "confirmed,", "t": 203.58}, {"w": "these", "t": 204.01}, {"w": "would", "t": 204.44}, {"w": "be", "t": 204.87}, {"w": "the", "t": 205.3}, {"w": "first", "t": 205.73}, {"w": "moons", "t": 206.16}, {"w": "ever", "t": 206.59}, {"w": "found", "t": 207.02}, {"w": "outside", "t": 207.45}, {"w": "our", "t": 207.88}, {"w": "solar", "t": 208.31}, {"w": "system.", "t": 208.74}, {"w": "The", "t": 209.17}, {"w": "first", "t": 209.59}, {"w": "exomoons!", "t": 210.02}, {"w": "Our", "t": 210.45}, {"w": "own", "t": 210.88}, {"w": "Moon", "t": 211.31}, {"w": "is", "t": 211.74}, {"w": "four", "t": 212.17}, {"w": "and", "t": 212.6}, {"w": "a", "t": 213.03}, {"w": "half", "t": 213.46}, {"w": "billion", "t": 213.89}, {"w": "years", "t": 214.32}, {"w": "old.", "t": 214.75}, {"w": "These", "t": 215.18}, {"w": "three", "t": 215.61}, {"w": "are", "t": 216.04}, {"w": "just", "t": 216.47}, {"w": "babies", "t": 216.9}, {"w": "—", "t": 217.33}, {"w": "they", "t": 217.76}, {"w": "have", "t": 218.19}, {"w": "been", "t": 218.62}, {"w": "on", "t": 219.04}, {"w": "holiday", "t": 219.47}, {"w": "for", "t": 219.9}, {"w": "a", "t": 220.33}, {"w": "million", "t": 220.76}, {"w": "years", "t": 221.19}, {"w": "and", "t": 221.62}, {"w": "they", "t": 222.05}, {"w": "are", "t": 222.48}, {"w": "still", "t": 222.91}, {"w": "in", "t": 223.34}, {"w": "diapers.", "t": 223.77}, {"w": "Their", "t": 224.2}, {"w": "biggest", "t": 224.63}, {"w": "enemy", "t": 225.06}, {"w": "is", "t": 225.49}, {"w": "their", "t": 225.92}, {"w": "own", "t": 226.35}, {"w": "planet's", "t": 226.78}, {"w": "gravity", "t": 227.21}, {"w": "—", "t": 227.64}, {"w": "it", "t": 228.06}, {"w": "could", "t": 228.49}, {"w": "pull", "t": 228.92}, {"w": "them", "t": 229.35}, {"w": "in", "t": 229.78}, {"w": "or", "t": 230.21}, {"w": "fling", "t": 230.64}, {"w": "them", "t": 231.07}, {"w": "away.", "t": 231.5}, {"w": "And", "t": 231.93}, {"w": "the", "t": 232.36}, {"w": "young", "t": 232.79}, {"w": "planet", "t": 233.22}, {"w": "is", "t": 233.65}, {"w": "bleeding", "t": 234.08}, {"w": "heat", "t": 234.51}, {"w": "into", "t": 234.94}, {"w": "space,", "t": 235.37}, {"w": "glowing", "t": 235.8}, {"w": "like", "t": 236.23}, {"w": "a", "t": 236.66}, {"w": "hot", "t": 237.09}, {"w": "coal.", "t": 237.51}, {"w": "Astronomers", "t": 237.94}, {"w": "are", "t": 238.37}, {"w": "basically", "t": 238.8}, {"w": "baby", "t": 239.23}, {"w": "photographers", "t": 239.66}, {"w": "now", "t": 240.09}, {"w": "—", "t": 240.52}, {"w": "pointing", "t": 240.95}, {"w": "the", "t": 241.38}, {"w": "most", "t": 241.81}, {"w": "powerful", "t": 242.24}, {"w": "telescope", "t": 242.67}, {"w": "ever", "t": 243.1}, {"w": "built", "t": 243.53}, {"w": "at", "t": 243.96}, {"w": "a", "t": 244.39}, {"w": "nursery", "t": 244.82}, {"w": "and", "t": 245.25}, {"w": "whispering,", "t": 245.68}, {"w": "\"Smile!\"", "t": 246.11}, {"w": "What", "t": 246.54}, {"w": "will", "t": 246.96}, {"w": "they", "t": 247.39}, {"w": "find", "t": 247.82}, {"w": "next?", "t": 248.25}, {"w": "The", "t": 248.68}, {"w": "universe,", "t": 249.11}, {"w": "it", "t": 249.54}, {"w": "seems,", "t": 249.97}, {"w": "loves", "t": 250.4}, {"w": "surprises.", "t": 250.83}]}, {"start": 261.0, "end": 286.69, "en": "Today's idiom is \"out of this world.\" It means amazing — so good it seems from another planet. Mbappé's night was out of this world — two goals before most fans found their seats. And those three baby moons are literally out of this world! For example: \"That chocolate cake was out of this world!\" So next time you're amazed, you know what to say!", "title": "今日俚语", "cn": "今天的俚语是 \"out of this world\"。它的意思是太棒了——好得好像来自另一个星球。姆巴佩的那晚真是 out of this world——大多数球迷还没找到座位，他就进了两个球。而那三颗小月亮简直就是 out of this world！比如：\"That chocolate cake was out of this world!\"（那块巧克力蛋糕真是棒极了！）所以下次有什么让你惊叹的东西，你就知道该说什么了！", "words": [{"w": "Today's", "t": 261.0}, {"w": "idiom", "t": 261.4}, {"w": "is", "t": 261.79}, {"w": "\"out", "t": 262.19}, {"w": "of", "t": 262.58}, {"w": "this", "t": 262.98}, {"w": "world.\"", "t": 263.37}, {"w": "It", "t": 263.77}, {"w": "means", "t": 264.16}, {"w": "amazing", "t": 264.56}, {"w": "—", "t": 264.95}, {"w": "so", "t": 265.35}, {"w": "good", "t": 265.74}, {"w": "it", "t": 266.14}, {"w": "seems", "t": 266.53}, {"w": "from", "t": 266.93}, {"w": "another", "t": 267.32}, {"w": "planet.", "t": 267.72}, {"w": "Mbappé's", "t": 268.11}, {"w": "night", "t": 268.51}, {"w": "was", "t": 268.9}, {"w": "out", "t": 269.3}, {"w": "of", "t": 269.7}, {"w": "this", "t": 270.09}, {"w": "world", "t": 270.49}, {"w": "—", "t": 270.88}, {"w": "two", "t": 271.28}, {"w": "goals", "t": 271.67}, {"w": "before", "t": 272.07}, {"w": "most", "t": 272.46}, {"w": "fans", "t": 272.86}, {"w": "found", "t": 273.25}, {"w": "their", "t": 273.65}, {"w": "seats.", "t": 274.04}, {"w": "And", "t": 274.44}, {"w": "those", "t": 274.83}, {"w": "three", "t": 275.23}, {"w": "baby", "t": 275.62}, {"w": "moons", "t": 276.02}, {"w": "are", "t": 276.41}, {"w": "literally", "t": 276.81}, {"w": "out", "t": 277.2}, {"w": "of", "t": 277.6}, {"w": "this", "t": 277.99}, {"w": "world!", "t": 278.39}, {"w": "For", "t": 278.79}, {"w": "example:", "t": 279.18}, {"w": "\"That", "t": 279.58}, {"w": "chocolate", "t": 279.97}, {"w": "cake", "t": 280.37}, {"w": "was", "t": 280.76}, {"w": "out", "t": 281.16}, {"w": "of", "t": 281.55}, {"w": "this", "t": 281.95}, {"w": "world!\"", "t": 282.34}, {"w": "So", "t": 282.74}, {"w": "next", "t": 283.13}, {"w": "time", "t": 283.53}, {"w": "you're", "t": 283.92}, {"w": "amazed,", "t": 284.32}, {"w": "you", "t": 284.71}, {"w": "know", "t": 285.11}, {"w": "what", "t": 285.5}, {"w": "to", "t": 285.9}, {"w": "say!", "t": 286.29}]}, {"start": 292.75, "end": 313.34, "en": "So, what connects a striker who scores in eighty-eight seconds and three baby moons a million years old? Both are out of this world. If you could watch any match in history — or visit any moon in the universe — which would you pick, and why? Share this episode with a friend.", "title": "结束语与互动问题", "cn": "那么，是什么把一位 88 秒就进球的前锋和三颗一百万岁的小月亮联系在一起呢？两者都是 out of this world。如果你能观看历史上的任何一场比赛——或者造访宇宙中的任何一个月亮——你会选哪一个，为什么呢？把这期节目分享给一位朋友吧。", "words": [{"w": "So,", "t": 292.75}, {"w": "what", "t": 293.14}, {"w": "connects", "t": 293.53}, {"w": "a", "t": 293.92}, {"w": "striker", "t": 294.3}, {"w": "who", "t": 294.69}, {"w": "scores", "t": 295.08}, {"w": "in", "t": 295.47}, {"w": "eighty-eight", "t": 295.86}, {"w": "seconds", "t": 296.25}, {"w": "and", "t": 296.63}, {"w": "three", "t": 297.02}, {"w": "baby", "t": 297.41}, {"w": "moons", "t": 297.8}, {"w": "a", "t": 298.19}, {"w": "million", "t": 298.58}, {"w": "years", "t": 298.97}, {"w": "old?", "t": 299.35}, {"w": "Both", "t": 299.74}, {"w": "are", "t": 300.13}, {"w": "out", "t": 300.52}, {"w": "of", "t": 300.91}, {"w": "this", "t": 301.3}, {"w": "world.", "t": 301.69}, {"w": "If", "t": 302.07}, {"w": "you", "t": 302.46}, {"w": "could", "t": 302.85}, {"w": "watch", "t": 303.24}, {"w": "any", "t": 303.63}, {"w": "match", "t": 304.02}, {"w": "in", "t": 304.4}, {"w": "history", "t": 304.79}, {"w": "—", "t": 305.18}, {"w": "or", "t": 305.57}, {"w": "visit", "t": 305.96}, {"w": "any", "t": 306.35}, {"w": "moon", "t": 306.74}, {"w": "in", "t": 307.12}, {"w": "the", "t": 307.51}, {"w": "universe", "t": 307.9}, {"w": "—", "t": 308.29}, {"w": "which", "t": 308.68}, {"w": "would", "t": 309.07}, {"w": "you", "t": 309.46}, {"w": "pick,", "t": 309.84}, {"w": "and", "t": 310.23}, {"w": "why?", "t": 310.62}, {"w": "Share", "t": 311.01}, {"w": "this", "t": 311.4}, {"w": "episode", "t": 311.79}, {"w": "with", "t": 312.17}, {"w": "a", "t": 312.56}, {"w": "friend.", "t": 312.95}]}, {"start": 319.32, "end": 327.32, "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!", "title": "告别", "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！", "words": [{"w": "That's", "t": 319.32}, {"w": "all", "t": 319.67}, {"w": "for", "t": 320.02}, {"w": "today.", "t": 320.36}, {"w": "Thank", "t": 320.71}, {"w": "you", "t": 321.06}, {"w": "for", "t": 321.41}, {"w": "listening", "t": 321.75}, {"w": "and", "t": 322.1}, {"w": "learning", "t": 322.45}, {"w": "with", "t": 322.8}, {"w": "us.", "t": 323.15}, {"w": "Keep", "t": 323.49}, {"w": "asking", "t": 323.84}, {"w": "questions", "t": 324.19}, {"w": "—", "t": 324.54}, {"w": "see", "t": 324.89}, {"w": "you", "t": 325.23}, {"w": "in", "t": 325.58}, {"w": "the", "t": 325.93}, {"w": "next", "t": 326.28}, {"w": "episode.", "t": 326.62}, {"w": "Goodbye!", "t": 326.97}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol59/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
