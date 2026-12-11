@@ -1,0 +1,613 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 24.99,
+    "end": 29.97,
+    "en": "Hello, and welcome to Michael's Morning Listening — our weekend special!"
+   },
+   {
+    "start": 29.97,
+    "end": 34.05,
+    "en": "Today, one small screen is causing one enormous argument."
+   },
+   {
+    "start": 34.05,
+    "end": 40.84,
+    "en": "Should football keep VAR, the video assistant referee, or pull the plug on it forever?"
+   },
+   {
+    "start": 40.84,
+    "end": 44.46,
+    "en": "VAR was supposed to be football's safety net."
+   },
+   {
+    "start": 44.46,
+    "end": 51.71,
+    "en": "The referee misses something, the video team spots it, and justice rides in wearing a headset."
+   },
+   {
+    "start": 51.71,
+    "end": 56.69,
+    "en": "But lately, the safety net has sometimes felt like a trapdoor."
+   },
+   {
+    "start": 56.69,
+    "end": 68.92,
+    "en": "The Premier League has just lived through a month of VAR controversy: nineteen controversial decisions in three rounds of matches, after only ten in the first eight."
+   },
+   {
+    "start": 68.92,
+    "end": 73.9,
+    "en": "At one point, there were four VAR errors in eight days."
+   },
+   {
+    "start": 73.9,
+    "end": 74.36,
+    "en": "Four!"
+   },
+   {
+    "start": 74.36,
+    "end": 77.07,
+    "en": "That is not a safety net."
+   },
+   {
+    "start": 77.07,
+    "end": 81.6,
+    "en": "That is a net with holes, waving at the fish."
+   },
+   {
+    "start": 81.6,
+    "end": 85.68,
+    "en": "Then came the red card that made everyone dizzy."
+   },
+   {
+    "start": 85.68,
+    "end": 92.02,
+    "en": "Manchester United defender Leny Yoro was sent off against Liverpool for stopping Alexander Isak."
+   },
+   {
+    "start": 92.02,
+    "end": 95.64,
+    "en": "An independent commission later overturned the red card."
+   },
+   {
+    "start": 95.64,
+    "end": 103.79,
+    "en": "Then the league's expert panel studied the same incident and voted five-nil that the red card was correct."
+   },
+   {
+    "start": 103.79,
+    "end": 106.51,
+    "en": "Two panels, one tackle, opposite answers."
+   },
+   {
+    "start": 106.51,
+    "end": 111.49,
+    "en": "If football wanted a comedy sketch, it could hardly do better."
+   },
+   {
+    "start": 111.49,
+    "end": 119.19,
+    "en": "So, does VAR make the game fairer, or is it slowly stealing the joy from a goal?"
+   },
+   {
+    "start": 119.19,
+    "end": 121.91,
+    "en": "Today we will hear both sides."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "支持保留 VAR",
+  "blocks": [
+   {
+    "start": 128.61,
+    "end": 132.2,
+    "en": "Let's begin with the case for keeping VAR."
+   },
+   {
+    "start": 132.2,
+    "end": 138.92,
+    "en": "Its supporters start with a simple question: do we want more correct decisions, or fewer?"
+   },
+   {
+    "start": 138.92,
+    "end": 148.78,
+    "en": "The Premier League says key decisions were right eighty-six percent of the time on the field, and ninety-seven percent after VAR helped."
+   },
+   {
+    "start": 148.78,
+    "end": 151.47,
+    "en": "That is a very large jump."
+   },
+   {
+    "start": 151.47,
+    "end": 161.33,
+    "en": "VAR is like a surgeon with a replay screen: it cannot save every patient, but it can remove some very painful mistakes."
+   },
+   {
+    "start": 161.33,
+    "end": 166.26,
+    "en": "The recent numbers are also less terrible than the shouting suggests."
+   },
+   {
+    "start": 166.26,
+    "end": 175.67,
+    "en": "After twelve rounds, there had been nine VAR errors — exactly the same number as at the same stage last season."
+   },
+   {
+    "start": 175.67,
+    "end": 185.53,
+    "en": "Seven of those nine arrived in a sudden cluster, which is why it felt like the machine had fallen down the stairs."
+   },
+   {
+    "start": 185.53,
+    "end": 189.56,
+    "en": "Meanwhile, VAR made thirty-two correct interventions, up from twenty-four."
+   },
+   {
+    "start": 189.56,
+    "end": 194.04,
+    "en": "The average delay also fell to thirty-nine seconds a game."
+   },
+   {
+    "start": 194.04,
+    "end": 200.77,
+    "en": "It is getting faster and correcting more, while making its mistakes in one noisy bunch."
+   },
+   {
+    "start": 200.77,
+    "end": 202.56,
+    "en": "VAR also has limits."
+   },
+   {
+    "start": 202.56,
+    "end": 208.38,
+    "en": "The rules prohibit it from checking every throw-in, corner and grumpy facial expression."
+   },
+   {
+    "start": 208.38,
+    "end": 221.83,
+    "en": "It may step in only for goals, penalties, direct red cards and mistaken identity, and only when the error is clear and obvious or a serious incident has been missed."
+   },
+   {
+    "start": 221.83,
+    "end": 224.97,
+    "en": "The referee still makes the final decision."
+   },
+   {
+    "start": 224.97,
+    "end": 230.34,
+    "en": "VAR is the assistant whispering, \"You might want another look at that.\""
+   },
+   {
+    "start": 230.34,
+    "end": 236.62,
+    "en": "That is why Premier League clubs once voted nineteen to one against scrapping it."
+   },
+   {
+    "start": 236.62,
+    "end": 245.58,
+    "en": "Nineteen clubs looked at the delays, the arguments and the frozen celebrations, then still said, \"Keep it, but improve it.\""
+   },
+   {
+    "start": 245.58,
+    "end": 260.82,
+    "en": "Technology can bless one team this week and curse it the next, but supporters of VAR say the answer is better referees and clearer rules — not throwing the screen into the nearest river."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "反对 VAR",
+  "blocks": [
+   {
+    "start": 267.68,
+    "end": 269.91,
+    "en": "Now for the other side."
+   },
+   {
+    "start": 269.91,
+    "end": 273.93,
+    "en": "Critics say football is not a courtroom with grass."
+   },
+   {
+    "start": 273.93,
+    "end": 279.29,
+    "en": "A goal should produce an explosion of joy, not a committee meeting."
+   },
+   {
+    "start": 279.29,
+    "end": 285.1,
+    "en": "Yet VAR has trained supporters to celebrate with one eye on the referee."
+   },
+   {
+    "start": 285.1,
+    "end": 290.45,
+    "en": "The ball hits the net, arms go up, and then everyone freezes."
+   },
+   {
+    "start": 290.45,
+    "end": 295.81,
+    "en": "Hearts are pounding, but nobody knows whether to sing or sit down."
+   },
+   {
+    "start": 295.81,
+    "end": 302.51,
+    "en": "Some fans now skip the first jump altogether and wait for permission to be happy."
+   },
+   {
+    "start": 302.51,
+    "end": 302.96,
+    "en": "Permission!"
+   },
+   {
+    "start": 302.96,
+    "end": 304.74,
+    "en": "To celebrate a goal!"
+   },
+   {
+    "start": 304.74,
+    "end": 314.12,
+    "en": "One large supporter survey found that more than ninety percent of respondents felt VAR had removed the spontaneous joy of celebrating."
+   },
+   {
+    "start": 314.12,
+    "end": 318.14,
+    "en": "Three quarters did not support its use in football."
+   },
+   {
+    "start": 318.14,
+    "end": 331.98,
+    "en": "That self-selected survey does not speak for every viewer, but it reveals a real wound: even a correct decision can feel awful if it arrives after two minutes of confused silence."
+   },
+   {
+    "start": 331.98,
+    "end": 335.56,
+    "en": "The joy does not vanish all at once."
+   },
+   {
+    "start": 335.56,
+    "end": 341.36,
+    "en": "It bleeds away, second by second, while a stadium stares at a screen."
+   },
+   {
+    "start": 341.36,
+    "end": 345.38,
+    "en": "The famous phrase \"clear and obvious\" causes another problem."
+   },
+   {
+    "start": 345.38,
+    "end": 352.08,
+    "en": "A goal-line decision is factual: the ball either crossed the line or it did not."
+   },
+   {
+    "start": 352.08,
+    "end": 357.44,
+    "en": "But a handball, a shirt-pull or a red card often needs judgement."
+   },
+   {
+    "start": 357.44,
+    "end": 362.35,
+    "en": "Slow motion can make gentle contact look like a wrestling move."
+   },
+   {
+    "start": 362.35,
+    "end": 368.15,
+    "en": "Experts can watch the same clip and disagree, as the Yoro case proved."
+   },
+   {
+    "start": 368.15,
+    "end": 375.75,
+    "en": "If five experts say red and another panel says no red, was anything really clear and obvious?"
+   },
+   {
+    "start": 375.75,
+    "end": 379.77,
+    "en": "Or did football simply buy a more expensive argument?"
+   },
+   {
+    "start": 379.77,
+    "end": 393.16,
+    "en": "Critics also dislike the characteristic VAR pause: players standing with hands on hips, managers pointing at invisible screens, and supporters checking their phones like passengers waiting for a delayed train."
+   },
+   {
+    "start": 393.16,
+    "end": 402.09,
+    "en": "A young academy player learns to score, celebrate, and then immediately look for a man drawing rectangles in the air."
+   },
+   {
+    "start": 402.09,
+    "end": 407.45,
+    "en": "That, critics say, is not the football they fell in love with."
+   },
+   {
+    "start": 407.45,
+    "end": 414.15,
+    "en": "VAR may arrest the celebration in mid-jump, but it cannot arrest the argument that follows."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 425.65,
+    "end": 428.99,
+    "en": "Today's idiom is \"the jury is still out.\""
+   },
+   {
+    "start": 428.99,
+    "end": 434.84,
+    "en": "In a court, the jury is the group that decides whether someone is guilty."
+   },
+   {
+    "start": 434.84,
+    "end": 440.26,
+    "en": "If the jury is still out, it has not reached a decision yet."
+   },
+   {
+    "start": 440.26,
+    "end": 446.53,
+    "en": "We use the idiom when people are still arguing and nobody knows the final answer."
+   },
+   {
+    "start": 446.53,
+    "end": 454.46,
+    "en": "For example: \"The jury is still out on VAR — it corrects mistakes, but it also slows the game.\""
+   },
+   {
+    "start": 454.46,
+    "end": 458.22,
+    "en": "Or: \"The jury is still out on pineapple pizza.\""
+   },
+   {
+    "start": 458.22,
+    "end": 461.14,
+    "en": "One side calls it a tropical masterpiece."
+   },
+   {
+    "start": 461.14,
+    "end": 464.48,
+    "en": "The other side wants to call the police."
+   },
+   {
+    "start": 464.48,
+    "end": 470.33,
+    "en": "With VAR, the jury has been out for years, and it may need sandwiches."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "证据与中间路线",
+  "blocks": [
+   {
+    "start": 475.91,
+    "end": 478.26,
+    "en": "So, what should football do?"
+   },
+   {
+    "start": 478.26,
+    "end": 483.91,
+    "en": "One option is to keep VAR, but make it smaller and faster."
+   },
+   {
+    "start": 483.91,
+    "end": 488.61,
+    "en": "Goal-line technology is popular because it is quick and factual."
+   },
+   {
+    "start": 488.61,
+    "end": 496.61,
+    "en": "Semi-automated offside is also mostly factual, although humans still check the kick point and the players involved."
+   },
+   {
+    "start": 496.61,
+    "end": 505.07,
+    "en": "Football could keep those tools, then use VAR only for truly unmistakable penalties, violent conduct and red cards."
+   },
+   {
+    "start": 505.07,
+    "end": 512.13,
+    "en": "If the video team cannot find a clear error quickly, the referee's original decision stands."
+   },
+   {
+    "start": 512.13,
+    "end": 522.01,
+    "en": "In other words, if you need a microscope, a calculator and three cups of coffee, it was not clear and obvious."
+   },
+   {
+    "start": 522.01,
+    "end": 524.83,
+    "en": "Another idea is the challenge system."
+   },
+   {
+    "start": 524.83,
+    "end": 527.65,
+    "en": "Each manager would receive two challenges."
+   },
+   {
+    "start": 527.65,
+    "end": 533.29,
+    "en": "Use one wisely, and the referee reviews the incident at a screen."
+   },
+   {
+    "start": 533.29,
+    "end": 538.0,
+    "en": "Waste both early, and you must live with later mistakes."
+   },
+   {
+    "start": 538.0,
+    "end": 542.7,
+    "en": "Supporters like the idea because it could reduce constant checking."
+   },
+   {
+    "start": 542.7,
+    "end": 554.46,
+    "en": "But it creates a new game inside the game: should a manager challenge now, or save the challenge like the last biscuit in the tin?"
+   },
+   {
+    "start": 554.46,
+    "end": 563.87,
+    "en": "A merchant of certainty might sell fairness, but football would still have to decide who gets to ask for it."
+   },
+   {
+    "start": 563.87,
+    "end": 566.22,
+    "en": "Better communication could help too."
+   },
+   {
+    "start": 566.22,
+    "end": 575.16,
+    "en": "Referees can announce VAR decisions to the stadium, so supporters are not left reading lips from forty rows away."
+   },
+   {
+    "start": 575.16,
+    "end": 584.09,
+    "en": "That does not make a bad decision good, but at least everyone knows why the party has been cancelled."
+   },
+   {
+    "start": 584.09,
+    "end": 594.91,
+    "en": "A clear explanation stops a decision landing like a hot coal in everyone's lap, in a room already full of powder and smoke."
+   },
+   {
+    "start": 594.91,
+    "end": 600.08,
+    "en": "The hardest truth is that both sides are right about something."
+   },
+   {
+    "start": 600.08,
+    "end": 603.38,
+    "en": "Without VAR, more match-changing errors would stand."
+   },
+   {
+    "start": 603.38,
+    "end": 609.02,
+    "en": "With VAR, some celebrations will always arrive late, wearing a seat belt."
+   },
+   {
+    "start": 609.02,
+    "end": 612.78,
+    "en": "Football must choose: maximum accuracy, or maximum spontaneity."
+   },
+   {
+    "start": 612.78,
+    "end": 617.96,
+    "en": "It cannot have every correct decision and every wild, instant celebration."
+   },
+   {
+    "start": 617.96,
+    "end": 620.78,
+    "en": "Even alcohol-free champagne cannot explode twice."
+   },
+   {
+    "start": 620.78,
+    "end": 626.42,
+    "en": "Once you pause to check the bottle, the first pop has gone."
+   },
+   {
+    "start": 626.42,
+    "end": 630.19,
+    "en": "VAR is neither a hero nor an enemy."
+   },
+   {
+    "start": 630.19,
+    "end": 633.95,
+    "en": "It is a tool, and tools need limits."
+   },
+   {
+    "start": 633.95,
+    "end": 642.42,
+    "en": "Keep it for the clearest mistakes, explain decisions quickly, and stop turning every goal into a legal drama."
+   },
+   {
+    "start": 642.42,
+    "end": 649.47,
+    "en": "If football cannot do that, more supporters will ask the league to withdraw VAR altogether."
+   },
+   {
+    "start": 649.47,
+    "end": 652.29,
+    "en": "The screen should serve the game."
+   },
+   {
+    "start": 652.29,
+    "end": 659.35,
+    "en": "The game should not stand politely outside, waiting for the screen to finish its homework."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 665.89,
+    "end": 667.77,
+    "en": "Now it is your turn."
+   },
+   {
+    "start": 667.77,
+    "end": 673.03,
+    "en": "Should football keep VAR, scrap it, or keep only the fast and factual parts?"
+   },
+   {
+    "start": 673.03,
+    "end": 678.66,
+    "en": "Would you accept a wrong decision if it meant every goal could be celebrated instantly?"
+   },
+   {
+    "start": 678.66,
+    "end": 684.3,
+    "en": "Or is fairness worth the wait, even when the wait feels longer than the match?"
+   },
+   {
+    "start": 684.3,
+    "end": 686.93,
+    "en": "Think about the goal you remember most."
+   },
+   {
+    "start": 686.93,
+    "end": 696.69,
+    "en": "Would VAR have made that moment better, or would it have frozen the joy while everyone searched for a toe, an elbow or a suspicious shadow?"
+   },
+   {
+    "start": 696.69,
+    "end": 698.2,
+    "en": "Tell us your verdict."
+   },
+   {
+    "start": 698.2,
+    "end": 702.7,
+    "en": "The jury is still out, and your voice belongs in the room."
+   },
+   {
+    "start": 702.7,
+    "end": 705.33,
+    "en": "That is all for our weekend special."
+   },
+   {
+    "start": 705.33,
+    "end": 709.47,
+    "en": "Thank you for listening, and thank you for thinking with us."
+   },
+   {
+    "start": 709.47,
+    "end": 714.72,
+    "en": "Keep asking big questions — and we will see you in the next episode."
+   },
+   {
+    "start": 714.72,
+    "end": 715.1,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]

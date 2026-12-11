@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.60 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol60/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol60/cover.png" controls playsinline preload="metadata"></video>
+<h1>⚖️ Vol.60 · VAR该留还是该废？</h1>
+<div class="meta">英文 1475 词 ｜ 音频 12分04秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol60/story-keep.png" alt="支持保留 VAR 的一方">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol60/story-scrap.png" alt="反对 VAR 的一方">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">the jury is still out</span> <span class="phon">/ðə ˈdʒʊəri ɪz stɪl aʊt/</span> (习语) 尚无定论；还在争论中<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: The <b>jury is still out</b> on VAR — it corrects mistakes, but it also slows the game.</div>
+</div>
+<div class="vocab">
+  <span class="word">plug</span> <span class="phon">/plʌɡ/</span> (n.) 插头；pull the plug on… 叫停、废除<br>
+  
+  <div class="example">Example: Should football keep VAR, the video assistant referee, or pull the <b>plug</b> on it forever?</div>
+</div>
+<div class="vocab">
+  <span class="word">surgeon</span> <span class="phon">/ˈsɜːrdʒən/</span> (n.) 外科医生<br>
+  
+  <div class="example">Example: VAR is like a <b>surgeon</b> with a replay screen: it cannot save every patient, but it can remove some very painful mistakes.</div>
+</div>
+<div class="vocab">
+  <span class="word">prohibit</span> <span class="phon">/prəˈhɪbɪt/</span> (v.) 禁止<br>
+  
+  <div class="example">Example: The rules <b>prohibit</b> it from checking every throw-in, corner and grumpy facial expression.</div>
+</div>
+<div class="vocab">
+  <span class="word">bless</span> <span class="phon">/bles/</span> (v.) 保佑；使幸运<br>
+  
+  <div class="example">Example: Technology can <b>bless</b> one team this week and curse it the next.</div>
+</div>
+<div class="vocab">
+  <span class="word">pound</span> <span class="phon">/paʊnd/</span> (v.) 怦怦直跳<br>
+  
+  <div class="example">Example: Hearts are <b>pounding</b>, but nobody knows whether to sing or sit down.</div>
+</div>
+<div class="vocab">
+  <span class="word">skip</span> <span class="phon">/skɪp/</span> (v.) 跳过；省掉<br>
+  
+  <div class="example">Example: Some fans now <b>skip</b> the first jump altogether and wait for permission to be happy.</div>
+</div>
+<div class="vocab">
+  <span class="word">bleed</span> <span class="phon">/bliːd/</span> (v.) 慢慢流失；一点点消失<br>
+  
+  <div class="example">Example: It <b>bleeds</b> away, second by second, while a stadium stares at a screen.</div>
+</div>
+<div class="vocab">
+  <span class="word">characteristic</span> <span class="phon">/ˌkærəktəˈrɪstɪk/</span> (adj.) 典型的；特有的<br>
+  
+  <div class="example">Example: Critics also dislike the <b>characteristic</b> VAR pause: players standing with hands on hips.</div>
+</div>
+<div class="vocab">
+  <span class="word">alcohol</span> <span class="phon">/ˈælkəhɔːl/</span> (n.) 酒精<br>
+  
+  <div class="example">Example: Even <b>alcohol</b>-free champagne cannot explode twice.</div>
+</div>
+<div class="vocab">
+  <span class="word">withdraw</span> <span class="phon">/wɪðˈdrɔː/</span> (v.) 撤回；取消；撤掉<br>
+  
+  <div class="example">Example: More supporters will ask the league to <b>withdraw</b> VAR altogether.</div>
+</div>
+<div class="vocab">
+  <span class="word">academy</span> <span class="phon">/əˈkædəmi/</span> (n.) 学院；训练学院<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: A young <b>academy</b> player learns to score, celebrate, and then immediately look for a man drawing rectangles in the air.</div>
+</div>
+<div class="vocab">
+  <span class="word">arrest</span> <span class="phon">/əˈrest/</span> (v.) 叫停；阻止<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: VAR may <b>arrest</b> the celebration in mid-jump, but it cannot arrest the argument that follows.</div>
+</div>
+<div class="vocab">
+  <span class="word">merchant</span> <span class="phon">/ˈmɜːrtʃənt/</span> (n.) 商人<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: A <b>merchant</b> of certainty might sell fairness, but football would still have to decide who gets to ask for it.</div>
+</div>
+<div class="vocab">
+  <span class="word">coal</span> <span class="phon">/koʊl/</span> (n.) 煤；煤块<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: A clear explanation stops a decision landing like a hot <b>coal</b> in everyone's lap.</div>
+</div>
+<div class="vocab">
+  <span class="word">powder</span> <span class="phon">/ˈpaʊdər/</span> (n.) 粉末；火药粉<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: A clear explanation stops a decision landing like a hot coal in everyone's lap, in a room already full of <b>powder</b> and smoke.</div>
+</div>
+<div class="vocab">
+  <span class="word">enemy</span> <span class="phon">/ˈenəmi/</span> (n.) 敌人<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: VAR is neither a hero nor an <b>enemy</b>. It is a tool, and tools need limits.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3 class="p3h">A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 11, "ncols": 11, "words": [{"word": "SURGEON", "row": 0, "col": 5, "dir": "D", "num": 1, "cn": "外科医生", "clue": "A doctor who operates on people. Example: VAR is like a ___ with a replay screen."}, {"word": "SKIP", "row": 0, "col": 5, "dir": "A", "num": 2, "cn": "跳过；省掉", "clue": "To miss something out on purpose. Example: Some fans now ___ the first jump altogether."}, {"word": "PLUG", "row": 0, "col": 8, "dir": "D", "num": 3, "cn": "插头；叫停", "clue": "The part you push into a wall to connect electricity; to pull it is to stop something. Example: Should football keep VAR, or pull the ___ on it forever?"}, {"word": "JURY", "row": 2, "col": 3, "dir": "A", "num": 4, "cn": "陪审团", "clue": "The group in a court that decides whether someone is guilty. Example: If the ___ is still out, it has not reached a decision yet."}, {"word": "WITHDRAW", "row": 3, "col": 10, "dir": "D", "num": 5, "cn": "撤回；取消", "clue": "To take something away or remove it. Example: More supporters will ask the league to ___ VAR altogether."}, {"word": "PROHIBIT", "row": 5, "col": 3, "dir": "A", "num": 6, "cn": "禁止", "clue": "To officially stop something from happening. Example: The rules ___ it from checking every throw-in, corner and grumpy facial expression."}, {"word": "POUND", "row": 5, "col": 3, "dir": "D", "num": 7, "cn": "怦怦直跳", "clue": "To beat hard and fast, like a heart. Example: Hearts are ___ing, but nobody knows whether to sing or sit down."}, {"word": "BLESS", "row": 5, "col": 8, "dir": "D", "num": 8, "cn": "保佑；使幸运", "clue": "To bring good luck or help to someone. Example: Technology can ___ one team this week and curse it the next."}, {"word": "BLEED", "row": 7, "col": 6, "dir": "A", "num": 9, "cn": "慢慢流失", "clue": "To lose something slowly, little by little. Example: The joy does not vanish all at once. It ___s away, second by second."}, {"word": "ACADEMY", "row": 9, "col": 0, "dir": "A", "num": 10, "cn": "学院", "clue": "A school where people train for a special job or sport. Example: A young ___ player learns to score, celebrate, and then look for a man drawing rectangles in the air."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. According to the Premier League, how often were key decisions right after VAR helped?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. Eighty-six percent of the time</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. Ninety-seven percent of the time</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. Thirty-nine percent of the time</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Nineteen percent of the time</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. Why did the recent VAR errors feel especially bad?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. There were more errors than ever before</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. Referees stopped checking goals</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Seven of the nine errors arrived in one sudden cluster</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. The clubs voted to scrap VAR</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What did the large supporter survey find?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. More than ninety percent felt VAR had removed the spontaneous joy of celebrating</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Three quarters of supporters wanted more VAR checks</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. Every viewer agreed with the survey</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Nobody minded waiting for a decision</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does &quot;the jury is still out&quot; mean?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. The jury has decided someone is guilty</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. The jury has gone home for lunch</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. The court is closed forever</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. People are still arguing and nobody knows the final answer</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：D</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 2, 0, 3];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">It may step in only for goals, penalties, direct red cards and mistaken identity, and only when the error is clear and obvious or a serious incident has been missed.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>It may step in</i> 是主句：it（它，指 VAR）+ may（可以）+ step in（介入）。</li>
+  <li><i>only for goals, penalties, direct red cards and mistaken identity</i> 说明介入的<b>范围</b>：only for（只为了/只针对）+ 四个并列名词——进球、点球、直接红牌和认错人。only 把范围一下子收窄了。</li>
+  <li><i>and only when the error is clear and obvious</i> 是第二个限制：only when（只有当……时）引导时间/条件从句，the error is clear and obvious（错误明显而清楚）。</li>
+  <li><i>or a serious incident has been missed</i> 与前半句并列：or（或者）+ a serious incident（一次严重事件）+ <b>has been missed</b>（已经被漏掉了）。has been missed 是<b>现在完成时的被动语态</b>：has been + 过去分词 missed——事件是被漏掉的，而且漏掉的结果一直延续到现在。</li>
+  <li>整句的意思是：它只能在进球、点球、直接红牌和认错人的情况下介入，而且只有当错误明显而清楚，或者一次严重事件被漏掉时才能介入。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">If the video team cannot find a clear error quickly, the referee's original decision stands.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>If the video team cannot find a clear error quickly</i> 是 <b>if 引导的条件从句</b>：if（如果）+ the video team（视频团队）+ cannot find（不能找到）+ a clear error（一个明显的错误）+ quickly（迅速地）。</li>
+  <li><i>the referee's original decision stands</i> 是主句：the referee's original decision（裁判最初的判罚）+ stands（成立；维持不变）。这里的 stand 不是"站立"，而是"（决定）依然有效"。</li>
+  <li>注意时态搭配：if 从句和主句都用<b>一般现在时</b>（cannot find / stands），表示一条通用的规则——只要条件成立，结果就成立。</li>
+  <li>整句的意思是：如果视频团队不能迅速找到一个明显的错误，裁判最初的判罚就成立。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. only for / only when：用括号里的短语补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">VAR may step in ____ goals, penalties, direct red cards and mistaken identity.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">only for</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">only when</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">only if</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：only for</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">VAR may step in ____ the error is clear and obvious.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">only for</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">only when</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">only by</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：only when</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">Football could use VAR ____ truly unmistakable penalties, violent conduct and red cards.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">only when</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">only if</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">only for</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：only for</p>
+</div>
+<p class="p4-gname">B. if / when 条件从句：用括号里的词补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">____ the video team cannot find a clear error quickly, the referee&#x27;s original decision stands.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">If</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">Because</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">Although</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：If</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">VAR may step in only ____ a serious incident has been missed.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">because</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">when</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">although</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：when</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">____ football cannot do that, more supporters will ask the league to withdraw VAR altogether.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">Because</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">Although</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">If</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：If</p>
+</div>
+<p class="p4-gname">C. 被动语态：用括号里的短语补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">VAR may step in when a serious incident ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">has been missed</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">has missed</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">is miss</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：has been missed</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">Leny Yoro ____ against Liverpool for stopping Alexander Isak.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">sent off</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">was sent off</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">was send off</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：was sent off</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">Referees can announce VAR decisions, so supporters ____ reading lips from forty rows away.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">are not leave</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">do not left</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">are not left</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：are not left</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>It may step in only for goals, penalties, direct red cards and mistaken identity, and only when the error is clear and obvious or a serious incident has been missed.</li>
+<li>If the video team cannot find a clear error quickly, the referee&#x27;s original decision stands.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1, 2], [0, 1, 2], [0, 1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always; margin-top: 6pt;">✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">2</span><span class="cwl">S</span></td><td class="cwc"><span class="cwl">K</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwn">3</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">J</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">W</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">P</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">H</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwn">8</span><span class="cwl">B</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">T</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">9</span><span class="cwl">B</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">D</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td></tr><tr><td class="cwc"><span class="cwn">10</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">W</span></td></tr></table></div>1 竖 → <b>SURGEON</b>（外科医生）<br>2 横 → <b>SKIP</b>（跳过；省掉）<br>3 竖 → <b>PLUG</b>（插头；叫停）<br>4 横 → <b>JURY</b>（陪审团）<br>5 竖 → <b>WITHDRAW</b>（撤回；取消）<br>6 横 → <b>PROHIBIT</b>（禁止）<br>7 竖 → <b>POUND</b>（怦怦直跳）<br>8 竖 → <b>BLESS</b>（保佑；使幸运）<br>9 横 → <b>BLEED</b>（慢慢流失）<br>10 横 → <b>ACADEMY</b>（学院）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says: <i>"Key decisions were right eighty-six percent of the time on the field, and ninety-seven percent after VAR helped."</i><br>
+2 → <b>C</b>. The text says: <i>"Seven of those nine arrived in a sudden cluster, which is why it felt like the machine had fallen down the stairs."</i><br>
+3 → <b>A</b>. The text says: <i>"More than ninety percent of respondents felt VAR had removed the spontaneous joy of celebrating."</i><br>
+4 → <b>D</b>. The text says: <i>"We use the idiom when people are still arguing and nobody knows the final answer."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. only for&nbsp;&nbsp;2. only when&nbsp;&nbsp;3. only for<br>
+B. 1. If&nbsp;&nbsp;2. when&nbsp;&nbsp;3. If<br>
+C. 1. has been missed&nbsp;&nbsp;2. was sent off&nbsp;&nbsp;3. are not left<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you in the next episode of Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol60/Vol60_晚读讲义_VAR该留还是该废_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 24.99, "end": 40.84, "en": "Hello, and welcome to Michael's Morning Listening — our weekend special! Today, one small screen is causing one enormous argument. Should football keep VAR, the video assistant referee, or pull the plug on it forever?", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读——我们的周末特别节目！今天，一块小小的屏幕正在引发一场巨大的争论：足球应该保留 VAR，也就是视频助理裁判，还是永远把它废掉？", "words": [{"w": "Hello,", "t": 24.99}, {"w": "and", "t": 25.44}, {"w": "welcome", "t": 25.9}, {"w": "to", "t": 26.35}, {"w": "Michael's", "t": 26.8}, {"w": "Morning", "t": 27.25}, {"w": "Listening", "t": 27.71}, {"w": "—", "t": 28.16}, {"w": "our", "t": 28.61}, {"w": "weekend", "t": 29.07}, {"w": "special!", "t": 29.52}, {"w": "Today,", "t": 29.97}, {"w": "one", "t": 30.42}, {"w": "small", "t": 30.88}, {"w": "screen", "t": 31.33}, {"w": "is", "t": 31.78}, {"w": "causing", "t": 32.24}, {"w": "one", "t": 32.69}, {"w": "enormous", "t": 33.14}, {"w": "argument.", "t": 33.59}, {"w": "Should", "t": 34.05}, {"w": "football", "t": 34.5}, {"w": "keep", "t": 34.95}, {"w": "VAR,", "t": 35.41}, {"w": "the", "t": 35.86}, {"w": "video", "t": 36.31}, {"w": "assistant", "t": 36.76}, {"w": "referee,", "t": 37.22}, {"w": "or", "t": 37.67}, {"w": "pull", "t": 38.12}, {"w": "the", "t": 38.58}, {"w": "plug", "t": 39.03}, {"w": "on", "t": 39.48}, {"w": "it", "t": 39.93}, {"w": "forever?", "t": 40.39}]}, {"start": 40.84, "end": 81.6, "en": "VAR was supposed to be football's safety net. The referee misses something, the video team spots it, and justice rides in wearing a headset. But lately, the safety net has sometimes felt like a trapdoor. The Premier League has just lived through a month of VAR controversy: nineteen controversial decisions in three rounds of matches, after only ten in the first eight. At one point, there were four VAR errors in eight days. Four! That is not a safety net. That is a net with holes, waving at the fish.", "title": "开场白", "cn": "VAR 本来应该是足球的安全网。裁判漏看了什么，视频团队发现了，正义就戴着耳麦登场了。但最近，这张安全网有时却感觉像一块活板门。英超刚刚经历了一个月的 VAR 争议：三轮比赛里出现了十九次有争议的判罚，而前八轮只有十次。有一段时间，八天里出现了四次 VAR 错误。四次！这不是安全网，这是一张有洞的网，还在向鱼挥手。", "words": [{"w": "VAR", "t": 40.84}, {"w": "was", "t": 41.29}, {"w": "supposed", "t": 41.75}, {"w": "to", "t": 42.2}, {"w": "be", "t": 42.65}, {"w": "football's", "t": 43.1}, {"w": "safety", "t": 43.56}, {"w": "net.", "t": 44.01}, {"w": "The", "t": 44.46}, {"w": "referee", "t": 44.92}, {"w": "misses", "t": 45.37}, {"w": "something,", "t": 45.82}, {"w": "the", "t": 46.27}, {"w": "video", "t": 46.73}, {"w": "team", "t": 47.18}, {"w": "spots", "t": 47.63}, {"w": "it,", "t": 48.09}, {"w": "and", "t": 48.54}, {"w": "justice", "t": 48.99}, {"w": "rides", "t": 49.44}, {"w": "in", "t": 49.9}, {"w": "wearing", "t": 50.35}, {"w": "a", "t": 50.8}, {"w": "headset.", "t": 51.26}, {"w": "But", "t": 51.71}, {"w": "lately,", "t": 52.16}, {"w": "the", "t": 52.62}, {"w": "safety", "t": 53.07}, {"w": "net", "t": 53.52}, {"w": "has", "t": 53.97}, {"w": "sometimes", "t": 54.43}, {"w": "felt", "t": 54.88}, {"w": "like", "t": 55.33}, {"w": "a", "t": 55.79}, {"w": "trapdoor.", "t": 56.24}, {"w": "The", "t": 56.69}, {"w": "Premier", "t": 57.14}, {"w": "League", "t": 57.6}, {"w": "has", "t": 58.05}, {"w": "just", "t": 58.5}, {"w": "lived", "t": 58.96}, {"w": "through", "t": 59.41}, {"w": "a", "t": 59.86}, {"w": "month", "t": 60.31}, {"w": "of", "t": 60.77}, {"w": "VAR", "t": 61.22}, {"w": "controversy:", "t": 61.67}, {"w": "nineteen", "t": 62.13}, {"w": "controversial", "t": 62.58}, {"w": "decisions", "t": 63.03}, {"w": "in", "t": 63.48}, {"w": "three", "t": 63.94}, {"w": "rounds", "t": 64.39}, {"w": "of", "t": 64.84}, {"w": "matches,", "t": 65.3}, {"w": "after", "t": 65.75}, {"w": "only", "t": 66.2}, {"w": "ten", "t": 66.65}, {"w": "in", "t": 67.11}, {"w": "the", "t": 67.56}, {"w": "first", "t": 68.01}, {"w": "eight.", "t": 68.47}, {"w": "At", "t": 68.92}, {"w": "one", "t": 69.37}, {"w": "point,", "t": 69.82}, {"w": "there", "t": 70.28}, {"w": "were", "t": 70.73}, {"w": "four", "t": 71.18}, {"w": "VAR", "t": 71.64}, {"w": "errors", "t": 72.09}, {"w": "in", "t": 72.54}, {"w": "eight", "t": 73.0}, {"w": "days.", "t": 73.45}, {"w": "Four!", "t": 73.9}, {"w": "That", "t": 74.35}, {"w": "is", "t": 74.81}, {"w": "not", "t": 75.26}, {"w": "a", "t": 75.71}, {"w": "safety", "t": 76.17}, {"w": "net.", "t": 76.62}, {"w": "That", "t": 77.07}, {"w": "is", "t": 77.52}, {"w": "a", "t": 77.98}, {"w": "net", "t": 78.43}, {"w": "with", "t": 78.88}, {"w": "holes,", "t": 79.34}, {"w": "waving", "t": 79.79}, {"w": "at", "t": 80.24}, {"w": "the", "t": 80.69}, {"w": "fish.", "t": 81.15}]}, {"start": 81.6, "end": 111.49, "en": "Then came the red card that made everyone dizzy. Manchester United defender Leny Yoro was sent off against Liverpool for stopping Alexander Isak. An independent commission later overturned the red card. Then the league's expert panel studied the same incident and voted five-nil that the red card was correct. Two panels, one tackle, opposite answers. If football wanted a comedy sketch, it could hardly do better.", "title": "开场白", "cn": "然后来了那张让所有人头晕的红牌。曼联后卫莱尼·约罗因为阻止亚历山大·伊萨克，在对阵利物浦的比赛中被罚下。后来，一个独立委员会推翻了这张红牌。然后，联赛的专家组研究了同一次事件，以五比零投票认为红牌判罚正确。两个小组，一次抢断，两个相反的答案。如果足球想演一出喜剧小品，恐怕也很难演得更好。", "words": [{"w": "Then", "t": 81.6}, {"w": "came", "t": 82.05}, {"w": "the", "t": 82.51}, {"w": "red", "t": 82.96}, {"w": "card", "t": 83.41}, {"w": "that", "t": 83.86}, {"w": "made", "t": 84.32}, {"w": "everyone", "t": 84.77}, {"w": "dizzy.", "t": 85.22}, {"w": "Manchester", "t": 85.68}, {"w": "United", "t": 86.13}, {"w": "defender", "t": 86.58}, {"w": "Leny", "t": 87.03}, {"w": "Yoro", "t": 87.49}, {"w": "was", "t": 87.94}, {"w": "sent", "t": 88.39}, {"w": "off", "t": 88.85}, {"w": "against", "t": 89.3}, {"w": "Liverpool", "t": 89.75}, {"w": "for", "t": 90.2}, {"w": "stopping", "t": 90.66}, {"w": "Alexander", "t": 91.11}, {"w": "Isak.", "t": 91.56}, {"w": "An", "t": 92.02}, {"w": "independent", "t": 92.47}, {"w": "commission", "t": 92.92}, {"w": "later", "t": 93.37}, {"w": "overturned", "t": 93.83}, {"w": "the", "t": 94.28}, {"w": "red", "t": 94.73}, {"w": "card.", "t": 95.19}, {"w": "Then", "t": 95.64}, {"w": "the", "t": 96.09}, {"w": "league's", "t": 96.54}, {"w": "expert", "t": 97.0}, {"w": "panel", "t": 97.45}, {"w": "studied", "t": 97.9}, {"w": "the", "t": 98.36}, {"w": "same", "t": 98.81}, {"w": "incident", "t": 99.26}, {"w": "and", "t": 99.72}, {"w": "voted", "t": 100.17}, {"w": "five-nil", "t": 100.62}, {"w": "that", "t": 101.07}, {"w": "the", "t": 101.53}, {"w": "red", "t": 101.98}, {"w": "card", "t": 102.43}, {"w": "was", "t": 102.89}, {"w": "correct.", "t": 103.34}, {"w": "Two", "t": 103.79}, {"w": "panels,", "t": 104.24}, {"w": "one", "t": 104.7}, {"w": "tackle,", "t": 105.15}, {"w": "opposite", "t": 105.6}, {"w": "answers.", "t": 106.06}, {"w": "If", "t": 106.51}, {"w": "football", "t": 106.96}, {"w": "wanted", "t": 107.41}, {"w": "a", "t": 107.87}, {"w": "comedy", "t": 108.32}, {"w": "sketch,", "t": 108.77}, {"w": "it", "t": 109.23}, {"w": "could", "t": 109.68}, {"w": "hardly", "t": 110.13}, {"w": "do", "t": 110.58}, {"w": "better.", "t": 111.04}]}, {"start": 111.49, "end": 121.91, "en": "So, does VAR make the game fairer, or is it slowly stealing the joy from a goal? Today we will hear both sides.", "title": "开场白", "cn": "那么，VAR 让比赛更公平了，还是在慢慢偷走进球的快乐？今天我们来听听双方的说法。", "words": [{"w": "So,", "t": 111.49}, {"w": "does", "t": 111.94}, {"w": "VAR", "t": 112.4}, {"w": "make", "t": 112.85}, {"w": "the", "t": 113.3}, {"w": "game", "t": 113.76}, {"w": "fairer,", "t": 114.21}, {"w": "or", "t": 114.66}, {"w": "is", "t": 115.11}, {"w": "it", "t": 115.57}, {"w": "slowly", "t": 116.02}, {"w": "stealing", "t": 116.47}, {"w": "the", "t": 116.93}, {"w": "joy", "t": 117.38}, {"w": "from", "t": 117.83}, {"w": "a", "t": 118.29}, {"w": "goal?", "t": 118.74}, {"w": "Today", "t": 119.19}, {"w": "we", "t": 119.64}, {"w": "will", "t": 120.1}, {"w": "hear", "t": 120.55}, {"w": "both", "t": 121.0}, {"w": "sides.", "t": 121.46}]}, {"start": 128.61, "end": 161.33, "en": "Let's begin with the case for keeping VAR. Its supporters start with a simple question: do we want more correct decisions, or fewer? The Premier League says key decisions were right eighty-six percent of the time on the field, and ninety-seven percent after VAR helped. That is a very large jump. VAR is like a surgeon with a replay screen: it cannot save every patient, but it can remove some very painful mistakes.", "title": "支持保留 VAR", "cn": "先从支持保留 VAR 的理由说起。它的支持者从一个简单的问题开始：我们想要更多正确的判罚，还是更少？英超表示，关键判罚在场上的正确率是百分之八十六，而在 VAR 帮助之后达到百分之九十七。这是一个非常大的提升。VAR 就像一位拿着回放屏幕的外科医生：它不能救活每一位病人，但它能切除一些非常痛苦的错误。", "words": [{"w": "Let's", "t": 128.61}, {"w": "begin", "t": 129.06}, {"w": "with", "t": 129.51}, {"w": "the", "t": 129.95}, {"w": "case", "t": 130.4}, {"w": "for", "t": 130.85}, {"w": "keeping", "t": 131.3}, {"w": "VAR.", "t": 131.75}, {"w": "Its", "t": 132.2}, {"w": "supporters", "t": 132.64}, {"w": "start", "t": 133.09}, {"w": "with", "t": 133.54}, {"w": "a", "t": 133.99}, {"w": "simple", "t": 134.44}, {"w": "question:", "t": 134.89}, {"w": "do", "t": 135.33}, {"w": "we", "t": 135.78}, {"w": "want", "t": 136.23}, {"w": "more", "t": 136.68}, {"w": "correct", "t": 137.13}, {"w": "decisions,", "t": 137.57}, {"w": "or", "t": 138.02}, {"w": "fewer?", "t": 138.47}, {"w": "The", "t": 138.92}, {"w": "Premier", "t": 139.37}, {"w": "League", "t": 139.82}, {"w": "says", "t": 140.26}, {"w": "key", "t": 140.71}, {"w": "decisions", "t": 141.16}, {"w": "were", "t": 141.61}, {"w": "right", "t": 142.06}, {"w": "eighty-six", "t": 142.5}, {"w": "percent", "t": 142.95}, {"w": "of", "t": 143.4}, {"w": "the", "t": 143.85}, {"w": "time", "t": 144.3}, {"w": "on", "t": 144.75}, {"w": "the", "t": 145.19}, {"w": "field,", "t": 145.64}, {"w": "and", "t": 146.09}, {"w": "ninety-seven", "t": 146.54}, {"w": "percent", "t": 146.99}, {"w": "after", "t": 147.44}, {"w": "VAR", "t": 147.88}, {"w": "helped.", "t": 148.33}, {"w": "That", "t": 148.78}, {"w": "is", "t": 149.23}, {"w": "a", "t": 149.68}, {"w": "very", "t": 150.12}, {"w": "large", "t": 150.57}, {"w": "jump.", "t": 151.02}, {"w": "VAR", "t": 151.47}, {"w": "is", "t": 151.92}, {"w": "like", "t": 152.37}, {"w": "a", "t": 152.81}, {"w": "surgeon", "t": 153.26}, {"w": "with", "t": 153.71}, {"w": "a", "t": 154.16}, {"w": "replay", "t": 154.61}, {"w": "screen:", "t": 155.05}, {"w": "it", "t": 155.5}, {"w": "cannot", "t": 155.95}, {"w": "save", "t": 156.4}, {"w": "every", "t": 156.85}, {"w": "patient,", "t": 157.3}, {"w": "but", "t": 157.74}, {"w": "it", "t": 158.19}, {"w": "can", "t": 158.64}, {"w": "remove", "t": 159.09}, {"w": "some", "t": 159.54}, {"w": "very", "t": 159.99}, {"w": "painful", "t": 160.43}, {"w": "mistakes.", "t": 160.88}]}, {"start": 161.33, "end": 200.77, "en": "The recent numbers are also less terrible than the shouting suggests. After twelve rounds, there had been nine VAR errors — exactly the same number as at the same stage last season. Seven of those nine arrived in a sudden cluster, which is why it felt like the machine had fallen down the stairs. Meanwhile, VAR made thirty-two correct interventions, up from twenty-four. The average delay also fell to thirty-nine seconds a game. It is getting faster and correcting more, while making its mistakes in one noisy bunch.", "title": "支持保留 VAR", "cn": "最近的数字也没有喊声听起来那么糟。十二轮比赛之后，一共出现了九次 VAR 错误——和上赛季同一阶段的数量完全相同。其中七次集中在一段突然的密集期出现，这就是为什么感觉像是机器从楼梯上摔了下来。与此同时，VAR 做出了三十二次正确介入，高于此前的二十四次。每场比赛的平均延迟也降到了三十九秒。它变得更快了，纠正的错误更多了，只是把错误都挤在了一阵吵闹的集中爆发里。", "words": [{"w": "The", "t": 161.33}, {"w": "recent", "t": 161.78}, {"w": "numbers", "t": 162.23}, {"w": "are", "t": 162.67}, {"w": "also", "t": 163.12}, {"w": "less", "t": 163.57}, {"w": "terrible", "t": 164.02}, {"w": "than", "t": 164.47}, {"w": "the", "t": 164.92}, {"w": "shouting", "t": 165.36}, {"w": "suggests.", "t": 165.81}, {"w": "After", "t": 166.26}, {"w": "twelve", "t": 166.71}, {"w": "rounds,", "t": 167.16}, {"w": "there", "t": 167.6}, {"w": "had", "t": 168.05}, {"w": "been", "t": 168.5}, {"w": "nine", "t": 168.95}, {"w": "VAR", "t": 169.4}, {"w": "errors", "t": 169.85}, {"w": "—", "t": 170.29}, {"w": "exactly", "t": 170.74}, {"w": "the", "t": 171.19}, {"w": "same", "t": 171.64}, {"w": "number", "t": 172.09}, {"w": "as", "t": 172.53}, {"w": "at", "t": 172.98}, {"w": "the", "t": 173.43}, {"w": "same", "t": 173.88}, {"w": "stage", "t": 174.33}, {"w": "last", "t": 174.78}, {"w": "season.", "t": 175.22}, {"w": "Seven", "t": 175.67}, {"w": "of", "t": 176.12}, {"w": "those", "t": 176.57}, {"w": "nine", "t": 177.02}, {"w": "arrived", "t": 177.46}, {"w": "in", "t": 177.91}, {"w": "a", "t": 178.36}, {"w": "sudden", "t": 178.81}, {"w": "cluster,", "t": 179.26}, {"w": "which", "t": 179.71}, {"w": "is", "t": 180.15}, {"w": "why", "t": 180.6}, {"w": "it", "t": 181.05}, {"w": "felt", "t": 181.5}, {"w": "like", "t": 181.95}, {"w": "the", "t": 182.39}, {"w": "machine", "t": 182.84}, {"w": "had", "t": 183.29}, {"w": "fallen", "t": 183.74}, {"w": "down", "t": 184.19}, {"w": "the", "t": 184.64}, {"w": "stairs.", "t": 185.08}, {"w": "Meanwhile,", "t": 185.53}, {"w": "VAR", "t": 185.98}, {"w": "made", "t": 186.43}, {"w": "thirty-two", "t": 186.88}, {"w": "correct", "t": 187.32}, {"w": "interventions,", "t": 187.77}, {"w": "up", "t": 188.22}, {"w": "from", "t": 188.67}, {"w": "twenty-four.", "t": 189.12}, {"w": "The", "t": 189.57}, {"w": "average", "t": 190.01}, {"w": "delay", "t": 190.46}, {"w": "also", "t": 190.91}, {"w": "fell", "t": 191.36}, {"w": "to", "t": 191.81}, {"w": "thirty-nine", "t": 192.25}, {"w": "seconds", "t": 192.7}, {"w": "a", "t": 193.15}, {"w": "game.", "t": 193.6}, {"w": "It", "t": 194.05}, {"w": "is", "t": 194.5}, {"w": "getting", "t": 194.94}, {"w": "faster", "t": 195.39}, {"w": "and", "t": 195.84}, {"w": "correcting", "t": 196.29}, {"w": "more,", "t": 196.74}, {"w": "while", "t": 197.18}, {"w": "making", "t": 197.63}, {"w": "its", "t": 198.08}, {"w": "mistakes", "t": 198.53}, {"w": "in", "t": 198.98}, {"w": "one", "t": 199.43}, {"w": "noisy", "t": 199.87}, {"w": "bunch.", "t": 200.32}]}, {"start": 200.77, "end": 230.34, "en": "VAR also has limits. The rules prohibit it from checking every throw-in, corner and grumpy facial expression. It may step in only for goals, penalties, direct red cards and mistaken identity, and only when the error is clear and obvious or a serious incident has been missed. The referee still makes the final decision. VAR is the assistant whispering, \"You might want another look at that.\"", "title": "支持保留 VAR", "cn": "VAR 也有它的限制。规则禁止它检查每一次界外球、角球和不高兴的表情。它只能在进球、点球、直接红牌和认错人的情况下介入，而且只有当错误明显而清楚，或者一次严重事件被漏掉时才能介入。最终决定仍然由裁判做出。VAR 是那个在耳边低声说“你也许应该再看一眼”的助手。", "words": [{"w": "VAR", "t": 200.77}, {"w": "also", "t": 201.22}, {"w": "has", "t": 201.67}, {"w": "limits.", "t": 202.11}, {"w": "The", "t": 202.56}, {"w": "rules", "t": 203.01}, {"w": "prohibit", "t": 203.46}, {"w": "it", "t": 203.91}, {"w": "from", "t": 204.35}, {"w": "checking", "t": 204.8}, {"w": "every", "t": 205.25}, {"w": "throw-in,", "t": 205.7}, {"w": "corner", "t": 206.15}, {"w": "and", "t": 206.59}, {"w": "grumpy", "t": 207.04}, {"w": "facial", "t": 207.49}, {"w": "expression.", "t": 207.94}, {"w": "It", "t": 208.39}, {"w": "may", "t": 208.83}, {"w": "step", "t": 209.28}, {"w": "in", "t": 209.73}, {"w": "only", "t": 210.18}, {"w": "for", "t": 210.63}, {"w": "goals,", "t": 211.07}, {"w": "penalties,", "t": 211.52}, {"w": "direct", "t": 211.97}, {"w": "red", "t": 212.42}, {"w": "cards", "t": 212.87}, {"w": "and", "t": 213.31}, {"w": "mistaken", "t": 213.76}, {"w": "identity,", "t": 214.21}, {"w": "and", "t": 214.66}, {"w": "only", "t": 215.11}, {"w": "when", "t": 215.56}, {"w": "the", "t": 216.0}, {"w": "error", "t": 216.45}, {"w": "is", "t": 216.9}, {"w": "clear", "t": 217.35}, {"w": "and", "t": 217.8}, {"w": "obvious", "t": 218.24}, {"w": "or", "t": 218.69}, {"w": "a", "t": 219.14}, {"w": "serious", "t": 219.59}, {"w": "incident", "t": 220.04}, {"w": "has", "t": 220.48}, {"w": "been", "t": 220.93}, {"w": "missed.", "t": 221.38}, {"w": "The", "t": 221.83}, {"w": "referee", "t": 222.28}, {"w": "still", "t": 222.72}, {"w": "makes", "t": 223.17}, {"w": "the", "t": 223.62}, {"w": "final", "t": 224.07}, {"w": "decision.", "t": 224.52}, {"w": "VAR", "t": 224.96}, {"w": "is", "t": 225.41}, {"w": "the", "t": 225.86}, {"w": "assistant", "t": 226.31}, {"w": "whispering,", "t": 226.76}, {"w": "\"You", "t": 227.2}, {"w": "might", "t": 227.65}, {"w": "want", "t": 228.1}, {"w": "another", "t": 228.55}, {"w": "look", "t": 229.0}, {"w": "at", "t": 229.44}, {"w": "that.\"", "t": 229.89}]}, {"start": 230.34, "end": 260.82, "en": "That is why Premier League clubs once voted nineteen to one against scrapping it. Nineteen clubs looked at the delays, the arguments and the frozen celebrations, then still said, \"Keep it, but improve it.\" Technology can bless one team this week and curse it the next, but supporters of VAR say the answer is better referees and clearer rules — not throwing the screen into the nearest river.", "title": "支持保留 VAR", "cn": "这就是为什么英超俱乐部曾经以十九比一投票反对废除它。十九家俱乐部看了那些延迟、争论和被冻结的庆祝，然后仍然说：“保留它，但要改进它。”技术这周可以保佑一支球队，下周也可以诅咒它，但 VAR 的支持者说，答案是更好的裁判和更清楚的规则——而不是把屏幕扔进最近的河里。", "words": [{"w": "That", "t": 230.34}, {"w": "is", "t": 230.79}, {"w": "why", "t": 231.24}, {"w": "Premier", "t": 231.68}, {"w": "League", "t": 232.13}, {"w": "clubs", "t": 232.58}, {"w": "once", "t": 233.03}, {"w": "voted", "t": 233.48}, {"w": "nineteen", "t": 233.93}, {"w": "to", "t": 234.37}, {"w": "one", "t": 234.82}, {"w": "against", "t": 235.27}, {"w": "scrapping", "t": 235.72}, {"w": "it.", "t": 236.17}, {"w": "Nineteen", "t": 236.62}, {"w": "clubs", "t": 237.06}, {"w": "looked", "t": 237.51}, {"w": "at", "t": 237.96}, {"w": "the", "t": 238.41}, {"w": "delays,", "t": 238.86}, {"w": "the", "t": 239.3}, {"w": "arguments", "t": 239.75}, {"w": "and", "t": 240.2}, {"w": "the", "t": 240.65}, {"w": "frozen", "t": 241.1}, {"w": "celebrations,", "t": 241.55}, {"w": "then", "t": 241.99}, {"w": "still", "t": 242.44}, {"w": "said,", "t": 242.89}, {"w": "\"Keep", "t": 243.34}, {"w": "it,", "t": 243.79}, {"w": "but", "t": 244.24}, {"w": "improve", "t": 244.68}, {"w": "it.\"", "t": 245.13}, {"w": "Technology", "t": 245.58}, {"w": "can", "t": 246.03}, {"w": "bless", "t": 246.48}, {"w": "one", "t": 246.92}, {"w": "team", "t": 247.37}, {"w": "this", "t": 247.82}, {"w": "week", "t": 248.27}, {"w": "and", "t": 248.72}, {"w": "curse", "t": 249.17}, {"w": "it", "t": 249.61}, {"w": "the", "t": 250.06}, {"w": "next,", "t": 250.51}, {"w": "but", "t": 250.96}, {"w": "supporters", "t": 251.41}, {"w": "of", "t": 251.86}, {"w": "VAR", "t": 252.3}, {"w": "say", "t": 252.75}, {"w": "the", "t": 253.2}, {"w": "answer", "t": 253.65}, {"w": "is", "t": 254.1}, {"w": "better", "t": 254.54}, {"w": "referees", "t": 254.99}, {"w": "and", "t": 255.44}, {"w": "clearer", "t": 255.89}, {"w": "rules", "t": 256.34}, {"w": "—", "t": 256.79}, {"w": "not", "t": 257.23}, {"w": "throwing", "t": 257.68}, {"w": "the", "t": 258.13}, {"w": "screen", "t": 258.58}, {"w": "into", "t": 259.03}, {"w": "the", "t": 259.48}, {"w": "nearest", "t": 259.92}, {"w": "river.", "t": 260.37}]}, {"start": 267.68, "end": 304.74, "en": "Now for the other side. Critics say football is not a courtroom with grass. A goal should produce an explosion of joy, not a committee meeting. Yet VAR has trained supporters to celebrate with one eye on the referee. The ball hits the net, arms go up, and then everyone freezes. Hearts are pounding, but nobody knows whether to sing or sit down. Some fans now skip the first jump altogether and wait for permission to be happy. Permission! To celebrate a goal!", "title": "反对 VAR", "cn": "现在听另一方。批评者说，足球不是一间铺着草皮的法庭。进球应该带来快乐的爆发，而不是一场委员会会议。然而 VAR 已经把球迷训练成一只眼睛盯着裁判来庆祝。球进了网，手臂举起来，然后所有人都僵住了。心脏怦怦直跳，却没人知道该唱歌还是坐下。有些球迷现在干脆跳过第一次跳跃，等待获得快乐的许可。许可！为了庆祝一个进球！", "words": [{"w": "Now", "t": 267.68}, {"w": "for", "t": 268.13}, {"w": "the", "t": 268.57}, {"w": "other", "t": 269.02}, {"w": "side.", "t": 269.47}, {"w": "Critics", "t": 269.91}, {"w": "say", "t": 270.36}, {"w": "football", "t": 270.81}, {"w": "is", "t": 271.25}, {"w": "not", "t": 271.7}, {"w": "a", "t": 272.15}, {"w": "courtroom", "t": 272.59}, {"w": "with", "t": 273.04}, {"w": "grass.", "t": 273.48}, {"w": "A", "t": 273.93}, {"w": "goal", "t": 274.38}, {"w": "should", "t": 274.82}, {"w": "produce", "t": 275.27}, {"w": "an", "t": 275.72}, {"w": "explosion", "t": 276.16}, {"w": "of", "t": 276.61}, {"w": "joy,", "t": 277.06}, {"w": "not", "t": 277.5}, {"w": "a", "t": 277.95}, {"w": "committee", "t": 278.4}, {"w": "meeting.", "t": 278.84}, {"w": "Yet", "t": 279.29}, {"w": "VAR", "t": 279.74}, {"w": "has", "t": 280.18}, {"w": "trained", "t": 280.63}, {"w": "supporters", "t": 281.08}, {"w": "to", "t": 281.52}, {"w": "celebrate", "t": 281.97}, {"w": "with", "t": 282.41}, {"w": "one", "t": 282.86}, {"w": "eye", "t": 283.31}, {"w": "on", "t": 283.75}, {"w": "the", "t": 284.2}, {"w": "referee.", "t": 284.65}, {"w": "The", "t": 285.09}, {"w": "ball", "t": 285.54}, {"w": "hits", "t": 285.99}, {"w": "the", "t": 286.43}, {"w": "net,", "t": 286.88}, {"w": "arms", "t": 287.33}, {"w": "go", "t": 287.77}, {"w": "up,", "t": 288.22}, {"w": "and", "t": 288.67}, {"w": "then", "t": 289.11}, {"w": "everyone", "t": 289.56}, {"w": "freezes.", "t": 290.01}, {"w": "Hearts", "t": 290.45}, {"w": "are", "t": 290.9}, {"w": "pounding,", "t": 291.34}, {"w": "but", "t": 291.79}, {"w": "nobody", "t": 292.24}, {"w": "knows", "t": 292.68}, {"w": "whether", "t": 293.13}, {"w": "to", "t": 293.58}, {"w": "sing", "t": 294.02}, {"w": "or", "t": 294.47}, {"w": "sit", "t": 294.92}, {"w": "down.", "t": 295.36}, {"w": "Some", "t": 295.81}, {"w": "fans", "t": 296.26}, {"w": "now", "t": 296.7}, {"w": "skip", "t": 297.15}, {"w": "the", "t": 297.6}, {"w": "first", "t": 298.04}, {"w": "jump", "t": 298.49}, {"w": "altogether", "t": 298.94}, {"w": "and", "t": 299.38}, {"w": "wait", "t": 299.83}, {"w": "for", "t": 300.27}, {"w": "permission", "t": 300.72}, {"w": "to", "t": 301.17}, {"w": "be", "t": 301.61}, {"w": "happy.", "t": 302.06}, {"w": "Permission!", "t": 302.51}, {"w": "To", "t": 302.95}, {"w": "celebrate", "t": 303.4}, {"w": "a", "t": 303.85}, {"w": "goal!", "t": 304.29}]}, {"start": 304.74, "end": 341.36, "en": "One large supporter survey found that more than ninety percent of respondents felt VAR had removed the spontaneous joy of celebrating. Three quarters did not support its use in football. That self-selected survey does not speak for every viewer, but it reveals a real wound: even a correct decision can feel awful if it arrives after two minutes of confused silence. The joy does not vanish all at once. It bleeds away, second by second, while a stadium stares at a screen.", "title": "反对 VAR", "cn": "一项大型球迷调查发现，超过百分之九十的受访者觉得 VAR 夺走了庆祝进球时自发的快乐。四分之三的人不支持在足球中使用它。这项自我选择的调查并不能代表每一位观众，但它揭示了一个真实的伤口：即使是一个正确的判罚，如果它是在两分钟令人困惑的沉默之后才到来，也会让人感觉糟透了。快乐不是一下子消失的。它一秒一秒地慢慢流失，而整个球场都盯着一块屏幕。", "words": [{"w": "One", "t": 304.74}, {"w": "large", "t": 305.19}, {"w": "supporter", "t": 305.63}, {"w": "survey", "t": 306.08}, {"w": "found", "t": 306.53}, {"w": "that", "t": 306.97}, {"w": "more", "t": 307.42}, {"w": "than", "t": 307.87}, {"w": "ninety", "t": 308.31}, {"w": "percent", "t": 308.76}, {"w": "of", "t": 309.21}, {"w": "respondents", "t": 309.65}, {"w": "felt", "t": 310.1}, {"w": "VAR", "t": 310.55}, {"w": "had", "t": 310.99}, {"w": "removed", "t": 311.44}, {"w": "the", "t": 311.89}, {"w": "spontaneous", "t": 312.33}, {"w": "joy", "t": 312.78}, {"w": "of", "t": 313.23}, {"w": "celebrating.", "t": 313.67}, {"w": "Three", "t": 314.12}, {"w": "quarters", "t": 314.56}, {"w": "did", "t": 315.01}, {"w": "not", "t": 315.46}, {"w": "support", "t": 315.9}, {"w": "its", "t": 316.35}, {"w": "use", "t": 316.8}, {"w": "in", "t": 317.24}, {"w": "football.", "t": 317.69}, {"w": "That", "t": 318.14}, {"w": "self-selected", "t": 318.58}, {"w": "survey", "t": 319.03}, {"w": "does", "t": 319.48}, {"w": "not", "t": 319.92}, {"w": "speak", "t": 320.37}, {"w": "for", "t": 320.82}, {"w": "every", "t": 321.26}, {"w": "viewer,", "t": 321.71}, {"w": "but", "t": 322.16}, {"w": "it", "t": 322.6}, {"w": "reveals", "t": 323.05}, {"w": "a", "t": 323.5}, {"w": "real", "t": 323.94}, {"w": "wound:", "t": 324.39}, {"w": "even", "t": 324.84}, {"w": "a", "t": 325.28}, {"w": "correct", "t": 325.73}, {"w": "decision", "t": 326.18}, {"w": "can", "t": 326.62}, {"w": "feel", "t": 327.07}, {"w": "awful", "t": 327.52}, {"w": "if", "t": 327.96}, {"w": "it", "t": 328.41}, {"w": "arrives", "t": 328.86}, {"w": "after", "t": 329.3}, {"w": "two", "t": 329.75}, {"w": "minutes", "t": 330.2}, {"w": "of", "t": 330.64}, {"w": "confused", "t": 331.09}, {"w": "silence.", "t": 331.54}, {"w": "The", "t": 331.98}, {"w": "joy", "t": 332.43}, {"w": "does", "t": 332.87}, {"w": "not", "t": 333.32}, {"w": "vanish", "t": 333.77}, {"w": "all", "t": 334.21}, {"w": "at", "t": 334.66}, {"w": "once.", "t": 335.11}, {"w": "It", "t": 335.55}, {"w": "bleeds", "t": 336.0}, {"w": "away,", "t": 336.45}, {"w": "second", "t": 336.89}, {"w": "by", "t": 337.34}, {"w": "second,", "t": 337.79}, {"w": "while", "t": 338.23}, {"w": "a", "t": 338.68}, {"w": "stadium", "t": 339.13}, {"w": "stares", "t": 339.57}, {"w": "at", "t": 340.02}, {"w": "a", "t": 340.47}, {"w": "screen.", "t": 340.91}]}, {"start": 341.36, "end": 379.77, "en": "The famous phrase \"clear and obvious\" causes another problem. A goal-line decision is factual: the ball either crossed the line or it did not. But a handball, a shirt-pull or a red card often needs judgement. Slow motion can make gentle contact look like a wrestling move. Experts can watch the same clip and disagree, as the Yoro case proved. If five experts say red and another panel says no red, was anything really clear and obvious? Or did football simply buy a more expensive argument?", "title": "反对 VAR", "cn": "“明显而清楚”这个著名说法带来了另一个问题。门线判罚是事实性的：球要么越过了门线，要么没有。但手球、拉球衣或红牌往往需要判断。慢动作可以让轻微的接触看起来像摔跤动作。专家们可以看同一段片段却意见不一，约罗的案例就证明了这一点。如果五位专家说红牌，另一个小组说不是红牌，那到底有什么是真正明显而清楚的？还是说，足球只是买了一场更贵的争论？", "words": [{"w": "The", "t": 341.36}, {"w": "famous", "t": 341.81}, {"w": "phrase", "t": 342.25}, {"w": "\"clear", "t": 342.7}, {"w": "and", "t": 343.15}, {"w": "obvious\"", "t": 343.59}, {"w": "causes", "t": 344.04}, {"w": "another", "t": 344.49}, {"w": "problem.", "t": 344.93}, {"w": "A", "t": 345.38}, {"w": "goal-line", "t": 345.83}, {"w": "decision", "t": 346.27}, {"w": "is", "t": 346.72}, {"w": "factual:", "t": 347.17}, {"w": "the", "t": 347.61}, {"w": "ball", "t": 348.06}, {"w": "either", "t": 348.51}, {"w": "crossed", "t": 348.95}, {"w": "the", "t": 349.4}, {"w": "line", "t": 349.85}, {"w": "or", "t": 350.29}, {"w": "it", "t": 350.74}, {"w": "did", "t": 351.19}, {"w": "not.", "t": 351.63}, {"w": "But", "t": 352.08}, {"w": "a", "t": 352.53}, {"w": "handball,", "t": 352.97}, {"w": "a", "t": 353.42}, {"w": "shirt-pull", "t": 353.87}, {"w": "or", "t": 354.31}, {"w": "a", "t": 354.76}, {"w": "red", "t": 355.21}, {"w": "card", "t": 355.65}, {"w": "often", "t": 356.1}, {"w": "needs", "t": 356.55}, {"w": "judgement.", "t": 356.99}, {"w": "Slow", "t": 357.44}, {"w": "motion", "t": 357.89}, {"w": "can", "t": 358.33}, {"w": "make", "t": 358.78}, {"w": "gentle", "t": 359.23}, {"w": "contact", "t": 359.67}, {"w": "look", "t": 360.12}, {"w": "like", "t": 360.56}, {"w": "a", "t": 361.01}, {"w": "wrestling", "t": 361.46}, {"w": "move.", "t": 361.9}, {"w": "Experts", "t": 362.35}, {"w": "can", "t": 362.8}, {"w": "watch", "t": 363.24}, {"w": "the", "t": 363.69}, {"w": "same", "t": 364.14}, {"w": "clip", "t": 364.58}, {"w": "and", "t": 365.03}, {"w": "disagree,", "t": 365.48}, {"w": "as", "t": 365.92}, {"w": "the", "t": 366.37}, {"w": "Yoro", "t": 366.82}, {"w": "case", "t": 367.26}, {"w": "proved.", "t": 367.71}, {"w": "If", "t": 368.16}, {"w": "five", "t": 368.6}, {"w": "experts", "t": 369.05}, {"w": "say", "t": 369.5}, {"w": "red", "t": 369.94}, {"w": "and", "t": 370.39}, {"w": "another", "t": 370.84}, {"w": "panel", "t": 371.28}, {"w": "says", "t": 371.73}, {"w": "no", "t": 372.18}, {"w": "red,", "t": 372.62}, {"w": "was", "t": 373.07}, {"w": "anything", "t": 373.52}, {"w": "really", "t": 373.96}, {"w": "clear", "t": 374.41}, {"w": "and", "t": 374.86}, {"w": "obvious?", "t": 375.3}, {"w": "Or", "t": 375.75}, {"w": "did", "t": 376.2}, {"w": "football", "t": 376.64}, {"w": "simply", "t": 377.09}, {"w": "buy", "t": 377.54}, {"w": "a", "t": 377.98}, {"w": "more", "t": 378.43}, {"w": "expensive", "t": 378.88}, {"w": "argument?", "t": 379.32}]}, {"start": 379.77, "end": 414.15, "en": "Critics also dislike the characteristic VAR pause: players standing with hands on hips, managers pointing at invisible screens, and supporters checking their phones like passengers waiting for a delayed train. A young academy player learns to score, celebrate, and then immediately look for a man drawing rectangles in the air. That, critics say, is not the football they fell in love with. VAR may arrest the celebration in mid-jump, but it cannot arrest the argument that follows.", "title": "反对 VAR", "cn": "批评者也不喜欢那种典型的 VAR 停顿：球员双手叉腰站着，教练指着看不见的屏幕，球迷像等晚点火车的乘客一样刷着手机。一个年轻的学院球员学会了进球、庆祝，然后立刻去寻找一个在空中画长方形的人。批评者说，这不是他们爱上的足球。VAR 可以在半空中叫停庆祝，却叫不停随之而来的争论。", "words": [{"w": "Critics", "t": 379.77}, {"w": "also", "t": 380.22}, {"w": "dislike", "t": 380.66}, {"w": "the", "t": 381.11}, {"w": "characteristic", "t": 381.56}, {"w": "VAR", "t": 382.0}, {"w": "pause:", "t": 382.45}, {"w": "players", "t": 382.9}, {"w": "standing", "t": 383.34}, {"w": "with", "t": 383.79}, {"w": "hands", "t": 384.23}, {"w": "on", "t": 384.68}, {"w": "hips,", "t": 385.13}, {"w": "managers", "t": 385.57}, {"w": "pointing", "t": 386.02}, {"w": "at", "t": 386.47}, {"w": "invisible", "t": 386.91}, {"w": "screens,", "t": 387.36}, {"w": "and", "t": 387.81}, {"w": "supporters", "t": 388.25}, {"w": "checking", "t": 388.7}, {"w": "their", "t": 389.15}, {"w": "phones", "t": 389.59}, {"w": "like", "t": 390.04}, {"w": "passengers", "t": 390.49}, {"w": "waiting", "t": 390.93}, {"w": "for", "t": 391.38}, {"w": "a", "t": 391.83}, {"w": "delayed", "t": 392.27}, {"w": "train.", "t": 392.72}, {"w": "A", "t": 393.16}, {"w": "young", "t": 393.61}, {"w": "academy", "t": 394.06}, {"w": "player", "t": 394.5}, {"w": "learns", "t": 394.95}, {"w": "to", "t": 395.4}, {"w": "score,", "t": 395.84}, {"w": "celebrate,", "t": 396.29}, {"w": "and", "t": 396.74}, {"w": "then", "t": 397.18}, {"w": "immediately", "t": 397.63}, {"w": "look", "t": 398.08}, {"w": "for", "t": 398.52}, {"w": "a", "t": 398.97}, {"w": "man", "t": 399.42}, {"w": "drawing", "t": 399.86}, {"w": "rectangles", "t": 400.31}, {"w": "in", "t": 400.76}, {"w": "the", "t": 401.2}, {"w": "air.", "t": 401.65}, {"w": "That,", "t": 402.09}, {"w": "critics", "t": 402.54}, {"w": "say,", "t": 402.99}, {"w": "is", "t": 403.43}, {"w": "not", "t": 403.88}, {"w": "the", "t": 404.33}, {"w": "football", "t": 404.77}, {"w": "they", "t": 405.22}, {"w": "fell", "t": 405.67}, {"w": "in", "t": 406.11}, {"w": "love", "t": 406.56}, {"w": "with.", "t": 407.01}, {"w": "VAR", "t": 407.45}, {"w": "may", "t": 407.9}, {"w": "arrest", "t": 408.35}, {"w": "the", "t": 408.79}, {"w": "celebration", "t": 409.24}, {"w": "in", "t": 409.69}, {"w": "mid-jump,", "t": 410.13}, {"w": "but", "t": 410.58}, {"w": "it", "t": 411.02}, {"w": "cannot", "t": 411.47}, {"w": "arrest", "t": 411.92}, {"w": "the", "t": 412.36}, {"w": "argument", "t": 412.81}, {"w": "that", "t": 413.26}, {"w": "follows.", "t": 413.7}]}, {"start": 425.65, "end": 446.53, "en": "Today's idiom is \"the jury is still out.\" In a court, the jury is the group that decides whether someone is guilty. If the jury is still out, it has not reached a decision yet. We use the idiom when people are still arguing and nobody knows the final answer.", "title": "今日俚语", "cn": "今天的习语是 “the jury is still out”。在法庭上，jury（陪审团）是决定一个人是否有罪的那个群体。如果陪审团还在外面（still out），就说明它还没有做出决定。当人们还在争论、没人知道最终答案时，我们就用这个习语。", "words": [{"w": "Today's", "t": 425.65}, {"w": "idiom", "t": 426.07}, {"w": "is", "t": 426.49}, {"w": "\"the", "t": 426.9}, {"w": "jury", "t": 427.32}, {"w": "is", "t": 427.74}, {"w": "still", "t": 428.16}, {"w": "out.\"", "t": 428.57}, {"w": "In", "t": 428.99}, {"w": "a", "t": 429.41}, {"w": "court,", "t": 429.83}, {"w": "the", "t": 430.24}, {"w": "jury", "t": 430.66}, {"w": "is", "t": 431.08}, {"w": "the", "t": 431.5}, {"w": "group", "t": 431.91}, {"w": "that", "t": 432.33}, {"w": "decides", "t": 432.75}, {"w": "whether", "t": 433.17}, {"w": "someone", "t": 433.58}, {"w": "is", "t": 434.0}, {"w": "guilty.", "t": 434.42}, {"w": "If", "t": 434.84}, {"w": "the", "t": 435.25}, {"w": "jury", "t": 435.67}, {"w": "is", "t": 436.09}, {"w": "still", "t": 436.51}, {"w": "out,", "t": 436.93}, {"w": "it", "t": 437.34}, {"w": "has", "t": 437.76}, {"w": "not", "t": 438.18}, {"w": "reached", "t": 438.6}, {"w": "a", "t": 439.01}, {"w": "decision", "t": 439.43}, {"w": "yet.", "t": 439.85}, {"w": "We", "t": 440.27}, {"w": "use", "t": 440.68}, {"w": "the", "t": 441.1}, {"w": "idiom", "t": 441.52}, {"w": "when", "t": 441.94}, {"w": "people", "t": 442.35}, {"w": "are", "t": 442.77}, {"w": "still", "t": 443.19}, {"w": "arguing", "t": 443.61}, {"w": "and", "t": 444.02}, {"w": "nobody", "t": 444.44}, {"w": "knows", "t": 444.86}, {"w": "the", "t": 445.28}, {"w": "final", "t": 445.69}, {"w": "answer.", "t": 446.11}]}, {"start": 446.53, "end": 470.33, "en": "For example: \"The jury is still out on VAR — it corrects mistakes, but it also slows the game.\" Or: \"The jury is still out on pineapple pizza.\" One side calls it a tropical masterpiece. The other side wants to call the police. With VAR, the jury has been out for years, and it may need sandwiches.", "title": "今日俚语", "cn": "比如：“The jury is still out on VAR — it corrects mistakes, but it also slows the game.”（关于 VAR 还没有定论——它纠正错误，但也让比赛变慢。）或者：“The jury is still out on pineapple pizza.”（关于菠萝披萨还没有定论。）一方称它是热带杰作，另一方想报警。至于 VAR，陪审团已经在外面待了好几年了，它可能需要一些三明治。", "words": [{"w": "For", "t": 446.53}, {"w": "example:", "t": 446.95}, {"w": "\"The", "t": 447.37}, {"w": "jury", "t": 447.78}, {"w": "is", "t": 448.2}, {"w": "still", "t": 448.62}, {"w": "out", "t": 449.04}, {"w": "on", "t": 449.45}, {"w": "VAR", "t": 449.87}, {"w": "—", "t": 450.29}, {"w": "it", "t": 450.71}, {"w": "corrects", "t": 451.12}, {"w": "mistakes,", "t": 451.54}, {"w": "but", "t": 451.96}, {"w": "it", "t": 452.38}, {"w": "also", "t": 452.79}, {"w": "slows", "t": 453.21}, {"w": "the", "t": 453.63}, {"w": "game.\"", "t": 454.05}, {"w": "Or:", "t": 454.46}, {"w": "\"The", "t": 454.88}, {"w": "jury", "t": 455.3}, {"w": "is", "t": 455.72}, {"w": "still", "t": 456.13}, {"w": "out", "t": 456.55}, {"w": "on", "t": 456.97}, {"w": "pineapple", "t": 457.39}, {"w": "pizza.\"", "t": 457.8}, {"w": "One", "t": 458.22}, {"w": "side", "t": 458.64}, {"w": "calls", "t": 459.06}, {"w": "it", "t": 459.47}, {"w": "a", "t": 459.89}, {"w": "tropical", "t": 460.31}, {"w": "masterpiece.", "t": 460.73}, {"w": "The", "t": 461.14}, {"w": "other", "t": 461.56}, {"w": "side", "t": 461.98}, {"w": "wants", "t": 462.4}, {"w": "to", "t": 462.81}, {"w": "call", "t": 463.23}, {"w": "the", "t": 463.65}, {"w": "police.", "t": 464.07}, {"w": "With", "t": 464.48}, {"w": "VAR,", "t": 464.9}, {"w": "the", "t": 465.32}, {"w": "jury", "t": 465.74}, {"w": "has", "t": 466.15}, {"w": "been", "t": 466.57}, {"w": "out", "t": 466.99}, {"w": "for", "t": 467.41}, {"w": "years,", "t": 467.82}, {"w": "and", "t": 468.24}, {"w": "it", "t": 468.66}, {"w": "may", "t": 469.08}, {"w": "need", "t": 469.49}, {"w": "sandwiches.", "t": 469.91}]}, {"start": 475.91, "end": 522.01, "en": "So, what should football do? One option is to keep VAR, but make it smaller and faster. Goal-line technology is popular because it is quick and factual. Semi-automated offside is also mostly factual, although humans still check the kick point and the players involved. Football could keep those tools, then use VAR only for truly unmistakable penalties, violent conduct and red cards. If the video team cannot find a clear error quickly, the referee's original decision stands. In other words, if you need a microscope, a calculator and three cups of coffee, it was not clear and obvious.", "title": "证据与中间路线", "cn": "那么，足球应该怎么做？一个选择是保留 VAR，但让它更小、更快。门线技术受欢迎，是因为它快速而且基于事实。半自动越位也主要是事实性的，尽管人类仍然要检查踢球点和涉及的球员。足球可以保留这些工具，然后只在真正无可置疑的点球、暴力行为和红牌时使用 VAR。如果视频团队不能迅速找到一个明显的错误，裁判最初的判罚就成立。换句话说，如果你需要一台显微镜、一台计算器和三杯咖啡，那它就不是明显而清楚的。", "words": [{"w": "So,", "t": 475.91}, {"w": "what", "t": 476.38}, {"w": "should", "t": 476.85}, {"w": "football", "t": 477.32}, {"w": "do?", "t": 477.79}, {"w": "One", "t": 478.26}, {"w": "option", "t": 478.73}, {"w": "is", "t": 479.2}, {"w": "to", "t": 479.67}, {"w": "keep", "t": 480.14}, {"w": "VAR,", "t": 480.61}, {"w": "but", "t": 481.08}, {"w": "make", "t": 481.55}, {"w": "it", "t": 482.03}, {"w": "smaller", "t": 482.5}, {"w": "and", "t": 482.97}, {"w": "faster.", "t": 483.44}, {"w": "Goal-line", "t": 483.91}, {"w": "technology", "t": 484.38}, {"w": "is", "t": 484.85}, {"w": "popular", "t": 485.32}, {"w": "because", "t": 485.79}, {"w": "it", "t": 486.26}, {"w": "is", "t": 486.73}, {"w": "quick", "t": 487.2}, {"w": "and", "t": 487.67}, {"w": "factual.", "t": 488.14}, {"w": "Semi-automated", "t": 488.61}, {"w": "offside", "t": 489.08}, {"w": "is", "t": 489.55}, {"w": "also", "t": 490.02}, {"w": "mostly", "t": 490.49}, {"w": "factual,", "t": 490.96}, {"w": "although", "t": 491.43}, {"w": "humans", "t": 491.9}, {"w": "still", "t": 492.37}, {"w": "check", "t": 492.84}, {"w": "the", "t": 493.32}, {"w": "kick", "t": 493.79}, {"w": "point", "t": 494.26}, {"w": "and", "t": 494.73}, {"w": "the", "t": 495.2}, {"w": "players", "t": 495.67}, {"w": "involved.", "t": 496.14}, {"w": "Football", "t": 496.61}, {"w": "could", "t": 497.08}, {"w": "keep", "t": 497.55}, {"w": "those", "t": 498.02}, {"w": "tools,", "t": 498.49}, {"w": "then", "t": 498.96}, {"w": "use", "t": 499.43}, {"w": "VAR", "t": 499.9}, {"w": "only", "t": 500.37}, {"w": "for", "t": 500.84}, {"w": "truly", "t": 501.31}, {"w": "unmistakable", "t": 501.78}, {"w": "penalties,", "t": 502.25}, {"w": "violent", "t": 502.72}, {"w": "conduct", "t": 503.19}, {"w": "and", "t": 503.66}, {"w": "red", "t": 504.13}, {"w": "cards.", "t": 504.6}, {"w": "If", "t": 505.08}, {"w": "the", "t": 505.55}, {"w": "video", "t": 506.02}, {"w": "team", "t": 506.49}, {"w": "cannot", "t": 506.96}, {"w": "find", "t": 507.43}, {"w": "a", "t": 507.9}, {"w": "clear", "t": 508.37}, {"w": "error", "t": 508.84}, {"w": "quickly,", "t": 509.31}, {"w": "the", "t": 509.78}, {"w": "referee's", "t": 510.25}, {"w": "original", "t": 510.72}, {"w": "decision", "t": 511.19}, {"w": "stands.", "t": 511.66}, {"w": "In", "t": 512.13}, {"w": "other", "t": 512.6}, {"w": "words,", "t": 513.07}, {"w": "if", "t": 513.54}, {"w": "you", "t": 514.01}, {"w": "need", "t": 514.48}, {"w": "a", "t": 514.95}, {"w": "microscope,", "t": 515.42}, {"w": "a", "t": 515.89}, {"w": "calculator", "t": 516.37}, {"w": "and", "t": 516.84}, {"w": "three", "t": 517.31}, {"w": "cups", "t": 517.78}, {"w": "of", "t": 518.25}, {"w": "coffee,", "t": 518.72}, {"w": "it", "t": 519.19}, {"w": "was", "t": 519.66}, {"w": "not", "t": 520.13}, {"w": "clear", "t": 520.6}, {"w": "and", "t": 521.07}, {"w": "obvious.", "t": 521.54}]}, {"start": 522.01, "end": 563.87, "en": "Another idea is the challenge system. Each manager would receive two challenges. Use one wisely, and the referee reviews the incident at a screen. Waste both early, and you must live with later mistakes. Supporters like the idea because it could reduce constant checking. But it creates a new game inside the game: should a manager challenge now, or save the challenge like the last biscuit in the tin? A merchant of certainty might sell fairness, but football would still have to decide who gets to ask for it.", "title": "证据与中间路线", "cn": "另一个想法是挑战系统。每位主教练将获得两次挑战机会。明智地用掉一次，裁判就会在屏幕前复核那次事件。过早把两次都浪费掉，你就必须接受之后错误判罚的后果。支持者喜欢这个想法，因为它可以减少不停的检查。但它在比赛里面创造了一场新的比赛：主教练应该现在就挑战，还是像罐子里最后一块饼干一样把挑战留着？一位确定性商人也许能出售公平，但足球仍然必须决定谁有权提出要求。", "words": [{"w": "Another", "t": 522.01}, {"w": "idea", "t": 522.48}, {"w": "is", "t": 522.95}, {"w": "the", "t": 523.42}, {"w": "challenge", "t": 523.89}, {"w": "system.", "t": 524.36}, {"w": "Each", "t": 524.83}, {"w": "manager", "t": 525.3}, {"w": "would", "t": 525.77}, {"w": "receive", "t": 526.24}, {"w": "two", "t": 526.71}, {"w": "challenges.", "t": 527.18}, {"w": "Use", "t": 527.65}, {"w": "one", "t": 528.12}, {"w": "wisely,", "t": 528.59}, {"w": "and", "t": 529.07}, {"w": "the", "t": 529.54}, {"w": "referee", "t": 530.01}, {"w": "reviews", "t": 530.48}, {"w": "the", "t": 530.95}, {"w": "incident", "t": 531.42}, {"w": "at", "t": 531.89}, {"w": "a", "t": 532.36}, {"w": "screen.", "t": 532.83}, {"w": "Waste", "t": 533.3}, {"w": "both", "t": 533.77}, {"w": "early,", "t": 534.24}, {"w": "and", "t": 534.71}, {"w": "you", "t": 535.18}, {"w": "must", "t": 535.65}, {"w": "live", "t": 536.12}, {"w": "with", "t": 536.59}, {"w": "later", "t": 537.06}, {"w": "mistakes.", "t": 537.53}, {"w": "Supporters", "t": 538.0}, {"w": "like", "t": 538.47}, {"w": "the", "t": 538.94}, {"w": "idea", "t": 539.41}, {"w": "because", "t": 539.88}, {"w": "it", "t": 540.35}, {"w": "could", "t": 540.82}, {"w": "reduce", "t": 541.29}, {"w": "constant", "t": 541.76}, {"w": "checking.", "t": 542.23}, {"w": "But", "t": 542.7}, {"w": "it", "t": 543.18}, {"w": "creates", "t": 543.65}, {"w": "a", "t": 544.12}, {"w": "new", "t": 544.59}, {"w": "game", "t": 545.06}, {"w": "inside", "t": 545.53}, {"w": "the", "t": 546.0}, {"w": "game:", "t": 546.47}, {"w": "should", "t": 546.94}, {"w": "a", "t": 547.41}, {"w": "manager", "t": 547.88}, {"w": "challenge", "t": 548.35}, {"w": "now,", "t": 548.82}, {"w": "or", "t": 549.29}, {"w": "save", "t": 549.76}, {"w": "the", "t": 550.23}, {"w": "challenge", "t": 550.7}, {"w": "like", "t": 551.17}, {"w": "the", "t": 551.64}, {"w": "last", "t": 552.11}, {"w": "biscuit", "t": 552.58}, {"w": "in", "t": 553.05}, {"w": "the", "t": 553.52}, {"w": "tin?", "t": 553.99}, {"w": "A", "t": 554.46}, {"w": "merchant", "t": 554.93}, {"w": "of", "t": 555.4}, {"w": "certainty", "t": 555.87}, {"w": "might", "t": 556.34}, {"w": "sell", "t": 556.81}, {"w": "fairness,", "t": 557.29}, {"w": "but", "t": 557.76}, {"w": "football", "t": 558.23}, {"w": "would", "t": 558.7}, {"w": "still", "t": 559.17}, {"w": "have", "t": 559.64}, {"w": "to", "t": 560.11}, {"w": "decide", "t": 560.58}, {"w": "who", "t": 561.05}, {"w": "gets", "t": 561.52}, {"w": "to", "t": 561.99}, {"w": "ask", "t": 562.46}, {"w": "for", "t": 562.93}, {"w": "it.", "t": 563.4}]}, {"start": 563.87, "end": 594.91, "en": "Better communication could help too. Referees can announce VAR decisions to the stadium, so supporters are not left reading lips from forty rows away. That does not make a bad decision good, but at least everyone knows why the party has been cancelled. A clear explanation stops a decision landing like a hot coal in everyone's lap, in a room already full of powder and smoke.", "title": "证据与中间路线", "cn": "更好的沟通也能有所帮助。裁判可以向球场宣布 VAR 的判罚，这样球迷就不用隔着四十排座位读唇语了。这并不能把一个坏判罚变成好判罚，但至少每个人都知道派对为什么被取消了。一个清楚的解释可以阻止判罚像一块热煤一样落进每个人的怀里——而房间里已经满是火药粉和烟雾。", "words": [{"w": "Better", "t": 563.87}, {"w": "communication", "t": 564.34}, {"w": "could", "t": 564.81}, {"w": "help", "t": 565.28}, {"w": "too.", "t": 565.75}, {"w": "Referees", "t": 566.22}, {"w": "can", "t": 566.69}, {"w": "announce", "t": 567.16}, {"w": "VAR", "t": 567.63}, {"w": "decisions", "t": 568.1}, {"w": "to", "t": 568.57}, {"w": "the", "t": 569.04}, {"w": "stadium,", "t": 569.51}, {"w": "so", "t": 569.98}, {"w": "supporters", "t": 570.45}, {"w": "are", "t": 570.92}, {"w": "not", "t": 571.39}, {"w": "left", "t": 571.87}, {"w": "reading", "t": 572.34}, {"w": "lips", "t": 572.81}, {"w": "from", "t": 573.28}, {"w": "forty", "t": 573.75}, {"w": "rows", "t": 574.22}, {"w": "away.", "t": 574.69}, {"w": "That", "t": 575.16}, {"w": "does", "t": 575.63}, {"w": "not", "t": 576.1}, {"w": "make", "t": 576.57}, {"w": "a", "t": 577.04}, {"w": "bad", "t": 577.51}, {"w": "decision", "t": 577.98}, {"w": "good,", "t": 578.45}, {"w": "but", "t": 578.92}, {"w": "at", "t": 579.39}, {"w": "least", "t": 579.86}, {"w": "everyone", "t": 580.33}, {"w": "knows", "t": 580.8}, {"w": "why", "t": 581.27}, {"w": "the", "t": 581.74}, {"w": "party", "t": 582.21}, {"w": "has", "t": 582.68}, {"w": "been", "t": 583.15}, {"w": "cancelled.", "t": 583.62}, {"w": "A", "t": 584.09}, {"w": "clear", "t": 584.56}, {"w": "explanation", "t": 585.03}, {"w": "stops", "t": 585.5}, {"w": "a", "t": 585.97}, {"w": "decision", "t": 586.44}, {"w": "landing", "t": 586.91}, {"w": "like", "t": 587.39}, {"w": "a", "t": 587.86}, {"w": "hot", "t": 588.33}, {"w": "coal", "t": 588.8}, {"w": "in", "t": 589.27}, {"w": "everyone's", "t": 589.74}, {"w": "lap,", "t": 590.21}, {"w": "in", "t": 590.68}, {"w": "a", "t": 591.15}, {"w": "room", "t": 591.62}, {"w": "already", "t": 592.09}, {"w": "full", "t": 592.56}, {"w": "of", "t": 593.03}, {"w": "powder", "t": 593.5}, {"w": "and", "t": 593.97}, {"w": "smoke.", "t": 594.44}]}, {"start": 594.91, "end": 626.42, "en": "The hardest truth is that both sides are right about something. Without VAR, more match-changing errors would stand. With VAR, some celebrations will always arrive late, wearing a seat belt. Football must choose: maximum accuracy, or maximum spontaneity. It cannot have every correct decision and every wild, instant celebration. Even alcohol-free champagne cannot explode twice. Once you pause to check the bottle, the first pop has gone.", "title": "证据与中间路线", "cn": "最难接受的真相是，双方都说对了一些事情。没有 VAR，更多改变比赛结果的错误判罚将会成立。有了 VAR，一些庆祝将永远迟到，还系着安全带。足球必须做出选择：最大的准确性，还是最大的自发性。它不可能同时拥有每一个正确的判罚和每一次狂野、即时的庆祝。就连无酒精香槟也不能爆炸两次。一旦你停下来检查瓶子，第一次“砰”就已经过去了。", "words": [{"w": "The", "t": 594.91}, {"w": "hardest", "t": 595.38}, {"w": "truth", "t": 595.85}, {"w": "is", "t": 596.32}, {"w": "that", "t": 596.79}, {"w": "both", "t": 597.26}, {"w": "sides", "t": 597.73}, {"w": "are", "t": 598.2}, {"w": "right", "t": 598.67}, {"w": "about", "t": 599.14}, {"w": "something.", "t": 599.61}, {"w": "Without", "t": 600.08}, {"w": "VAR,", "t": 600.55}, {"w": "more", "t": 601.02}, {"w": "match-changing", "t": 601.49}, {"w": "errors", "t": 601.96}, {"w": "would", "t": 602.43}, {"w": "stand.", "t": 602.91}, {"w": "With", "t": 603.38}, {"w": "VAR,", "t": 603.85}, {"w": "some", "t": 604.32}, {"w": "celebrations", "t": 604.79}, {"w": "will", "t": 605.26}, {"w": "always", "t": 605.73}, {"w": "arrive", "t": 606.2}, {"w": "late,", "t": 606.67}, {"w": "wearing", "t": 607.14}, {"w": "a", "t": 607.61}, {"w": "seat", "t": 608.08}, {"w": "belt.", "t": 608.55}, {"w": "Football", "t": 609.02}, {"w": "must", "t": 609.49}, {"w": "choose:", "t": 609.96}, {"w": "maximum", "t": 610.43}, {"w": "accuracy,", "t": 610.9}, {"w": "or", "t": 611.37}, {"w": "maximum", "t": 611.84}, {"w": "spontaneity.", "t": 612.31}, {"w": "It", "t": 612.78}, {"w": "cannot", "t": 613.25}, {"w": "have", "t": 613.72}, {"w": "every", "t": 614.19}, {"w": "correct", "t": 614.66}, {"w": "decision", "t": 615.13}, {"w": "and", "t": 615.6}, {"w": "every", "t": 616.07}, {"w": "wild,", "t": 616.54}, {"w": "instant", "t": 617.01}, {"w": "celebration.", "t": 617.48}, {"w": "Even", "t": 617.95}, {"w": "alcohol-free", "t": 618.42}, {"w": "champagne", "t": 618.9}, {"w": "cannot", "t": 619.37}, {"w": "explode", "t": 619.84}, {"w": "twice.", "t": 620.31}, {"w": "Once", "t": 620.78}, {"w": "you", "t": 621.25}, {"w": "pause", "t": 621.72}, {"w": "to", "t": 622.19}, {"w": "check", "t": 622.66}, {"w": "the", "t": 623.13}, {"w": "bottle,", "t": 623.6}, {"w": "the", "t": 624.07}, {"w": "first", "t": 624.54}, {"w": "pop", "t": 625.01}, {"w": "has", "t": 625.48}, {"w": "gone.", "t": 625.95}]}, {"start": 626.42, "end": 659.35, "en": "VAR is neither a hero nor an enemy. It is a tool, and tools need limits. Keep it for the clearest mistakes, explain decisions quickly, and stop turning every goal into a legal drama. If football cannot do that, more supporters will ask the league to withdraw VAR altogether. The screen should serve the game. The game should not stand politely outside, waiting for the screen to finish its homework.", "title": "证据与中间路线", "cn": "VAR 既不是英雄，也不是敌人。它是一个工具，而工具需要限制。把它留给最明显的错误，迅速解释判罚，不要把每一个进球都变成一场法律大戏。如果足球做不到这一点，更多球迷就会要求联赛彻底撤掉 VAR。屏幕应该为比赛服务。比赛不应该礼貌地站在外面，等屏幕做完它的家庭作业。", "words": [{"w": "VAR", "t": 626.42}, {"w": "is", "t": 626.89}, {"w": "neither", "t": 627.36}, {"w": "a", "t": 627.83}, {"w": "hero", "t": 628.3}, {"w": "nor", "t": 628.77}, {"w": "an", "t": 629.24}, {"w": "enemy.", "t": 629.71}, {"w": "It", "t": 630.18}, {"w": "is", "t": 630.65}, {"w": "a", "t": 631.12}, {"w": "tool,", "t": 631.59}, {"w": "and", "t": 632.07}, {"w": "tools", "t": 632.54}, {"w": "need", "t": 633.01}, {"w": "limits.", "t": 633.48}, {"w": "Keep", "t": 633.95}, {"w": "it", "t": 634.42}, {"w": "for", "t": 634.89}, {"w": "the", "t": 635.36}, {"w": "clearest", "t": 635.83}, {"w": "mistakes,", "t": 636.3}, {"w": "explain", "t": 636.77}, {"w": "decisions", "t": 637.24}, {"w": "quickly,", "t": 637.71}, {"w": "and", "t": 638.18}, {"w": "stop", "t": 638.65}, {"w": "turning", "t": 639.12}, {"w": "every", "t": 639.59}, {"w": "goal", "t": 640.06}, {"w": "into", "t": 640.53}, {"w": "a", "t": 641.0}, {"w": "legal", "t": 641.47}, {"w": "drama.", "t": 641.94}, {"w": "If", "t": 642.41}, {"w": "football", "t": 642.88}, {"w": "cannot", "t": 643.36}, {"w": "do", "t": 643.83}, {"w": "that,", "t": 644.3}, {"w": "more", "t": 644.77}, {"w": "supporters", "t": 645.24}, {"w": "will", "t": 645.71}, {"w": "ask", "t": 646.18}, {"w": "the", "t": 646.65}, {"w": "league", "t": 647.12}, {"w": "to", "t": 647.59}, {"w": "withdraw", "t": 648.06}, {"w": "VAR", "t": 648.53}, {"w": "altogether.", "t": 649.0}, {"w": "The", "t": 649.47}, {"w": "screen", "t": 649.94}, {"w": "should", "t": 650.41}, {"w": "serve", "t": 650.88}, {"w": "the", "t": 651.35}, {"w": "game.", "t": 651.82}, {"w": "The", "t": 652.29}, {"w": "game", "t": 652.76}, {"w": "should", "t": 653.23}, {"w": "not", "t": 653.7}, {"w": "stand", "t": 654.18}, {"w": "politely", "t": 654.65}, {"w": "outside,", "t": 655.12}, {"w": "waiting", "t": 655.59}, {"w": "for", "t": 656.06}, {"w": "the", "t": 656.53}, {"w": "screen", "t": 657.0}, {"w": "to", "t": 657.47}, {"w": "finish", "t": 657.94}, {"w": "its", "t": 658.41}, {"w": "homework.", "t": 658.88}]}, {"start": 665.89, "end": 684.3, "en": "Now it is your turn. Should football keep VAR, scrap it, or keep only the fast and factual parts? Would you accept a wrong decision if it meant every goal could be celebrated instantly? Or is fairness worth the wait, even when the wait feels longer than the match?", "title": "结束语与互动问题", "cn": "现在轮到你了。足球应该保留 VAR、废除它，还是只保留快速而基于事实的部分？如果这意味着每一个进球都能立刻庆祝，你会接受一个错误的判罚吗？还是说，公平值得等待，哪怕等待感觉比比赛还长？", "words": [{"w": "Now", "t": 665.89}, {"w": "it", "t": 666.27}, {"w": "is", "t": 666.64}, {"w": "your", "t": 667.02}, {"w": "turn.", "t": 667.39}, {"w": "Should", "t": 667.77}, {"w": "football", "t": 668.14}, {"w": "keep", "t": 668.52}, {"w": "VAR,", "t": 668.9}, {"w": "scrap", "t": 669.27}, {"w": "it,", "t": 669.65}, {"w": "or", "t": 670.02}, {"w": "keep", "t": 670.4}, {"w": "only", "t": 670.77}, {"w": "the", "t": 671.15}, {"w": "fast", "t": 671.53}, {"w": "and", "t": 671.9}, {"w": "factual", "t": 672.28}, {"w": "parts?", "t": 672.65}, {"w": "Would", "t": 673.03}, {"w": "you", "t": 673.4}, {"w": "accept", "t": 673.78}, {"w": "a", "t": 674.16}, {"w": "wrong", "t": 674.53}, {"w": "decision", "t": 674.91}, {"w": "if", "t": 675.28}, {"w": "it", "t": 675.66}, {"w": "meant", "t": 676.03}, {"w": "every", "t": 676.41}, {"w": "goal", "t": 676.79}, {"w": "could", "t": 677.16}, {"w": "be", "t": 677.54}, {"w": "celebrated", "t": 677.91}, {"w": "instantly?", "t": 678.29}, {"w": "Or", "t": 678.66}, {"w": "is", "t": 679.04}, {"w": "fairness", "t": 679.42}, {"w": "worth", "t": 679.79}, {"w": "the", "t": 680.17}, {"w": "wait,", "t": 680.54}, {"w": "even", "t": 680.92}, {"w": "when", "t": 681.29}, {"w": "the", "t": 681.67}, {"w": "wait", "t": 682.05}, {"w": "feels", "t": 682.42}, {"w": "longer", "t": 682.8}, {"w": "than", "t": 683.17}, {"w": "the", "t": 683.55}, {"w": "match?", "t": 683.92}]}, {"start": 684.3, "end": 702.7, "en": "Think about the goal you remember most. Would VAR have made that moment better, or would it have frozen the joy while everyone searched for a toe, an elbow or a suspicious shadow? Tell us your verdict. The jury is still out, and your voice belongs in the room.", "title": "结束语与互动问题", "cn": "想想你记得最清楚的那个进球。VAR 会让那个时刻变得更好，还是会在所有人寻找一只脚趾、一个手肘或一个可疑的影子时，把快乐冻结住？告诉我们你的裁决。陪审团还没有定论，而你的声音应该出现在这间屋子里。", "words": [{"w": "Think", "t": 684.3}, {"w": "about", "t": 684.68}, {"w": "the", "t": 685.05}, {"w": "goal", "t": 685.43}, {"w": "you", "t": 685.8}, {"w": "remember", "t": 686.18}, {"w": "most.", "t": 686.55}, {"w": "Would", "t": 686.93}, {"w": "VAR", "t": 687.3}, {"w": "have", "t": 687.68}, {"w": "made", "t": 688.06}, {"w": "that", "t": 688.43}, {"w": "moment", "t": 688.81}, {"w": "better,", "t": 689.18}, {"w": "or", "t": 689.56}, {"w": "would", "t": 689.93}, {"w": "it", "t": 690.31}, {"w": "have", "t": 690.68}, {"w": "frozen", "t": 691.06}, {"w": "the", "t": 691.43}, {"w": "joy", "t": 691.81}, {"w": "while", "t": 692.19}, {"w": "everyone", "t": 692.56}, {"w": "searched", "t": 692.94}, {"w": "for", "t": 693.31}, {"w": "a", "t": 693.69}, {"w": "toe,", "t": 694.06}, {"w": "an", "t": 694.44}, {"w": "elbow", "t": 694.81}, {"w": "or", "t": 695.19}, {"w": "a", "t": 695.57}, {"w": "suspicious", "t": 695.94}, {"w": "shadow?", "t": 696.32}, {"w": "Tell", "t": 696.69}, {"w": "us", "t": 697.07}, {"w": "your", "t": 697.44}, {"w": "verdict.", "t": 697.82}, {"w": "The", "t": 698.19}, {"w": "jury", "t": 698.57}, {"w": "is", "t": 698.94}, {"w": "still", "t": 699.32}, {"w": "out,", "t": 699.7}, {"w": "and", "t": 700.07}, {"w": "your", "t": 700.45}, {"w": "voice", "t": 700.82}, {"w": "belongs", "t": 701.2}, {"w": "in", "t": 701.57}, {"w": "the", "t": 701.95}, {"w": "room.", "t": 702.32}]}, {"start": 702.7, "end": 715.1, "en": "That is all for our weekend special. Thank you for listening, and thank you for thinking with us. Keep asking big questions — and we will see you in the next episode. Goodbye!", "title": "结束语与互动问题", "cn": "这就是我们周末特别节目的全部内容。谢谢你的收听，也谢谢你和我们一起思考。继续提出大问题——我们下期节目再见。再见！", "words": [{"w": "That", "t": 702.7}, {"w": "is", "t": 703.08}, {"w": "all", "t": 703.45}, {"w": "for", "t": 703.83}, {"w": "our", "t": 704.2}, {"w": "weekend", "t": 704.58}, {"w": "special.", "t": 704.95}, {"w": "Thank", "t": 705.33}, {"w": "you", "t": 705.71}, {"w": "for", "t": 706.08}, {"w": "listening,", "t": 706.46}, {"w": "and", "t": 706.83}, {"w": "thank", "t": 707.21}, {"w": "you", "t": 707.58}, {"w": "for", "t": 707.96}, {"w": "thinking", "t": 708.34}, {"w": "with", "t": 708.71}, {"w": "us.", "t": 709.09}, {"w": "Keep", "t": 709.46}, {"w": "asking", "t": 709.84}, {"w": "big", "t": 710.22}, {"w": "questions", "t": 710.59}, {"w": "—", "t": 710.97}, {"w": "and", "t": 711.34}, {"w": "we", "t": 711.72}, {"w": "will", "t": 712.09}, {"w": "see", "t": 712.47}, {"w": "you", "t": 712.85}, {"w": "in", "t": 713.22}, {"w": "the", "t": 713.6}, {"w": "next", "t": 713.97}, {"w": "episode.", "t": 714.35}, {"w": "Goodbye!", "t": 714.72}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol60/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
