@@ -1,5 +1,16 @@
 [
  {
+  "id": "vol61",
+  "title": "哈兰德破纪录与三亿颗星",
+  "words": 567,
+  "duration": "5分29秒",
+  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/cover.png",
+  "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/audio.mp3",
+  "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/video_v1.mp4",
+  "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/Vol61_晚读讲义_哈兰德破纪录与三亿颗星_v1.pdf",
+  "pdfName": "Vol61_晚读讲义_哈兰德破纪录与三亿颗星_v1.pdf"
+ },
+ {
   "id": "vol60",
   "title": "VAR该留还是该废？",
   "words": 1475,
