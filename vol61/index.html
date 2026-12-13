@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.61 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/cover.png" controls playsinline preload="metadata"></video>
+<h1>⭐ Vol.61 · 哈兰德破纪录与三亿颗星</h1>
+<div class="meta">英文 567 词 ｜ 音频 5分29秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/story-haaland.png" alt="哈兰德破纪录">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/story-stars.png" alt="三亿颗星">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">shoot for the stars</span> <span class="phon">/ʃuːt fər ðə stɑːrz/</span> (习语) 志存高远；瞄准最高目标<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Haaland <b>shoots for the stars</b> every time he enters the box, and Roman literally photographs them.</div>
+</div>
+<div class="vocab">
+  <span class="word">decade</span> <span class="phon">/ˈdekeɪd/</span> (n.) 十年<br>
+  
+  <div class="example">Example: Records like this usually need a <b>decade</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">accuracy</span> <span class="phon">/ˈækjərəsi/</span> (n.) 准确性；精准<br>
+  
+  <div class="example">Example: His characteristic calm face, his robot-like <b>accuracy</b> — fans joke that some secret committee built him in a laboratory.</div>
+</div>
+<div class="vocab">
+  <span class="word">characteristic</span> <span class="phon">/ˌkærəktəˈrɪstɪk/</span> (adj.) 典型的；标志性的<br>
+  
+  <div class="example">Example: His <b>characteristic</b> calm face, his robot-like accuracy.</div>
+</div>
+<div class="vocab">
+  <span class="word">allowance</span> <span class="phon">/əˈlaʊəns/</span> (n.) 容许量；余地<br>
+  
+  <div class="example">Example: There is no <b>allowance</b> for slow defenders when he is near the box.</div>
+</div>
+<div class="vocab">
+  <span class="word">bleed</span> <span class="phon">/bliːd/</span> (v.) 一点点流失<br>
+  
+  <div class="example">Example: Blink, and Chelsea's lead began to <b>bleed</b> away.</div>
+</div>
+<div class="vocab">
+  <span class="word">passive</span> <span class="phon">/ˈpæsɪv/</span> (adj.) 被动的；不主动的<br>
+  
+  <div class="example">Example: Roman is no <b>passive</b> camera just sitting in space.</div>
+</div>
+<div class="vocab">
+  <span class="word">mass</span> <span class="phon">/mæs/</span> (n.) 质量<br>
+  
+  <div class="example">Example: A supermassive black hole hides with the <b>mass</b> of millions of suns.</div>
+</div>
+<div class="vocab">
+  <span class="word">agriculture</span> <span class="phon">/ˈæɡrɪkʌltʃər/</span> (n.) 农业；农耕<br>
+  
+  <div class="example">Example: A kind of cosmic <b>agriculture</b>, growing stars instead of rice.</div>
+</div>
+<div class="vocab">
+  <span class="word">baggage</span> <span class="phon">/ˈbæɡɪdʒ/</span> (n.) 行李<br>
+  
+  <div class="example">Example: No <b>baggage</b>, no alcohol, no tobacco — just a telescope, solar power, and three hundred million stars saying cheese.</div>
+</div>
+<div class="vocab">
+  <span class="word">alcohol</span> <span class="phon">/ˈælkəhɔːl/</span> (n.) 酒精<br>
+  
+  <div class="example">Example: No baggage, no <b>alcohol</b>, no tobacco.</div>
+</div>
+<div class="vocab">
+  <span class="word">tobacco</span> <span class="phon">/təˈbækoʊ/</span> (n.) 烟草<br>
+  
+  <div class="example">Example: No baggage, no alcohol, no <b>tobacco</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">conclude</span> <span class="phon">/kənˈkluːd/</span> (v.) 得出结论<br>
+  
+  <div class="example">Example: Scientists <b>conclude</b> that Roman will help us understand dark energy and find faraway planets.</div>
+</div>
+<div class="vocab">
+  <span class="word">bless</span> <span class="phon">/bles/</span> (v.) 祝福<br>
+  
+  <div class="example">Example: Your fingers will not be enough — <b>bless</b> them for trying.</div>
+</div>
+<div class="vocab">
+  <span class="word">solar</span> <span class="phon">/ˈsoʊlər/</span> (adj.) 太阳的<br>
+  
+  <div class="example">Example: Just a telescope, <b>solar</b> power, and three hundred million stars saying cheese.</div>
+</div>
+<div class="vocab">
+  <span class="word">telescope</span> <span class="phon">/ˈtelɪskoʊp/</span> (n.) 望远镜<br>
+  
+  <div class="example">Example: Just a <b>telescope</b>, solar power, and three hundred million stars saying cheese.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 13, "ncols": 11, "words": [{"word": "ALLOWANCE", "row": 0, "col": 1, "dir": "D", "num": 1, "cn": "容许量；余地", "clue": "Room or space allowed for something. Example: There is no ___ for slow defenders when he is near the box."}, {"word": "MASS", "row": 0, "col": 4, "dir": "D", "num": 2, "cn": "质量", "clue": "How much matter something has. Example: A supermassive black hole hides with the ___ of millions of suns."}, {"word": "DECADE", "row": 0, "col": 9, "dir": "D", "num": 3, "cn": "十年", "clue": "A period of ten years. Example: Records like this usually need a ___."}, {"word": "BAGGAGE", "row": 1, "col": 3, "dir": "A", "num": 4, "cn": "行李", "clue": "Bags you take when you travel. Example: No ___, no alcohol, no tobacco — just a telescope."}, {"word": "SOLAR", "row": 3, "col": 6, "dir": "A", "num": 5, "cn": "太阳的", "clue": "Related to the sun. Example: Just a telescope, ___ power, and three hundred million stars saying cheese."}, {"word": "PASSIVE", "row": 5, "col": 3, "dir": "A", "num": 6, "cn": "被动的；不主动的", "clue": "Not active; just sitting and waiting. Example: Roman is no ___ camera just sitting in space."}, {"word": "ACCURACY", "row": 5, "col": 4, "dir": "D", "num": 7, "cn": "准确性；精准", "clue": "The quality of being exact and correct. Example: His characteristic calm face, his robot-like ___ — fans joke that some secret committee built him."}, {"word": "CONCLUDE", "row": 7, "col": 1, "dir": "A", "num": 8, "cn": "得出结论", "clue": "To decide something after thinking about the facts. Example: Scientists ___ that Roman will help us understand dark energy."}, {"word": "BLEED", "row": 8, "col": 10, "dir": "D", "num": 9, "cn": "流失；一点点消失", "clue": "To lose something slowly, little by little. Example: Blink, and Chelsea's lead began to ___ away."}, {"word": "AGRICULTURE", "row": 11, "col": 0, "dir": "A", "num": 10, "cn": "农业；农耕", "clue": "Growing plants or raising animals for food. Example: A kind of cosmic ___, growing stars instead of rice."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. How many Premier League goals had Haaland scored, and in how many games?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. One hundred and twenty-five goals in one hundred and fifty games</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. One hundred and twenty-five goals in one hundred and forty-seven games</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. One hundred and forty-seven goals in one hundred and twenty-five games</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Three goals in three games</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. What was the final score between Manchester City and Chelsea?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. Three-three</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. One-one</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Two-one to Chelsea</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. One hundred and twenty-five to zero</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What does the giant Roman picture hold?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. Ten billion people</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Twenty-eight telescopes</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. More than three hundred million stars</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Millions of suns in a box</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does &quot;shoot for the stars&quot; mean?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. To photograph stars</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. To aim high and try for something big and difficult</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. To kick a ball into space</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. To land among the clouds</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：B</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 0, 2, 1];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always;">🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">There is no allowance for slow defenders when he is near the box: blink, and Chelsea's lead began to bleed away.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>There is no allowance for slow defenders</i> 是主句：There is（有）+ no allowance（没有余地）+ for slow defenders（给慢后卫的）——合起来就是“慢后卫一点余地都没有”。</li>
+  <li><i>when he is near the box</i> 是<b>时间状语从句</b>：when（当……的时候）+ he is near the box（他在禁区附近）。</li>
+  <li>冒号后面的 <i>blink, and Chelsea's lead began to bleed away</i> 是对主句的<b>具体画面</b>：blink（一眨眼）+ Chelsea's lead（切尔西的领先）+ began to bleed away（开始一点点流失）。</li>
+  <li><i>begin to do</i> 表示“开始做某事”：began 是 begin 的过去式，后面接 to + 动词原形 bleed。</li>
+  <li>整句的意思是：当他在禁区附近时，慢后卫一点余地都没有：一眨眼，切尔西的领先就开始一点点流失了。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Nobody in Premier League history had reached one hundred and twenty-five goals in fewer than one hundred and fifty games.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>Nobody ... had reached one hundred and twenty-five goals</i> 是主句：Nobody（没有人）+ had reached（曾经达到）+ 一百二十五个进球。had reached 是<b>过去完成时</b>，表示“在哈兰德做到之前，从来没有人做到过”。</li>
+  <li><i>in Premier League history</i> 是范围状语：在英超历史上。</li>
+  <li><i>in fewer than one hundred and fifty games</i> 是<b>比较结构</b>：fewer than（少于）+ 一百五十场比赛。fewer 用在可数名词 games 前面。</li>
+  <li>整句的意思是：英超历史上，从来没有人在不到 150 场比赛里打进 125 个球。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. There is no + 名词：用括号里的词补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">There is no ____ for slow defenders when he is near the box.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">allowance</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">baggage</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">passive</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：allowance</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">No ____, no alcohol, no tobacco — just a telescope.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">allowance</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">baggage</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">passive</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：baggage</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">Roman is no ____ camera just sitting in space.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">allowance</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">baggage</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">passive</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：passive</p>
+</div>
+<p class="p4-gname">B. 比较结构 fewer / more + than：用括号里的词补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Nobody had reached one hundred and twenty-five goals in fewer ____ one hundred and fifty games.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">than</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">then</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">that</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：than</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">That is more pixels ____ there are people on Earth.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">then</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">than</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">that</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：than</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">The picture holds more ____ three hundred million stars.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">then</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">that</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">than</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：than</p>
+</div>
+<p class="p4-gname">C. 俚语 shoot for the stars：用括号里的词补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">Don&#x27;t be afraid to shoot for the ____ when you learn English!</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">stars</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">clouds</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">goals</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：stars</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">It means to aim ____ — to try for something big and difficult.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">low</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">high</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">fast</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：high</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">Aim high, even if you land among the ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">stars</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">scarves</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">clouds</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：clouds</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>There is no allowance for slow defenders when he is near the box.</li>
+<li>Nobody in Premier League history had reached one hundred and twenty-five goals in fewer than one hundred and fifty games.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1, 2], [0, 1, 2], [0, 1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2 style="page-break-before: always; margin-top: 6pt;">✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwc"><span class="cwn">1</span><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">2</span><span class="cwl">M</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">D</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">B</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">G</span></td><td class="cwc"><span class="cwl">G</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">G</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">S</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">W</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">P</span></td><td class="cwc"><span class="cwn">7</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">V</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">9</span><span class="cwl">B</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td></tr><tr><td class="cwc"><span class="cwn">10</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">G</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td></tr></table></div>1 竖 → <b>ALLOWANCE</b>（容许量；余地）<br>2 竖 → <b>MASS</b>（质量）<br>3 竖 → <b>DECADE</b>（十年）<br>4 横 → <b>BAGGAGE</b>（行李）<br>5 横 → <b>SOLAR</b>（太阳的）<br>6 横 → <b>PASSIVE</b>（被动的；不主动的）<br>7 竖 → <b>ACCURACY</b>（准确性；精准）<br>8 横 → <b>CONCLUDE</b>（得出结论）<br>9 竖 → <b>BLEED</b>（流失；一点点消失）<br>10 横 → <b>AGRICULTURE</b>（农业；农耕）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says: <i>"It was his one hundred and twenty-fifth Premier League goal, in only his one hundred and forty-seventh game."</i><br>
+2 → <b>A</b>. The text says: <i>"A late own goal made it three-three."</i><br>
+3 → <b>C</b>. The text says: <i>"Ten billion pixels, stitched together from twenty-eight views, holding more than three hundred million stars."</i><br>
+4 → <b>B</b>. The text says: <i>"It means to aim high — to try for something big and difficult."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. allowance  2. baggage  3. passive<br>
+B. 1. than  2. than  3. than<br>
+C. 1. stars  2. high  3. clouds<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/Vol61_晚读讲义_哈兰德破纪录与三亿颗星_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 25.55, "end": 51.87, "en": "Hello, and welcome to Michael's Morning Listening! Today, two numbers are showing off. First, a striker with one hundred and twenty-five Premier League goals in just one hundred and forty-seven games. Then, one photograph hiding three hundred million stars. We will count goals first, then stars. Your fingers will not be enough — bless them for trying. Ready? Let's kick off!", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读！今天，两个数字正在大秀肌肉。首先，一位前锋在区区 147 场比赛里打进了 125 个英超进球。然后，一张照片里藏着 3 亿颗星。我们先数进球，再数星星。你的手指肯定不够用——祝福它们，尽力就好。准备好了吗？开球吧！", "words": [{"w": "Hello,", "t": 25.55}, {"w": "and", "t": 25.98}, {"w": "welcome", "t": 26.41}, {"w": "to", "t": 26.84}, {"w": "Michael's", "t": 27.28}, {"w": "Morning", "t": 27.71}, {"w": "Listening!", "t": 28.14}, {"w": "Today,", "t": 28.57}, {"w": "two", "t": 29.0}, {"w": "numbers", "t": 29.43}, {"w": "are", "t": 29.86}, {"w": "showing", "t": 30.3}, {"w": "off.", "t": 30.73}, {"w": "First,", "t": 31.16}, {"w": "a", "t": 31.59}, {"w": "striker", "t": 32.02}, {"w": "with", "t": 32.45}, {"w": "one", "t": 32.89}, {"w": "hundred", "t": 33.32}, {"w": "and", "t": 33.75}, {"w": "twenty-five", "t": 34.18}, {"w": "Premier", "t": 34.61}, {"w": "League", "t": 35.04}, {"w": "goals", "t": 35.47}, {"w": "in", "t": 35.91}, {"w": "just", "t": 36.34}, {"w": "one", "t": 36.77}, {"w": "hundred", "t": 37.2}, {"w": "and", "t": 37.63}, {"w": "forty-seven", "t": 38.06}, {"w": "games.", "t": 38.49}, {"w": "Then,", "t": 38.93}, {"w": "one", "t": 39.36}, {"w": "photograph", "t": 39.79}, {"w": "hiding", "t": 40.22}, {"w": "three", "t": 40.65}, {"w": "hundred", "t": 41.08}, {"w": "million", "t": 41.51}, {"w": "stars.", "t": 41.95}, {"w": "We", "t": 42.38}, {"w": "will", "t": 42.81}, {"w": "count", "t": 43.24}, {"w": "goals", "t": 43.67}, {"w": "first,", "t": 44.1}, {"w": "then", "t": 44.53}, {"w": "stars.", "t": 44.97}, {"w": "Your", "t": 45.4}, {"w": "fingers", "t": 45.83}, {"w": "will", "t": 46.26}, {"w": "not", "t": 46.69}, {"w": "be", "t": 47.12}, {"w": "enough", "t": 47.56}, {"w": "—", "t": 47.99}, {"w": "bless", "t": 48.42}, {"w": "them", "t": 48.85}, {"w": "for", "t": 49.28}, {"w": "trying.", "t": 49.71}, {"w": "Ready?", "t": 50.14}, {"w": "Let's", "t": 50.58}, {"w": "kick", "t": 51.01}, {"w": "off!", "t": 51.44}]}, {"start": 63.77, "end": 149.95, "en": "Let's start with Manchester City against Chelsea — a wild three-three draw. Chelsea scored first, and for a while City's fans were chewing their scarves. Then, in the fifty-second minute, Erling Haaland did what Erling Haaland does: one touch, one left foot, one very unhappy goalkeeper. One-one! City went ahead, Chelsea came back, and a late own goal made it three-three. A draw both teams had to accept, even if nobody wanted to. But the big number is Haaland's goal itself. It was his one hundred and twenty-fifth Premier League goal, in only his one hundred and forty-seventh game. Nobody in Premier League history had reached one hundred and twenty-five goals in fewer than one hundred and fifty games. Records like this usually need a decade. Haaland treated the decade like a lunch break. His characteristic calm face, his robot-like accuracy — fans joke that some secret committee built him in a laboratory. There is no allowance for slow defenders when he is near the box: blink, and Chelsea's lead began to bleed away. To conclude? He is not chasing the record books. The record books are chasing him, and they are out of breath.", "title": "哈兰德破纪录", "cn": "让我们从曼城对阵切尔西讲起——一场疯狂的 3 比 3 平局。切尔西先进球，有一阵子，曼城球迷都在啃自己的围巾。然后，在第 52 分钟，埃尔林·哈兰德做了埃尔林·哈兰德最擅长的事：一脚触球、一只左脚、一个非常不开心的门将。1 比 1！曼城反超，切尔西追回来，最后一个乌龙球让比分变成 3 比 3。一场双方都不得不接受的平局，哪怕谁都不想要。但大数字是哈兰德的这个进球本身。这是他的第 125 个英超进球，而这只是他的第 147 场比赛。英超历史上，从来没有人在不到 150 场比赛里打进 125 个球。这样的纪录通常需要十年。哈兰德把这十年当成了午休。他标志性的平静脸、机器人般的精准——球迷们开玩笑说，某个秘密委员会在实验室里把他造了出来。当他在禁区附近时，慢后卫一点余地都没有：一眨眼，切尔西的领先就开始一点点流失了。结论是？他不是在追赶纪录册。是纪录册在追赶他，而且已经上气不接下气了。", "words": [{"w": "Let's", "t": 63.77}, {"w": "start", "t": 64.21}, {"w": "with", "t": 64.65}, {"w": "Manchester", "t": 65.1}, {"w": "City", "t": 65.54}, {"w": "against", "t": 65.98}, {"w": "Chelsea", "t": 66.42}, {"w": "—", "t": 66.86}, {"w": "a", "t": 67.31}, {"w": "wild", "t": 67.75}, {"w": "three-three", "t": 68.19}, {"w": "draw.", "t": 68.63}, {"w": "Chelsea", "t": 69.07}, {"w": "scored", "t": 69.52}, {"w": "first,", "t": 69.96}, {"w": "and", "t": 70.4}, {"w": "for", "t": 70.84}, {"w": "a", "t": 71.28}, {"w": "while", "t": 71.73}, {"w": "City's", "t": 72.17}, {"w": "fans", "t": 72.61}, {"w": "were", "t": 73.05}, {"w": "chewing", "t": 73.49}, {"w": "their", "t": 73.93}, {"w": "scarves.", "t": 74.38}, {"w": "Then,", "t": 74.82}, {"w": "in", "t": 75.26}, {"w": "the", "t": 75.7}, {"w": "fifty-second", "t": 76.14}, {"w": "minute,", "t": 76.59}, {"w": "Erling", "t": 77.03}, {"w": "Haaland", "t": 77.47}, {"w": "did", "t": 77.91}, {"w": "what", "t": 78.35}, {"w": "Erling", "t": 78.8}, {"w": "Haaland", "t": 79.24}, {"w": "does:", "t": 79.68}, {"w": "one", "t": 80.12}, {"w": "touch,", "t": 80.56}, {"w": "one", "t": 81.01}, {"w": "left", "t": 81.45}, {"w": "foot,", "t": 81.89}, {"w": "one", "t": 82.33}, {"w": "very", "t": 82.77}, {"w": "unhappy", "t": 83.22}, {"w": "goalkeeper.", "t": 83.66}, {"w": "One-one!", "t": 84.1}, {"w": "City", "t": 84.54}, {"w": "went", "t": 84.98}, {"w": "ahead,", "t": 85.43}, {"w": "Chelsea", "t": 85.87}, {"w": "came", "t": 86.31}, {"w": "back,", "t": 86.75}, {"w": "and", "t": 87.19}, {"w": "a", "t": 87.64}, {"w": "late", "t": 88.08}, {"w": "own", "t": 88.52}, {"w": "goal", "t": 88.96}, {"w": "made", "t": 89.4}, {"w": "it", "t": 89.84}, {"w": "three-three.", "t": 90.29}, {"w": "A", "t": 90.73}, {"w": "draw", "t": 91.17}, {"w": "both", "t": 91.61}, {"w": "teams", "t": 92.05}, {"w": "had", "t": 92.5}, {"w": "to", "t": 92.94}, {"w": "accept,", "t": 93.38}, {"w": "even", "t": 93.82}, {"w": "if", "t": 94.26}, {"w": "nobody", "t": 94.71}, {"w": "wanted", "t": 95.15}, {"w": "to.", "t": 95.59}, {"w": "But", "t": 96.03}, {"w": "the", "t": 96.47}, {"w": "big", "t": 96.92}, {"w": "number", "t": 97.36}, {"w": "is", "t": 97.8}, {"w": "Haaland's", "t": 98.24}, {"w": "goal", "t": 98.68}, {"w": "itself.", "t": 99.13}, {"w": "It", "t": 99.57}, {"w": "was", "t": 100.01}, {"w": "his", "t": 100.45}, {"w": "one", "t": 100.89}, {"w": "hundred", "t": 101.34}, {"w": "and", "t": 101.78}, {"w": "twenty-fifth", "t": 102.22}, {"w": "Premier", "t": 102.66}, {"w": "League", "t": 103.1}, {"w": "goal,", "t": 103.55}, {"w": "in", "t": 103.99}, {"w": "only", "t": 104.43}, {"w": "his", "t": 104.87}, {"w": "one", "t": 105.31}, {"w": "hundred", "t": 105.76}, {"w": "and", "t": 106.2}, {"w": "forty-seventh", "t": 106.64}, {"w": "game.", "t": 107.08}, {"w": "Nobody", "t": 107.52}, {"w": "in", "t": 107.96}, {"w": "Premier", "t": 108.41}, {"w": "League", "t": 108.85}, {"w": "history", "t": 109.29}, {"w": "had", "t": 109.73}, {"w": "reached", "t": 110.17}, {"w": "one", "t": 110.62}, {"w": "hundred", "t": 111.06}, {"w": "and", "t": 111.5}, {"w": "twenty-five", "t": 111.94}, {"w": "goals", "t": 112.38}, {"w": "in", "t": 112.83}, {"w": "fewer", "t": 113.27}, {"w": "than", "t": 113.71}, {"w": "one", "t": 114.15}, {"w": "hundred", "t": 114.59}, {"w": "and", "t": 115.04}, {"w": "fifty", "t": 115.48}, {"w": "games.", "t": 115.92}, {"w": "Records", "t": 116.36}, {"w": "like", "t": 116.8}, {"w": "this", "t": 117.25}, {"w": "usually", "t": 117.69}, {"w": "need", "t": 118.13}, {"w": "a", "t": 118.57}, {"w": "decade.", "t": 119.01}, {"w": "Haaland", "t": 119.46}, {"w": "treated", "t": 119.9}, {"w": "the", "t": 120.34}, {"w": "decade", "t": 120.78}, {"w": "like", "t": 121.22}, {"w": "a", "t": 121.67}, {"w": "lunch", "t": 122.11}, {"w": "break.", "t": 122.55}, {"w": "His", "t": 122.99}, {"w": "characteristic", "t": 123.43}, {"w": "calm", "t": 123.88}, {"w": "face,", "t": 124.32}, {"w": "his", "t": 124.76}, {"w": "robot-like", "t": 125.2}, {"w": "accuracy", "t": 125.64}, {"w": "—", "t": 126.08}, {"w": "fans", "t": 126.53}, {"w": "joke", "t": 126.97}, {"w": "that", "t": 127.41}, {"w": "some", "t": 127.85}, {"w": "secret", "t": 128.29}, {"w": "committee", "t": 128.74}, {"w": "built", "t": 129.18}, {"w": "him", "t": 129.62}, {"w": "in", "t": 130.06}, {"w": "a", "t": 130.5}, {"w": "laboratory.", "t": 130.95}, {"w": "There", "t": 131.39}, {"w": "is", "t": 131.83}, {"w": "no", "t": 132.27}, {"w": "allowance", "t": 132.71}, {"w": "for", "t": 133.16}, {"w": "slow", "t": 133.6}, {"w": "defenders", "t": 134.04}, {"w": "when", "t": 134.48}, {"w": "he", "t": 134.92}, {"w": "is", "t": 135.37}, {"w": "near", "t": 135.81}, {"w": "the", "t": 136.25}, {"w": "box:", "t": 136.69}, {"w": "blink,", "t": 137.13}, {"w": "and", "t": 137.58}, {"w": "Chelsea's", "t": 138.02}, {"w": "lead", "t": 138.46}, {"w": "began", "t": 138.9}, {"w": "to", "t": 139.34}, {"w": "bleed", "t": 139.79}, {"w": "away.", "t": 140.23}, {"w": "To", "t": 140.67}, {"w": "conclude?", "t": 141.11}, {"w": "He", "t": 141.55}, {"w": "is", "t": 141.99}, {"w": "not", "t": 142.44}, {"w": "chasing", "t": 142.88}, {"w": "the", "t": 143.32}, {"w": "record", "t": 143.76}, {"w": "books.", "t": 144.2}, {"w": "The", "t": 144.65}, {"w": "record", "t": 145.09}, {"w": "books", "t": 145.53}, {"w": "are", "t": 145.97}, {"w": "chasing", "t": 146.41}, {"w": "him,", "t": 146.86}, {"w": "and", "t": 147.3}, {"w": "they", "t": 147.74}, {"w": "are", "t": 148.18}, {"w": "out", "t": 148.62}, {"w": "of", "t": 149.07}, {"w": "breath.", "t": 149.51}]}, {"start": 162.57, "end": 247.44, "en": "Now let's leave the stadium and fly to the heart of our galaxy, the Milky Way. NASA's Nancy Grace Roman Space Telescope has shared its first pictures, and one of them is a monster: ten billion pixels, stitched together from twenty-eight views, holding more than three hundred million stars. Ten billion pixels! That is more pixels than there are people on Earth. If every pixel wanted a selfie, we would run out of phones. Roman is no passive camera just sitting in space. Its wide eye can photograph huge pieces of sky very quickly — in under a day, it collected that giant picture of the crowded galactic centre, where a supermassive black hole hides with the mass of millions of suns. Other first pictures show glowing clouds where new stars are born — a kind of cosmic agriculture, growing stars instead of rice. No baggage, no alcohol, no tobacco — just a telescope, solar power, and three hundred million stars saying cheese. Scientists conclude that Roman will help us understand dark energy and find faraway planets. Not bad for a first photo album.", "title": "三亿颗星", "cn": "现在让我们离开球场，飞向我们银河系的心脏——银河。NASA 的南希·格雷斯·罗曼太空望远镜分享了它的第一批照片，其中一张是个庞然大物：100 亿像素，由 28 个视角拼接而成，装着超过 3 亿颗星。100 亿像素！这比地球上的人还多。如果每个像素都想自拍，我们的手机都不够用。罗曼可不是一台被动地坐在太空里的相机。它宽广的眼睛能非常快地拍下大片天空——不到一天，它就收集到了那张拥挤的银河系中心的巨图，那里藏着一个超大质量黑洞，质量相当于数百万个太阳。其他首批照片展示了发光的云团，新星正在那里诞生——一种宇宙农业，种的是星星，不是大米。没有行李，没有酒精，没有烟草——只有一台望远镜、太阳能，还有 3 亿颗星在喊“茄子”。科学家得出结论，罗曼将帮助我们理解暗能量，并找到遥远的行星。对一本第一相册来说，这可不赖。", "words": [{"w": "Now", "t": 162.57}, {"w": "let's", "t": 163.03}, {"w": "leave", "t": 163.49}, {"w": "the", "t": 163.95}, {"w": "stadium", "t": 164.41}, {"w": "and", "t": 164.88}, {"w": "fly", "t": 165.34}, {"w": "to", "t": 165.8}, {"w": "the", "t": 166.26}, {"w": "heart", "t": 166.72}, {"w": "of", "t": 167.18}, {"w": "our", "t": 167.64}, {"w": "galaxy,", "t": 168.1}, {"w": "the", "t": 168.57}, {"w": "Milky", "t": 169.03}, {"w": "Way.", "t": 169.49}, {"w": "NASA's", "t": 169.95}, {"w": "Nancy", "t": 170.41}, {"w": "Grace", "t": 170.87}, {"w": "Roman", "t": 171.33}, {"w": "Space", "t": 171.79}, {"w": "Telescope", "t": 172.26}, {"w": "has", "t": 172.72}, {"w": "shared", "t": 173.18}, {"w": "its", "t": 173.64}, {"w": "first", "t": 174.1}, {"w": "pictures,", "t": 174.56}, {"w": "and", "t": 175.02}, {"w": "one", "t": 175.48}, {"w": "of", "t": 175.95}, {"w": "them", "t": 176.41}, {"w": "is", "t": 176.87}, {"w": "a", "t": 177.33}, {"w": "monster:", "t": 177.79}, {"w": "ten", "t": 178.25}, {"w": "billion", "t": 178.71}, {"w": "pixels,", "t": 179.17}, {"w": "stitched", "t": 179.64}, {"w": "together", "t": 180.1}, {"w": "from", "t": 180.56}, {"w": "twenty-eight", "t": 181.02}, {"w": "views,", "t": 181.48}, {"w": "holding", "t": 181.94}, {"w": "more", "t": 182.4}, {"w": "than", "t": 182.87}, {"w": "three", "t": 183.33}, {"w": "hundred", "t": 183.79}, {"w": "million", "t": 184.25}, {"w": "stars.", "t": 184.71}, {"w": "Ten", "t": 185.17}, {"w": "billion", "t": 185.63}, {"w": "pixels!", "t": 186.09}, {"w": "That", "t": 186.56}, {"w": "is", "t": 187.02}, {"w": "more", "t": 187.48}, {"w": "pixels", "t": 187.94}, {"w": "than", "t": 188.4}, {"w": "there", "t": 188.86}, {"w": "are", "t": 189.32}, {"w": "people", "t": 189.78}, {"w": "on", "t": 190.25}, {"w": "Earth.", "t": 190.71}, {"w": "If", "t": 191.17}, {"w": "every", "t": 191.63}, {"w": "pixel", "t": 192.09}, {"w": "wanted", "t": 192.55}, {"w": "a", "t": 193.01}, {"w": "selfie,", "t": 193.47}, {"w": "we", "t": 193.94}, {"w": "would", "t": 194.4}, {"w": "run", "t": 194.86}, {"w": "out", "t": 195.32}, {"w": "of", "t": 195.78}, {"w": "phones.", "t": 196.24}, {"w": "Roman", "t": 196.7}, {"w": "is", "t": 197.16}, {"w": "no", "t": 197.62}, {"w": "passive", "t": 198.09}, {"w": "camera", "t": 198.55}, {"w": "just", "t": 199.01}, {"w": "sitting", "t": 199.47}, {"w": "in", "t": 199.93}, {"w": "space.", "t": 200.39}, {"w": "Its", "t": 200.85}, {"w": "wide", "t": 201.31}, {"w": "eye", "t": 201.78}, {"w": "can", "t": 202.24}, {"w": "photograph", "t": 202.7}, {"w": "huge", "t": 203.16}, {"w": "pieces", "t": 203.62}, {"w": "of", "t": 204.08}, {"w": "sky", "t": 204.54}, {"w": "very", "t": 205.0}, {"w": "quickly", "t": 205.47}, {"w": "—", "t": 205.93}, {"w": "in", "t": 206.39}, {"w": "under", "t": 206.85}, {"w": "a", "t": 207.31}, {"w": "day,", "t": 207.77}, {"w": "it", "t": 208.23}, {"w": "collected", "t": 208.69}, {"w": "that", "t": 209.16}, {"w": "giant", "t": 209.62}, {"w": "picture", "t": 210.08}, {"w": "of", "t": 210.54}, {"w": "the", "t": 211.0}, {"w": "crowded", "t": 211.46}, {"w": "galactic", "t": 211.92}, {"w": "centre,", "t": 212.38}, {"w": "where", "t": 212.85}, {"w": "a", "t": 213.31}, {"w": "supermassive", "t": 213.77}, {"w": "black", "t": 214.23}, {"w": "hole", "t": 214.69}, {"w": "hides", "t": 215.15}, {"w": "with", "t": 215.61}, {"w": "the", "t": 216.07}, {"w": "mass", "t": 216.54}, {"w": "of", "t": 217.0}, {"w": "millions", "t": 217.46}, {"w": "of", "t": 217.92}, {"w": "suns.", "t": 218.38}, {"w": "Other", "t": 218.84}, {"w": "first", "t": 219.3}, {"w": "pictures", "t": 219.76}, {"w": "show", "t": 220.23}, {"w": "glowing", "t": 220.69}, {"w": "clouds", "t": 221.15}, {"w": "where", "t": 221.61}, {"w": "new", "t": 222.07}, {"w": "stars", "t": 222.53}, {"w": "are", "t": 222.99}, {"w": "born", "t": 223.45}, {"w": "—", "t": 223.92}, {"w": "a", "t": 224.38}, {"w": "kind", "t": 224.84}, {"w": "of", "t": 225.3}, {"w": "cosmic", "t": 225.76}, {"w": "agriculture,", "t": 226.22}, {"w": "growing", "t": 226.68}, {"w": "stars", "t": 227.14}, {"w": "instead", "t": 227.61}, {"w": "of", "t": 228.07}, {"w": "rice.", "t": 228.53}, {"w": "No", "t": 228.99}, {"w": "baggage,", "t": 229.45}, {"w": "no", "t": 229.91}, {"w": "alcohol,", "t": 230.37}, {"w": "no", "t": 230.83}, {"w": "tobacco", "t": 231.3}, {"w": "—", "t": 231.76}, {"w": "just", "t": 232.22}, {"w": "a", "t": 232.68}, {"w": "telescope,", "t": 233.14}, {"w": "solar", "t": 233.6}, {"w": "power,", "t": 234.06}, {"w": "and", "t": 234.53}, {"w": "three", "t": 234.99}, {"w": "hundred", "t": 235.45}, {"w": "million", "t": 235.91}, {"w": "stars", "t": 236.37}, {"w": "saying", "t": 236.83}, {"w": "cheese.", "t": 237.29}, {"w": "Scientists", "t": 237.75}, {"w": "conclude", "t": 238.22}, {"w": "that", "t": 238.68}, {"w": "Roman", "t": 239.14}, {"w": "will", "t": 239.6}, {"w": "help", "t": 240.06}, {"w": "us", "t": 240.52}, {"w": "understand", "t": 240.98}, {"w": "dark", "t": 241.44}, {"w": "energy", "t": 241.91}, {"w": "and", "t": 242.37}, {"w": "find", "t": 242.83}, {"w": "faraway", "t": 243.29}, {"w": "planets.", "t": 243.75}, {"w": "Not", "t": 244.21}, {"w": "bad", "t": 244.67}, {"w": "for", "t": 245.13}, {"w": "a", "t": 245.59}, {"w": "first", "t": 246.06}, {"w": "photo", "t": 246.52}, {"w": "album.", "t": 246.98}]}, {"start": 258.54, "end": 282.02, "en": "Today's idiom is \"shoot for the stars.\" It means to aim high — to try for something big and difficult. Haaland shoots for the stars every time he enters the box, and Roman literally photographs them. For example: \"Don't be afraid to shoot for the stars when you learn English!\" Aim high, even if you land among the clouds.", "title": "今日俚语", "cn": "今天的俚语是 \"shoot for the stars\"。它的意思是志存高远——去尝试一件宏大而困难的事。哈兰德每次进入禁区都在 shoot for the stars，而罗曼则真的在给星星拍照。比如：\"Don't be afraid to shoot for the stars when you learn English!\"（学英语时，不要害怕志存高远！）瞄准高处，哪怕最后落在云朵之间。", "words": [{"w": "Today's", "t": 258.54}, {"w": "idiom", "t": 258.94}, {"w": "is", "t": 259.34}, {"w": "\"shoot", "t": 259.73}, {"w": "for", "t": 260.13}, {"w": "the", "t": 260.53}, {"w": "stars.\"", "t": 260.93}, {"w": "It", "t": 261.33}, {"w": "means", "t": 261.72}, {"w": "to", "t": 262.12}, {"w": "aim", "t": 262.52}, {"w": "high", "t": 262.92}, {"w": "—", "t": 263.32}, {"w": "to", "t": 263.71}, {"w": "try", "t": 264.11}, {"w": "for", "t": 264.51}, {"w": "something", "t": 264.91}, {"w": "big", "t": 265.31}, {"w": "and", "t": 265.7}, {"w": "difficult.", "t": 266.1}, {"w": "Haaland", "t": 266.5}, {"w": "shoots", "t": 266.9}, {"w": "for", "t": 267.3}, {"w": "the", "t": 267.69}, {"w": "stars", "t": 268.09}, {"w": "every", "t": 268.49}, {"w": "time", "t": 268.89}, {"w": "he", "t": 269.29}, {"w": "enters", "t": 269.68}, {"w": "the", "t": 270.08}, {"w": "box,", "t": 270.48}, {"w": "and", "t": 270.88}, {"w": "Roman", "t": 271.27}, {"w": "literally", "t": 271.67}, {"w": "photographs", "t": 272.07}, {"w": "them.", "t": 272.47}, {"w": "For", "t": 272.87}, {"w": "example:", "t": 273.26}, {"w": "\"Don't", "t": 273.66}, {"w": "be", "t": 274.06}, {"w": "afraid", "t": 274.46}, {"w": "to", "t": 274.86}, {"w": "shoot", "t": 275.25}, {"w": "for", "t": 275.65}, {"w": "the", "t": 276.05}, {"w": "stars", "t": 276.45}, {"w": "when", "t": 276.85}, {"w": "you", "t": 277.24}, {"w": "learn", "t": 277.64}, {"w": "English!\"", "t": 278.04}, {"w": "Aim", "t": 278.44}, {"w": "high,", "t": 278.84}, {"w": "even", "t": 279.23}, {"w": "if", "t": 279.63}, {"w": "you", "t": 280.03}, {"w": "land", "t": 280.43}, {"w": "among", "t": 280.83}, {"w": "the", "t": 281.22}, {"w": "clouds.", "t": 281.62}]}, {"start": 288.72, "end": 306.99, "en": "So, which number amazes you more: one hundred and twenty-five goals in one hundred and forty-seven games, or three hundred million stars in one picture? If you could ask Haaland or a telescope one question, what would you ask? Share this episode with a friend.", "title": "结束语与互动问题", "cn": "那么，哪个数字更让你惊叹：147 场比赛 125 个进球，还是 3 亿颗星装在一张照片里？如果你能向哈兰德或一台望远镜提一个问题，你会问什么？把这期节目分享给一位朋友吧。", "words": [{"w": "So,", "t": 288.72}, {"w": "which", "t": 289.13}, {"w": "number", "t": 289.53}, {"w": "amazes", "t": 289.94}, {"w": "you", "t": 290.34}, {"w": "more:", "t": 290.75}, {"w": "one", "t": 291.16}, {"w": "hundred", "t": 291.56}, {"w": "and", "t": 291.97}, {"w": "twenty-five", "t": 292.37}, {"w": "goals", "t": 292.78}, {"w": "in", "t": 293.19}, {"w": "one", "t": 293.59}, {"w": "hundred", "t": 294.0}, {"w": "and", "t": 294.4}, {"w": "forty-seven", "t": 294.81}, {"w": "games,", "t": 295.22}, {"w": "or", "t": 295.62}, {"w": "three", "t": 296.03}, {"w": "hundred", "t": 296.43}, {"w": "million", "t": 296.84}, {"w": "stars", "t": 297.25}, {"w": "in", "t": 297.65}, {"w": "one", "t": 298.06}, {"w": "picture?", "t": 298.46}, {"w": "If", "t": 298.87}, {"w": "you", "t": 299.28}, {"w": "could", "t": 299.68}, {"w": "ask", "t": 300.09}, {"w": "Haaland", "t": 300.49}, {"w": "or", "t": 300.9}, {"w": "a", "t": 301.31}, {"w": "telescope", "t": 301.71}, {"w": "one", "t": 302.12}, {"w": "question,", "t": 302.52}, {"w": "what", "t": 302.93}, {"w": "would", "t": 303.34}, {"w": "you", "t": 303.74}, {"w": "ask?", "t": 304.15}, {"w": "Share", "t": 304.55}, {"w": "this", "t": 304.96}, {"w": "episode", "t": 305.37}, {"w": "with", "t": 305.77}, {"w": "a", "t": 306.18}, {"w": "friend.", "t": 306.58}]}, {"start": 311.93, "end": 320.37, "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!", "title": "告别", "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！", "words": [{"w": "That's", "t": 311.93}, {"w": "all", "t": 312.3}, {"w": "for", "t": 312.66}, {"w": "today.", "t": 313.03}, {"w": "Thank", "t": 313.4}, {"w": "you", "t": 313.76}, {"w": "for", "t": 314.13}, {"w": "listening", "t": 314.5}, {"w": "and", "t": 314.87}, {"w": "learning", "t": 315.23}, {"w": "with", "t": 315.6}, {"w": "us.", "t": 315.97}, {"w": "Keep", "t": 316.33}, {"w": "asking", "t": 316.7}, {"w": "questions", "t": 317.07}, {"w": "—", "t": 317.43}, {"w": "see", "t": 317.8}, {"w": "you", "t": 318.17}, {"w": "in", "t": 318.54}, {"w": "the", "t": 318.9}, {"w": "next", "t": 319.27}, {"w": "episode.", "t": 319.64}, {"w": "Goodbye!", "t": 320.0}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>

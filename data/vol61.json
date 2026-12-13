@@ -1,0 +1,3571 @@
+{
+ "id": "vol61",
+ "title": "哈兰德破纪录与三亿颗星",
+ "words": 567,
+ "duration": "5分29秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/audio.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol61/Vol61_晚读讲义_哈兰德破纪录与三亿颗星_v1.pdf",
+ "pdfName": "Vol61_晚读讲义_哈兰德破纪录与三亿颗星_v1.pdf",
+ "blocks": [
+  {
+   "start": 25.55,
+   "end": 51.87,
+   "en": "Hello, and welcome to Michael's Morning Listening! Today, two numbers are showing off. First, a striker with one hundred and twenty-five Premier League goals in just one hundred and forty-seven games. Then, one photograph hiding three hundred million stars. We will count goals first, then stars. Your fingers will not be enough — bless them for trying. Ready? Let's kick off!",
+   "title": "开场白",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！今天，两个数字正在大秀肌肉。首先，一位前锋在区区 147 场比赛里打进了 125 个英超进球。然后，一张照片里藏着 3 亿颗星。我们先数进球，再数星星。你的手指肯定不够用——祝福它们，尽力就好。准备好了吗？开球吧！",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 25.55
+    },
+    {
+     "w": "and",
+     "t": 25.98
+    },
+    {
+     "w": "welcome",
+     "t": 26.41
+    },
+    {
+     "w": "to",
+     "t": 26.84
+    },
+    {
+     "w": "Michael's",
+     "t": 27.28
+    },
+    {
+     "w": "Morning",
+     "t": 27.71
+    },
+    {
+     "w": "Listening!",
+     "t": 28.14
+    },
+    {
+     "w": "Today,",
+     "t": 28.57
+    },
+    {
+     "w": "two",
+     "t": 29.0
+    },
+    {
+     "w": "numbers",
+     "t": 29.43
+    },
+    {
+     "w": "are",
+     "t": 29.86
+    },
+    {
+     "w": "showing",
+     "t": 30.3
+    },
+    {
+     "w": "off.",
+     "t": 30.73
+    },
+    {
+     "w": "First,",
+     "t": 31.16
+    },
+    {
+     "w": "a",
+     "t": 31.59
+    },
+    {
+     "w": "striker",
+     "t": 32.02
+    },
+    {
+     "w": "with",
+     "t": 32.45
+    },
+    {
+     "w": "one",
+     "t": 32.89
+    },
+    {
+     "w": "hundred",
+     "t": 33.32
+    },
+    {
+     "w": "and",
+     "t": 33.75
+    },
+    {
+     "w": "twenty-five",
+     "t": 34.18
+    },
+    {
+     "w": "Premier",
+     "t": 34.61
+    },
+    {
+     "w": "League",
+     "t": 35.04
+    },
+    {
+     "w": "goals",
+     "t": 35.47
+    },
+    {
+     "w": "in",
+     "t": 35.91
+    },
+    {
+     "w": "just",
+     "t": 36.34
+    },
+    {
+     "w": "one",
+     "t": 36.77
+    },
+    {
+     "w": "hundred",
+     "t": 37.2
+    },
+    {
+     "w": "and",
+     "t": 37.63
+    },
+    {
+     "w": "forty-seven",
+     "t": 38.06
+    },
+    {
+     "w": "games.",
+     "t": 38.49
+    },
+    {
+     "w": "Then,",
+     "t": 38.93
+    },
+    {
+     "w": "one",
+     "t": 39.36
+    },
+    {
+     "w": "photograph",
+     "t": 39.79
+    },
+    {
+     "w": "hiding",
+     "t": 40.22
+    },
+    {
+     "w": "three",
+     "t": 40.65
+    },
+    {
+     "w": "hundred",
+     "t": 41.08
+    },
+    {
+     "w": "million",
+     "t": 41.51
+    },
+    {
+     "w": "stars.",
+     "t": 41.95
+    },
+    {
+     "w": "We",
+     "t": 42.38
+    },
+    {
+     "w": "will",
+     "t": 42.81
+    },
+    {
+     "w": "count",
+     "t": 43.24
+    },
+    {
+     "w": "goals",
+     "t": 43.67
+    },
+    {
+     "w": "first,",
+     "t": 44.1
+    },
+    {
+     "w": "then",
+     "t": 44.53
+    },
+    {
+     "w": "stars.",
+     "t": 44.97
+    },
+    {
+     "w": "Your",
+     "t": 45.4
+    },
+    {
+     "w": "fingers",
+     "t": 45.83
+    },
+    {
+     "w": "will",
+     "t": 46.26
+    },
+    {
+     "w": "not",
+     "t": 46.69
+    },
+    {
+     "w": "be",
+     "t": 47.12
+    },
+    {
+     "w": "enough",
+     "t": 47.56
+    },
+    {
+     "w": "—",
+     "t": 47.99
+    },
+    {
+     "w": "bless",
+     "t": 48.42
+    },
+    {
+     "w": "them",
+     "t": 48.85
+    },
+    {
+     "w": "for",
+     "t": 49.28
+    },
+    {
+     "w": "trying.",
+     "t": 49.71
+    },
+    {
+     "w": "Ready?",
+     "t": 50.14
+    },
+    {
+     "w": "Let's",
+     "t": 50.58
+    },
+    {
+     "w": "kick",
+     "t": 51.01
+    },
+    {
+     "w": "off!",
+     "t": 51.44
+    }
+   ]
+  },
+  {
+   "start": 63.77,
+   "end": 149.95,
+   "en": "Let's start with Manchester City against Chelsea — a wild three-three draw. Chelsea scored first, and for a while City's fans were chewing their scarves. Then, in the fifty-second minute, Erling Haaland did what Erling Haaland does: one touch, one left foot, one very unhappy goalkeeper. One-one! City went ahead, Chelsea came back, and a late own goal made it three-three. A draw both teams had to accept, even if nobody wanted to. But the big number is Haaland's goal itself. It was his one hundred and twenty-fifth Premier League goal, in only his one hundred and forty-seventh game. Nobody in Premier League history had reached one hundred and twenty-five goals in fewer than one hundred and fifty games. Records like this usually need a decade. Haaland treated the decade like a lunch break. His characteristic calm face, his robot-like accuracy — fans joke that some secret committee built him in a laboratory. There is no allowance for slow defenders when he is near the box: blink, and Chelsea's lead began to bleed away. To conclude? He is not chasing the record books. The record books are chasing him, and they are out of breath.",
+   "title": "哈兰德破纪录",
+   "cn": "让我们从曼城对阵切尔西讲起——一场疯狂的 3 比 3 平局。切尔西先进球，有一阵子，曼城球迷都在啃自己的围巾。然后，在第 52 分钟，埃尔林·哈兰德做了埃尔林·哈兰德最擅长的事：一脚触球、一只左脚、一个非常不开心的门将。1 比 1！曼城反超，切尔西追回来，最后一个乌龙球让比分变成 3 比 3。一场双方都不得不接受的平局，哪怕谁都不想要。但大数字是哈兰德的这个进球本身。这是他的第 125 个英超进球，而这只是他的第 147 场比赛。英超历史上，从来没有人在不到 150 场比赛里打进 125 个球。这样的纪录通常需要十年。哈兰德把这十年当成了午休。他标志性的平静脸、机器人般的精准——球迷们开玩笑说，某个秘密委员会在实验室里把他造了出来。当他在禁区附近时，慢后卫一点余地都没有：一眨眼，切尔西的领先就开始一点点流失了。结论是？他不是在追赶纪录册。是纪录册在追赶他，而且已经上气不接下气了。",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 63.77
+    },
+    {
+     "w": "start",
+     "t": 64.21
+    },
+    {
+     "w": "with",
+     "t": 64.65
+    },
+    {
+     "w": "Manchester",
+     "t": 65.1
+    },
+    {
+     "w": "City",
+     "t": 65.54
+    },
+    {
+     "w": "against",
+     "t": 65.98
+    },
+    {
+     "w": "Chelsea",
+     "t": 66.42
+    },
+    {
+     "w": "—",
+     "t": 66.86
+    },
+    {
+     "w": "a",
+     "t": 67.31
+    },
+    {
+     "w": "wild",
+     "t": 67.75
+    },
+    {
+     "w": "three-three",
+     "t": 68.19
+    },
+    {
+     "w": "draw.",
+     "t": 68.63
+    },
+    {
+     "w": "Chelsea",
+     "t": 69.07
+    },
+    {
+     "w": "scored",
+     "t": 69.52
+    },
+    {
+     "w": "first,",
+     "t": 69.96
+    },
+    {
+     "w": "and",
+     "t": 70.4
+    },
+    {
+     "w": "for",
+     "t": 70.84
+    },
+    {
+     "w": "a",
+     "t": 71.28
+    },
+    {
+     "w": "while",
+     "t": 71.73
+    },
+    {
+     "w": "City's",
+     "t": 72.17
+    },
+    {
+     "w": "fans",
+     "t": 72.61
+    },
+    {
+     "w": "were",
+     "t": 73.05
+    },
+    {
+     "w": "chewing",
+     "t": 73.49
+    },
+    {
+     "w": "their",
+     "t": 73.93
+    },
+    {
+     "w": "scarves.",
+     "t": 74.38
+    },
+    {
+     "w": "Then,",
+     "t": 74.82
+    },
+    {
+     "w": "in",
+     "t": 75.26
+    },
+    {
+     "w": "the",
+     "t": 75.7
+    },
+    {
+     "w": "fifty-second",
+     "t": 76.14
+    },
+    {
+     "w": "minute,",
+     "t": 76.59
+    },
+    {
+     "w": "Erling",
+     "t": 77.03
+    },
+    {
+     "w": "Haaland",
+     "t": 77.47
+    },
+    {
+     "w": "did",
+     "t": 77.91
+    },
+    {
+     "w": "what",
+     "t": 78.35
+    },
+    {
+     "w": "Erling",
+     "t": 78.8
+    },
+    {
+     "w": "Haaland",
+     "t": 79.24
+    },
+    {
+     "w": "does:",
+     "t": 79.68
+    },
+    {
+     "w": "one",
+     "t": 80.12
+    },
+    {
+     "w": "touch,",
+     "t": 80.56
+    },
+    {
+     "w": "one",
+     "t": 81.01
+    },
+    {
+     "w": "left",
+     "t": 81.45
+    },
+    {
+     "w": "foot,",
+     "t": 81.89
+    },
+    {
+     "w": "one",
+     "t": 82.33
+    },
+    {
+     "w": "very",
+     "t": 82.77
+    },
+    {
+     "w": "unhappy",
+     "t": 83.22
+    },
+    {
+     "w": "goalkeeper.",
+     "t": 83.66
+    },
+    {
+     "w": "One-one!",
+     "t": 84.1
+    },
+    {
+     "w": "City",
+     "t": 84.54
+    },
+    {
+     "w": "went",
+     "t": 84.98
+    },
+    {
+     "w": "ahead,",
+     "t": 85.43
+    },
+    {
+     "w": "Chelsea",
+     "t": 85.87
+    },
+    {
+     "w": "came",
+     "t": 86.31
+    },
+    {
+     "w": "back,",
+     "t": 86.75
+    },
+    {
+     "w": "and",
+     "t": 87.19
+    },
+    {
+     "w": "a",
+     "t": 87.64
+    },
+    {
+     "w": "late",
+     "t": 88.08
+    },
+    {
+     "w": "own",
+     "t": 88.52
+    },
+    {
+     "w": "goal",
+     "t": 88.96
+    },
+    {
+     "w": "made",
+     "t": 89.4
+    },
+    {
+     "w": "it",
+     "t": 89.84
+    },
+    {
+     "w": "three-three.",
+     "t": 90.29
+    },
+    {
+     "w": "A",
+     "t": 90.73
+    },
+    {
+     "w": "draw",
+     "t": 91.17
+    },
+    {
+     "w": "both",
+     "t": 91.61
+    },
+    {
+     "w": "teams",
+     "t": 92.05
+    },
+    {
+     "w": "had",
+     "t": 92.5
+    },
+    {
+     "w": "to",
+     "t": 92.94
+    },
+    {
+     "w": "accept,",
+     "t": 93.38
+    },
+    {
+     "w": "even",
+     "t": 93.82
+    },
+    {
+     "w": "if",
+     "t": 94.26
+    },
+    {
+     "w": "nobody",
+     "t": 94.71
+    },
+    {
+     "w": "wanted",
+     "t": 95.15
+    },
+    {
+     "w": "to.",
+     "t": 95.59
+    },
+    {
+     "w": "But",
+     "t": 96.03
+    },
+    {
+     "w": "the",
+     "t": 96.47
+    },
+    {
+     "w": "big",
+     "t": 96.92
+    },
+    {
+     "w": "number",
+     "t": 97.36
+    },
+    {
+     "w": "is",
+     "t": 97.8
+    },
+    {
+     "w": "Haaland's",
+     "t": 98.24
+    },
+    {
+     "w": "goal",
+     "t": 98.68
+    },
+    {
+     "w": "itself.",
+     "t": 99.13
+    },
+    {
+     "w": "It",
+     "t": 99.57
+    },
+    {
+     "w": "was",
+     "t": 100.01
+    },
+    {
+     "w": "his",
+     "t": 100.45
+    },
+    {
+     "w": "one",
+     "t": 100.89
+    },
+    {
+     "w": "hundred",
+     "t": 101.34
+    },
+    {
+     "w": "and",
+     "t": 101.78
+    },
+    {
+     "w": "twenty-fifth",
+     "t": 102.22
+    },
+    {
+     "w": "Premier",
+     "t": 102.66
+    },
+    {
+     "w": "League",
+     "t": 103.1
+    },
+    {
+     "w": "goal,",
+     "t": 103.55
+    },
+    {
+     "w": "in",
+     "t": 103.99
+    },
+    {
+     "w": "only",
+     "t": 104.43
+    },
+    {
+     "w": "his",
+     "t": 104.87
+    },
+    {
+     "w": "one",
+     "t": 105.31
+    },
+    {
+     "w": "hundred",
+     "t": 105.76
+    },
+    {
+     "w": "and",
+     "t": 106.2
+    },
+    {
+     "w": "forty-seventh",
+     "t": 106.64
+    },
+    {
+     "w": "game.",
+     "t": 107.08
+    },
+    {
+     "w": "Nobody",
+     "t": 107.52
+    },
+    {
+     "w": "in",
+     "t": 107.96
+    },
+    {
+     "w": "Premier",
+     "t": 108.41
+    },
+    {
+     "w": "League",
+     "t": 108.85
+    },
+    {
+     "w": "history",
+     "t": 109.29
+    },
+    {
+     "w": "had",
+     "t": 109.73
+    },
+    {
+     "w": "reached",
+     "t": 110.17
+    },
+    {
+     "w": "one",
+     "t": 110.62
+    },
+    {
+     "w": "hundred",
+     "t": 111.06
+    },
+    {
+     "w": "and",
+     "t": 111.5
+    },
+    {
+     "w": "twenty-five",
+     "t": 111.94
+    },
+    {
+     "w": "goals",
+     "t": 112.38
+    },
+    {
+     "w": "in",
+     "t": 112.83
+    },
+    {
+     "w": "fewer",
+     "t": 113.27
+    },
+    {
+     "w": "than",
+     "t": 113.71
+    },
+    {
+     "w": "one",
+     "t": 114.15
+    },
+    {
+     "w": "hundred",
+     "t": 114.59
+    },
+    {
+     "w": "and",
+     "t": 115.04
+    },
+    {
+     "w": "fifty",
+     "t": 115.48
+    },
+    {
+     "w": "games.",
+     "t": 115.92
+    },
+    {
+     "w": "Records",
+     "t": 116.36
+    },
+    {
+     "w": "like",
+     "t": 116.8
+    },
+    {
+     "w": "this",
+     "t": 117.25
+    },
+    {
+     "w": "usually",
+     "t": 117.69
+    },
+    {
+     "w": "need",
+     "t": 118.13
+    },
+    {
+     "w": "a",
+     "t": 118.57
+    },
+    {
+     "w": "decade.",
+     "t": 119.01
+    },
+    {
+     "w": "Haaland",
+     "t": 119.46
+    },
+    {
+     "w": "treated",
+     "t": 119.9
+    },
+    {
+     "w": "the",
+     "t": 120.34
+    },
+    {
+     "w": "decade",
+     "t": 120.78
+    },
+    {
+     "w": "like",
+     "t": 121.22
+    },
+    {
+     "w": "a",
+     "t": 121.67
+    },
+    {
+     "w": "lunch",
+     "t": 122.11
+    },
+    {
+     "w": "break.",
+     "t": 122.55
+    },
+    {
+     "w": "His",
+     "t": 122.99
+    },
+    {
+     "w": "characteristic",
+     "t": 123.43
+    },
+    {
+     "w": "calm",
+     "t": 123.88
+    },
+    {
+     "w": "face,",
+     "t": 124.32
+    },
+    {
+     "w": "his",
+     "t": 124.76
+    },
+    {
+     "w": "robot-like",
+     "t": 125.2
+    },
+    {
+     "w": "accuracy",
+     "t": 125.64
+    },
+    {
+     "w": "—",
+     "t": 126.08
+    },
+    {
+     "w": "fans",
+     "t": 126.53
+    },
+    {
+     "w": "joke",
+     "t": 126.97
+    },
+    {
+     "w": "that",
+     "t": 127.41
+    },
+    {
+     "w": "some",
+     "t": 127.85
+    },
+    {
+     "w": "secret",
+     "t": 128.29
+    },
+    {
+     "w": "committee",
+     "t": 128.74
+    },
+    {
+     "w": "built",
+     "t": 129.18
+    },
+    {
+     "w": "him",
+     "t": 129.62
+    },
+    {
+     "w": "in",
+     "t": 130.06
+    },
+    {
+     "w": "a",
+     "t": 130.5
+    },
+    {
+     "w": "laboratory.",
+     "t": 130.95
+    },
+    {
+     "w": "There",
+     "t": 131.39
+    },
+    {
+     "w": "is",
+     "t": 131.83
+    },
+    {
+     "w": "no",
+     "t": 132.27
+    },
+    {
+     "w": "allowance",
+     "t": 132.71
+    },
+    {
+     "w": "for",
+     "t": 133.16
+    },
+    {
+     "w": "slow",
+     "t": 133.6
+    },
+    {
+     "w": "defenders",
+     "t": 134.04
+    },
+    {
+     "w": "when",
+     "t": 134.48
+    },
+    {
+     "w": "he",
+     "t": 134.92
+    },
+    {
+     "w": "is",
+     "t": 135.37
+    },
+    {
+     "w": "near",
+     "t": 135.81
+    },
+    {
+     "w": "the",
+     "t": 136.25
+    },
+    {
+     "w": "box:",
+     "t": 136.69
+    },
+    {
+     "w": "blink,",
+     "t": 137.13
+    },
+    {
+     "w": "and",
+     "t": 137.58
+    },
+    {
+     "w": "Chelsea's",
+     "t": 138.02
+    },
+    {
+     "w": "lead",
+     "t": 138.46
+    },
+    {
+     "w": "began",
+     "t": 138.9
+    },
+    {
+     "w": "to",
+     "t": 139.34
+    },
+    {
+     "w": "bleed",
+     "t": 139.79
+    },
+    {
+     "w": "away.",
+     "t": 140.23
+    },
+    {
+     "w": "To",
+     "t": 140.67
+    },
+    {
+     "w": "conclude?",
+     "t": 141.11
+    },
+    {
+     "w": "He",
+     "t": 141.55
+    },
+    {
+     "w": "is",
+     "t": 141.99
+    },
+    {
+     "w": "not",
+     "t": 142.44
+    },
+    {
+     "w": "chasing",
+     "t": 142.88
+    },
+    {
+     "w": "the",
+     "t": 143.32
+    },
+    {
+     "w": "record",
+     "t": 143.76
+    },
+    {
+     "w": "books.",
+     "t": 144.2
+    },
+    {
+     "w": "The",
+     "t": 144.65
+    },
+    {
+     "w": "record",
+     "t": 145.09
+    },
+    {
+     "w": "books",
+     "t": 145.53
+    },
+    {
+     "w": "are",
+     "t": 145.97
+    },
+    {
+     "w": "chasing",
+     "t": 146.41
+    },
+    {
+     "w": "him,",
+     "t": 146.86
+    },
+    {
+     "w": "and",
+     "t": 147.3
+    },
+    {
+     "w": "they",
+     "t": 147.74
+    },
+    {
+     "w": "are",
+     "t": 148.18
+    },
+    {
+     "w": "out",
+     "t": 148.62
+    },
+    {
+     "w": "of",
+     "t": 149.07
+    },
+    {
+     "w": "breath.",
+     "t": 149.51
+    }
+   ]
+  },
+  {
+   "start": 162.57,
+   "end": 247.44,
+   "en": "Now let's leave the stadium and fly to the heart of our galaxy, the Milky Way. NASA's Nancy Grace Roman Space Telescope has shared its first pictures, and one of them is a monster: ten billion pixels, stitched together from twenty-eight views, holding more than three hundred million stars. Ten billion pixels! That is more pixels than there are people on Earth. If every pixel wanted a selfie, we would run out of phones. Roman is no passive camera just sitting in space. Its wide eye can photograph huge pieces of sky very quickly — in under a day, it collected that giant picture of the crowded galactic centre, where a supermassive black hole hides with the mass of millions of suns. Other first pictures show glowing clouds where new stars are born — a kind of cosmic agriculture, growing stars instead of rice. No baggage, no alcohol, no tobacco — just a telescope, solar power, and three hundred million stars saying cheese. Scientists conclude that Roman will help us understand dark energy and find faraway planets. Not bad for a first photo album.",
+   "title": "三亿颗星",
+   "cn": "现在让我们离开球场，飞向我们银河系的心脏——银河。NASA 的南希·格雷斯·罗曼太空望远镜分享了它的第一批照片，其中一张是个庞然大物：100 亿像素，由 28 个视角拼接而成，装着超过 3 亿颗星。100 亿像素！这比地球上的人还多。如果每个像素都想自拍，我们的手机都不够用。罗曼可不是一台被动地坐在太空里的相机。它宽广的眼睛能非常快地拍下大片天空——不到一天，它就收集到了那张拥挤的银河系中心的巨图，那里藏着一个超大质量黑洞，质量相当于数百万个太阳。其他首批照片展示了发光的云团，新星正在那里诞生——一种宇宙农业，种的是星星，不是大米。没有行李，没有酒精，没有烟草——只有一台望远镜、太阳能，还有 3 亿颗星在喊“茄子”。科学家得出结论，罗曼将帮助我们理解暗能量，并找到遥远的行星。对一本第一相册来说，这可不赖。",
+   "words": [
+    {
+     "w": "Now",
+     "t": 162.57
+    },
+    {
+     "w": "let's",
+     "t": 163.03
+    },
+    {
+     "w": "leave",
+     "t": 163.49
+    },
+    {
+     "w": "the",
+     "t": 163.95
+    },
+    {
+     "w": "stadium",
+     "t": 164.41
+    },
+    {
+     "w": "and",
+     "t": 164.88
+    },
+    {
+     "w": "fly",
+     "t": 165.34
+    },
+    {
+     "w": "to",
+     "t": 165.8
+    },
+    {
+     "w": "the",
+     "t": 166.26
+    },
+    {
+     "w": "heart",
+     "t": 166.72
+    },
+    {
+     "w": "of",
+     "t": 167.18
+    },
+    {
+     "w": "our",
+     "t": 167.64
+    },
+    {
+     "w": "galaxy,",
+     "t": 168.1
+    },
+    {
+     "w": "the",
+     "t": 168.57
+    },
+    {
+     "w": "Milky",
+     "t": 169.03
+    },
+    {
+     "w": "Way.",
+     "t": 169.49
+    },
+    {
+     "w": "NASA's",
+     "t": 169.95
+    },
+    {
+     "w": "Nancy",
+     "t": 170.41
+    },
+    {
+     "w": "Grace",
+     "t": 170.87
+    },
+    {
+     "w": "Roman",
+     "t": 171.33
+    },
+    {
+     "w": "Space",
+     "t": 171.79
+    },
+    {
+     "w": "Telescope",
+     "t": 172.26
+    },
+    {
+     "w": "has",
+     "t": 172.72
+    },
+    {
+     "w": "shared",
+     "t": 173.18
+    },
+    {
+     "w": "its",
+     "t": 173.64
+    },
+    {
+     "w": "first",
+     "t": 174.1
+    },
+    {
+     "w": "pictures,",
+     "t": 174.56
+    },
+    {
+     "w": "and",
+     "t": 175.02
+    },
+    {
+     "w": "one",
+     "t": 175.48
+    },
+    {
+     "w": "of",
+     "t": 175.95
+    },
+    {
+     "w": "them",
+     "t": 176.41
+    },
+    {
+     "w": "is",
+     "t": 176.87
+    },
+    {
+     "w": "a",
+     "t": 177.33
+    },
+    {
+     "w": "monster:",
+     "t": 177.79
+    },
+    {
+     "w": "ten",
+     "t": 178.25
+    },
+    {
+     "w": "billion",
+     "t": 178.71
+    },
+    {
+     "w": "pixels,",
+     "t": 179.17
+    },
+    {
+     "w": "stitched",
+     "t": 179.64
+    },
+    {
+     "w": "together",
+     "t": 180.1
+    },
+    {
+     "w": "from",
+     "t": 180.56
+    },
+    {
+     "w": "twenty-eight",
+     "t": 181.02
+    },
+    {
+     "w": "views,",
+     "t": 181.48
+    },
+    {
+     "w": "holding",
+     "t": 181.94
+    },
+    {
+     "w": "more",
+     "t": 182.4
+    },
+    {
+     "w": "than",
+     "t": 182.87
+    },
+    {
+     "w": "three",
+     "t": 183.33
+    },
+    {
+     "w": "hundred",
+     "t": 183.79
+    },
+    {
+     "w": "million",
+     "t": 184.25
+    },
+    {
+     "w": "stars.",
+     "t": 184.71
+    },
+    {
+     "w": "Ten",
+     "t": 185.17
+    },
+    {
+     "w": "billion",
+     "t": 185.63
+    },
+    {
+     "w": "pixels!",
+     "t": 186.09
+    },
+    {
+     "w": "That",
+     "t": 186.56
+    },
+    {
+     "w": "is",
+     "t": 187.02
+    },
+    {
+     "w": "more",
+     "t": 187.48
+    },
+    {
+     "w": "pixels",
+     "t": 187.94
+    },
+    {
+     "w": "than",
+     "t": 188.4
+    },
+    {
+     "w": "there",
+     "t": 188.86
+    },
+    {
+     "w": "are",
+     "t": 189.32
+    },
+    {
+     "w": "people",
+     "t": 189.78
+    },
+    {
+     "w": "on",
+     "t": 190.25
+    },
+    {
+     "w": "Earth.",
+     "t": 190.71
+    },
+    {
+     "w": "If",
+     "t": 191.17
+    },
+    {
+     "w": "every",
+     "t": 191.63
+    },
+    {
+     "w": "pixel",
+     "t": 192.09
+    },
+    {
+     "w": "wanted",
+     "t": 192.55
+    },
+    {
+     "w": "a",
+     "t": 193.01
+    },
+    {
+     "w": "selfie,",
+     "t": 193.47
+    },
+    {
+     "w": "we",
+     "t": 193.94
+    },
+    {
+     "w": "would",
+     "t": 194.4
+    },
+    {
+     "w": "run",
+     "t": 194.86
+    },
+    {
+     "w": "out",
+     "t": 195.32
+    },
+    {
+     "w": "of",
+     "t": 195.78
+    },
+    {
+     "w": "phones.",
+     "t": 196.24
+    },
+    {
+     "w": "Roman",
+     "t": 196.7
+    },
+    {
+     "w": "is",
+     "t": 197.16
+    },
+    {
+     "w": "no",
+     "t": 197.62
+    },
+    {
+     "w": "passive",
+     "t": 198.09
+    },
+    {
+     "w": "camera",
+     "t": 198.55
+    },
+    {
+     "w": "just",
+     "t": 199.01
+    },
+    {
+     "w": "sitting",
+     "t": 199.47
+    },
+    {
+     "w": "in",
+     "t": 199.93
+    },
+    {
+     "w": "space.",
+     "t": 200.39
+    },
+    {
+     "w": "Its",
+     "t": 200.85
+    },
+    {
+     "w": "wide",
+     "t": 201.31
+    },
+    {
+     "w": "eye",
+     "t": 201.78
+    },
+    {
+     "w": "can",
+     "t": 202.24
+    },
+    {
+     "w": "photograph",
+     "t": 202.7
+    },
+    {
+     "w": "huge",
+     "t": 203.16
+    },
+    {
+     "w": "pieces",
+     "t": 203.62
+    },
+    {
+     "w": "of",
+     "t": 204.08
+    },
+    {
+     "w": "sky",
+     "t": 204.54
+    },
+    {
+     "w": "very",
+     "t": 205.0
+    },
+    {
+     "w": "quickly",
+     "t": 205.47
+    },
+    {
+     "w": "—",
+     "t": 205.93
+    },
+    {
+     "w": "in",
+     "t": 206.39
+    },
+    {
+     "w": "under",
+     "t": 206.85
+    },
+    {
+     "w": "a",
+     "t": 207.31
+    },
+    {
+     "w": "day,",
+     "t": 207.77
+    },
+    {
+     "w": "it",
+     "t": 208.23
+    },
+    {
+     "w": "collected",
+     "t": 208.69
+    },
+    {
+     "w": "that",
+     "t": 209.16
+    },
+    {
+     "w": "giant",
+     "t": 209.62
+    },
+    {
+     "w": "picture",
+     "t": 210.08
+    },
+    {
+     "w": "of",
+     "t": 210.54
+    },
+    {
+     "w": "the",
+     "t": 211.0
+    },
+    {
+     "w": "crowded",
+     "t": 211.46
+    },
+    {
+     "w": "galactic",
+     "t": 211.92
+    },
+    {
+     "w": "centre,",
+     "t": 212.38
+    },
+    {
+     "w": "where",
+     "t": 212.85
+    },
+    {
+     "w": "a",
+     "t": 213.31
+    },
+    {
+     "w": "supermassive",
+     "t": 213.77
+    },
+    {
+     "w": "black",
+     "t": 214.23
+    },
+    {
+     "w": "hole",
+     "t": 214.69
+    },
+    {
+     "w": "hides",
+     "t": 215.15
+    },
+    {
+     "w": "with",
+     "t": 215.61
+    },
+    {
+     "w": "the",
+     "t": 216.07
+    },
+    {
+     "w": "mass",
+     "t": 216.54
+    },
+    {
+     "w": "of",
+     "t": 217.0
+    },
+    {
+     "w": "millions",
+     "t": 217.46
+    },
+    {
+     "w": "of",
+     "t": 217.92
+    },
+    {
+     "w": "suns.",
+     "t": 218.38
+    },
+    {
+     "w": "Other",
+     "t": 218.84
+    },
+    {
+     "w": "first",
+     "t": 219.3
+    },
+    {
+     "w": "pictures",
+     "t": 219.76
+    },
+    {
+     "w": "show",
+     "t": 220.23
+    },
+    {
+     "w": "glowing",
+     "t": 220.69
+    },
+    {
+     "w": "clouds",
+     "t": 221.15
+    },
+    {
+     "w": "where",
+     "t": 221.61
+    },
+    {
+     "w": "new",
+     "t": 222.07
+    },
+    {
+     "w": "stars",
+     "t": 222.53
+    },
+    {
+     "w": "are",
+     "t": 222.99
+    },
+    {
+     "w": "born",
+     "t": 223.45
+    },
+    {
+     "w": "—",
+     "t": 223.92
+    },
+    {
+     "w": "a",
+     "t": 224.38
+    },
+    {
+     "w": "kind",
+     "t": 224.84
+    },
+    {
+     "w": "of",
+     "t": 225.3
+    },
+    {
+     "w": "cosmic",
+     "t": 225.76
+    },
+    {
+     "w": "agriculture,",
+     "t": 226.22
+    },
+    {
+     "w": "growing",
+     "t": 226.68
+    },
+    {
+     "w": "stars",
+     "t": 227.14
+    },
+    {
+     "w": "instead",
+     "t": 227.61
+    },
+    {
+     "w": "of",
+     "t": 228.07
+    },
+    {
+     "w": "rice.",
+     "t": 228.53
+    },
+    {
+     "w": "No",
+     "t": 228.99
+    },
+    {
+     "w": "baggage,",
+     "t": 229.45
+    },
+    {
+     "w": "no",
+     "t": 229.91
+    },
+    {
+     "w": "alcohol,",
+     "t": 230.37
+    },
+    {
+     "w": "no",
+     "t": 230.83
+    },
+    {
+     "w": "tobacco",
+     "t": 231.3
+    },
+    {
+     "w": "—",
+     "t": 231.76
+    },
+    {
+     "w": "just",
+     "t": 232.22
+    },
+    {
+     "w": "a",
+     "t": 232.68
+    },
+    {
+     "w": "telescope,",
+     "t": 233.14
+    },
+    {
+     "w": "solar",
+     "t": 233.6
+    },
+    {
+     "w": "power,",
+     "t": 234.06
+    },
+    {
+     "w": "and",
+     "t": 234.53
+    },
+    {
+     "w": "three",
+     "t": 234.99
+    },
+    {
+     "w": "hundred",
+     "t": 235.45
+    },
+    {
+     "w": "million",
+     "t": 235.91
+    },
+    {
+     "w": "stars",
+     "t": 236.37
+    },
+    {
+     "w": "saying",
+     "t": 236.83
+    },
+    {
+     "w": "cheese.",
+     "t": 237.29
+    },
+    {
+     "w": "Scientists",
+     "t": 237.75
+    },
+    {
+     "w": "conclude",
+     "t": 238.21
+    },
+    {
+     "w": "that",
+     "t": 238.68
+    },
+    {
+     "w": "Roman",
+     "t": 239.14
+    },
+    {
+     "w": "will",
+     "t": 239.6
+    },
+    {
+     "w": "help",
+     "t": 240.06
+    },
+    {
+     "w": "us",
+     "t": 240.52
+    },
+    {
+     "w": "understand",
+     "t": 240.98
+    },
+    {
+     "w": "dark",
+     "t": 241.44
+    },
+    {
+     "w": "energy",
+     "t": 241.91
+    },
+    {
+     "w": "and",
+     "t": 242.37
+    },
+    {
+     "w": "find",
+     "t": 242.83
+    },
+    {
+     "w": "faraway",
+     "t": 243.29
+    },
+    {
+     "w": "planets.",
+     "t": 243.75
+    },
+    {
+     "w": "Not",
+     "t": 244.21
+    },
+    {
+     "w": "bad",
+     "t": 244.67
+    },
+    {
+     "w": "for",
+     "t": 245.13
+    },
+    {
+     "w": "a",
+     "t": 245.59
+    },
+    {
+     "w": "first",
+     "t": 246.06
+    },
+    {
+     "w": "photo",
+     "t": 246.52
+    },
+    {
+     "w": "album.",
+     "t": 246.98
+    }
+   ]
+  },
+  {
+   "start": 258.54,
+   "end": 282.02,
+   "en": "Today's idiom is \"shoot for the stars.\" It means to aim high — to try for something big and difficult. Haaland shoots for the stars every time he enters the box, and Roman literally photographs them. For example: \"Don't be afraid to shoot for the stars when you learn English!\" Aim high, even if you land among the clouds.",
+   "title": "今日俚语",
+   "cn": "今天的俚语是 \"shoot for the stars\"。它的意思是志存高远——去尝试一件宏大而困难的事。哈兰德每次进入禁区都在 shoot for the stars，而罗曼则真的在给星星拍照。比如：\"Don't be afraid to shoot for the stars when you learn English!\"（学英语时，不要害怕志存高远！）瞄准高处，哪怕最后落在云朵之间。",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 258.54
+    },
+    {
+     "w": "idiom",
+     "t": 258.94
+    },
+    {
+     "w": "is",
+     "t": 259.34
+    },
+    {
+     "w": "\"shoot",
+     "t": 259.73
+    },
+    {
+     "w": "for",
+     "t": 260.13
+    },
+    {
+     "w": "the",
+     "t": 260.53
+    },
+    {
+     "w": "stars.\"",
+     "t": 260.93
+    },
+    {
+     "w": "It",
+     "t": 261.33
+    },
+    {
+     "w": "means",
+     "t": 261.72
+    },
+    {
+     "w": "to",
+     "t": 262.12
+    },
+    {
+     "w": "aim",
+     "t": 262.52
+    },
+    {
+     "w": "high",
+     "t": 262.92
+    },
+    {
+     "w": "—",
+     "t": 263.32
+    },
+    {
+     "w": "to",
+     "t": 263.71
+    },
+    {
+     "w": "try",
+     "t": 264.11
+    },
+    {
+     "w": "for",
+     "t": 264.51
+    },
+    {
+     "w": "something",
+     "t": 264.91
+    },
+    {
+     "w": "big",
+     "t": 265.31
+    },
+    {
+     "w": "and",
+     "t": 265.7
+    },
+    {
+     "w": "difficult.",
+     "t": 266.1
+    },
+    {
+     "w": "Haaland",
+     "t": 266.5
+    },
+    {
+     "w": "shoots",
+     "t": 266.9
+    },
+    {
+     "w": "for",
+     "t": 267.3
+    },
+    {
+     "w": "the",
+     "t": 267.69
+    },
+    {
+     "w": "stars",
+     "t": 268.09
+    },
+    {
+     "w": "every",
+     "t": 268.49
+    },
+    {
+     "w": "time",
+     "t": 268.89
+    },
+    {
+     "w": "he",
+     "t": 269.29
+    },
+    {
+     "w": "enters",
+     "t": 269.68
+    },
+    {
+     "w": "the",
+     "t": 270.08
+    },
+    {
+     "w": "box,",
+     "t": 270.48
+    },
+    {
+     "w": "and",
+     "t": 270.88
+    },
+    {
+     "w": "Roman",
+     "t": 271.27
+    },
+    {
+     "w": "literally",
+     "t": 271.67
+    },
+    {
+     "w": "photographs",
+     "t": 272.07
+    },
+    {
+     "w": "them.",
+     "t": 272.47
+    },
+    {
+     "w": "For",
+     "t": 272.87
+    },
+    {
+     "w": "example:",
+     "t": 273.26
+    },
+    {
+     "w": "\"Don't",
+     "t": 273.66
+    },
+    {
+     "w": "be",
+     "t": 274.06
+    },
+    {
+     "w": "afraid",
+     "t": 274.46
+    },
+    {
+     "w": "to",
+     "t": 274.86
+    },
+    {
+     "w": "shoot",
+     "t": 275.25
+    },
+    {
+     "w": "for",
+     "t": 275.65
+    },
+    {
+     "w": "the",
+     "t": 276.05
+    },
+    {
+     "w": "stars",
+     "t": 276.45
+    },
+    {
+     "w": "when",
+     "t": 276.85
+    },
+    {
+     "w": "you",
+     "t": 277.24
+    },
+    {
+     "w": "learn",
+     "t": 277.64
+    },
+    {
+     "w": "English!\"",
+     "t": 278.04
+    },
+    {
+     "w": "Aim",
+     "t": 278.44
+    },
+    {
+     "w": "high,",
+     "t": 278.84
+    },
+    {
+     "w": "even",
+     "t": 279.23
+    },
+    {
+     "w": "if",
+     "t": 279.63
+    },
+    {
+     "w": "you",
+     "t": 280.03
+    },
+    {
+     "w": "land",
+     "t": 280.43
+    },
+    {
+     "w": "among",
+     "t": 280.83
+    },
+    {
+     "w": "the",
+     "t": 281.22
+    },
+    {
+     "w": "clouds.",
+     "t": 281.62
+    }
+   ]
+  },
+  {
+   "start": 288.72,
+   "end": 306.99,
+   "en": "So, which number amazes you more: one hundred and twenty-five goals in one hundred and forty-seven games, or three hundred million stars in one picture? If you could ask Haaland or a telescope one question, what would you ask? Share this episode with a friend.",
+   "title": "结束语与互动问题",
+   "cn": "那么，哪个数字更让你惊叹：147 场比赛 125 个进球，还是 3 亿颗星装在一张照片里？如果你能向哈兰德或一台望远镜提一个问题，你会问什么？把这期节目分享给一位朋友吧。",
+   "words": [
+    {
+     "w": "So,",
+     "t": 288.72
+    },
+    {
+     "w": "which",
+     "t": 289.13
+    },
+    {
+     "w": "number",
+     "t": 289.53
+    },
+    {
+     "w": "amazes",
+     "t": 289.94
+    },
+    {
+     "w": "you",
+     "t": 290.34
+    },
+    {
+     "w": "more:",
+     "t": 290.75
+    },
+    {
+     "w": "one",
+     "t": 291.16
+    },
+    {
+     "w": "hundred",
+     "t": 291.56
+    },
+    {
+     "w": "and",
+     "t": 291.97
+    },
+    {
+     "w": "twenty-five",
+     "t": 292.37
+    },
+    {
+     "w": "goals",
+     "t": 292.78
+    },
+    {
+     "w": "in",
+     "t": 293.19
+    },
+    {
+     "w": "one",
+     "t": 293.59
+    },
+    {
+     "w": "hundred",
+     "t": 294.0
+    },
+    {
+     "w": "and",
+     "t": 294.4
+    },
+    {
+     "w": "forty-seven",
+     "t": 294.81
+    },
+    {
+     "w": "games,",
+     "t": 295.22
+    },
+    {
+     "w": "or",
+     "t": 295.62
+    },
+    {
+     "w": "three",
+     "t": 296.03
+    },
+    {
+     "w": "hundred",
+     "t": 296.43
+    },
+    {
+     "w": "million",
+     "t": 296.84
+    },
+    {
+     "w": "stars",
+     "t": 297.25
+    },
+    {
+     "w": "in",
+     "t": 297.65
+    },
+    {
+     "w": "one",
+     "t": 298.06
+    },
+    {
+     "w": "picture?",
+     "t": 298.46
+    },
+    {
+     "w": "If",
+     "t": 298.87
+    },
+    {
+     "w": "you",
+     "t": 299.28
+    },
+    {
+     "w": "could",
+     "t": 299.68
+    },
+    {
+     "w": "ask",
+     "t": 300.09
+    },
+    {
+     "w": "Haaland",
+     "t": 300.49
+    },
+    {
+     "w": "or",
+     "t": 300.9
+    },
+    {
+     "w": "a",
+     "t": 301.31
+    },
+    {
+     "w": "telescope",
+     "t": 301.71
+    },
+    {
+     "w": "one",
+     "t": 302.12
+    },
+    {
+     "w": "question,",
+     "t": 302.52
+    },
+    {
+     "w": "what",
+     "t": 302.93
+    },
+    {
+     "w": "would",
+     "t": 303.34
+    },
+    {
+     "w": "you",
+     "t": 303.74
+    },
+    {
+     "w": "ask?",
+     "t": 304.15
+    },
+    {
+     "w": "Share",
+     "t": 304.55
+    },
+    {
+     "w": "this",
+     "t": 304.96
+    },
+    {
+     "w": "episode",
+     "t": 305.37
+    },
+    {
+     "w": "with",
+     "t": 305.77
+    },
+    {
+     "w": "a",
+     "t": 306.18
+    },
+    {
+     "w": "friend.",
+     "t": 306.58
+    }
+   ]
+  },
+  {
+   "start": 311.93,
+   "end": 320.37,
+   "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!",
+   "title": "告别",
+   "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！",
+   "words": [
+    {
+     "w": "That's",
+     "t": 311.93
+    },
+    {
+     "w": "all",
+     "t": 312.3
+    },
+    {
+     "w": "for",
+     "t": 312.66
+    },
+    {
+     "w": "today.",
+     "t": 313.03
+    },
+    {
+     "w": "Thank",
+     "t": 313.4
+    },
+    {
+     "w": "you",
+     "t": 313.76
+    },
+    {
+     "w": "for",
+     "t": 314.13
+    },
+    {
+     "w": "listening",
+     "t": 314.5
+    },
+    {
+     "w": "and",
+     "t": 314.87
+    },
+    {
+     "w": "learning",
+     "t": 315.23
+    },
+    {
+     "w": "with",
+     "t": 315.6
+    },
+    {
+     "w": "us.",
+     "t": 315.97
+    },
+    {
+     "w": "Keep",
+     "t": 316.33
+    },
+    {
+     "w": "asking",
+     "t": 316.7
+    },
+    {
+     "w": "questions",
+     "t": 317.07
+    },
+    {
+     "w": "—",
+     "t": 317.43
+    },
+    {
+     "w": "see",
+     "t": 317.8
+    },
+    {
+     "w": "you",
+     "t": 318.17
+    },
+    {
+     "w": "in",
+     "t": 318.54
+    },
+    {
+     "w": "the",
+     "t": 318.9
+    },
+    {
+     "w": "next",
+     "t": 319.27
+    },
+    {
+     "w": "episode.",
+     "t": 319.64
+    },
+    {
+     "w": "Goodbye!",
+     "t": 320.0
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "shoot for the stars",
+    "phon": "/ʃuːt fər ðə stɑːrz/",
+    "meaning": "(习语) 志存高远；瞄准最高目标",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: Haaland shoots for the stars every time he enters the box, and Roman literally photographs them."
+   },
+   {
+    "word": "decade",
+    "phon": "/ˈdekeɪd/",
+    "meaning": "(n.) 十年",
+    "tags": [],
+    "example": "Example: Records like this usually need a decade."
+   },
+   {
+    "word": "accuracy",
+    "phon": "/ˈækjərəsi/",
+    "meaning": "(n.) 准确性；精准",
+    "tags": [],
+    "example": "Example: His characteristic calm face, his robot-like accuracy — fans joke that some secret committee built him in a laboratory."
+   },
+   {
+    "word": "characteristic",
+    "phon": "/ˌkærəktəˈrɪstɪk/",
+    "meaning": "(adj.) 典型的；标志性的",
+    "tags": [],
+    "example": "Example: His characteristic calm face, his robot-like accuracy."
+   },
+   {
+    "word": "allowance",
+    "phon": "/əˈlaʊəns/",
+    "meaning": "(n.) 容许量；余地",
+    "tags": [],
+    "example": "Example: There is no allowance for slow defenders when he is near the box."
+   },
+   {
+    "word": "bleed",
+    "phon": "/bliːd/",
+    "meaning": "(v.) 一点点流失",
+    "tags": [],
+    "example": "Example: Blink, and Chelsea's lead began to bleed away."
+   },
+   {
+    "word": "passive",
+    "phon": "/ˈpæsɪv/",
+    "meaning": "(adj.) 被动的；不主动的",
+    "tags": [],
+    "example": "Example: Roman is no passive camera just sitting in space."
+   },
+   {
+    "word": "mass",
+    "phon": "/mæs/",
+    "meaning": "(n.) 质量",
+    "tags": [],
+    "example": "Example: A supermassive black hole hides with the mass of millions of suns."
+   },
+   {
+    "word": "agriculture",
+    "phon": "/ˈæɡrɪkʌltʃər/",
+    "meaning": "(n.) 农业；农耕",
+    "tags": [],
+    "example": "Example: A kind of cosmic agriculture, growing stars instead of rice."
+   },
+   {
+    "word": "baggage",
+    "phon": "/ˈbæɡɪdʒ/",
+    "meaning": "(n.) 行李",
+    "tags": [],
+    "example": "Example: No baggage, no alcohol, no tobacco — just a telescope, solar power, and three hundred million stars saying cheese."
+   },
+   {
+    "word": "alcohol",
+    "phon": "/ˈælkəhɔːl/",
+    "meaning": "(n.) 酒精",
+    "tags": [],
+    "example": "Example: No baggage, no alcohol, no tobacco."
+   },
+   {
+    "word": "tobacco",
+    "phon": "/təˈbækoʊ/",
+    "meaning": "(n.) 烟草",
+    "tags": [],
+    "example": "Example: No baggage, no alcohol, no tobacco."
+   },
+   {
+    "word": "conclude",
+    "phon": "/kənˈkluːd/",
+    "meaning": "(v.) 得出结论",
+    "tags": [],
+    "example": "Example: Scientists conclude that Roman will help us understand dark energy and find faraway planets."
+   },
+   {
+    "word": "bless",
+    "phon": "/bles/",
+    "meaning": "(v.) 祝福",
+    "tags": [],
+    "example": "Example: Your fingers will not be enough — bless them for trying."
+   },
+   {
+    "word": "solar",
+    "phon": "/ˈsoʊlər/",
+    "meaning": "(adj.) 太阳的",
+    "tags": [],
+    "example": "Example: Just a telescope, solar power, and three hundred million stars saying cheese."
+   },
+   {
+    "word": "telescope",
+    "phon": "/ˈtelɪskoʊp/",
+    "meaning": "(n.) 望远镜",
+    "tags": [],
+    "example": "Example: Just a telescope, solar power, and three hundred million stars saying cheese."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "How many Premier League goals had Haaland scored, and in how many games?\nA. One hundred and twenty-five goals in one hundred and fifty games\nB. One hundred and twenty-five goals in one hundred and forty-seven games\nC. One hundred and forty-seven goals in one hundred and twenty-five games\nD. Three goals in three games",
+     "What was the final score between Manchester City and Chelsea?\nA. Three-three\nB. One-one\nC. Two-one to Chelsea\nD. One hundred and twenty-five to zero",
+     "What does the giant Roman picture hold?\nA. Ten billion people\nB. Twenty-eight telescopes\nC. More than three hundred million stars\nD. Millions of suns in a box",
+     "What does \"shoot for the stars\" mean?\nA. To photograph stars\nB. To aim high and try for something big and difficult\nC. To kick a ball into space\nD. To land among the clouds"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "There is no allowance for slow defenders when he is near the box: blink, and Chelsea's lead began to bleed away."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "There is no allowance for slow defenders"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主句：There is（有）+ no allowance（没有余地）+ for slow defenders（给慢后卫的）——合起来就是“慢后卫一点余地都没有”。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "when he is near the box"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "时间状语从句"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：when（当……的时候）+ he is near the box（他在禁区附近）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "冒号后面的 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "blink, and Chelsea's lead began to bleed away"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是对主句的"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "具体画面"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：blink（一眨眼）+ Chelsea's lead（切尔西的领先）+ began to bleed away（开始一点点流失）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "begin to do"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 表示“开始做某事”：began 是 begin 的过去式，后面接 to + 动词原形 bleed。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：当他在禁区附近时，慢后卫一点余地都没有：一眨眼，切尔西的领先就开始一点点流失了。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Nobody in Premier League history had reached one hundred and twenty-five goals in fewer than one hundred and fifty games."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Nobody ... had reached one hundred and twenty-five goals"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主句：Nobody（没有人）+ had reached（曾经达到）+ 一百二十五个进球。had reached 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "过去完成时"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，表示“在哈兰德做到之前，从来没有人做到过”。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "in Premier League history"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是范围状语：在英超历史上。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "in fewer than one hundred and fifty games"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "比较结构"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：fewer than（少于）+ 一百五十场比赛。fewer 用在可数名词 games 前面。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：英超历史上，从来没有人在不到 150 场比赛里打进 125 个球。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ALLOWANCE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（容许量；余地）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "MASS"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（质量）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "DECADE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（十年）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BAGGAGE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（行李）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "SOLAR"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（太阳的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PASSIVE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（被动的；不主动的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ACCURACY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（准确性；精准）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CONCLUDE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（得出结论）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BLEED"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（流失；一点点消失）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "AGRICULTURE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（农业；农耕）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It was his one hundred and twenty-fifth Premier League goal, in only his one hundred and forty-seventh game.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"A late own goal made it three-three.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Ten billion pixels, stitched together from twenty-eight views, holding more than three hundred million stars.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It means to aim high — to try for something big and difficult.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. allowance  2. baggage  3. passive"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. than  2. than  3. than"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. stars  2. high  3. clouds"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "B",
+    "A",
+    "C",
+    "B"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. There is no + 名词：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "There is no ____ for slow defenders when he is near the box.",
+       "options": [
+        "allowance",
+        "baggage",
+        "passive"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "No ____, no alcohol, no tobacco — just a telescope.",
+       "options": [
+        "allowance",
+        "baggage",
+        "passive"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Roman is no ____ camera just sitting in space.",
+       "options": [
+        "allowance",
+        "baggage",
+        "passive"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. 比较结构 fewer / more + than：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "Nobody had reached one hundred and twenty-five goals in fewer ____ one hundred and fifty games.",
+       "options": [
+        "than",
+        "then",
+        "that"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "That is more pixels ____ there are people on Earth.",
+       "options": [
+        "then",
+        "than",
+        "that"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "The picture holds more ____ three hundred million stars.",
+       "options": [
+        "then",
+        "that",
+        "than"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "C. 俚语 shoot for the stars：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "Don't be afraid to shoot for the ____ when you learn English!",
+       "options": [
+        "stars",
+        "clouds",
+        "goals"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "It means to aim ____ — to try for something big and difficult.",
+       "options": [
+        "low",
+        "high",
+        "fast"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Aim high, even if you land among the ____.",
+       "options": [
+        "stars",
+        "scarves",
+        "clouds"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "There is no allowance for slow defenders when he is near the box.",
+    "Nobody in Premier League history had reached one hundred and twenty-five goals in fewer than one hundred and fifty games."
+   ]
+  },
+  "crossword": {
+   "nrows": 13,
+   "ncols": 11,
+   "words": [
+    {
+     "word": "ALLOWANCE",
+     "row": 0,
+     "col": 1,
+     "dir": "D",
+     "num": 1,
+     "cn": "容许量；余地",
+     "clue": "Room or space allowed for something. Example: There is no ___ for slow defenders when he is near the box."
+    },
+    {
+     "word": "MASS",
+     "row": 0,
+     "col": 4,
+     "dir": "D",
+     "num": 2,
+     "cn": "质量",
+     "clue": "How much matter something has. Example: A supermassive black hole hides with the ___ of millions of suns."
+    },
+    {
+     "word": "DECADE",
+     "row": 0,
+     "col": 9,
+     "dir": "D",
+     "num": 3,
+     "cn": "十年",
+     "clue": "A period of ten years. Example: Records like this usually need a ___."
+    },
+    {
+     "word": "BAGGAGE",
+     "row": 1,
+     "col": 3,
+     "dir": "A",
+     "num": 4,
+     "cn": "行李",
+     "clue": "Bags you take when you travel. Example: No ___, no alcohol, no tobacco — just a telescope."
+    },
+    {
+     "word": "SOLAR",
+     "row": 3,
+     "col": 6,
+     "dir": "A",
+     "num": 5,
+     "cn": "太阳的",
+     "clue": "Related to the sun. Example: Just a telescope, ___ power, and three hundred million stars saying cheese."
+    },
+    {
+     "word": "PASSIVE",
+     "row": 5,
+     "col": 3,
+     "dir": "A",
+     "num": 6,
+     "cn": "被动的；不主动的",
+     "clue": "Not active; just sitting and waiting. Example: Roman is no ___ camera just sitting in space."
+    },
+    {
+     "word": "ACCURACY",
+     "row": 5,
+     "col": 4,
+     "dir": "D",
+     "num": 7,
+     "cn": "准确性；精准",
+     "clue": "The quality of being exact and correct. Example: His characteristic calm face, his robot-like ___ — fans joke that some secret committee built him."
+    },
+    {
+     "word": "CONCLUDE",
+     "row": 7,
+     "col": 1,
+     "dir": "A",
+     "num": 8,
+     "cn": "得出结论",
+     "clue": "To decide something after thinking about the facts. Example: Scientists ___ that Roman will help us understand dark energy."
+    },
+    {
+     "word": "BLEED",
+     "row": 8,
+     "col": 10,
+     "dir": "D",
+     "num": 9,
+     "cn": "流失；一点点消失",
+     "clue": "To lose something slowly, little by little. Example: Blink, and Chelsea's lead began to ___ away."
+    },
+    {
+     "word": "AGRICULTURE",
+     "row": 11,
+     "col": 0,
+     "dir": "A",
+     "num": 10,
+     "cn": "农业；农耕",
+     "clue": "Growing plants or raising animals for food. Example: A kind of cosmic ___, growing stars instead of rice."
+    }
+   ]
+  }
+ }
+}
