@@ -1,0 +1,253 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 25.63,
+    "end": 28.69,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 28.69,
+    "end": 36.99,
+    "en": "Today, your phone may have woken up smarter, and twenty sheep have learned to follow a flying dinner bell."
+   },
+   {
+    "start": 36.99,
+    "end": 45.73,
+    "en": "Apple Intelligence has finally arrived in China, while scientists in Wales taught a flock to chase a drone for food."
+   },
+   {
+    "start": 45.73,
+    "end": 51.84,
+    "en": "One story is about a very patient phone, the other about very practical sheep."
+   },
+   {
+    "start": 51.84,
+    "end": 52.28,
+    "en": "Ready?"
+   },
+   {
+    "start": 52.28,
+    "end": 53.59,
+    "en": "Let's switch on!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "苹果智能进中国",
+  "blocks": [
+   {
+    "start": 63.41,
+    "end": 70.21,
+    "en": "If your iPhone asked for a software update this morning, it was not being dramatic."
+   },
+   {
+    "start": 70.21,
+    "end": 81.09,
+    "en": "The new system, iOS 27.3, brings Apple Intelligence to users in China at last, after a wait of about two and a half years."
+   },
+   {
+    "start": 81.09,
+    "end": 86.53,
+    "en": "It can translate conversations live, like a tiny interpreter in your pocket."
+   },
+   {
+    "start": 86.53,
+    "end": 97.41,
+    "en": "Writing Tools can polish a message when your brain feels numb, and Clean Up can remove a stranger who wandered into your holiday photo."
+   },
+   {
+    "start": 97.41,
+    "end": 100.58,
+    "en": "No more carrying that visual baggage forever!"
+   },
+   {
+    "start": 100.58,
+    "end": 109.65,
+    "en": "It may even help you describe an illness while travelling, which beats pointing at your stomach and making sad faces."
+   },
+   {
+    "start": 109.65,
+    "end": 120.07,
+    "en": "The clever twist is a partner: for harder questions, Siri and the writing and visual tools can ask Alibaba's Qwen, with your permission."
+   },
+   {
+    "start": 120.07,
+    "end": 127.78,
+    "en": "Think of Apple as the polite host and Qwen as the guest who knows every trivia answer."
+   },
+   {
+    "start": 127.78,
+    "end": 140.02,
+    "en": "The mood, or atmosphere, is excited but mild: this is the first course, not the whole banquet, and the newest Siri is still not on the menu."
+   },
+   {
+    "start": 140.02,
+    "end": 142.28,
+    "en": "Still, the trend is clear."
+   },
+   {
+    "start": 142.28,
+    "end": 148.18,
+    "en": "Phones are becoming less like tools and more like helpful, slightly nosy assistants."
+   },
+   {
+    "start": 148.18,
+    "end": 154.07,
+    "en": "We conclude: better late than never, especially when late arrives with live translation."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "绵羊无人机外卖",
+  "blocks": [
+   {
+    "start": 164.77,
+    "end": 170.28,
+    "en": "Now leave the glowing screen and visit a green field in Wales."
+   },
+   {
+    "start": 170.28,
+    "end": 178.55,
+    "en": "Scientists from Swansea and Bangor universities asked a ridiculous question: can sheep learn that a drone means dinner?"
+   },
+   {
+    "start": 178.55,
+    "end": 183.6,
+    "en": "They worked with twenty Welsh Mountain ewes and a small drone."
+   },
+   {
+    "start": 183.6,
+    "end": 192.32,
+    "en": "At first, the sheep ignored the flying machine, which is fair; most of us ignore new curriculum announcements too."
+   },
+   {
+    "start": 192.32,
+    "end": 199.67,
+    "en": "But when food appeared under the hovering drone again and again, the flock got the message."
+   },
+   {
+    "start": 199.67,
+    "end": 204.72,
+    "en": "In agriculture, a dinner bell that flies could be very useful."
+   },
+   {
+    "start": 204.72,
+    "end": 207.02,
+    "en": "Then came the real test."
+   },
+   {
+    "start": 207.02,
+    "end": 215.28,
+    "en": "Two troughs stood at opposite ends of the field, but only the one under the drone held food."
+   },
+   {
+    "start": 215.28,
+    "end": 218.5,
+    "en": "Again and again, the sheep chose correctly."
+   },
+   {
+    "start": 218.5,
+    "end": 225.84,
+    "en": "When the drone led them from one trough to another, they still followed, though less perfectly."
+   },
+   {
+    "start": 225.84,
+    "end": 233.65,
+    "en": "Nobody needed an allowance, alcohol, or a bandage: no sheep had to bleed, and nobody was hurt."
+   },
+   {
+    "start": 233.65,
+    "end": 241.46,
+    "en": "The potential is serious beneath the comedy: gentle guidance could move animals without shouting, chasing, or stress."
+   },
+   {
+    "start": 241.46,
+    "end": 245.59,
+    "en": "The sheep, meanwhile, probably foresee only one thing: snacks."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 256.93,
+    "end": 259.32,
+    "en": "Today's idiom is \"worth the wait.\""
+   },
+   {
+    "start": 259.32,
+    "end": 263.7,
+    "en": "It means something good enough that the long delay feels acceptable."
+   },
+   {
+    "start": 263.7,
+    "end": 273.25,
+    "en": "Apple users waited years for these features, and the sheep waited under a drone for lunch; both may say it was worth the wait."
+   },
+   {
+    "start": 273.25,
+    "end": 278.82,
+    "en": "For example: \"The train was slow, but the mountain view was worth the wait.\""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 285.12,
+    "end": 293.54,
+    "en": "So, which arrival makes you smile more: a phone that can translate your words, or sheep that follow a flying waiter?"
+   },
+   {
+    "start": 293.54,
+    "end": 297.15,
+    "en": "And which new phone feature would you try first?"
+   },
+   {
+    "start": 297.15,
+    "end": 301.56,
+    "en": "Answering is optional, but we would love to hear from you."
+   },
+   {
+    "start": 301.56,
+    "end": 303.97,
+    "en": "Share this episode with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 309.63,
+    "end": 311.06,
+    "en": "That's all for today."
+   },
+   {
+    "start": 311.06,
+    "end": 313.93,
+    "en": "Thank you for listening and learning with us."
+   },
+   {
+    "start": 313.93,
+    "end": 317.51,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 317.51,
+    "end": 317.87,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]
