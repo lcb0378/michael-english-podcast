@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.64 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/cover.png" controls playsinline preload="metadata"></video>
+<h1>🎵 Vol.64 · 哼唱变歌与太空养鱼</h1>
+<div class="meta">英文 572 词 ｜ 音频 5分33秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/story-music.png" alt="哼唱变歌">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/story-fish.png" alt="太空养鱼">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">music to my ears</span> <span class="phon">/ˈmjuːzɪk tuː maɪ ɪərz/</span> (习语) 中听的话；天籁之音<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Healthy fish in space? Also <b>music to my ears</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">arrow</span> <span class="phon">/ˈæroʊ/</span> (n.) 箭头；箭<br>
+  
+  <div class="example">Example: Tap the little record <b>arrow</b>, hum a melody aloud into your phone.</div>
+</div>
+<div class="vocab">
+  <span class="word">aloud</span> <span class="phon">/əˈlaʊd/</span> (adv.) 大声地；出声地<br>
+  
+  <div class="example">Example: Hum a melody <b>aloud</b> into your phone.</div>
+</div>
+<div class="vocab">
+  <span class="word">stubborn</span> <span class="phon">/ˈstʌbərn/</span> (adj.) 顽固的；难处理的<br>
+  
+  <div class="example">Example: One <b>stubborn</b> verse annoys you.</div>
+</div>
+<div class="vocab">
+  <span class="word">resign</span> <span class="phon">/rɪˈzaɪn/</span> (v.) 辞职；认命（resign yourself to）<br>
+  
+  <div class="example">Example: You no longer <b>resign</b> yourself to starting again.</div>
+</div>
+<div class="vocab">
+  <span class="word">accuse</span> <span class="phon">/əˈkjuːz/</span> (v.) 指责；控告<br>
+  
+  <div class="example">Example: Nobody can <b>accuse</b> it of pretending to be human-made.</div>
+</div>
+<div class="vocab">
+  <span class="word">platform</span> <span class="phon">/ˈplætfɔːrm/</span> (n.) 平台<br>
+  
+  <div class="example">Example: It is rolling out now on Google's music <b>platform</b> and apps.</div>
+</div>
+<div class="vocab">
+  <span class="word">recreation</span> <span class="phon">/ˌriːkriˈeɪʃn/</span> (n.) 娱乐；消遣<br>
+  
+  <div class="example">Example: <b>Recreation</b> will never sound the same.</div>
+</div>
+<div class="vocab">
+  <span class="word">narrow</span> <span class="phon">/ˈnæroʊ/</span> (adj.) 狭窄的<br>
+  
+  <div class="example">Example: Only about three and a half litres of water, a <b>narrow</b> little world.</div>
+</div>
+<div class="vocab">
+  <span class="word">claw</span> <span class="phon">/klɔː/</span> (n.) 爪；螯<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: The shrimp, with their tiny <b>claws</b>, tidy away leftovers.</div>
+</div>
+<div class="vocab">
+  <span class="word">symptom</span> <span class="phon">/ˈsɪmptəm/</span> (n.) 症状；征兆<br>
+  
+  <div class="example">Example: The fish and shrimp are doing well, with no <b>symptom</b> of trouble.</div>
+</div>
+<div class="vocab">
+  <span class="word">component</span> <span class="phon">/kəmˈpoʊnənt/</span> (n.) 组成部分；组件<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Each <b>component</b> does its job.</div>
+</div>
+<div class="vocab">
+  <span class="word">consistent</span> <span class="phon">/kənˈsɪstənt/</span> (adj.) 稳定的；始终如一的<br>
+  
+  <div class="example">Example: The water stays <b>consistent</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">content</span> <span class="phon">/kənˈtent/</span> (adj.) 满足的；满意的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: The whole system seems perfectly <b>content</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">defeat</span> <span class="phon">/dɪˈfiːt/</span> (v.) 打败；战胜<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Nobody can <b>defeat</b> gravity up there.</div>
+</div>
+<div class="vocab">
+  <span class="word">attain</span> <span class="phon">/əˈteɪn/</span> (v.) 达到；实现<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: If a mini ecosystem can <b>attain</b> balance by itself in space.</div>
+</div>
+<div class="vocab">
+  <span class="word">amuse</span> <span class="phon">/əˈmjuːz/</span> (v.) 逗乐；使发笑<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: It certainly <b>amuses</b> us.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 14, "ncols": 12, "words": [{"word": "NARROW", "row": 0, "col": 2, "dir": "A", "num": 1, "cn": "狭窄的", "clue": "Small in width; not wide. Example: Only about three and a half litres of water, a ___ little world."}, {"word": "ACCUSE", "row": 0, "col": 3, "dir": "D", "num": 2, "cn": "指责；控告", "clue": "To say that someone did something wrong. Example: Nobody can ___ it of pretending to be human-made."}, {"word": "COMPONENT", "row": 2, "col": 5, "dir": "D", "num": 3, "cn": "组成部分；组件", "clue": "One part of a larger system or machine. Example: Each ___ does its job."}, {"word": "CONSISTENT", "row": 3, "col": 8, "dir": "D", "num": 4, "cn": "稳定的；始终如一的", "clue": "Staying the same, without big changes. Example: The water stays ___."}, {"word": "SYMPTOM", "row": 4, "col": 3, "dir": "A", "num": 5, "cn": "症状；征兆", "clue": "A sign that something is wrong or ill. Example: The fish and shrimp are doing well, with no ___ of trouble."}, {"word": "STUBBORN", "row": 5, "col": 11, "dir": "D", "num": 6, "cn": "顽固的；难处理的", "clue": "Difficult to change or deal with; refusing to give up. Example: One ___ verse annoys you."}, {"word": "PLATFORM", "row": 6, "col": 2, "dir": "D", "num": 7, "cn": "平台", "clue": "An online service or system people use. Example: It is rolling out now on Google's music ___ and apps."}, {"word": "EARS", "row": 8, "col": 5, "dir": "A", "num": 8, "cn": "耳朵", "clue": "The parts of your head you hear with. Example: Healthy fish in space? Also music to my ___."}, {"word": "DEFEAT", "row": 10, "col": 0, "dir": "A", "num": 9, "cn": "打败；战胜", "clue": "To win against someone or something. Example: Nobody can ___ gravity up there."}, {"word": "RECREATION", "row": 12, "col": 2, "dir": "A", "num": 10, "cn": "娱乐；消遣", "clue": "Activities you do for fun in your free time. Example: ___ will never sound the same."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. What does Lyria 4 do before it makes a single note?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. It plans the whole song: intro, verse, chorus, bridge and outro</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. It asks a sheep for help</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. It deletes your humming</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. It changes the water in a fish tank</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. What can you do if one verse annoys you?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. Throw away the whole song</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. Ask it to redo that section or swap one instrument</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Resign from the band</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. Feed the shrimp</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What lives inside the sealed aquarium in orbit?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. A cat, a dog and a drone</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Zebrafish, small shrimp, water plants and microbes</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. Only water, nothing else</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Two astronauts</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does &quot;music to my ears&quot; mean?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. News or a sound that makes you very happy to hear</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. A song that is too loud</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. Music played inside a fish tank</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. A tune nobody can hum</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：A</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [0, 1, 1, 0];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language while keeping the same singer's voice and melody.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>ask it to redo…</i> 是核心结构 <b>ask somebody to do something</b>（让某人做某事）：ask 后面先跟宾语 it，再跟带 to 的不定式 to redo。</li>
+  <li>后面 <i>swap one instrument</i> 和 <i>translate the lyrics…</i> 与 redo <b>并列</b>，共用前面的 to，所以不用重复写 to swap、to translate——英文里并列的不定式只在第一个前面加 to。</li>
+  <li><i>or even</i> 表示递进：“甚至还可以……”，even 放在 or 后面加强语气。</li>
+  <li><i>while keeping the same singer's voice and melody</i>：<i>while</i>（同时）后面跟<b>动名词</b> keeping，表示“同时保留……”。while 后面接 doing 是常见搭配，相当于 while it keeps…的省略说法。</li>
+  <li>整句的意思是：你只要让它重做那一段、换掉一件乐器，甚至把歌词翻译成另一种语言，同时保留同一位歌手的嗓音和旋律。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">If a mini ecosystem can attain balance by itself in space, future astronauts on long journeys might one day grow food and recycle air and water the same way.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>If…</i> 引导<b>条件状语从句</b>：“如果一个迷你生态系统能在太空里靠自己达到平衡”。if 从句里用 can attain，表示现在能做到的事。</li>
+  <li><i>by itself</i> 是固定短语，意思是“靠它自己、独自”，itself 指代前面的 ecosystem。</li>
+  <li>主句是 <i>future astronauts… might one day grow food and recycle air and water</i>：might 表示“也许会”，比 will 更不确定；one day 是“有一天”。</li>
+  <li><i>on long journeys</i> 是介词短语，修饰 astronauts：“在长途旅行中的（宇航员）”。</li>
+  <li><i>the same way</i> 放在句末作状语：“用同样的方法”。</li>
+  <li>整句的意思是：如果一个迷你生态系统能在太空里靠自己达到平衡，未来的宇航员在长途旅行中也许有一天能用同样的方法种食物、回收空气和水。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. ask somebody to do：用括号里的词补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">You just ask it to ____ that section.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">redo</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">undo</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">overdo</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：redo</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">You can ask it to ____ one instrument.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">swim</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">swap</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">sweep</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：swap</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">You can ask it to ____ the lyrics into another language.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">transport</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">transplant</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">translate</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：translate</p>
+</div>
+<p class="p4-gname">B. while + doing：用括号里的词补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">It translates the lyrics while ____ the same voice.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">keeping</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">keep</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">kept</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：keeping</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">The shrimp tidy leftovers while ____ in the tank.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">live</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">living</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">lived</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：living</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">Hum a tune while ____ in the shower.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">sing</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">sang</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">singing</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：singing</p>
+</div>
+<p class="p4-gname">C. 俚语 music to my ears：用括号里的词补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">A song from your own humming? Music to my ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">ears</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">eyes</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">nose</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：ears</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">It means news that makes you very ____ to hear.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">hungry</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">happy</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">sleepy</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：happy</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">Healthy fish in space? Also music to my ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">hands</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">feet</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">ears</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：ears</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language while keeping the same singer&#x27;s voice and melody.</li>
+<li>If a mini ecosystem can attain balance by itself in space, future astronauts on long journeys might one day grow food and recycle air and water the same way.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1, 2], [0, 1, 2], [0, 1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">1</span><span class="cwl">N</span></td><td class="cwc"><span class="cwn">2</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">W</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">C</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">C</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">S</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">P</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">S</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">B</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">B</span></td></tr><tr><td class="cwc"><span class="cwn">9</span><span class="cwl">D</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">F</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr></table></div>1 横 → <b>NARROW</b>（狭窄的）<br>2 竖 → <b>ACCUSE</b>（指责；控告）<br>3 竖 → <b>COMPONENT</b>（组成部分；组件）<br>4 竖 → <b>CONSISTENT</b>（稳定的；始终如一的）<br>5 横 → <b>SYMPTOM</b>（症状；征兆）<br>6 竖 → <b>STUBBORN</b>（顽固的；难处理的）<br>7 竖 → <b>PLATFORM</b>（平台）<br>8 横 → <b>EARS</b>（耳朵）<br>9 横 → <b>DEFEAT</b>（打败；战胜）<br>10 横 → <b>RECREATION</b>（娱乐；消遣）<br><br><b>B. Single Choice:</b><br>
+1 → <b>A</b>. The text says: <i>"Before it makes a single note, it plans the whole song: intro, verse, chorus, bridge and outro."</i><br>
+2 → <b>B</b>. The text says: <i>"You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language."</i><br>
+3 → <b>B</b>. The text says: <i>"Inside live zebrafish, small shrimp, water plants and microbes."</i><br>
+4 → <b>A</b>. The text says: <i>"It means news or a sound that makes you very happy to hear."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. redo  2. swap  3. translate<br>
+B. 1. keeping  2. living  3. singing<br>
+C. 1. ears  2. happy  3. ears<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/Vol64_晚读讲义_哼唱变歌与太空养鱼_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 30.83, "end": 58.6, "en": "Hello, and welcome to Michael's Morning Listening! Today, a tune you hum in the shower can grow into a whole song, and a few tiny fish are running their own home in space. Google has just released a music model called Lyria 4, while scientists in Chongqing sent a sealed mini aquarium into orbit. One story sings, the other swims. Ready? Let's press play!", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读！今天，你在淋浴时哼的调子能长成一整首歌，几条小鱼正在太空里经营自己的家。Google 刚刚发布了一个叫 Lyria 4 的音乐模型，与此同时，重庆的科学家把一个密封的迷你水族箱送进了轨道。一个故事会唱歌，另一个故事会游泳。准备好了吗？按下播放键吧！", "words": [{"w": "Hello,", "t": 30.83}, {"w": "and", "t": 31.26}, {"w": "welcome", "t": 31.7}, {"w": "to", "t": 32.13}, {"w": "Michael's", "t": 32.57}, {"w": "Morning", "t": 33.0}, {"w": "Listening!", "t": 33.43}, {"w": "Today,", "t": 33.87}, {"w": "a", "t": 34.3}, {"w": "tune", "t": 34.74}, {"w": "you", "t": 35.17}, {"w": "hum", "t": 35.6}, {"w": "in", "t": 36.04}, {"w": "the", "t": 36.47}, {"w": "shower", "t": 36.9}, {"w": "can", "t": 37.34}, {"w": "grow", "t": 37.77}, {"w": "into", "t": 38.21}, {"w": "a", "t": 38.64}, {"w": "whole", "t": 39.07}, {"w": "song,", "t": 39.51}, {"w": "and", "t": 39.94}, {"w": "a", "t": 40.38}, {"w": "few", "t": 40.81}, {"w": "tiny", "t": 41.24}, {"w": "fish", "t": 41.68}, {"w": "are", "t": 42.11}, {"w": "running", "t": 42.55}, {"w": "their", "t": 42.98}, {"w": "own", "t": 43.41}, {"w": "home", "t": 43.85}, {"w": "in", "t": 44.28}, {"w": "space.", "t": 44.72}, {"w": "Google", "t": 45.15}, {"w": "has", "t": 45.58}, {"w": "just", "t": 46.02}, {"w": "released", "t": 46.45}, {"w": "a", "t": 46.88}, {"w": "music", "t": 47.32}, {"w": "model", "t": 47.75}, {"w": "called", "t": 48.19}, {"w": "Lyria", "t": 48.62}, {"w": "4,", "t": 49.05}, {"w": "while", "t": 49.49}, {"w": "scientists", "t": 49.92}, {"w": "in", "t": 50.36}, {"w": "Chongqing", "t": 50.79}, {"w": "sent", "t": 51.22}, {"w": "a", "t": 51.66}, {"w": "sealed", "t": 52.09}, {"w": "mini", "t": 52.53}, {"w": "aquarium", "t": 52.96}, {"w": "into", "t": 53.39}, {"w": "orbit.", "t": 53.83}, {"w": "One", "t": 54.26}, {"w": "story", "t": 54.69}, {"w": "sings,", "t": 55.13}, {"w": "the", "t": 55.56}, {"w": "other", "t": 56.0}, {"w": "swims.", "t": 56.43}, {"w": "Ready?", "t": 56.86}, {"w": "Let's", "t": 57.3}, {"w": "press", "t": 57.73}, {"w": "play!", "t": 58.17}]}, {"start": 70.42, "end": 113.46, "en": "Google's newest music model, Lyria 4, works less like a vending machine and more like a bandmate. Before it makes a single note, it plans the whole song: intro, verse, chorus, bridge and outro, plus tempo, instruments and lyrics. Then you can join in. Tap the little record arrow, hum a melody aloud into your phone, and it can turn your humming into an instrument. Upload a guitar riff, and it builds the rest of the band around you. Songs can run up to five minutes, in studio-quality sound, so even a fifteen-second idea can grow up.", "title": "哼唱变歌", "cn": "Google 最新的音乐模型 Lyria 4，工作方式不像一台售货机，更像一个乐队伙伴。在发出第一个音符之前，它先把整首歌规划好：前奏、主歌、副歌、桥段和尾奏，还有节奏速度、乐器和歌词。然后你就可以加入了。点一下小小的录音箭头，对着手机大声哼一段旋律，它就能把你的哼唱变成一件乐器。上传一段吉他乐句，它就围绕着你把乐队的其余部分搭起来。歌曲最长可以做到五分钟，是录音棚级的音质，所以哪怕一个十五秒的想法也能长大成人。", "words": [{"w": "Google's", "t": 70.42}, {"w": "newest", "t": 70.86}, {"w": "music", "t": 71.31}, {"w": "model,", "t": 71.75}, {"w": "Lyria", "t": 72.19}, {"w": "4,", "t": 72.64}, {"w": "works", "t": 73.08}, {"w": "less", "t": 73.53}, {"w": "like", "t": 73.97}, {"w": "a", "t": 74.41}, {"w": "vending", "t": 74.86}, {"w": "machine", "t": 75.3}, {"w": "and", "t": 75.74}, {"w": "more", "t": 76.19}, {"w": "like", "t": 76.63}, {"w": "a", "t": 77.08}, {"w": "bandmate.", "t": 77.52}, {"w": "Before", "t": 77.96}, {"w": "it", "t": 78.41}, {"w": "makes", "t": 78.85}, {"w": "a", "t": 79.29}, {"w": "single", "t": 79.74}, {"w": "note,", "t": 80.18}, {"w": "it", "t": 80.63}, {"w": "plans", "t": 81.07}, {"w": "the", "t": 81.51}, {"w": "whole", "t": 81.96}, {"w": "song:", "t": 82.4}, {"w": "intro,", "t": 82.84}, {"w": "verse,", "t": 83.29}, {"w": "chorus,", "t": 83.73}, {"w": "bridge", "t": 84.18}, {"w": "and", "t": 84.62}, {"w": "outro,", "t": 85.06}, {"w": "plus", "t": 85.51}, {"w": "tempo,", "t": 85.95}, {"w": "instruments", "t": 86.39}, {"w": "and", "t": 86.84}, {"w": "lyrics.", "t": 87.28}, {"w": "Then", "t": 87.72}, {"w": "you", "t": 88.17}, {"w": "can", "t": 88.61}, {"w": "join", "t": 89.06}, {"w": "in.", "t": 89.5}, {"w": "Tap", "t": 89.94}, {"w": "the", "t": 90.39}, {"w": "little", "t": 90.83}, {"w": "record", "t": 91.27}, {"w": "arrow,", "t": 91.72}, {"w": "hum", "t": 92.16}, {"w": "a", "t": 92.61}, {"w": "melody", "t": 93.05}, {"w": "aloud", "t": 93.49}, {"w": "into", "t": 93.94}, {"w": "your", "t": 94.38}, {"w": "phone,", "t": 94.82}, {"w": "and", "t": 95.27}, {"w": "it", "t": 95.71}, {"w": "can", "t": 96.16}, {"w": "turn", "t": 96.6}, {"w": "your", "t": 97.04}, {"w": "humming", "t": 97.49}, {"w": "into", "t": 97.93}, {"w": "an", "t": 98.37}, {"w": "instrument.", "t": 98.82}, {"w": "Upload", "t": 99.26}, {"w": "a", "t": 99.7}, {"w": "guitar", "t": 100.15}, {"w": "riff,", "t": 100.59}, {"w": "and", "t": 101.04}, {"w": "it", "t": 101.48}, {"w": "builds", "t": 101.92}, {"w": "the", "t": 102.37}, {"w": "rest", "t": 102.81}, {"w": "of", "t": 103.25}, {"w": "the", "t": 103.7}, {"w": "band", "t": 104.14}, {"w": "around", "t": 104.59}, {"w": "you.", "t": 105.03}, {"w": "Songs", "t": 105.47}, {"w": "can", "t": 105.92}, {"w": "run", "t": 106.36}, {"w": "up", "t": 106.8}, {"w": "to", "t": 107.25}, {"w": "five", "t": 107.69}, {"w": "minutes,", "t": 108.14}, {"w": "in", "t": 108.58}, {"w": "studio-quality", "t": 109.02}, {"w": "sound,", "t": 109.47}, {"w": "so", "t": 109.91}, {"w": "even", "t": 110.35}, {"w": "a", "t": 110.8}, {"w": "fifteen-second", "t": 111.24}, {"w": "idea", "t": 111.69}, {"w": "can", "t": 112.13}, {"w": "grow", "t": 112.57}, {"w": "up.", "t": 113.02}]}, {"start": 113.46, "end": 156.06, "en": "The real magic is editing. If the chorus is perfect but one stubborn verse annoys you, you no longer throw away the whole song and resign yourself to starting again. You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language while keeping the same singer's voice and melody. Every track carries an invisible watermark, so nobody can accuse it of pretending to be human-made. It is rolling out now on Google's music platform and apps. Recreation will never sound the same: your shower humming just got promoted.", "title": "哼唱变歌", "cn": "真正的魔法是编辑。如果副歌完美无缺，但有一段顽固的主歌让你心烦，你再也不用把整首歌扔掉、认命地从头再来了。你只要让它重做那一段、换掉一件乐器，甚至把歌词翻译成另一种语言，同时保留同一位歌手的嗓音和旋律。每首歌都带着一个看不见的水印，所以没人能指责它假装是人类创作的。它正在 Google 的音乐平台和应用上推出。娱乐消遣再也不会是原来的声音了：你在淋浴时的哼唱刚刚升职了。", "words": [{"w": "The", "t": 113.46}, {"w": "real", "t": 113.9}, {"w": "magic", "t": 114.35}, {"w": "is", "t": 114.79}, {"w": "editing.", "t": 115.23}, {"w": "If", "t": 115.68}, {"w": "the", "t": 116.12}, {"w": "chorus", "t": 116.57}, {"w": "is", "t": 117.01}, {"w": "perfect", "t": 117.45}, {"w": "but", "t": 117.9}, {"w": "one", "t": 118.34}, {"w": "stubborn", "t": 118.78}, {"w": "verse", "t": 119.23}, {"w": "annoys", "t": 119.67}, {"w": "you,", "t": 120.12}, {"w": "you", "t": 120.56}, {"w": "no", "t": 121.0}, {"w": "longer", "t": 121.45}, {"w": "throw", "t": 121.89}, {"w": "away", "t": 122.33}, {"w": "the", "t": 122.78}, {"w": "whole", "t": 123.22}, {"w": "song", "t": 123.67}, {"w": "and", "t": 124.11}, {"w": "resign", "t": 124.55}, {"w": "yourself", "t": 125.0}, {"w": "to", "t": 125.44}, {"w": "starting", "t": 125.88}, {"w": "again.", "t": 126.33}, {"w": "You", "t": 126.77}, {"w": "just", "t": 127.22}, {"w": "ask", "t": 127.66}, {"w": "it", "t": 128.1}, {"w": "to", "t": 128.55}, {"w": "redo", "t": 128.99}, {"w": "that", "t": 129.44}, {"w": "section,", "t": 129.88}, {"w": "swap", "t": 130.32}, {"w": "one", "t": 130.77}, {"w": "instrument,", "t": 131.21}, {"w": "or", "t": 131.65}, {"w": "even", "t": 132.1}, {"w": "translate", "t": 132.54}, {"w": "the", "t": 132.99}, {"w": "lyrics", "t": 133.43}, {"w": "into", "t": 133.87}, {"w": "another", "t": 134.32}, {"w": "language", "t": 134.76}, {"w": "while", "t": 135.2}, {"w": "keeping", "t": 135.65}, {"w": "the", "t": 136.09}, {"w": "same", "t": 136.53}, {"w": "singer's", "t": 136.98}, {"w": "voice", "t": 137.42}, {"w": "and", "t": 137.87}, {"w": "melody.", "t": 138.31}, {"w": "Every", "t": 138.75}, {"w": "track", "t": 139.2}, {"w": "carries", "t": 139.64}, {"w": "an", "t": 140.09}, {"w": "invisible", "t": 140.53}, {"w": "watermark,", "t": 140.97}, {"w": "so", "t": 141.42}, {"w": "nobody", "t": 141.86}, {"w": "can", "t": 142.3}, {"w": "accuse", "t": 142.75}, {"w": "it", "t": 143.19}, {"w": "of", "t": 143.63}, {"w": "pretending", "t": 144.08}, {"w": "to", "t": 144.52}, {"w": "be", "t": 144.97}, {"w": "human-made.", "t": 145.41}, {"w": "It", "t": 145.85}, {"w": "is", "t": 146.3}, {"w": "rolling", "t": 146.74}, {"w": "out", "t": 147.19}, {"w": "now", "t": 147.63}, {"w": "on", "t": 148.07}, {"w": "Google's", "t": 148.52}, {"w": "music", "t": 148.96}, {"w": "platform", "t": 149.4}, {"w": "and", "t": 149.85}, {"w": "apps.", "t": 150.29}, {"w": "Recreation", "t": 150.74}, {"w": "will", "t": 151.18}, {"w": "never", "t": 151.62}, {"w": "sound", "t": 152.07}, {"w": "the", "t": 152.51}, {"w": "same:", "t": 152.95}, {"w": "your", "t": 153.4}, {"w": "shower", "t": 153.84}, {"w": "humming", "t": 154.28}, {"w": "just", "t": 154.73}, {"w": "got", "t": 155.17}, {"w": "promoted.", "t": 155.62}]}, {"start": 168.68, "end": 204.55, "en": "Now, from the recording studio to outer space. Scientists at Chongqing University built a tiny sealed aquarium — only about three and a half litres of water, a narrow little world — and sent it into orbit. Inside live zebrafish, small shrimp, water plants and microbes. Nobody feeds them, nobody changes the water, and no air comes in or out. The plants make oxygen, the microbes clean up waste, and the shrimp, with their tiny claws, tidy away leftovers like a polite cleaning crew.", "title": "太空养鱼", "cn": "现在，从录音棚去外太空。重庆大学的科学家造了一个小小的密封水族箱——只有大约三点五升水，一个狭窄的小世界——并把它送进了轨道。里面住着斑马鱼、小虾、水草和微生物。没人喂它们，没人换水，也没有空气进出。水草制造氧气，微生物清理废物，虾用它们小小的爪子把残渣收拾干净，像一支彬彬有礼的清洁队。", "words": [{"w": "Now,", "t": 168.68}, {"w": "from", "t": 169.11}, {"w": "the", "t": 169.53}, {"w": "recording", "t": 169.96}, {"w": "studio", "t": 170.39}, {"w": "to", "t": 170.82}, {"w": "outer", "t": 171.24}, {"w": "space.", "t": 171.67}, {"w": "Scientists", "t": 172.1}, {"w": "at", "t": 172.52}, {"w": "Chongqing", "t": 172.95}, {"w": "University", "t": 173.38}, {"w": "built", "t": 173.8}, {"w": "a", "t": 174.23}, {"w": "tiny", "t": 174.66}, {"w": "sealed", "t": 175.09}, {"w": "aquarium", "t": 175.51}, {"w": "—", "t": 175.94}, {"w": "only", "t": 176.37}, {"w": "about", "t": 176.79}, {"w": "three", "t": 177.22}, {"w": "and", "t": 177.65}, {"w": "a", "t": 178.07}, {"w": "half", "t": 178.5}, {"w": "litres", "t": 178.93}, {"w": "of", "t": 179.36}, {"w": "water,", "t": 179.78}, {"w": "a", "t": 180.21}, {"w": "narrow", "t": 180.64}, {"w": "little", "t": 181.06}, {"w": "world", "t": 181.49}, {"w": "—", "t": 181.92}, {"w": "and", "t": 182.34}, {"w": "sent", "t": 182.77}, {"w": "it", "t": 183.2}, {"w": "into", "t": 183.63}, {"w": "orbit.", "t": 184.05}, {"w": "Inside", "t": 184.48}, {"w": "live", "t": 184.91}, {"w": "zebrafish,", "t": 185.33}, {"w": "small", "t": 185.76}, {"w": "shrimp,", "t": 186.19}, {"w": "water", "t": 186.62}, {"w": "plants", "t": 187.04}, {"w": "and", "t": 187.47}, {"w": "microbes.", "t": 187.9}, {"w": "Nobody", "t": 188.32}, {"w": "feeds", "t": 188.75}, {"w": "them,", "t": 189.18}, {"w": "nobody", "t": 189.6}, {"w": "changes", "t": 190.03}, {"w": "the", "t": 190.46}, {"w": "water,", "t": 190.89}, {"w": "and", "t": 191.31}, {"w": "no", "t": 191.74}, {"w": "air", "t": 192.17}, {"w": "comes", "t": 192.59}, {"w": "in", "t": 193.02}, {"w": "or", "t": 193.45}, {"w": "out.", "t": 193.87}, {"w": "The", "t": 194.3}, {"w": "plants", "t": 194.73}, {"w": "make", "t": 195.16}, {"w": "oxygen,", "t": 195.58}, {"w": "the", "t": 196.01}, {"w": "microbes", "t": 196.44}, {"w": "clean", "t": 196.86}, {"w": "up", "t": 197.29}, {"w": "waste,", "t": 197.72}, {"w": "and", "t": 198.14}, {"w": "the", "t": 198.57}, {"w": "shrimp,", "t": 199.0}, {"w": "with", "t": 199.43}, {"w": "their", "t": 199.85}, {"w": "tiny", "t": 200.28}, {"w": "claws,", "t": 200.71}, {"w": "tidy", "t": 201.13}, {"w": "away", "t": 201.56}, {"w": "leftovers", "t": 201.99}, {"w": "like", "t": 202.41}, {"w": "a", "t": 202.84}, {"w": "polite", "t": 203.27}, {"w": "cleaning", "t": 203.7}, {"w": "crew.", "t": 204.12}]}, {"start": 204.55, "end": 251.96, "en": "After seven weeks sealed shut, including thirteen days in orbit, the fish and shrimp are doing well, with no symptom of trouble. Each component does its job, the water stays consistent, and the whole system seems perfectly content. Nobody can defeat gravity up there, but this little team has learned to live with it. The goal is serious: if a mini ecosystem can attain balance by itself in space, future astronauts on long journeys might one day grow food and recycle air and water the same way. Not bad for a fish tank smaller than a school bag — it certainly amuses us, and it might one day keep humans alive.", "title": "太空养鱼", "cn": "密封关闭七个星期之后，其中包括在轨道上的十三天，鱼和虾状态良好，没有任何麻烦的征兆。每个组成部分都在做自己的工作，水质保持稳定，整个系统看起来心满意足。在上面没人能打败重力，但这支小队伍已经学会了与它共处。目标是认真的：如果一个迷你生态系统能在太空里靠自己达到平衡，未来的宇航员在长途旅行中也许有一天能用同样的方法种食物、回收空气和水。对于一个比书包还小的鱼缸来说，这可不赖——它确实逗乐了我们，而且有一天可能让人类活下去。", "words": [{"w": "After", "t": 204.55}, {"w": "seven", "t": 204.98}, {"w": "weeks", "t": 205.4}, {"w": "sealed", "t": 205.83}, {"w": "shut,", "t": 206.26}, {"w": "including", "t": 206.69}, {"w": "thirteen", "t": 207.11}, {"w": "days", "t": 207.54}, {"w": "in", "t": 207.97}, {"w": "orbit,", "t": 208.39}, {"w": "the", "t": 208.82}, {"w": "fish", "t": 209.25}, {"w": "and", "t": 209.68}, {"w": "shrimp", "t": 210.1}, {"w": "are", "t": 210.53}, {"w": "doing", "t": 210.96}, {"w": "well,", "t": 211.38}, {"w": "with", "t": 211.81}, {"w": "no", "t": 212.24}, {"w": "symptom", "t": 212.67}, {"w": "of", "t": 213.09}, {"w": "trouble.", "t": 213.52}, {"w": "Each", "t": 213.95}, {"w": "component", "t": 214.37}, {"w": "does", "t": 214.8}, {"w": "its", "t": 215.23}, {"w": "job,", "t": 215.66}, {"w": "the", "t": 216.08}, {"w": "water", "t": 216.51}, {"w": "stays", "t": 216.94}, {"w": "consistent,", "t": 217.36}, {"w": "and", "t": 217.79}, {"w": "the", "t": 218.22}, {"w": "whole", "t": 218.64}, {"w": "system", "t": 219.07}, {"w": "seems", "t": 219.5}, {"w": "perfectly", "t": 219.93}, {"w": "content.", "t": 220.35}, {"w": "Nobody", "t": 220.78}, {"w": "can", "t": 221.21}, {"w": "defeat", "t": 221.63}, {"w": "gravity", "t": 222.06}, {"w": "up", "t": 222.49}, {"w": "there,", "t": 222.92}, {"w": "but", "t": 223.34}, {"w": "this", "t": 223.77}, {"w": "little", "t": 224.2}, {"w": "team", "t": 224.62}, {"w": "has", "t": 225.05}, {"w": "learned", "t": 225.48}, {"w": "to", "t": 225.91}, {"w": "live", "t": 226.33}, {"w": "with", "t": 226.76}, {"w": "it.", "t": 227.19}, {"w": "The", "t": 227.61}, {"w": "goal", "t": 228.04}, {"w": "is", "t": 228.47}, {"w": "serious:", "t": 228.9}, {"w": "if", "t": 229.32}, {"w": "a", "t": 229.75}, {"w": "mini", "t": 230.18}, {"w": "ecosystem", "t": 230.6}, {"w": "can", "t": 231.03}, {"w": "attain", "t": 231.46}, {"w": "balance", "t": 231.89}, {"w": "by", "t": 232.31}, {"w": "itself", "t": 232.74}, {"w": "in", "t": 233.17}, {"w": "space,", "t": 233.59}, {"w": "future", "t": 234.02}, {"w": "astronauts", "t": 234.45}, {"w": "on", "t": 234.88}, {"w": "long", "t": 235.3}, {"w": "journeys", "t": 235.73}, {"w": "might", "t": 236.16}, {"w": "one", "t": 236.58}, {"w": "day", "t": 237.01}, {"w": "grow", "t": 237.44}, {"w": "food", "t": 237.87}, {"w": "and", "t": 238.29}, {"w": "recycle", "t": 238.72}, {"w": "air", "t": 239.15}, {"w": "and", "t": 239.57}, {"w": "water", "t": 240.0}, {"w": "the", "t": 240.43}, {"w": "same", "t": 240.85}, {"w": "way.", "t": 241.28}, {"w": "Not", "t": 241.71}, {"w": "bad", "t": 242.14}, {"w": "for", "t": 242.56}, {"w": "a", "t": 242.99}, {"w": "fish", "t": 243.42}, {"w": "tank", "t": 243.84}, {"w": "smaller", "t": 244.27}, {"w": "than", "t": 244.7}, {"w": "a", "t": 245.13}, {"w": "school", "t": 245.55}, {"w": "bag", "t": 245.98}, {"w": "—", "t": 246.41}, {"w": "it", "t": 246.83}, {"w": "certainly", "t": 247.26}, {"w": "amuses", "t": 247.69}, {"w": "us,", "t": 248.12}, {"w": "and", "t": 248.54}, {"w": "it", "t": 248.97}, {"w": "might", "t": 249.4}, {"w": "one", "t": 249.82}, {"w": "day", "t": 250.25}, {"w": "keep", "t": 250.68}, {"w": "humans", "t": 251.11}, {"w": "alive.", "t": 251.53}]}, {"start": 265.3, "end": 287.38, "en": "Today's idiom is \"music to my ears.\" It means news or a sound that makes you very happy to hear. A song built from your own humming? Music to my ears. Healthy fish in space? Also music to my ears. For example: \"You cooked my favourite dinner — that's music to my ears!\"", "title": "今日俚语", "cn": "今天的俚语是 \"music to my ears\"。它的意思是让你听了非常开心的消息或声音。一首用你自己的哼唱做成的歌？简直是天籁。太空里健康的鱼？也是天籁。比如：\"You cooked my favourite dinner — that's music to my ears!\"（你做了我最喜欢的晚餐——这话太中听了！）", "words": [{"w": "Today's", "t": 265.3}, {"w": "idiom", "t": 265.72}, {"w": "is", "t": 266.13}, {"w": "\"music", "t": 266.55}, {"w": "to", "t": 266.97}, {"w": "my", "t": 267.38}, {"w": "ears.\"", "t": 267.8}, {"w": "It", "t": 268.22}, {"w": "means", "t": 268.63}, {"w": "news", "t": 269.05}, {"w": "or", "t": 269.47}, {"w": "a", "t": 269.88}, {"w": "sound", "t": 270.3}, {"w": "that", "t": 270.72}, {"w": "makes", "t": 271.13}, {"w": "you", "t": 271.55}, {"w": "very", "t": 271.97}, {"w": "happy", "t": 272.38}, {"w": "to", "t": 272.8}, {"w": "hear.", "t": 273.22}, {"w": "A", "t": 273.63}, {"w": "song", "t": 274.05}, {"w": "built", "t": 274.47}, {"w": "from", "t": 274.88}, {"w": "your", "t": 275.3}, {"w": "own", "t": 275.72}, {"w": "humming?", "t": 276.13}, {"w": "Music", "t": 276.55}, {"w": "to", "t": 276.96}, {"w": "my", "t": 277.38}, {"w": "ears.", "t": 277.8}, {"w": "Healthy", "t": 278.21}, {"w": "fish", "t": 278.63}, {"w": "in", "t": 279.05}, {"w": "space?", "t": 279.46}, {"w": "Also", "t": 279.88}, {"w": "music", "t": 280.3}, {"w": "to", "t": 280.71}, {"w": "my", "t": 281.13}, {"w": "ears.", "t": 281.55}, {"w": "For", "t": 281.96}, {"w": "example:", "t": 282.38}, {"w": "\"You", "t": 282.8}, {"w": "cooked", "t": 283.21}, {"w": "my", "t": 283.63}, {"w": "favourite", "t": 284.05}, {"w": "dinner", "t": 284.46}, {"w": "—", "t": 284.88}, {"w": "that's", "t": 285.3}, {"w": "music", "t": 285.71}, {"w": "to", "t": 286.13}, {"w": "my", "t": 286.55}, {"w": "ears!\"", "t": 286.96}]}, {"start": 293.76, "end": 310.83, "en": "So, if you could hum one tune and turn it into a song, what would it sound like? And would you trust a tiny fish tank to keep astronauts alive one day? Answering is optional, but we would love to hear from you. Share this episode with a friend.", "title": "结束语与互动问题", "cn": "那么，如果你能哼一个调子并把它变成一首歌，它会听起来怎么样？你会相信一个小小的鱼缸有一天能让宇航员活下去吗？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。", "words": [{"w": "So,", "t": 293.76}, {"w": "if", "t": 294.11}, {"w": "you", "t": 294.46}, {"w": "could", "t": 294.81}, {"w": "hum", "t": 295.15}, {"w": "one", "t": 295.5}, {"w": "tune", "t": 295.85}, {"w": "and", "t": 296.2}, {"w": "turn", "t": 296.55}, {"w": "it", "t": 296.9}, {"w": "into", "t": 297.24}, {"w": "a", "t": 297.59}, {"w": "song,", "t": 297.94}, {"w": "what", "t": 298.29}, {"w": "would", "t": 298.64}, {"w": "it", "t": 298.99}, {"w": "sound", "t": 299.33}, {"w": "like?", "t": 299.68}, {"w": "And", "t": 300.03}, {"w": "would", "t": 300.38}, {"w": "you", "t": 300.73}, {"w": "trust", "t": 301.08}, {"w": "a", "t": 301.42}, {"w": "tiny", "t": 301.77}, {"w": "fish", "t": 302.12}, {"w": "tank", "t": 302.47}, {"w": "to", "t": 302.82}, {"w": "keep", "t": 303.17}, {"w": "astronauts", "t": 303.51}, {"w": "alive", "t": 303.86}, {"w": "one", "t": 304.21}, {"w": "day?", "t": 304.56}, {"w": "Answering", "t": 304.91}, {"w": "is", "t": 305.26}, {"w": "optional,", "t": 305.6}, {"w": "but", "t": 305.95}, {"w": "we", "t": 306.3}, {"w": "would", "t": 306.65}, {"w": "love", "t": 307.0}, {"w": "to", "t": 307.35}, {"w": "hear", "t": 307.69}, {"w": "from", "t": 308.04}, {"w": "you.", "t": 308.39}, {"w": "Share", "t": 308.74}, {"w": "this", "t": 309.09}, {"w": "episode", "t": 309.44}, {"w": "with", "t": 309.78}, {"w": "a", "t": 310.13}, {"w": "friend.", "t": 310.48}]}, {"start": 316.17, "end": 324.22, "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!", "title": "告别", "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！", "words": [{"w": "That's", "t": 316.17}, {"w": "all", "t": 316.52}, {"w": "for", "t": 316.87}, {"w": "today.", "t": 317.22}, {"w": "Thank", "t": 317.57}, {"w": "you", "t": 317.92}, {"w": "for", "t": 318.27}, {"w": "listening", "t": 318.62}, {"w": "and", "t": 318.97}, {"w": "learning", "t": 319.32}, {"w": "with", "t": 319.67}, {"w": "us.", "t": 320.02}, {"w": "Keep", "t": 320.37}, {"w": "asking", "t": 320.72}, {"w": "questions", "t": 321.07}, {"w": "—", "t": 321.42}, {"w": "see", "t": 321.77}, {"w": "you", "t": 322.12}, {"w": "in", "t": 322.47}, {"w": "the", "t": 322.82}, {"w": "next", "t": 323.17}, {"w": "episode.", "t": 323.52}, {"w": "Goodbye!", "t": 323.87}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>

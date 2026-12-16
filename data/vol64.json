@@ -1,0 +1,3728 @@
+{
+ "id": "vol64",
+ "title": "哼唱变歌与太空养鱼",
+ "words": 572,
+ "duration": "5分33秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/audio.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/Vol64_晚读讲义_哼唱变歌与太空养鱼_v1.pdf",
+ "pdfName": "Vol64_晚读讲义_哼唱变歌与太空养鱼_v1.pdf",
+ "blocks": [
+  {
+   "start": 30.83,
+   "end": 58.6,
+   "en": "Hello, and welcome to Michael's Morning Listening! Today, a tune you hum in the shower can grow into a whole song, and a few tiny fish are running their own home in space. Google has just released a music model called Lyria 4, while scientists in Chongqing sent a sealed mini aquarium into orbit. One story sings, the other swims. Ready? Let's press play!",
+   "title": "开场白",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！今天，你在淋浴时哼的调子能长成一整首歌，几条小鱼正在太空里经营自己的家。Google 刚刚发布了一个叫 Lyria 4 的音乐模型，与此同时，重庆的科学家把一个密封的迷你水族箱送进了轨道。一个故事会唱歌，另一个故事会游泳。准备好了吗？按下播放键吧！",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 30.83
+    },
+    {
+     "w": "and",
+     "t": 31.26
+    },
+    {
+     "w": "welcome",
+     "t": 31.7
+    },
+    {
+     "w": "to",
+     "t": 32.13
+    },
+    {
+     "w": "Michael's",
+     "t": 32.57
+    },
+    {
+     "w": "Morning",
+     "t": 33.0
+    },
+    {
+     "w": "Listening!",
+     "t": 33.43
+    },
+    {
+     "w": "Today,",
+     "t": 33.87
+    },
+    {
+     "w": "a",
+     "t": 34.3
+    },
+    {
+     "w": "tune",
+     "t": 34.74
+    },
+    {
+     "w": "you",
+     "t": 35.17
+    },
+    {
+     "w": "hum",
+     "t": 35.6
+    },
+    {
+     "w": "in",
+     "t": 36.04
+    },
+    {
+     "w": "the",
+     "t": 36.47
+    },
+    {
+     "w": "shower",
+     "t": 36.9
+    },
+    {
+     "w": "can",
+     "t": 37.34
+    },
+    {
+     "w": "grow",
+     "t": 37.77
+    },
+    {
+     "w": "into",
+     "t": 38.21
+    },
+    {
+     "w": "a",
+     "t": 38.64
+    },
+    {
+     "w": "whole",
+     "t": 39.07
+    },
+    {
+     "w": "song,",
+     "t": 39.51
+    },
+    {
+     "w": "and",
+     "t": 39.94
+    },
+    {
+     "w": "a",
+     "t": 40.38
+    },
+    {
+     "w": "few",
+     "t": 40.81
+    },
+    {
+     "w": "tiny",
+     "t": 41.24
+    },
+    {
+     "w": "fish",
+     "t": 41.68
+    },
+    {
+     "w": "are",
+     "t": 42.11
+    },
+    {
+     "w": "running",
+     "t": 42.55
+    },
+    {
+     "w": "their",
+     "t": 42.98
+    },
+    {
+     "w": "own",
+     "t": 43.41
+    },
+    {
+     "w": "home",
+     "t": 43.85
+    },
+    {
+     "w": "in",
+     "t": 44.28
+    },
+    {
+     "w": "space.",
+     "t": 44.72
+    },
+    {
+     "w": "Google",
+     "t": 45.15
+    },
+    {
+     "w": "has",
+     "t": 45.58
+    },
+    {
+     "w": "just",
+     "t": 46.02
+    },
+    {
+     "w": "released",
+     "t": 46.45
+    },
+    {
+     "w": "a",
+     "t": 46.88
+    },
+    {
+     "w": "music",
+     "t": 47.32
+    },
+    {
+     "w": "model",
+     "t": 47.75
+    },
+    {
+     "w": "called",
+     "t": 48.19
+    },
+    {
+     "w": "Lyria",
+     "t": 48.62
+    },
+    {
+     "w": "4,",
+     "t": 49.05
+    },
+    {
+     "w": "while",
+     "t": 49.49
+    },
+    {
+     "w": "scientists",
+     "t": 49.92
+    },
+    {
+     "w": "in",
+     "t": 50.36
+    },
+    {
+     "w": "Chongqing",
+     "t": 50.79
+    },
+    {
+     "w": "sent",
+     "t": 51.22
+    },
+    {
+     "w": "a",
+     "t": 51.66
+    },
+    {
+     "w": "sealed",
+     "t": 52.09
+    },
+    {
+     "w": "mini",
+     "t": 52.53
+    },
+    {
+     "w": "aquarium",
+     "t": 52.96
+    },
+    {
+     "w": "into",
+     "t": 53.39
+    },
+    {
+     "w": "orbit.",
+     "t": 53.83
+    },
+    {
+     "w": "One",
+     "t": 54.26
+    },
+    {
+     "w": "story",
+     "t": 54.69
+    },
+    {
+     "w": "sings,",
+     "t": 55.13
+    },
+    {
+     "w": "the",
+     "t": 55.56
+    },
+    {
+     "w": "other",
+     "t": 56.0
+    },
+    {
+     "w": "swims.",
+     "t": 56.43
+    },
+    {
+     "w": "Ready?",
+     "t": 56.86
+    },
+    {
+     "w": "Let's",
+     "t": 57.3
+    },
+    {
+     "w": "press",
+     "t": 57.73
+    },
+    {
+     "w": "play!",
+     "t": 58.17
+    }
+   ]
+  },
+  {
+   "start": 70.42,
+   "end": 113.46,
+   "en": "Google's newest music model, Lyria 4, works less like a vending machine and more like a bandmate. Before it makes a single note, it plans the whole song: intro, verse, chorus, bridge and outro, plus tempo, instruments and lyrics. Then you can join in. Tap the little record arrow, hum a melody aloud into your phone, and it can turn your humming into an instrument. Upload a guitar riff, and it builds the rest of the band around you. Songs can run up to five minutes, in studio-quality sound, so even a fifteen-second idea can grow up.",
+   "title": "哼唱变歌",
+   "cn": "Google 最新的音乐模型 Lyria 4，工作方式不像一台售货机，更像一个乐队伙伴。在发出第一个音符之前，它先把整首歌规划好：前奏、主歌、副歌、桥段和尾奏，还有节奏速度、乐器和歌词。然后你就可以加入了。点一下小小的录音箭头，对着手机大声哼一段旋律，它就能把你的哼唱变成一件乐器。上传一段吉他乐句，它就围绕着你把乐队的其余部分搭起来。歌曲最长可以做到五分钟，是录音棚级的音质，所以哪怕一个十五秒的想法也能长大成人。",
+   "words": [
+    {
+     "w": "Google's",
+     "t": 70.42
+    },
+    {
+     "w": "newest",
+     "t": 70.86
+    },
+    {
+     "w": "music",
+     "t": 71.31
+    },
+    {
+     "w": "model,",
+     "t": 71.75
+    },
+    {
+     "w": "Lyria",
+     "t": 72.19
+    },
+    {
+     "w": "4,",
+     "t": 72.64
+    },
+    {
+     "w": "works",
+     "t": 73.08
+    },
+    {
+     "w": "less",
+     "t": 73.53
+    },
+    {
+     "w": "like",
+     "t": 73.97
+    },
+    {
+     "w": "a",
+     "t": 74.41
+    },
+    {
+     "w": "vending",
+     "t": 74.86
+    },
+    {
+     "w": "machine",
+     "t": 75.3
+    },
+    {
+     "w": "and",
+     "t": 75.74
+    },
+    {
+     "w": "more",
+     "t": 76.19
+    },
+    {
+     "w": "like",
+     "t": 76.63
+    },
+    {
+     "w": "a",
+     "t": 77.08
+    },
+    {
+     "w": "bandmate.",
+     "t": 77.52
+    },
+    {
+     "w": "Before",
+     "t": 77.96
+    },
+    {
+     "w": "it",
+     "t": 78.41
+    },
+    {
+     "w": "makes",
+     "t": 78.85
+    },
+    {
+     "w": "a",
+     "t": 79.29
+    },
+    {
+     "w": "single",
+     "t": 79.74
+    },
+    {
+     "w": "note,",
+     "t": 80.18
+    },
+    {
+     "w": "it",
+     "t": 80.63
+    },
+    {
+     "w": "plans",
+     "t": 81.07
+    },
+    {
+     "w": "the",
+     "t": 81.51
+    },
+    {
+     "w": "whole",
+     "t": 81.96
+    },
+    {
+     "w": "song:",
+     "t": 82.4
+    },
+    {
+     "w": "intro,",
+     "t": 82.84
+    },
+    {
+     "w": "verse,",
+     "t": 83.29
+    },
+    {
+     "w": "chorus,",
+     "t": 83.73
+    },
+    {
+     "w": "bridge",
+     "t": 84.18
+    },
+    {
+     "w": "and",
+     "t": 84.62
+    },
+    {
+     "w": "outro,",
+     "t": 85.06
+    },
+    {
+     "w": "plus",
+     "t": 85.51
+    },
+    {
+     "w": "tempo,",
+     "t": 85.95
+    },
+    {
+     "w": "instruments",
+     "t": 86.39
+    },
+    {
+     "w": "and",
+     "t": 86.84
+    },
+    {
+     "w": "lyrics.",
+     "t": 87.28
+    },
+    {
+     "w": "Then",
+     "t": 87.72
+    },
+    {
+     "w": "you",
+     "t": 88.17
+    },
+    {
+     "w": "can",
+     "t": 88.61
+    },
+    {
+     "w": "join",
+     "t": 89.06
+    },
+    {
+     "w": "in.",
+     "t": 89.5
+    },
+    {
+     "w": "Tap",
+     "t": 89.94
+    },
+    {
+     "w": "the",
+     "t": 90.39
+    },
+    {
+     "w": "little",
+     "t": 90.83
+    },
+    {
+     "w": "record",
+     "t": 91.27
+    },
+    {
+     "w": "arrow,",
+     "t": 91.72
+    },
+    {
+     "w": "hum",
+     "t": 92.16
+    },
+    {
+     "w": "a",
+     "t": 92.61
+    },
+    {
+     "w": "melody",
+     "t": 93.05
+    },
+    {
+     "w": "aloud",
+     "t": 93.49
+    },
+    {
+     "w": "into",
+     "t": 93.94
+    },
+    {
+     "w": "your",
+     "t": 94.38
+    },
+    {
+     "w": "phone,",
+     "t": 94.82
+    },
+    {
+     "w": "and",
+     "t": 95.27
+    },
+    {
+     "w": "it",
+     "t": 95.71
+    },
+    {
+     "w": "can",
+     "t": 96.16
+    },
+    {
+     "w": "turn",
+     "t": 96.6
+    },
+    {
+     "w": "your",
+     "t": 97.04
+    },
+    {
+     "w": "humming",
+     "t": 97.49
+    },
+    {
+     "w": "into",
+     "t": 97.93
+    },
+    {
+     "w": "an",
+     "t": 98.37
+    },
+    {
+     "w": "instrument.",
+     "t": 98.82
+    },
+    {
+     "w": "Upload",
+     "t": 99.26
+    },
+    {
+     "w": "a",
+     "t": 99.7
+    },
+    {
+     "w": "guitar",
+     "t": 100.15
+    },
+    {
+     "w": "riff,",
+     "t": 100.59
+    },
+    {
+     "w": "and",
+     "t": 101.04
+    },
+    {
+     "w": "it",
+     "t": 101.48
+    },
+    {
+     "w": "builds",
+     "t": 101.92
+    },
+    {
+     "w": "the",
+     "t": 102.37
+    },
+    {
+     "w": "rest",
+     "t": 102.81
+    },
+    {
+     "w": "of",
+     "t": 103.25
+    },
+    {
+     "w": "the",
+     "t": 103.7
+    },
+    {
+     "w": "band",
+     "t": 104.14
+    },
+    {
+     "w": "around",
+     "t": 104.59
+    },
+    {
+     "w": "you.",
+     "t": 105.03
+    },
+    {
+     "w": "Songs",
+     "t": 105.47
+    },
+    {
+     "w": "can",
+     "t": 105.92
+    },
+    {
+     "w": "run",
+     "t": 106.36
+    },
+    {
+     "w": "up",
+     "t": 106.8
+    },
+    {
+     "w": "to",
+     "t": 107.25
+    },
+    {
+     "w": "five",
+     "t": 107.69
+    },
+    {
+     "w": "minutes,",
+     "t": 108.14
+    },
+    {
+     "w": "in",
+     "t": 108.58
+    },
+    {
+     "w": "studio-quality",
+     "t": 109.02
+    },
+    {
+     "w": "sound,",
+     "t": 109.47
+    },
+    {
+     "w": "so",
+     "t": 109.91
+    },
+    {
+     "w": "even",
+     "t": 110.35
+    },
+    {
+     "w": "a",
+     "t": 110.8
+    },
+    {
+     "w": "fifteen-second",
+     "t": 111.24
+    },
+    {
+     "w": "idea",
+     "t": 111.69
+    },
+    {
+     "w": "can",
+     "t": 112.13
+    },
+    {
+     "w": "grow",
+     "t": 112.57
+    },
+    {
+     "w": "up.",
+     "t": 113.02
+    }
+   ]
+  },
+  {
+   "start": 113.46,
+   "end": 156.06,
+   "en": "The real magic is editing. If the chorus is perfect but one stubborn verse annoys you, you no longer throw away the whole song and resign yourself to starting again. You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language while keeping the same singer's voice and melody. Every track carries an invisible watermark, so nobody can accuse it of pretending to be human-made. It is rolling out now on Google's music platform and apps. Recreation will never sound the same: your shower humming just got promoted.",
+   "title": "哼唱变歌",
+   "cn": "真正的魔法是编辑。如果副歌完美无缺，但有一段顽固的主歌让你心烦，你再也不用把整首歌扔掉、认命地从头再来了。你只要让它重做那一段、换掉一件乐器，甚至把歌词翻译成另一种语言，同时保留同一位歌手的嗓音和旋律。每首歌都带着一个看不见的水印，所以没人能指责它假装是人类创作的。它正在 Google 的音乐平台和应用上推出。娱乐消遣再也不会是原来的声音了：你在淋浴时的哼唱刚刚升职了。",
+   "words": [
+    {
+     "w": "The",
+     "t": 113.46
+    },
+    {
+     "w": "real",
+     "t": 113.9
+    },
+    {
+     "w": "magic",
+     "t": 114.35
+    },
+    {
+     "w": "is",
+     "t": 114.79
+    },
+    {
+     "w": "editing.",
+     "t": 115.23
+    },
+    {
+     "w": "If",
+     "t": 115.68
+    },
+    {
+     "w": "the",
+     "t": 116.12
+    },
+    {
+     "w": "chorus",
+     "t": 116.57
+    },
+    {
+     "w": "is",
+     "t": 117.01
+    },
+    {
+     "w": "perfect",
+     "t": 117.45
+    },
+    {
+     "w": "but",
+     "t": 117.9
+    },
+    {
+     "w": "one",
+     "t": 118.34
+    },
+    {
+     "w": "stubborn",
+     "t": 118.78
+    },
+    {
+     "w": "verse",
+     "t": 119.23
+    },
+    {
+     "w": "annoys",
+     "t": 119.67
+    },
+    {
+     "w": "you,",
+     "t": 120.12
+    },
+    {
+     "w": "you",
+     "t": 120.56
+    },
+    {
+     "w": "no",
+     "t": 121.0
+    },
+    {
+     "w": "longer",
+     "t": 121.45
+    },
+    {
+     "w": "throw",
+     "t": 121.89
+    },
+    {
+     "w": "away",
+     "t": 122.33
+    },
+    {
+     "w": "the",
+     "t": 122.78
+    },
+    {
+     "w": "whole",
+     "t": 123.22
+    },
+    {
+     "w": "song",
+     "t": 123.67
+    },
+    {
+     "w": "and",
+     "t": 124.11
+    },
+    {
+     "w": "resign",
+     "t": 124.55
+    },
+    {
+     "w": "yourself",
+     "t": 125.0
+    },
+    {
+     "w": "to",
+     "t": 125.44
+    },
+    {
+     "w": "starting",
+     "t": 125.88
+    },
+    {
+     "w": "again.",
+     "t": 126.33
+    },
+    {
+     "w": "You",
+     "t": 126.77
+    },
+    {
+     "w": "just",
+     "t": 127.22
+    },
+    {
+     "w": "ask",
+     "t": 127.66
+    },
+    {
+     "w": "it",
+     "t": 128.1
+    },
+    {
+     "w": "to",
+     "t": 128.55
+    },
+    {
+     "w": "redo",
+     "t": 128.99
+    },
+    {
+     "w": "that",
+     "t": 129.44
+    },
+    {
+     "w": "section,",
+     "t": 129.88
+    },
+    {
+     "w": "swap",
+     "t": 130.32
+    },
+    {
+     "w": "one",
+     "t": 130.77
+    },
+    {
+     "w": "instrument,",
+     "t": 131.21
+    },
+    {
+     "w": "or",
+     "t": 131.65
+    },
+    {
+     "w": "even",
+     "t": 132.1
+    },
+    {
+     "w": "translate",
+     "t": 132.54
+    },
+    {
+     "w": "the",
+     "t": 132.98
+    },
+    {
+     "w": "lyrics",
+     "t": 133.43
+    },
+    {
+     "w": "into",
+     "t": 133.87
+    },
+    {
+     "w": "another",
+     "t": 134.32
+    },
+    {
+     "w": "language",
+     "t": 134.76
+    },
+    {
+     "w": "while",
+     "t": 135.2
+    },
+    {
+     "w": "keeping",
+     "t": 135.65
+    },
+    {
+     "w": "the",
+     "t": 136.09
+    },
+    {
+     "w": "same",
+     "t": 136.53
+    },
+    {
+     "w": "singer's",
+     "t": 136.98
+    },
+    {
+     "w": "voice",
+     "t": 137.42
+    },
+    {
+     "w": "and",
+     "t": 137.87
+    },
+    {
+     "w": "melody.",
+     "t": 138.31
+    },
+    {
+     "w": "Every",
+     "t": 138.75
+    },
+    {
+     "w": "track",
+     "t": 139.2
+    },
+    {
+     "w": "carries",
+     "t": 139.64
+    },
+    {
+     "w": "an",
+     "t": 140.09
+    },
+    {
+     "w": "invisible",
+     "t": 140.53
+    },
+    {
+     "w": "watermark,",
+     "t": 140.97
+    },
+    {
+     "w": "so",
+     "t": 141.42
+    },
+    {
+     "w": "nobody",
+     "t": 141.86
+    },
+    {
+     "w": "can",
+     "t": 142.3
+    },
+    {
+     "w": "accuse",
+     "t": 142.75
+    },
+    {
+     "w": "it",
+     "t": 143.19
+    },
+    {
+     "w": "of",
+     "t": 143.63
+    },
+    {
+     "w": "pretending",
+     "t": 144.08
+    },
+    {
+     "w": "to",
+     "t": 144.52
+    },
+    {
+     "w": "be",
+     "t": 144.97
+    },
+    {
+     "w": "human-made.",
+     "t": 145.41
+    },
+    {
+     "w": "It",
+     "t": 145.85
+    },
+    {
+     "w": "is",
+     "t": 146.3
+    },
+    {
+     "w": "rolling",
+     "t": 146.74
+    },
+    {
+     "w": "out",
+     "t": 147.19
+    },
+    {
+     "w": "now",
+     "t": 147.63
+    },
+    {
+     "w": "on",
+     "t": 148.07
+    },
+    {
+     "w": "Google's",
+     "t": 148.52
+    },
+    {
+     "w": "music",
+     "t": 148.96
+    },
+    {
+     "w": "platform",
+     "t": 149.4
+    },
+    {
+     "w": "and",
+     "t": 149.85
+    },
+    {
+     "w": "apps.",
+     "t": 150.29
+    },
+    {
+     "w": "Recreation",
+     "t": 150.74
+    },
+    {
+     "w": "will",
+     "t": 151.18
+    },
+    {
+     "w": "never",
+     "t": 151.62
+    },
+    {
+     "w": "sound",
+     "t": 152.07
+    },
+    {
+     "w": "the",
+     "t": 152.51
+    },
+    {
+     "w": "same:",
+     "t": 152.95
+    },
+    {
+     "w": "your",
+     "t": 153.4
+    },
+    {
+     "w": "shower",
+     "t": 153.84
+    },
+    {
+     "w": "humming",
+     "t": 154.28
+    },
+    {
+     "w": "just",
+     "t": 154.73
+    },
+    {
+     "w": "got",
+     "t": 155.17
+    },
+    {
+     "w": "promoted.",
+     "t": 155.62
+    }
+   ]
+  },
+  {
+   "start": 168.68,
+   "end": 204.55,
+   "en": "Now, from the recording studio to outer space. Scientists at Chongqing University built a tiny sealed aquarium — only about three and a half litres of water, a narrow little world — and sent it into orbit. Inside live zebrafish, small shrimp, water plants and microbes. Nobody feeds them, nobody changes the water, and no air comes in or out. The plants make oxygen, the microbes clean up waste, and the shrimp, with their tiny claws, tidy away leftovers like a polite cleaning crew.",
+   "title": "太空养鱼",
+   "cn": "现在，从录音棚去外太空。重庆大学的科学家造了一个小小的密封水族箱——只有大约三点五升水，一个狭窄的小世界——并把它送进了轨道。里面住着斑马鱼、小虾、水草和微生物。没人喂它们，没人换水，也没有空气进出。水草制造氧气，微生物清理废物，虾用它们小小的爪子把残渣收拾干净，像一支彬彬有礼的清洁队。",
+   "words": [
+    {
+     "w": "Now,",
+     "t": 168.68
+    },
+    {
+     "w": "from",
+     "t": 169.11
+    },
+    {
+     "w": "the",
+     "t": 169.53
+    },
+    {
+     "w": "recording",
+     "t": 169.96
+    },
+    {
+     "w": "studio",
+     "t": 170.39
+    },
+    {
+     "w": "to",
+     "t": 170.82
+    },
+    {
+     "w": "outer",
+     "t": 171.24
+    },
+    {
+     "w": "space.",
+     "t": 171.67
+    },
+    {
+     "w": "Scientists",
+     "t": 172.1
+    },
+    {
+     "w": "at",
+     "t": 172.52
+    },
+    {
+     "w": "Chongqing",
+     "t": 172.95
+    },
+    {
+     "w": "University",
+     "t": 173.38
+    },
+    {
+     "w": "built",
+     "t": 173.8
+    },
+    {
+     "w": "a",
+     "t": 174.23
+    },
+    {
+     "w": "tiny",
+     "t": 174.66
+    },
+    {
+     "w": "sealed",
+     "t": 175.09
+    },
+    {
+     "w": "aquarium",
+     "t": 175.51
+    },
+    {
+     "w": "—",
+     "t": 175.94
+    },
+    {
+     "w": "only",
+     "t": 176.37
+    },
+    {
+     "w": "about",
+     "t": 176.79
+    },
+    {
+     "w": "three",
+     "t": 177.22
+    },
+    {
+     "w": "and",
+     "t": 177.65
+    },
+    {
+     "w": "a",
+     "t": 178.07
+    },
+    {
+     "w": "half",
+     "t": 178.5
+    },
+    {
+     "w": "litres",
+     "t": 178.93
+    },
+    {
+     "w": "of",
+     "t": 179.36
+    },
+    {
+     "w": "water,",
+     "t": 179.78
+    },
+    {
+     "w": "a",
+     "t": 180.21
+    },
+    {
+     "w": "narrow",
+     "t": 180.64
+    },
+    {
+     "w": "little",
+     "t": 181.06
+    },
+    {
+     "w": "world",
+     "t": 181.49
+    },
+    {
+     "w": "—",
+     "t": 181.92
+    },
+    {
+     "w": "and",
+     "t": 182.34
+    },
+    {
+     "w": "sent",
+     "t": 182.77
+    },
+    {
+     "w": "it",
+     "t": 183.2
+    },
+    {
+     "w": "into",
+     "t": 183.63
+    },
+    {
+     "w": "orbit.",
+     "t": 184.05
+    },
+    {
+     "w": "Inside",
+     "t": 184.48
+    },
+    {
+     "w": "live",
+     "t": 184.91
+    },
+    {
+     "w": "zebrafish,",
+     "t": 185.33
+    },
+    {
+     "w": "small",
+     "t": 185.76
+    },
+    {
+     "w": "shrimp,",
+     "t": 186.19
+    },
+    {
+     "w": "water",
+     "t": 186.62
+    },
+    {
+     "w": "plants",
+     "t": 187.04
+    },
+    {
+     "w": "and",
+     "t": 187.47
+    },
+    {
+     "w": "microbes.",
+     "t": 187.9
+    },
+    {
+     "w": "Nobody",
+     "t": 188.32
+    },
+    {
+     "w": "feeds",
+     "t": 188.75
+    },
+    {
+     "w": "them,",
+     "t": 189.18
+    },
+    {
+     "w": "nobody",
+     "t": 189.6
+    },
+    {
+     "w": "changes",
+     "t": 190.03
+    },
+    {
+     "w": "the",
+     "t": 190.46
+    },
+    {
+     "w": "water,",
+     "t": 190.89
+    },
+    {
+     "w": "and",
+     "t": 191.31
+    },
+    {
+     "w": "no",
+     "t": 191.74
+    },
+    {
+     "w": "air",
+     "t": 192.17
+    },
+    {
+     "w": "comes",
+     "t": 192.59
+    },
+    {
+     "w": "in",
+     "t": 193.02
+    },
+    {
+     "w": "or",
+     "t": 193.45
+    },
+    {
+     "w": "out.",
+     "t": 193.87
+    },
+    {
+     "w": "The",
+     "t": 194.3
+    },
+    {
+     "w": "plants",
+     "t": 194.73
+    },
+    {
+     "w": "make",
+     "t": 195.16
+    },
+    {
+     "w": "oxygen,",
+     "t": 195.58
+    },
+    {
+     "w": "the",
+     "t": 196.01
+    },
+    {
+     "w": "microbes",
+     "t": 196.44
+    },
+    {
+     "w": "clean",
+     "t": 196.86
+    },
+    {
+     "w": "up",
+     "t": 197.29
+    },
+    {
+     "w": "waste,",
+     "t": 197.72
+    },
+    {
+     "w": "and",
+     "t": 198.14
+    },
+    {
+     "w": "the",
+     "t": 198.57
+    },
+    {
+     "w": "shrimp,",
+     "t": 199.0
+    },
+    {
+     "w": "with",
+     "t": 199.43
+    },
+    {
+     "w": "their",
+     "t": 199.85
+    },
+    {
+     "w": "tiny",
+     "t": 200.28
+    },
+    {
+     "w": "claws,",
+     "t": 200.71
+    },
+    {
+     "w": "tidy",
+     "t": 201.13
+    },
+    {
+     "w": "away",
+     "t": 201.56
+    },
+    {
+     "w": "leftovers",
+     "t": 201.99
+    },
+    {
+     "w": "like",
+     "t": 202.41
+    },
+    {
+     "w": "a",
+     "t": 202.84
+    },
+    {
+     "w": "polite",
+     "t": 203.27
+    },
+    {
+     "w": "cleaning",
+     "t": 203.7
+    },
+    {
+     "w": "crew.",
+     "t": 204.12
+    }
+   ]
+  },
+  {
+   "start": 204.55,
+   "end": 251.96,
+   "en": "After seven weeks sealed shut, including thirteen days in orbit, the fish and shrimp are doing well, with no symptom of trouble. Each component does its job, the water stays consistent, and the whole system seems perfectly content. Nobody can defeat gravity up there, but this little team has learned to live with it. The goal is serious: if a mini ecosystem can attain balance by itself in space, future astronauts on long journeys might one day grow food and recycle air and water the same way. Not bad for a fish tank smaller than a school bag — it certainly amuses us, and it might one day keep humans alive.",
+   "title": "太空养鱼",
+   "cn": "密封关闭七个星期之后，其中包括在轨道上的十三天，鱼和虾状态良好，没有任何麻烦的征兆。每个组成部分都在做自己的工作，水质保持稳定，整个系统看起来心满意足。在上面没人能打败重力，但这支小队伍已经学会了与它共处。目标是认真的：如果一个迷你生态系统能在太空里靠自己达到平衡，未来的宇航员在长途旅行中也许有一天能用同样的方法种食物、回收空气和水。对于一个比书包还小的鱼缸来说，这可不赖——它确实逗乐了我们，而且有一天可能让人类活下去。",
+   "words": [
+    {
+     "w": "After",
+     "t": 204.55
+    },
+    {
+     "w": "seven",
+     "t": 204.98
+    },
+    {
+     "w": "weeks",
+     "t": 205.4
+    },
+    {
+     "w": "sealed",
+     "t": 205.83
+    },
+    {
+     "w": "shut,",
+     "t": 206.26
+    },
+    {
+     "w": "including",
+     "t": 206.69
+    },
+    {
+     "w": "thirteen",
+     "t": 207.11
+    },
+    {
+     "w": "days",
+     "t": 207.54
+    },
+    {
+     "w": "in",
+     "t": 207.97
+    },
+    {
+     "w": "orbit,",
+     "t": 208.39
+    },
+    {
+     "w": "the",
+     "t": 208.82
+    },
+    {
+     "w": "fish",
+     "t": 209.25
+    },
+    {
+     "w": "and",
+     "t": 209.68
+    },
+    {
+     "w": "shrimp",
+     "t": 210.1
+    },
+    {
+     "w": "are",
+     "t": 210.53
+    },
+    {
+     "w": "doing",
+     "t": 210.96
+    },
+    {
+     "w": "well,",
+     "t": 211.38
+    },
+    {
+     "w": "with",
+     "t": 211.81
+    },
+    {
+     "w": "no",
+     "t": 212.24
+    },
+    {
+     "w": "symptom",
+     "t": 212.67
+    },
+    {
+     "w": "of",
+     "t": 213.09
+    },
+    {
+     "w": "trouble.",
+     "t": 213.52
+    },
+    {
+     "w": "Each",
+     "t": 213.95
+    },
+    {
+     "w": "component",
+     "t": 214.37
+    },
+    {
+     "w": "does",
+     "t": 214.8
+    },
+    {
+     "w": "its",
+     "t": 215.23
+    },
+    {
+     "w": "job,",
+     "t": 215.66
+    },
+    {
+     "w": "the",
+     "t": 216.08
+    },
+    {
+     "w": "water",
+     "t": 216.51
+    },
+    {
+     "w": "stays",
+     "t": 216.94
+    },
+    {
+     "w": "consistent,",
+     "t": 217.36
+    },
+    {
+     "w": "and",
+     "t": 217.79
+    },
+    {
+     "w": "the",
+     "t": 218.22
+    },
+    {
+     "w": "whole",
+     "t": 218.64
+    },
+    {
+     "w": "system",
+     "t": 219.07
+    },
+    {
+     "w": "seems",
+     "t": 219.5
+    },
+    {
+     "w": "perfectly",
+     "t": 219.93
+    },
+    {
+     "w": "content.",
+     "t": 220.35
+    },
+    {
+     "w": "Nobody",
+     "t": 220.78
+    },
+    {
+     "w": "can",
+     "t": 221.21
+    },
+    {
+     "w": "defeat",
+     "t": 221.63
+    },
+    {
+     "w": "gravity",
+     "t": 222.06
+    },
+    {
+     "w": "up",
+     "t": 222.49
+    },
+    {
+     "w": "there,",
+     "t": 222.92
+    },
+    {
+     "w": "but",
+     "t": 223.34
+    },
+    {
+     "w": "this",
+     "t": 223.77
+    },
+    {
+     "w": "little",
+     "t": 224.2
+    },
+    {
+     "w": "team",
+     "t": 224.62
+    },
+    {
+     "w": "has",
+     "t": 225.05
+    },
+    {
+     "w": "learned",
+     "t": 225.48
+    },
+    {
+     "w": "to",
+     "t": 225.91
+    },
+    {
+     "w": "live",
+     "t": 226.33
+    },
+    {
+     "w": "with",
+     "t": 226.76
+    },
+    {
+     "w": "it.",
+     "t": 227.19
+    },
+    {
+     "w": "The",
+     "t": 227.61
+    },
+    {
+     "w": "goal",
+     "t": 228.04
+    },
+    {
+     "w": "is",
+     "t": 228.47
+    },
+    {
+     "w": "serious:",
+     "t": 228.9
+    },
+    {
+     "w": "if",
+     "t": 229.32
+    },
+    {
+     "w": "a",
+     "t": 229.75
+    },
+    {
+     "w": "mini",
+     "t": 230.18
+    },
+    {
+     "w": "ecosystem",
+     "t": 230.6
+    },
+    {
+     "w": "can",
+     "t": 231.03
+    },
+    {
+     "w": "attain",
+     "t": 231.46
+    },
+    {
+     "w": "balance",
+     "t": 231.89
+    },
+    {
+     "w": "by",
+     "t": 232.31
+    },
+    {
+     "w": "itself",
+     "t": 232.74
+    },
+    {
+     "w": "in",
+     "t": 233.17
+    },
+    {
+     "w": "space,",
+     "t": 233.59
+    },
+    {
+     "w": "future",
+     "t": 234.02
+    },
+    {
+     "w": "astronauts",
+     "t": 234.45
+    },
+    {
+     "w": "on",
+     "t": 234.88
+    },
+    {
+     "w": "long",
+     "t": 235.3
+    },
+    {
+     "w": "journeys",
+     "t": 235.73
+    },
+    {
+     "w": "might",
+     "t": 236.16
+    },
+    {
+     "w": "one",
+     "t": 236.58
+    },
+    {
+     "w": "day",
+     "t": 237.01
+    },
+    {
+     "w": "grow",
+     "t": 237.44
+    },
+    {
+     "w": "food",
+     "t": 237.87
+    },
+    {
+     "w": "and",
+     "t": 238.29
+    },
+    {
+     "w": "recycle",
+     "t": 238.72
+    },
+    {
+     "w": "air",
+     "t": 239.15
+    },
+    {
+     "w": "and",
+     "t": 239.57
+    },
+    {
+     "w": "water",
+     "t": 240.0
+    },
+    {
+     "w": "the",
+     "t": 240.43
+    },
+    {
+     "w": "same",
+     "t": 240.85
+    },
+    {
+     "w": "way.",
+     "t": 241.28
+    },
+    {
+     "w": "Not",
+     "t": 241.71
+    },
+    {
+     "w": "bad",
+     "t": 242.14
+    },
+    {
+     "w": "for",
+     "t": 242.56
+    },
+    {
+     "w": "a",
+     "t": 242.99
+    },
+    {
+     "w": "fish",
+     "t": 243.42
+    },
+    {
+     "w": "tank",
+     "t": 243.84
+    },
+    {
+     "w": "smaller",
+     "t": 244.27
+    },
+    {
+     "w": "than",
+     "t": 244.7
+    },
+    {
+     "w": "a",
+     "t": 245.13
+    },
+    {
+     "w": "school",
+     "t": 245.55
+    },
+    {
+     "w": "bag",
+     "t": 245.98
+    },
+    {
+     "w": "—",
+     "t": 246.41
+    },
+    {
+     "w": "it",
+     "t": 246.83
+    },
+    {
+     "w": "certainly",
+     "t": 247.26
+    },
+    {
+     "w": "amuses",
+     "t": 247.69
+    },
+    {
+     "w": "us,",
+     "t": 248.12
+    },
+    {
+     "w": "and",
+     "t": 248.54
+    },
+    {
+     "w": "it",
+     "t": 248.97
+    },
+    {
+     "w": "might",
+     "t": 249.4
+    },
+    {
+     "w": "one",
+     "t": 249.82
+    },
+    {
+     "w": "day",
+     "t": 250.25
+    },
+    {
+     "w": "keep",
+     "t": 250.68
+    },
+    {
+     "w": "humans",
+     "t": 251.11
+    },
+    {
+     "w": "alive.",
+     "t": 251.53
+    }
+   ]
+  },
+  {
+   "start": 265.3,
+   "end": 287.38,
+   "en": "Today's idiom is \"music to my ears.\" It means news or a sound that makes you very happy to hear. A song built from your own humming? Music to my ears. Healthy fish in space? Also music to my ears. For example: \"You cooked my favourite dinner — that's music to my ears!\"",
+   "title": "今日俚语",
+   "cn": "今天的俚语是 \"music to my ears\"。它的意思是让你听了非常开心的消息或声音。一首用你自己的哼唱做成的歌？简直是天籁。太空里健康的鱼？也是天籁。比如：\"You cooked my favourite dinner — that's music to my ears!\"（你做了我最喜欢的晚餐——这话太中听了！）",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 265.3
+    },
+    {
+     "w": "idiom",
+     "t": 265.72
+    },
+    {
+     "w": "is",
+     "t": 266.13
+    },
+    {
+     "w": "\"music",
+     "t": 266.55
+    },
+    {
+     "w": "to",
+     "t": 266.97
+    },
+    {
+     "w": "my",
+     "t": 267.38
+    },
+    {
+     "w": "ears.\"",
+     "t": 267.8
+    },
+    {
+     "w": "It",
+     "t": 268.22
+    },
+    {
+     "w": "means",
+     "t": 268.63
+    },
+    {
+     "w": "news",
+     "t": 269.05
+    },
+    {
+     "w": "or",
+     "t": 269.47
+    },
+    {
+     "w": "a",
+     "t": 269.88
+    },
+    {
+     "w": "sound",
+     "t": 270.3
+    },
+    {
+     "w": "that",
+     "t": 270.72
+    },
+    {
+     "w": "makes",
+     "t": 271.13
+    },
+    {
+     "w": "you",
+     "t": 271.55
+    },
+    {
+     "w": "very",
+     "t": 271.97
+    },
+    {
+     "w": "happy",
+     "t": 272.38
+    },
+    {
+     "w": "to",
+     "t": 272.8
+    },
+    {
+     "w": "hear.",
+     "t": 273.22
+    },
+    {
+     "w": "A",
+     "t": 273.63
+    },
+    {
+     "w": "song",
+     "t": 274.05
+    },
+    {
+     "w": "built",
+     "t": 274.47
+    },
+    {
+     "w": "from",
+     "t": 274.88
+    },
+    {
+     "w": "your",
+     "t": 275.3
+    },
+    {
+     "w": "own",
+     "t": 275.72
+    },
+    {
+     "w": "humming?",
+     "t": 276.13
+    },
+    {
+     "w": "Music",
+     "t": 276.55
+    },
+    {
+     "w": "to",
+     "t": 276.96
+    },
+    {
+     "w": "my",
+     "t": 277.38
+    },
+    {
+     "w": "ears.",
+     "t": 277.8
+    },
+    {
+     "w": "Healthy",
+     "t": 278.21
+    },
+    {
+     "w": "fish",
+     "t": 278.63
+    },
+    {
+     "w": "in",
+     "t": 279.05
+    },
+    {
+     "w": "space?",
+     "t": 279.46
+    },
+    {
+     "w": "Also",
+     "t": 279.88
+    },
+    {
+     "w": "music",
+     "t": 280.3
+    },
+    {
+     "w": "to",
+     "t": 280.71
+    },
+    {
+     "w": "my",
+     "t": 281.13
+    },
+    {
+     "w": "ears.",
+     "t": 281.55
+    },
+    {
+     "w": "For",
+     "t": 281.96
+    },
+    {
+     "w": "example:",
+     "t": 282.38
+    },
+    {
+     "w": "\"You",
+     "t": 282.8
+    },
+    {
+     "w": "cooked",
+     "t": 283.21
+    },
+    {
+     "w": "my",
+     "t": 283.63
+    },
+    {
+     "w": "favourite",
+     "t": 284.05
+    },
+    {
+     "w": "dinner",
+     "t": 284.46
+    },
+    {
+     "w": "—",
+     "t": 284.88
+    },
+    {
+     "w": "that's",
+     "t": 285.3
+    },
+    {
+     "w": "music",
+     "t": 285.71
+    },
+    {
+     "w": "to",
+     "t": 286.13
+    },
+    {
+     "w": "my",
+     "t": 286.55
+    },
+    {
+     "w": "ears!\"",
+     "t": 286.96
+    }
+   ]
+  },
+  {
+   "start": 293.76,
+   "end": 310.83,
+   "en": "So, if you could hum one tune and turn it into a song, what would it sound like? And would you trust a tiny fish tank to keep astronauts alive one day? Answering is optional, but we would love to hear from you. Share this episode with a friend.",
+   "title": "结束语与互动问题",
+   "cn": "那么，如果你能哼一个调子并把它变成一首歌，它会听起来怎么样？你会相信一个小小的鱼缸有一天能让宇航员活下去吗？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。",
+   "words": [
+    {
+     "w": "So,",
+     "t": 293.76
+    },
+    {
+     "w": "if",
+     "t": 294.11
+    },
+    {
+     "w": "you",
+     "t": 294.46
+    },
+    {
+     "w": "could",
+     "t": 294.81
+    },
+    {
+     "w": "hum",
+     "t": 295.15
+    },
+    {
+     "w": "one",
+     "t": 295.5
+    },
+    {
+     "w": "tune",
+     "t": 295.85
+    },
+    {
+     "w": "and",
+     "t": 296.2
+    },
+    {
+     "w": "turn",
+     "t": 296.55
+    },
+    {
+     "w": "it",
+     "t": 296.9
+    },
+    {
+     "w": "into",
+     "t": 297.24
+    },
+    {
+     "w": "a",
+     "t": 297.59
+    },
+    {
+     "w": "song,",
+     "t": 297.94
+    },
+    {
+     "w": "what",
+     "t": 298.29
+    },
+    {
+     "w": "would",
+     "t": 298.64
+    },
+    {
+     "w": "it",
+     "t": 298.99
+    },
+    {
+     "w": "sound",
+     "t": 299.33
+    },
+    {
+     "w": "like?",
+     "t": 299.68
+    },
+    {
+     "w": "And",
+     "t": 300.03
+    },
+    {
+     "w": "would",
+     "t": 300.38
+    },
+    {
+     "w": "you",
+     "t": 300.73
+    },
+    {
+     "w": "trust",
+     "t": 301.08
+    },
+    {
+     "w": "a",
+     "t": 301.42
+    },
+    {
+     "w": "tiny",
+     "t": 301.77
+    },
+    {
+     "w": "fish",
+     "t": 302.12
+    },
+    {
+     "w": "tank",
+     "t": 302.47
+    },
+    {
+     "w": "to",
+     "t": 302.82
+    },
+    {
+     "w": "keep",
+     "t": 303.17
+    },
+    {
+     "w": "astronauts",
+     "t": 303.51
+    },
+    {
+     "w": "alive",
+     "t": 303.86
+    },
+    {
+     "w": "one",
+     "t": 304.21
+    },
+    {
+     "w": "day?",
+     "t": 304.56
+    },
+    {
+     "w": "Answering",
+     "t": 304.91
+    },
+    {
+     "w": "is",
+     "t": 305.26
+    },
+    {
+     "w": "optional,",
+     "t": 305.6
+    },
+    {
+     "w": "but",
+     "t": 305.95
+    },
+    {
+     "w": "we",
+     "t": 306.3
+    },
+    {
+     "w": "would",
+     "t": 306.65
+    },
+    {
+     "w": "love",
+     "t": 307.0
+    },
+    {
+     "w": "to",
+     "t": 307.35
+    },
+    {
+     "w": "hear",
+     "t": 307.69
+    },
+    {
+     "w": "from",
+     "t": 308.04
+    },
+    {
+     "w": "you.",
+     "t": 308.39
+    },
+    {
+     "w": "Share",
+     "t": 308.74
+    },
+    {
+     "w": "this",
+     "t": 309.09
+    },
+    {
+     "w": "episode",
+     "t": 309.44
+    },
+    {
+     "w": "with",
+     "t": 309.78
+    },
+    {
+     "w": "a",
+     "t": 310.13
+    },
+    {
+     "w": "friend.",
+     "t": 310.48
+    }
+   ]
+  },
+  {
+   "start": 316.17,
+   "end": 324.22,
+   "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!",
+   "title": "告别",
+   "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！",
+   "words": [
+    {
+     "w": "That's",
+     "t": 316.17
+    },
+    {
+     "w": "all",
+     "t": 316.52
+    },
+    {
+     "w": "for",
+     "t": 316.87
+    },
+    {
+     "w": "today.",
+     "t": 317.22
+    },
+    {
+     "w": "Thank",
+     "t": 317.57
+    },
+    {
+     "w": "you",
+     "t": 317.92
+    },
+    {
+     "w": "for",
+     "t": 318.27
+    },
+    {
+     "w": "listening",
+     "t": 318.62
+    },
+    {
+     "w": "and",
+     "t": 318.97
+    },
+    {
+     "w": "learning",
+     "t": 319.32
+    },
+    {
+     "w": "with",
+     "t": 319.67
+    },
+    {
+     "w": "us.",
+     "t": 320.02
+    },
+    {
+     "w": "Keep",
+     "t": 320.37
+    },
+    {
+     "w": "asking",
+     "t": 320.72
+    },
+    {
+     "w": "questions",
+     "t": 321.07
+    },
+    {
+     "w": "—",
+     "t": 321.42
+    },
+    {
+     "w": "see",
+     "t": 321.77
+    },
+    {
+     "w": "you",
+     "t": 322.12
+    },
+    {
+     "w": "in",
+     "t": 322.47
+    },
+    {
+     "w": "the",
+     "t": 322.82
+    },
+    {
+     "w": "next",
+     "t": 323.17
+    },
+    {
+     "w": "episode.",
+     "t": 323.52
+    },
+    {
+     "w": "Goodbye!",
+     "t": 323.87
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "music to my ears",
+    "phon": "/ˈmjuːzɪk tuː maɪ ɪərz/",
+    "meaning": "(习语) 中听的话；天籁之音",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: Healthy fish in space? Also music to my ears."
+   },
+   {
+    "word": "arrow",
+    "phon": "/ˈæroʊ/",
+    "meaning": "(n.) 箭头；箭",
+    "tags": [],
+    "example": "Example: Tap the little record arrow, hum a melody aloud into your phone."
+   },
+   {
+    "word": "aloud",
+    "phon": "/əˈlaʊd/",
+    "meaning": "(adv.) 大声地；出声地",
+    "tags": [],
+    "example": "Example: Hum a melody aloud into your phone."
+   },
+   {
+    "word": "stubborn",
+    "phon": "/ˈstʌbərn/",
+    "meaning": "(adj.) 顽固的；难处理的",
+    "tags": [],
+    "example": "Example: One stubborn verse annoys you."
+   },
+   {
+    "word": "resign",
+    "phon": "/rɪˈzaɪn/",
+    "meaning": "(v.) 辞职；认命（resign yourself to）",
+    "tags": [],
+    "example": "Example: You no longer resign yourself to starting again."
+   },
+   {
+    "word": "accuse",
+    "phon": "/əˈkjuːz/",
+    "meaning": "(v.) 指责；控告",
+    "tags": [],
+    "example": "Example: Nobody can accuse it of pretending to be human-made."
+   },
+   {
+    "word": "platform",
+    "phon": "/ˈplætfɔːrm/",
+    "meaning": "(n.) 平台",
+    "tags": [],
+    "example": "Example: It is rolling out now on Google's music platform and apps."
+   },
+   {
+    "word": "recreation",
+    "phon": "/ˌriːkriˈeɪʃn/",
+    "meaning": "(n.) 娱乐；消遣",
+    "tags": [],
+    "example": "Example: Recreation will never sound the same."
+   },
+   {
+    "word": "narrow",
+    "phon": "/ˈnæroʊ/",
+    "meaning": "(adj.) 狭窄的",
+    "tags": [],
+    "example": "Example: Only about three and a half litres of water, a narrow little world."
+   },
+   {
+    "word": "claw",
+    "phon": "/klɔː/",
+    "meaning": "(n.) 爪；螯",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: The shrimp, with their tiny claws, tidy away leftovers."
+   },
+   {
+    "word": "symptom",
+    "phon": "/ˈsɪmptəm/",
+    "meaning": "(n.) 症状；征兆",
+    "tags": [],
+    "example": "Example: The fish and shrimp are doing well, with no symptom of trouble."
+   },
+   {
+    "word": "component",
+    "phon": "/kəmˈpoʊnənt/",
+    "meaning": "(n.) 组成部分；组件",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Each component does its job."
+   },
+   {
+    "word": "consistent",
+    "phon": "/kənˈsɪstənt/",
+    "meaning": "(adj.) 稳定的；始终如一的",
+    "tags": [],
+    "example": "Example: The water stays consistent."
+   },
+   {
+    "word": "content",
+    "phon": "/kənˈtent/",
+    "meaning": "(adj.) 满足的；满意的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: The whole system seems perfectly content."
+   },
+   {
+    "word": "defeat",
+    "phon": "/dɪˈfiːt/",
+    "meaning": "(v.) 打败；战胜",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Nobody can defeat gravity up there."
+   },
+   {
+    "word": "attain",
+    "phon": "/əˈteɪn/",
+    "meaning": "(v.) 达到；实现",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: If a mini ecosystem can attain balance by itself in space."
+   },
+   {
+    "word": "amuse",
+    "phon": "/əˈmjuːz/",
+    "meaning": "(v.) 逗乐；使发笑",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: It certainly amuses us."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "What does Lyria 4 do before it makes a single note?\nA. It plans the whole song: intro, verse, chorus, bridge and outro\nB. It asks a sheep for help\nC. It deletes your humming\nD. It changes the water in a fish tank",
+     "What can you do if one verse annoys you?\nA. Throw away the whole song\nB. Ask it to redo that section or swap one instrument\nC. Resign from the band\nD. Feed the shrimp",
+     "What lives inside the sealed aquarium in orbit?\nA. A cat, a dog and a drone\nB. Zebrafish, small shrimp, water plants and microbes\nC. Only water, nothing else\nD. Two astronauts",
+     "What does \"music to my ears\" mean?\nA. News or a sound that makes you very happy to hear\nB. A song that is too loud\nC. Music played inside a fish tank\nD. A tune nobody can hum"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language while keeping the same singer's voice and melody."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "ask it to redo…"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是核心结构 "
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "ask somebody to do something"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "（让某人做某事）：ask 后面先跟宾语 it，再跟带 to 的不定式 to redo。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "后面 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "swap one instrument"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 和 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "translate the lyrics…"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 与 redo "
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "并列"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，共用前面的 to，所以不用重复写 to swap、to translate——英文里并列的不定式只在第一个前面加 to。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "or even"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 表示递进：“甚至还可以……”，even 放在 or 后面加强语气。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "while keeping the same singer's voice and melody"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "："
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "while"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "（同时）后面跟"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "动名词"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " keeping，表示“同时保留……”。while 后面接 doing 是常见搭配，相当于 while it keeps…的省略说法。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：你只要让它重做那一段、换掉一件乐器，甚至把歌词翻译成另一种语言，同时保留同一位歌手的嗓音和旋律。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "If a mini ecosystem can attain balance by itself in space, future astronauts on long journeys might one day grow food and recycle air and water the same way."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "If…"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 引导"
+         },
+         {
+          "name": "b",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "条件状语从句"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：“如果一个迷你生态系统能在太空里靠自己达到平衡”。if 从句里用 can attain，表示现在能做到的事。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "by itself"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是固定短语，意思是“靠它自己、独自”，itself 指代前面的 ecosystem。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "主句是 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "future astronauts… might one day grow food and recycle air and water"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：might 表示“也许会”，比 will 更不确定；one day 是“有一天”。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "on long journeys"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是介词短语，修饰 astronauts：“在长途旅行中的（宇航员）”。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "the same way"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 放在句末作状语：“用同样的方法”。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：如果一个迷你生态系统能在太空里靠自己达到平衡，未来的宇航员在长途旅行中也许有一天能用同样的方法种食物、回收空气和水。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "NARROW"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（狭窄的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ACCUSE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（指责；控告）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "COMPONENT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（组成部分；组件）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CONSISTENT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（稳定的；始终如一的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "SYMPTOM"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（症状；征兆）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "STUBBORN"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（顽固的；难处理的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PLATFORM"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（平台）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "EARS"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（耳朵）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "DEFEAT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（打败；战胜）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "RECREATION"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（娱乐；消遣）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Before it makes a single note, it plans the whole song: intro, verse, chorus, bridge and outro.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Inside live zebrafish, small shrimp, water plants and microbes.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It means news or a sound that makes you very happy to hear.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. redo  2. swap  3. translate"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. keeping  2. living  3. singing"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. ears  2. happy  3. ears"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "A",
+    "B",
+    "B",
+    "A"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. ask somebody to do：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "You just ask it to ____ that section.",
+       "options": [
+        "redo",
+        "undo",
+        "overdo"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "You can ask it to ____ one instrument.",
+       "options": [
+        "swim",
+        "swap",
+        "sweep"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "You can ask it to ____ the lyrics into another language.",
+       "options": [
+        "transport",
+        "transplant",
+        "translate"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. while + doing：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "It translates the lyrics while ____ the same voice.",
+       "options": [
+        "keeping",
+        "keep",
+        "kept"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "The shrimp tidy leftovers while ____ in the tank.",
+       "options": [
+        "live",
+        "living",
+        "lived"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Hum a tune while ____ in the shower.",
+       "options": [
+        "sing",
+        "sang",
+        "singing"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "C. 俚语 music to my ears：用括号里的词补全",
+     "items": [
+      {
+       "prompt": "A song from your own humming? Music to my ____.",
+       "options": [
+        "ears",
+        "eyes",
+        "nose"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "It means news that makes you very ____ to hear.",
+       "options": [
+        "hungry",
+        "happy",
+        "sleepy"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Healthy fish in space? Also music to my ____.",
+       "options": [
+        "hands",
+        "feet",
+        "ears"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language while keeping the same singer's voice and melody.",
+    "If a mini ecosystem can attain balance by itself in space, future astronauts on long journeys might one day grow food and recycle air and water the same way."
+   ]
+  },
+  "crossword": {
+   "nrows": 14,
+   "ncols": 12,
+   "words": [
+    {
+     "word": "NARROW",
+     "row": 0,
+     "col": 2,
+     "dir": "A",
+     "num": 1,
+     "cn": "狭窄的",
+     "clue": "Small in width; not wide. Example: Only about three and a half litres of water, a ___ little world."
+    },
+    {
+     "word": "ACCUSE",
+     "row": 0,
+     "col": 3,
+     "dir": "D",
+     "num": 2,
+     "cn": "指责；控告",
+     "clue": "To say that someone did something wrong. Example: Nobody can ___ it of pretending to be human-made."
+    },
+    {
+     "word": "COMPONENT",
+     "row": 2,
+     "col": 5,
+     "dir": "D",
+     "num": 3,
+     "cn": "组成部分；组件",
+     "clue": "One part of a larger system or machine. Example: Each ___ does its job."
+    },
+    {
+     "word": "CONSISTENT",
+     "row": 3,
+     "col": 8,
+     "dir": "D",
+     "num": 4,
+     "cn": "稳定的；始终如一的",
+     "clue": "Staying the same, without big changes. Example: The water stays ___."
+    },
+    {
+     "word": "SYMPTOM",
+     "row": 4,
+     "col": 3,
+     "dir": "A",
+     "num": 5,
+     "cn": "症状；征兆",
+     "clue": "A sign that something is wrong or ill. Example: The fish and shrimp are doing well, with no ___ of trouble."
+    },
+    {
+     "word": "STUBBORN",
+     "row": 5,
+     "col": 11,
+     "dir": "D",
+     "num": 6,
+     "cn": "顽固的；难处理的",
+     "clue": "Difficult to change or deal with; refusing to give up. Example: One ___ verse annoys you."
+    },
+    {
+     "word": "PLATFORM",
+     "row": 6,
+     "col": 2,
+     "dir": "D",
+     "num": 7,
+     "cn": "平台",
+     "clue": "An online service or system people use. Example: It is rolling out now on Google's music ___ and apps."
+    },
+    {
+     "word": "EARS",
+     "row": 8,
+     "col": 5,
+     "dir": "A",
+     "num": 8,
+     "cn": "耳朵",
+     "clue": "The parts of your head you hear with. Example: Healthy fish in space? Also music to my ___."
+    },
+    {
+     "word": "DEFEAT",
+     "row": 10,
+     "col": 0,
+     "dir": "A",
+     "num": 9,
+     "cn": "打败；战胜",
+     "clue": "To win against someone or something. Example: Nobody can ___ gravity up there."
+    },
+    {
+     "word": "RECREATION",
+     "row": 12,
+     "col": 2,
+     "dir": "A",
+     "num": 10,
+     "cn": "娱乐；消遣",
+     "clue": "Activities you do for fun in your free time. Example: ___ will never sound the same."
+    }
+   ]
+  }
+ }
+}

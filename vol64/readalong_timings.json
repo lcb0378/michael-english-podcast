@@ -1,0 +1,253 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 30.83,
+    "end": 33.87,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 33.87,
+    "end": 45.15,
+    "en": "Today, a tune you hum in the shower can grow into a whole song, and a few tiny fish are running their own home in space."
+   },
+   {
+    "start": 45.15,
+    "end": 54.26,
+    "en": "Google has just released a music model called Lyria 4, while scientists in Chongqing sent a sealed mini aquarium into orbit."
+   },
+   {
+    "start": 54.26,
+    "end": 56.86,
+    "en": "One story sings, the other swims."
+   },
+   {
+    "start": 56.86,
+    "end": 57.3,
+    "en": "Ready?"
+   },
+   {
+    "start": 57.3,
+    "end": 58.6,
+    "en": "Let's press play!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "哼唱变歌",
+  "blocks": [
+   {
+    "start": 70.42,
+    "end": 77.96,
+    "en": "Google's newest music model, Lyria 4, works less like a vending machine and more like a bandmate."
+   },
+   {
+    "start": 77.96,
+    "end": 87.73,
+    "en": "Before it makes a single note, it plans the whole song: intro, verse, chorus, bridge and outro, plus tempo, instruments and lyrics."
+   },
+   {
+    "start": 87.73,
+    "end": 89.94,
+    "en": "Then you can join in."
+   },
+   {
+    "start": 89.94,
+    "end": 99.26,
+    "en": "Tap the little record arrow, hum a melody aloud into your phone, and it can turn your humming into an instrument."
+   },
+   {
+    "start": 99.26,
+    "end": 105.47,
+    "en": "Upload a guitar riff, and it builds the rest of the band around you."
+   },
+   {
+    "start": 105.47,
+    "end": 113.46,
+    "en": "Songs can run up to five minutes, in studio-quality sound, so even a fifteen-second idea can grow up."
+   },
+   {
+    "start": 113.46,
+    "end": 115.68,
+    "en": "The real magic is editing."
+   },
+   {
+    "start": 115.68,
+    "end": 126.77,
+    "en": "If the chorus is perfect but one stubborn verse annoys you, you no longer throw away the whole song and resign yourself to starting again."
+   },
+   {
+    "start": 126.77,
+    "end": 138.75,
+    "en": "You just ask it to redo that section, swap one instrument, or even translate the lyrics into another language while keeping the same singer's voice and melody."
+   },
+   {
+    "start": 138.75,
+    "end": 145.85,
+    "en": "Every track carries an invisible watermark, so nobody can accuse it of pretending to be human-made."
+   },
+   {
+    "start": 145.85,
+    "end": 150.74,
+    "en": "It is rolling out now on Google's music platform and apps."
+   },
+   {
+    "start": 150.74,
+    "end": 156.06,
+    "en": "Recreation will never sound the same: your shower humming just got promoted."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "太空养鱼",
+  "blocks": [
+   {
+    "start": 168.68,
+    "end": 172.1,
+    "en": "Now, from the recording studio to outer space."
+   },
+   {
+    "start": 172.1,
+    "end": 184.48,
+    "en": "Scientists at Chongqing University built a tiny sealed aquarium — only about three and a half litres of water, a narrow little world — and sent it into orbit."
+   },
+   {
+    "start": 184.48,
+    "end": 188.33,
+    "en": "Inside live zebrafish, small shrimp, water plants and microbes."
+   },
+   {
+    "start": 188.33,
+    "end": 194.3,
+    "en": "Nobody feeds them, nobody changes the water, and no air comes in or out."
+   },
+   {
+    "start": 194.3,
+    "end": 204.55,
+    "en": "The plants make oxygen, the microbes clean up waste, and the shrimp, with their tiny claws, tidy away leftovers like a polite cleaning crew."
+   },
+   {
+    "start": 204.55,
+    "end": 213.95,
+    "en": "After seven weeks sealed shut, including thirteen days in orbit, the fish and shrimp are doing well, with no symptom of trouble."
+   },
+   {
+    "start": 213.95,
+    "end": 220.78,
+    "en": "Each component does its job, the water stays consistent, and the whole system seems perfectly content."
+   },
+   {
+    "start": 220.78,
+    "end": 227.62,
+    "en": "Nobody can defeat gravity up there, but this little team has learned to live with it."
+   },
+   {
+    "start": 227.62,
+    "end": 241.71,
+    "en": "The goal is serious: if a mini ecosystem can attain balance by itself in space, future astronauts on long journeys might one day grow food and recycle air and water the same way."
+   },
+   {
+    "start": 241.71,
+    "end": 251.96,
+    "en": "Not bad for a fish tank smaller than a school bag — it certainly amuses us, and it might one day keep humans alive."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 265.3,
+    "end": 268.22,
+    "en": "Today's idiom is \"music to my ears.\""
+   },
+   {
+    "start": 268.22,
+    "end": 273.63,
+    "en": "It means news or a sound that makes you very happy to hear."
+   },
+   {
+    "start": 273.63,
+    "end": 276.55,
+    "en": "A song built from your own humming?"
+   },
+   {
+    "start": 276.55,
+    "end": 278.21,
+    "en": "Music to my ears."
+   },
+   {
+    "start": 278.21,
+    "end": 279.88,
+    "en": "Healthy fish in space?"
+   },
+   {
+    "start": 279.88,
+    "end": 281.96,
+    "en": "Also music to my ears."
+   },
+   {
+    "start": 281.96,
+    "end": 287.38,
+    "en": "For example: \"You cooked my favourite dinner — that's music to my ears!\""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 293.76,
+    "end": 300.03,
+    "en": "So, if you could hum one tune and turn it into a song, what would it sound like?"
+   },
+   {
+    "start": 300.03,
+    "end": 304.91,
+    "en": "And would you trust a tiny fish tank to keep astronauts alive one day?"
+   },
+   {
+    "start": 304.91,
+    "end": 308.74,
+    "en": "Answering is optional, but we would love to hear from you."
+   },
+   {
+    "start": 308.74,
+    "end": 310.83,
+    "en": "Share this episode with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 316.17,
+    "end": 317.57,
+    "en": "That's all for today."
+   },
+   {
+    "start": 317.57,
+    "end": 320.37,
+    "en": "Thank you for listening and learning with us."
+   },
+   {
+    "start": 320.37,
+    "end": 323.87,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 323.87,
+    "end": 324.22,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]
