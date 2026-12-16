@@ -1,5 +1,16 @@
 [
  {
+  "id": "vol64",
+  "title": "哼唱变歌与太空养鱼",
+  "words": 572,
+  "duration": "5分33秒",
+  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/cover.png",
+  "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/audio.mp3",
+  "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/video_v1.mp4",
+  "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol64/Vol64_晚读讲义_哼唱变歌与太空养鱼_v1.pdf",
+  "pdfName": "Vol64_晚读讲义_哼唱变歌与太空养鱼_v1.pdf"
+ },
+ {
   "id": "vol63",
   "title": "苹果智能进中国与绵羊无人机外卖",
   "words": 565,
