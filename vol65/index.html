@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.65 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol65/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol65/cover.png" controls playsinline preload="metadata"></video>
+<h1>🔘 Vol.65 · 谷歌AI开关与超导逼近冰点</h1>
+<div class="meta">英文 576 词 ｜ 音频 5分28秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol65/story-switch.png" alt="谷歌AI开关">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol65/story-superconductor.png" alt="超导逼近冰点">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">break the ice</span> <span class="phon">/breɪk ðiː aɪs/</span> (习语) 打破僵局；使人放松交谈<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: A good question can <b>break the ice</b> at a party.</div>
+</div>
+<div class="vocab">
+  <span class="word">artificial</span> <span class="phon">/ˌɑːrtɪˈfɪʃl/</span> (adj.) 人工的；人造的<br>
+  
+  <div class="example">Example: One story is about <b>artificial</b> intelligence and permission.</div>
+</div>
+<div class="vocab">
+  <span class="word">grasp</span> <span class="phon">/ɡræsp/</span> (v.) 理解；抓住<br>
+  
+  <div class="example">Example: The lesson is simple enough to <b>grasp</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">adequate</span> <span class="phon">/ˈædɪkwət/</span> (adj.) 充足的；足够的<br>
+  
+  <div class="example">Example: An <b>adequate</b> warning after the party is not an invitation.</div>
+</div>
+<div class="vocab">
+  <span class="word">corrupt</span> <span class="phon">/kəˈrʌpt/</span> (v.) 破坏；使腐败<br>
+  
+  <div class="example">Example: Trust, once <b>corrupted</b> by a surprise, is harder to repair.</div>
+</div>
+<div class="vocab">
+  <span class="word">ample</span> <span class="phon">/ˈæmpl/</span> (adj.) 充足的；丰富的<br>
+  
+  <div class="example">Example: That gives families <b>ample</b> choice.</div>
+</div>
+<div class="vocab">
+  <span class="word">advantage</span> <span class="phon">/ədˈvæntɪdʒ/</span> (n.) 优势；好处<br>
+  
+  <div class="example">Example: Schools get an <b>advantage</b> when they plan lessons.</div>
+</div>
+<div class="vocab">
+  <span class="word">curriculum</span> <span class="phon">/kəˈrɪkjələm/</span> (n.) 课程；全部课程<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Schools plan the <b>curriculum</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">frost</span> <span class="phon">/frɔːst/</span> (n.) 霜；冰冻<br>
+  
+  <div class="example">Example: It is close to the <b>frost</b> on a winter window.</div>
+</div>
+<div class="vocab">
+  <span class="word">consume</span> <span class="phon">/kənˈsuːm/</span> (v.) 消耗<br>
+  
+  <div class="example">Example: Power lines might <b>consume</b> far less electricity.</div>
+</div>
+<div class="vocab">
+  <span class="word">beneath</span> <span class="phon">/bɪˈniːθ/</span> (prep.) 在……之下<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Here is the giant catch hiding <b>beneath</b> the headline.</div>
+</div>
+<div class="vocab">
+  <span class="word">atmosphere</span> <span class="phon">/ˈætməsfɪr/</span> (n.) 大气；气氛<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Millions of times the pressure of the <b>atmosphere</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">souvenir</span> <span class="phon">/ˌsuːvəˈnɪr/</span> (n.) 纪念品<br>
+  
+  <div class="example">Example: Nobody is taking home a <b>souvenir</b> for the kitchen.</div>
+</div>
+<div class="vocab">
+  <span class="word">describe</span> <span class="phon">/dɪˈskraɪb/</span> (v.) 描述<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Scientists <b>describe</b> tiny hydrogen cages.</div>
+</div>
+<div class="vocab">
+  <span class="word">foresee</span> <span class="phon">/fɔːrˈsiː/</span> (v.) 预见<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Scientists can now <b>foresee</b> a path closer to everyday temperatures.</div>
+</div>
+<div class="vocab">
+  <span class="word">embassy</span> <span class="phon">/ˈembəsi/</span> (n.) 大使馆<br>
+  
+  <div class="example">Example: Reaching the front door of a very fancy <b>embassy</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">helpful</span> <span class="phon">/ˈhelpfl/</span> (adj.) 有帮助的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Imagine a <b>helpful</b> robot vacuum hiding the off switch.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 12, "ncols": 13, "words": [{"word": "FROST", "row": 0, "col": 10, "dir": "D", "num": 1, "cn": "霜；冰冻", "clue": "A thin layer of ice on a cold surface. Example: It is close to the ___ on a winter window."}, {"word": "GEMINI", "row": 1, "col": 4, "dir": "D", "num": 2, "cn": "谷歌的 AI 聊天机器人", "clue": "Google's AI chatbot in today's story. Example: The regulator says Google switched its ___ chatbot on by default."}, {"word": "SCHOOL", "row": 1, "col": 7, "dir": "D", "num": 3, "cn": "学校", "clue": "A place where students learn. Example: That gives families choice and each ___ an advantage."}, {"word": "SWITCH", "row": 2, "col": 0, "dir": "D", "num": 4, "cn": "开关", "clue": "A control that turns something on or off. Example: Parents and schools could not easily turn the features off; they needed a real ___."}, {"word": "ELECTRON", "row": 2, "col": 4, "dir": "A", "num": 5, "cn": "电子", "clue": "A tiny particle with a negative electric charge. Example: The cages seem to help each ___ behave."}, {"word": "HYDROGEN", "row": 3, "col": 12, "dir": "D", "num": 6, "cn": "氢", "clue": "The lightest chemical element. Example: Scientists describe tiny ___ cages around the metal atoms."}, {"word": "PARENT", "row": 4, "col": 2, "dir": "D", "num": 7, "cn": "家长；父母", "clue": "A mother or father. Example: It happened without clearly telling a ___ or getting permission."}, {"word": "EMBASSY", "row": 5, "col": 9, "dir": "D", "num": 8, "cn": "大使馆", "clue": "The office of a country's representatives abroad. Example: Think of reaching the front door of a very fancy ___."}, {"word": "CURRICULUM", "row": 6, "col": 0, "dir": "A", "num": 9, "cn": "课程", "clue": "The subjects and lessons taught at school. Example: Schools can plan the ___ with an advantage."}, {"word": "PRESSURE", "row": 9, "col": 5, "dir": "A", "num": 10, "cn": "压力", "clue": "Force pushing on something. Example: The material works only under extreme ___."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { delete filled[i]; delete used[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. Why did the FTC act against Google?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. Gemini was switched on by default for under-thirteens without clear parental permission</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. A robot vacuum hid under a sofa</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. Search had too much frost on it</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Schools asked for more homework</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. Where does the one billion dollars go under the proposed settlement?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. To every family</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. To the government as a civil penalty</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. To a fish tank</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. To the embassy</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What temperature did the Jilin University teams reach?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. Hotter than boiling water</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Exactly room temperature at normal pressure</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. About minus three degrees Celsius</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Colder than deep space</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. Why can nobody use the superconductor at home tomorrow?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. It only works on Tuesdays</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. It needs extreme pressure inside special diamond equipment</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. It is afraid of frost</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. It has no electrons</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：B</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [0, 1, 2, 1];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Under the proposed settlement, which still needs a judge to approve it, the money is a civil penalty, so it goes to the government, not to families.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>Under the proposed settlement</i> 是介词短语，意思是“根据拟议中的和解方案”，先交代背景。</li>
+  <li><i>which still needs a judge to approve it</i> 是 <b>which 引导的非限制性定语从句</b>，补充说明 settlement：这个方案仍需要法官批准。前后有逗号隔开，拿掉它主句仍然完整。</li>
+  <li><i>needs a judge to approve it</i> 是 <b>need somebody to do something</b>（需要某人做某事）。</li>
+  <li>主句是 <i>the money is a civil penalty</i>；后面的 <i>so</i> 引出结果：“所以它交给政府”。</li>
+  <li><i>not to families</i> 是省略说法，完整意思接近 <i>it does not go to families</i>，用对照把去向说清楚。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Think of it as reaching the front door of a very fancy embassy, then discovering the door weighs as much as a mountain.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>Think of it as…</i> 是固定结构 <b>think of something as…</b>，意思是“把某事想成……”。</li>
+  <li><i>reaching the front door</i> 用<b>动名词</b> reaching 作 as 后面的内容：“走到了正门前”。</li>
+  <li><i>then discovering…</i> 与 reaching <b>并列</b>，所以也用 -ing 形式：然后发现……。</li>
+  <li><i>the door weighs as much as a mountain</i> 里，<i>as much as</i> 表示“和……一样多/一样重”，这里是夸张说法，强调门重得离谱。</li>
+  <li>整句把科研进展比作走到大使馆门口：离目标更近了，但最后那扇门仍然极难推开。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. which 非限制性定语从句：用括号里的词补全</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">Under the proposed settlement, ____ still needs a judge to approve it, the money is a civil penalty.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">which</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">what</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">who</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：which</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">Google must offer a version of Search, ____ has no Gemini chat features.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">what</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">which</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">who</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：which</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">The material, ____ works only under extreme pressure, is not ready for homes.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">what</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">who</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">which</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：which</p>
+</div>
+<p class="p4-gname">B. think of … as + doing：用括号里的词补全</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Think of it as ____ the front door.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">reaching</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">reach</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">reached</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：reaching</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">Then ____ the door weighs as much as a mountain.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">discover</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">discovering</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">discovered</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：discovering</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">Think of a switch as ____ people a choice.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">give</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">gave</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">giving</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：giving</p>
+</div>
+<p class="p4-gname">C. 俚语 break the ice：用括号里的词补全</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">A good question can break the ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">ice</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">snow</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">frost</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：ice</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">It means to make people feel ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">tired</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">relaxed</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">hungry</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：relaxed</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">It helps people start ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">sleeping</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">running</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">talking</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：talking</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>Under the proposed settlement, which still needs a judge to approve it, the money is a civil penalty, so it goes to the government, not to families.</li>
+<li>Think of it as reaching the front door of a very fancy embassy, then discovering the door weighs as much as a mountain.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[0, 1, 2], [0, 1, 2], [0, 1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">1</span><span class="cwl">F</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">2</span><span class="cwl">G</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">4</span><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">W</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">H</span></td></tr><tr><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">Y</span></td></tr><tr><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td></tr><tr><td class="cwc"><span class="cwn">9</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td></tr><tr><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">B</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">P</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr></table></div>1 竖 → <b>FROST</b>（霜；冰冻）<br>2 竖 → <b>GEMINI</b>（谷歌的 AI 聊天机器人）<br>3 竖 → <b>SCHOOL</b>（学校）<br>4 竖 → <b>SWITCH</b>（开关）<br>5 横 → <b>ELECTRON</b>（电子）<br>6 竖 → <b>HYDROGEN</b>（氢）<br>7 竖 → <b>PARENT</b>（家长；父母）<br>8 竖 → <b>EMBASSY</b>（大使馆）<br>9 横 → <b>CURRICULUM</b>（课程）<br>10 横 → <b>PRESSURE</b>（压力）<br><br><b>B. Single Choice:</b><br>
+1 → <b>A</b>. The text says: <i>"Google switched its Gemini chatbot on by default for children under thirteen, without clearly telling parents or getting their permission first."</i><br>
+2 → <b>B</b>. The text says: <i>"The money is a civil penalty, so it goes to the government, not to families."</i><br>
+3 → <b>C</b>. The text says: <i>"That is about minus three degrees Celsius, close to the frost on a winter window."</i><br>
+4 → <b>B</b>. The text says: <i>"The material only performs this trick under extreme pressure, millions of times the pressure of the atmosphere around us, squeezed inside special diamond equipment."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. which  2. which  3. which<br>
+B. 1. reaching  2. discovering  3. giving<br>
+C. 1. ice  2. relaxed  3. talking<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol65/Vol65_晚读讲义_谷歌AI开关与超导逼近冰点_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 20.19, "end": 46.94, "en": "Hello, and welcome to Michael's Morning Listening! Today, a giant technology company has been told to hand back an important switch, while scientists have pushed superconductivity almost to the temperature of melting ice. One story is about artificial intelligence and permission. The other is about electricity gliding with almost no resistance. Ready? Let's begin!", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读！今天，一家科技巨头被要求交还一个重要的开关，与此同时，科学家把超导推到了接近冰融化的温度。一个故事讲人工智能和许可。另一个故事讲电流几乎无阻力地滑行。准备好了吗？让我们开始！", "words": [{"w": "Hello,", "t": 20.19}, {"w": "and", "t": 20.69}, {"w": "welcome", "t": 21.18}, {"w": "to", "t": 21.68}, {"w": "Michael's", "t": 22.17}, {"w": "Morning", "t": 22.67}, {"w": "Listening!", "t": 23.16}, {"w": "Today,", "t": 23.66}, {"w": "a", "t": 24.15}, {"w": "giant", "t": 24.65}, {"w": "technology", "t": 25.14}, {"w": "company", "t": 25.64}, {"w": "has", "t": 26.13}, {"w": "been", "t": 26.63}, {"w": "told", "t": 27.13}, {"w": "to", "t": 27.62}, {"w": "hand", "t": 28.12}, {"w": "back", "t": 28.61}, {"w": "an", "t": 29.11}, {"w": "important", "t": 29.6}, {"w": "switch,", "t": 30.1}, {"w": "while", "t": 30.59}, {"w": "scientists", "t": 31.09}, {"w": "have", "t": 31.58}, {"w": "pushed", "t": 32.08}, {"w": "superconductivity", "t": 32.57}, {"w": "almost", "t": 33.07}, {"w": "to", "t": 33.56}, {"w": "the", "t": 34.06}, {"w": "temperature", "t": 34.56}, {"w": "of", "t": 35.05}, {"w": "melting", "t": 35.55}, {"w": "ice.", "t": 36.04}, {"w": "One", "t": 36.54}, {"w": "story", "t": 37.03}, {"w": "is", "t": 37.53}, {"w": "about", "t": 38.02}, {"w": "artificial", "t": 38.52}, {"w": "intelligence", "t": 39.01}, {"w": "and", "t": 39.51}, {"w": "permission.", "t": 40.0}, {"w": "The", "t": 40.5}, {"w": "other", "t": 41.0}, {"w": "is", "t": 41.49}, {"w": "about", "t": 41.99}, {"w": "electricity", "t": 42.48}, {"w": "gliding", "t": 42.98}, {"w": "with", "t": 43.47}, {"w": "almost", "t": 43.97}, {"w": "no", "t": 44.46}, {"w": "resistance.", "t": 44.96}, {"w": "Ready?", "t": 45.45}, {"w": "Let's", "t": 45.95}, {"w": "begin!", "t": 46.44}]}, {"start": 55.96, "end": 92.26, "en": "Google has agreed to pay a record one billion dollars to settle charges from the United States Federal Trade Commission, the FTC. The regulator says Google switched its Gemini chatbot on by default for children under thirteen, without clearly telling parents or getting their permission first. It also says parents and schools could not easily turn the Gemini chat features in Search off. Imagine a helpful robot vacuum moving into every room and hiding the off switch under the sofa.", "title": "谷歌AI开关", "cn": "Google 已同意支付创纪录的十亿美元，以和解美国联邦贸易委员会（FTC）的指控。监管机构说，Google 在没有清楚告诉家长、也没有先取得他们许可的情况下，默认给十三岁以下孩子打开了 Gemini 聊天机器人。它还说，家长和学校不容易关掉 Search 里的 Gemini 聊天功能。想象一台乐于助人的扫地机器人搬进了每个房间，还把关闭开关藏在沙发底下。", "words": [{"w": "Google", "t": 55.96}, {"w": "has", "t": 56.41}, {"w": "agreed", "t": 56.87}, {"w": "to", "t": 57.32}, {"w": "pay", "t": 57.77}, {"w": "a", "t": 58.23}, {"w": "record", "t": 58.68}, {"w": "one", "t": 59.14}, {"w": "billion", "t": 59.59}, {"w": "dollars", "t": 60.04}, {"w": "to", "t": 60.5}, {"w": "settle", "t": 60.95}, {"w": "charges", "t": 61.41}, {"w": "from", "t": 61.86}, {"w": "the", "t": 62.31}, {"w": "United", "t": 62.77}, {"w": "States", "t": 63.22}, {"w": "Federal", "t": 63.67}, {"w": "Trade", "t": 64.13}, {"w": "Commission,", "t": 64.58}, {"w": "the", "t": 65.03}, {"w": "FTC.", "t": 65.49}, {"w": "The", "t": 65.94}, {"w": "regulator", "t": 66.4}, {"w": "says", "t": 66.85}, {"w": "Google", "t": 67.3}, {"w": "switched", "t": 67.76}, {"w": "its", "t": 68.21}, {"w": "Gemini", "t": 68.67}, {"w": "chatbot", "t": 69.12}, {"w": "on", "t": 69.57}, {"w": "by", "t": 70.03}, {"w": "default", "t": 70.48}, {"w": "for", "t": 70.93}, {"w": "children", "t": 71.39}, {"w": "under", "t": 71.84}, {"w": "thirteen,", "t": 72.3}, {"w": "without", "t": 72.75}, {"w": "clearly", "t": 73.2}, {"w": "telling", "t": 73.66}, {"w": "parents", "t": 74.11}, {"w": "or", "t": 74.56}, {"w": "getting", "t": 75.02}, {"w": "their", "t": 75.47}, {"w": "permission", "t": 75.93}, {"w": "first.", "t": 76.38}, {"w": "It", "t": 76.83}, {"w": "also", "t": 77.29}, {"w": "says", "t": 77.74}, {"w": "parents", "t": 78.19}, {"w": "and", "t": 78.65}, {"w": "schools", "t": 79.1}, {"w": "could", "t": 79.56}, {"w": "not", "t": 80.01}, {"w": "easily", "t": 80.46}, {"w": "turn", "t": 80.92}, {"w": "the", "t": 81.37}, {"w": "Gemini", "t": 81.82}, {"w": "chat", "t": 82.28}, {"w": "features", "t": 82.73}, {"w": "in", "t": 83.19}, {"w": "Search", "t": 83.64}, {"w": "off.", "t": 84.09}, {"w": "Imagine", "t": 84.55}, {"w": "a", "t": 85.0}, {"w": "helpful", "t": 85.45}, {"w": "robot", "t": 85.91}, {"w": "vacuum", "t": 86.36}, {"w": "moving", "t": 86.81}, {"w": "into", "t": 87.27}, {"w": "every", "t": 87.72}, {"w": "room", "t": 88.18}, {"w": "and", "t": 88.63}, {"w": "hiding", "t": 89.08}, {"w": "the", "t": 89.54}, {"w": "off", "t": 89.99}, {"w": "switch", "t": 90.45}, {"w": "under", "t": 90.9}, {"w": "the", "t": 91.35}, {"w": "sofa.", "t": 91.81}]}, {"start": 92.26, "end": 142.62, "en": "Under the proposed settlement, which still needs a judge to approve it, the money is a civil penalty, so it goes to the government, not to families. Google must delete children's Gemini data collected without proper consent, give parents and schools a real switch, and offer a version of Search without Gemini chat features. That gives families ample choice and schools an advantage when they plan the curriculum. The lesson is simple enough to grasp: before clever software starts helping, it should ask. An adequate warning after the party is not the same as an invitation before it. Trust, once corrupted by a surprise, is much harder to repair than software.", "title": "谷歌AI开关", "cn": "根据拟议中的和解方案——它仍需要法官批准——这笔钱是民事罚款，所以交给政府，而不是交给各个家庭。Google 必须删除在没有适当同意的情况下收集的儿童 Gemini 数据，给家长和学校一个真正的开关，并提供一个没有 Gemini 聊天功能的 Search 版本。这样家庭有充足的选择，学校在规划课程时也有优势。道理简单得很好理解：聪明的软件开始帮忙之前，应该先问一问。派对之后才给出充分警告，不等于派对之前发出邀请。信任一旦被一次意外破坏，修复起来比修复软件难得多。", "words": [{"w": "Under", "t": 92.26}, {"w": "the", "t": 92.71}, {"w": "proposed", "t": 93.17}, {"w": "settlement,", "t": 93.62}, {"w": "which", "t": 94.07}, {"w": "still", "t": 94.53}, {"w": "needs", "t": 94.98}, {"w": "a", "t": 95.44}, {"w": "judge", "t": 95.89}, {"w": "to", "t": 96.34}, {"w": "approve", "t": 96.8}, {"w": "it,", "t": 97.25}, {"w": "the", "t": 97.7}, {"w": "money", "t": 98.16}, {"w": "is", "t": 98.61}, {"w": "a", "t": 99.07}, {"w": "civil", "t": 99.52}, {"w": "penalty,", "t": 99.97}, {"w": "so", "t": 100.43}, {"w": "it", "t": 100.88}, {"w": "goes", "t": 101.33}, {"w": "to", "t": 101.79}, {"w": "the", "t": 102.24}, {"w": "government,", "t": 102.69}, {"w": "not", "t": 103.15}, {"w": "to", "t": 103.6}, {"w": "families.", "t": 104.06}, {"w": "Google", "t": 104.51}, {"w": "must", "t": 104.96}, {"w": "delete", "t": 105.42}, {"w": "children's", "t": 105.87}, {"w": "Gemini", "t": 106.32}, {"w": "data", "t": 106.78}, {"w": "collected", "t": 107.23}, {"w": "without", "t": 107.69}, {"w": "proper", "t": 108.14}, {"w": "consent,", "t": 108.59}, {"w": "give", "t": 109.05}, {"w": "parents", "t": 109.5}, {"w": "and", "t": 109.95}, {"w": "schools", "t": 110.41}, {"w": "a", "t": 110.86}, {"w": "real", "t": 111.32}, {"w": "switch,", "t": 111.77}, {"w": "and", "t": 112.22}, {"w": "offer", "t": 112.68}, {"w": "a", "t": 113.13}, {"w": "version", "t": 113.58}, {"w": "of", "t": 114.04}, {"w": "Search", "t": 114.49}, {"w": "without", "t": 114.94}, {"w": "Gemini", "t": 115.4}, {"w": "chat", "t": 115.85}, {"w": "features.", "t": 116.31}, {"w": "That", "t": 116.76}, {"w": "gives", "t": 117.21}, {"w": "families", "t": 117.67}, {"w": "ample", "t": 118.12}, {"w": "choice", "t": 118.57}, {"w": "and", "t": 119.03}, {"w": "schools", "t": 119.48}, {"w": "an", "t": 119.94}, {"w": "advantage", "t": 120.39}, {"w": "when", "t": 120.84}, {"w": "they", "t": 121.3}, {"w": "plan", "t": 121.75}, {"w": "the", "t": 122.2}, {"w": "curriculum.", "t": 122.66}, {"w": "The", "t": 123.11}, {"w": "lesson", "t": 123.56}, {"w": "is", "t": 124.02}, {"w": "simple", "t": 124.47}, {"w": "enough", "t": 124.93}, {"w": "to", "t": 125.38}, {"w": "grasp:", "t": 125.83}, {"w": "before", "t": 126.29}, {"w": "clever", "t": 126.74}, {"w": "software", "t": 127.19}, {"w": "starts", "t": 127.65}, {"w": "helping,", "t": 128.1}, {"w": "it", "t": 128.56}, {"w": "should", "t": 129.01}, {"w": "ask.", "t": 129.46}, {"w": "An", "t": 129.92}, {"w": "adequate", "t": 130.37}, {"w": "warning", "t": 130.82}, {"w": "after", "t": 131.28}, {"w": "the", "t": 131.73}, {"w": "party", "t": 132.19}, {"w": "is", "t": 132.64}, {"w": "not", "t": 133.09}, {"w": "the", "t": 133.55}, {"w": "same", "t": 134.0}, {"w": "as", "t": 134.45}, {"w": "an", "t": 134.91}, {"w": "invitation", "t": 135.36}, {"w": "before", "t": 135.81}, {"w": "it.", "t": 136.27}, {"w": "Trust,", "t": 136.72}, {"w": "once", "t": 137.18}, {"w": "corrupted", "t": 137.63}, {"w": "by", "t": 138.08}, {"w": "a", "t": 138.54}, {"w": "surprise,", "t": 138.99}, {"w": "is", "t": 139.44}, {"w": "much", "t": 139.9}, {"w": "harder", "t": 140.35}, {"w": "to", "t": 140.81}, {"w": "repair", "t": 141.26}, {"w": "than", "t": 141.71}, {"w": "software.", "t": 142.17}]}, {"start": 153.64, "end": 193.97, "en": "Now for some very cool science, almost literally. Two teams at Jilin University independently observed superconductivity at two hundred and seventy kelvin or above in materials made from lanthanum, scandium and hydrogen. That is about minus three degrees Celsius, close to the frost on a winter window. In a superconductor, electricity can flow with zero resistance, so it does not waste energy as heat. Used widely, that trick could help power lines consume far less electricity and make powerful magnets easier to run.", "title": "超导逼近冰点", "cn": "现在说一点非常“酷”的科学，几乎是字面意义上的酷。吉林大学的两个团队分别在由镧、钪和氢组成的材料中，观测到二百七十开尔文或以上的超导现象。那大约是零下三摄氏度，接近冬日窗户上的霜。在超导体中，电流可以以零电阻流动，所以不会把能量浪费成热量。如果能广泛使用这个技巧，输电线消耗的电力可能少得多，强力磁体也可能更容易运行。", "words": [{"w": "Now", "t": 153.64}, {"w": "for", "t": 154.13}, {"w": "some", "t": 154.61}, {"w": "very", "t": 155.1}, {"w": "cool", "t": 155.58}, {"w": "science,", "t": 156.07}, {"w": "almost", "t": 156.56}, {"w": "literally.", "t": 157.04}, {"w": "Two", "t": 157.53}, {"w": "teams", "t": 158.01}, {"w": "at", "t": 158.5}, {"w": "Jilin", "t": 158.98}, {"w": "University", "t": 159.47}, {"w": "independently", "t": 159.96}, {"w": "observed", "t": 160.44}, {"w": "superconductivity", "t": 160.93}, {"w": "at", "t": 161.41}, {"w": "two", "t": 161.9}, {"w": "hundred", "t": 162.39}, {"w": "and", "t": 162.87}, {"w": "seventy", "t": 163.36}, {"w": "kelvin", "t": 163.84}, {"w": "or", "t": 164.33}, {"w": "above", "t": 164.82}, {"w": "in", "t": 165.3}, {"w": "materials", "t": 165.79}, {"w": "made", "t": 166.27}, {"w": "from", "t": 166.76}, {"w": "lanthanum,", "t": 167.25}, {"w": "scandium", "t": 167.73}, {"w": "and", "t": 168.22}, {"w": "hydrogen.", "t": 168.7}, {"w": "That", "t": 169.19}, {"w": "is", "t": 169.67}, {"w": "about", "t": 170.16}, {"w": "minus", "t": 170.65}, {"w": "three", "t": 171.13}, {"w": "degrees", "t": 171.62}, {"w": "Celsius,", "t": 172.1}, {"w": "close", "t": 172.59}, {"w": "to", "t": 173.08}, {"w": "the", "t": 173.56}, {"w": "frost", "t": 174.05}, {"w": "on", "t": 174.53}, {"w": "a", "t": 175.02}, {"w": "winter", "t": 175.51}, {"w": "window.", "t": 175.99}, {"w": "In", "t": 176.48}, {"w": "a", "t": 176.96}, {"w": "superconductor,", "t": 177.45}, {"w": "electricity", "t": 177.94}, {"w": "can", "t": 178.42}, {"w": "flow", "t": 178.91}, {"w": "with", "t": 179.39}, {"w": "zero", "t": 179.88}, {"w": "resistance,", "t": 180.36}, {"w": "so", "t": 180.85}, {"w": "it", "t": 181.34}, {"w": "does", "t": 181.82}, {"w": "not", "t": 182.31}, {"w": "waste", "t": 182.79}, {"w": "energy", "t": 183.28}, {"w": "as", "t": 183.77}, {"w": "heat.", "t": 184.25}, {"w": "Used", "t": 184.74}, {"w": "widely,", "t": 185.22}, {"w": "that", "t": 185.71}, {"w": "trick", "t": 186.2}, {"w": "could", "t": 186.68}, {"w": "help", "t": 187.17}, {"w": "power", "t": 187.65}, {"w": "lines", "t": 188.14}, {"w": "consume", "t": 188.63}, {"w": "far", "t": 189.11}, {"w": "less", "t": 189.6}, {"w": "electricity", "t": 190.08}, {"w": "and", "t": 190.57}, {"w": "make", "t": 191.05}, {"w": "powerful", "t": 191.54}, {"w": "magnets", "t": 192.03}, {"w": "easier", "t": 192.51}, {"w": "to", "t": 193.0}, {"w": "run.", "t": 193.48}]}, {"start": 193.97, "end": 253.74, "en": "But here is the giant catch hiding beneath the headline. The material only performs this trick under extreme pressure, millions of times the pressure of the atmosphere around us, squeezed inside special diamond equipment. Nobody is taking home a souvenir for the kitchen, and no power station can borrow the result tomorrow. Scientists describe tiny hydrogen cages around the metal atoms, and those cages seem to help the electrons behave. The record matters because scientists can now foresee a path closer to everyday temperatures, even while the pressure remains wildly impractical. Think of it as reaching the front door of a very fancy embassy, then discovering the door weighs as much as a mountain. We are closer, but we are not inside yet.", "title": "超导逼近冰点", "cn": "但标题底下藏着一个巨大的但是。这种材料只有在极端压力下才能表演这个技巧，压力达到我们周围大气压力的数百万倍，被挤在特殊的金刚石设备里。没人能带一个纪念品回家放进厨房，也没有发电站明天就能借用这个结果。科学家描述了金属原子周围小小的氢笼，这些笼子似乎能帮助电子守规矩。这个纪录重要，是因为科学家现在能预见一条通往更接近日常温度的道路，尽管压力仍然极不实际。把它想成走到了一个非常气派的大使馆正门前，然后发现那扇门和一座山一样重。我们更近了，但还没有进去。", "words": [{"w": "But", "t": 193.97}, {"w": "here", "t": 194.46}, {"w": "is", "t": 194.94}, {"w": "the", "t": 195.43}, {"w": "giant", "t": 195.91}, {"w": "catch", "t": 196.4}, {"w": "hiding", "t": 196.89}, {"w": "beneath", "t": 197.37}, {"w": "the", "t": 197.86}, {"w": "headline.", "t": 198.34}, {"w": "The", "t": 198.83}, {"w": "material", "t": 199.32}, {"w": "only", "t": 199.8}, {"w": "performs", "t": 200.29}, {"w": "this", "t": 200.77}, {"w": "trick", "t": 201.26}, {"w": "under", "t": 201.74}, {"w": "extreme", "t": 202.23}, {"w": "pressure,", "t": 202.72}, {"w": "millions", "t": 203.2}, {"w": "of", "t": 203.69}, {"w": "times", "t": 204.17}, {"w": "the", "t": 204.66}, {"w": "pressure", "t": 205.15}, {"w": "of", "t": 205.63}, {"w": "the", "t": 206.12}, {"w": "atmosphere", "t": 206.6}, {"w": "around", "t": 207.09}, {"w": "us,", "t": 207.58}, {"w": "squeezed", "t": 208.06}, {"w": "inside", "t": 208.55}, {"w": "special", "t": 209.03}, {"w": "diamond", "t": 209.52}, {"w": "equipment.", "t": 210.01}, {"w": "Nobody", "t": 210.49}, {"w": "is", "t": 210.98}, {"w": "taking", "t": 211.46}, {"w": "home", "t": 211.95}, {"w": "a", "t": 212.44}, {"w": "souvenir", "t": 212.92}, {"w": "for", "t": 213.41}, {"w": "the", "t": 213.89}, {"w": "kitchen,", "t": 214.38}, {"w": "and", "t": 214.87}, {"w": "no", "t": 215.35}, {"w": "power", "t": 215.84}, {"w": "station", "t": 216.32}, {"w": "can", "t": 216.81}, {"w": "borrow", "t": 217.29}, {"w": "the", "t": 217.78}, {"w": "result", "t": 218.27}, {"w": "tomorrow.", "t": 218.75}, {"w": "Scientists", "t": 219.24}, {"w": "describe", "t": 219.72}, {"w": "tiny", "t": 220.21}, {"w": "hydrogen", "t": 220.7}, {"w": "cages", "t": 221.18}, {"w": "around", "t": 221.67}, {"w": "the", "t": 222.15}, {"w": "metal", "t": 222.64}, {"w": "atoms,", "t": 223.13}, {"w": "and", "t": 223.61}, {"w": "those", "t": 224.1}, {"w": "cages", "t": 224.58}, {"w": "seem", "t": 225.07}, {"w": "to", "t": 225.56}, {"w": "help", "t": 226.04}, {"w": "the", "t": 226.53}, {"w": "electrons", "t": 227.01}, {"w": "behave.", "t": 227.5}, {"w": "The", "t": 227.99}, {"w": "record", "t": 228.47}, {"w": "matters", "t": 228.96}, {"w": "because", "t": 229.44}, {"w": "scientists", "t": 229.93}, {"w": "can", "t": 230.42}, {"w": "now", "t": 230.9}, {"w": "foresee", "t": 231.39}, {"w": "a", "t": 231.87}, {"w": "path", "t": 232.36}, {"w": "closer", "t": 232.84}, {"w": "to", "t": 233.33}, {"w": "everyday", "t": 233.82}, {"w": "temperatures,", "t": 234.3}, {"w": "even", "t": 234.79}, {"w": "while", "t": 235.27}, {"w": "the", "t": 235.76}, {"w": "pressure", "t": 236.25}, {"w": "remains", "t": 236.73}, {"w": "wildly", "t": 237.22}, {"w": "impractical.", "t": 237.7}, {"w": "Think", "t": 238.19}, {"w": "of", "t": 238.68}, {"w": "it", "t": 239.16}, {"w": "as", "t": 239.65}, {"w": "reaching", "t": 240.13}, {"w": "the", "t": 240.62}, {"w": "front", "t": 241.11}, {"w": "door", "t": 241.59}, {"w": "of", "t": 242.08}, {"w": "a", "t": 242.56}, {"w": "very", "t": 243.05}, {"w": "fancy", "t": 243.54}, {"w": "embassy,", "t": 244.02}, {"w": "then", "t": 244.51}, {"w": "discovering", "t": 244.99}, {"w": "the", "t": 245.48}, {"w": "door", "t": 245.97}, {"w": "weighs", "t": 246.45}, {"w": "as", "t": 246.94}, {"w": "much", "t": 247.42}, {"w": "as", "t": 247.91}, {"w": "a", "t": 248.39}, {"w": "mountain.", "t": 248.88}, {"w": "We", "t": 249.37}, {"w": "are", "t": 249.85}, {"w": "closer,", "t": 250.34}, {"w": "but", "t": 250.82}, {"w": "we", "t": 251.31}, {"w": "are", "t": 251.8}, {"w": "not", "t": 252.28}, {"w": "inside", "t": 252.77}, {"w": "yet.", "t": 253.25}]}, {"start": 259.96, "end": 282.09, "en": "Today's idiom is \"break the ice.\" It means to make people feel relaxed and start talking in a social situation. A good question can break the ice at a party, although nobody should bring an actual hammer. For example: \"She told a funny story to break the ice, and soon everyone was chatting.\"", "title": "今日俚语", "cn": "今天的俚语是 “break the ice”。它的意思是让人在社交场合放松下来、开始交谈。一个好问题可以在聚会上打破僵局，不过谁也不该真的带一把锤子。比如：“She told a funny story to break the ice, and soon everyone was chatting.”（她讲了一个有趣的故事来打破僵局，很快大家都聊了起来。）", "words": [{"w": "Today's", "t": 259.96}, {"w": "idiom", "t": 260.38}, {"w": "is", "t": 260.8}, {"w": "\"break", "t": 261.21}, {"w": "the", "t": 261.63}, {"w": "ice.\"", "t": 262.05}, {"w": "It", "t": 262.47}, {"w": "means", "t": 262.88}, {"w": "to", "t": 263.3}, {"w": "make", "t": 263.72}, {"w": "people", "t": 264.14}, {"w": "feel", "t": 264.55}, {"w": "relaxed", "t": 264.97}, {"w": "and", "t": 265.39}, {"w": "start", "t": 265.81}, {"w": "talking", "t": 266.22}, {"w": "in", "t": 266.64}, {"w": "a", "t": 267.06}, {"w": "social", "t": 267.48}, {"w": "situation.", "t": 267.89}, {"w": "A", "t": 268.31}, {"w": "good", "t": 268.73}, {"w": "question", "t": 269.15}, {"w": "can", "t": 269.56}, {"w": "break", "t": 269.98}, {"w": "the", "t": 270.4}, {"w": "ice", "t": 270.82}, {"w": "at", "t": 271.23}, {"w": "a", "t": 271.65}, {"w": "party,", "t": 272.07}, {"w": "although", "t": 272.49}, {"w": "nobody", "t": 272.9}, {"w": "should", "t": 273.32}, {"w": "bring", "t": 273.74}, {"w": "an", "t": 274.16}, {"w": "actual", "t": 274.57}, {"w": "hammer.", "t": 274.99}, {"w": "For", "t": 275.41}, {"w": "example:", "t": 275.83}, {"w": "\"She", "t": 276.24}, {"w": "told", "t": 276.66}, {"w": "a", "t": 277.08}, {"w": "funny", "t": 277.5}, {"w": "story", "t": 277.91}, {"w": "to", "t": 278.33}, {"w": "break", "t": 278.75}, {"w": "the", "t": 279.17}, {"w": "ice,", "t": 279.58}, {"w": "and", "t": 280.0}, {"w": "soon", "t": 280.42}, {"w": "everyone", "t": 280.84}, {"w": "was", "t": 281.25}, {"w": "chatting.\"", "t": 281.67}]}, {"start": 285.75, "end": 305.28, "en": "So, should every clever app ask before it switches itself on, even if asking is a little annoying? And if superconductors ever worked in your home, what would you use them for first? Answering is optional, but we would love to hear from you. Share this episode with a friend.", "title": "结束语与互动问题", "cn": "那么，每个聪明的应用程序在自己打开之前都应该先问一问吗，哪怕问一问有点烦人？如果超导体有一天能在你家里工作，你会先用它做什么？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。", "words": [{"w": "So,", "t": 285.75}, {"w": "should", "t": 286.14}, {"w": "every", "t": 286.53}, {"w": "clever", "t": 286.92}, {"w": "app", "t": 287.31}, {"w": "ask", "t": 287.7}, {"w": "before", "t": 288.09}, {"w": "it", "t": 288.48}, {"w": "switches", "t": 288.87}, {"w": "itself", "t": 289.27}, {"w": "on,", "t": 289.66}, {"w": "even", "t": 290.05}, {"w": "if", "t": 290.44}, {"w": "asking", "t": 290.83}, {"w": "is", "t": 291.22}, {"w": "a", "t": 291.61}, {"w": "little", "t": 292.0}, {"w": "annoying?", "t": 292.39}, {"w": "And", "t": 292.78}, {"w": "if", "t": 293.17}, {"w": "superconductors", "t": 293.56}, {"w": "ever", "t": 293.95}, {"w": "worked", "t": 294.34}, {"w": "in", "t": 294.73}, {"w": "your", "t": 295.12}, {"w": "home,", "t": 295.51}, {"w": "what", "t": 295.91}, {"w": "would", "t": 296.3}, {"w": "you", "t": 296.69}, {"w": "use", "t": 297.08}, {"w": "them", "t": 297.47}, {"w": "for", "t": 297.86}, {"w": "first?", "t": 298.25}, {"w": "Answering", "t": 298.64}, {"w": "is", "t": 299.03}, {"w": "optional,", "t": 299.42}, {"w": "but", "t": 299.81}, {"w": "we", "t": 300.2}, {"w": "would", "t": 300.59}, {"w": "love", "t": 300.98}, {"w": "to", "t": 301.37}, {"w": "hear", "t": 301.76}, {"w": "from", "t": 302.16}, {"w": "you.", "t": 302.55}, {"w": "Share", "t": 302.94}, {"w": "this", "t": 303.33}, {"w": "episode", "t": 303.72}, {"w": "with", "t": 304.11}, {"w": "a", "t": 304.5}, {"w": "friend.", "t": 304.89}]}, {"start": 310.38, "end": 318.57, "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!", "title": "告别", "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！", "words": [{"w": "That's", "t": 310.38}, {"w": "all", "t": 310.74}, {"w": "for", "t": 311.09}, {"w": "today.", "t": 311.45}, {"w": "Thank", "t": 311.8}, {"w": "you", "t": 312.16}, {"w": "for", "t": 312.52}, {"w": "listening", "t": 312.87}, {"w": "and", "t": 313.23}, {"w": "learning", "t": 313.58}, {"w": "with", "t": 313.94}, {"w": "us.", "t": 314.3}, {"w": "Keep", "t": 314.65}, {"w": "asking", "t": 315.01}, {"w": "questions", "t": 315.37}, {"w": "—", "t": 315.72}, {"w": "see", "t": 316.08}, {"w": "you", "t": 316.43}, {"w": "in", "t": 316.79}, {"w": "the", "t": 317.15}, {"w": "next", "t": 317.5}, {"w": "episode.", "t": 317.86}, {"w": "Goodbye!", "t": 318.21}]}];
+const CURSOR_LEAD = 0.9;
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+if (epVideo) {
+  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
+  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol65/audio.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) audio.play(); else audio.pause();
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    seeking = false;
+    if (autoplay && audio.paused) audio.play();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused) audio.play(); else audio.pause();
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>

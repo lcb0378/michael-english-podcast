@@ -1,0 +1,238 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 20.19,
+    "end": 23.66,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 23.66,
+    "end": 36.54,
+    "en": "Today, a giant technology company has been told to hand back an important switch, while scientists have pushed superconductivity almost to the temperature of melting ice."
+   },
+   {
+    "start": 36.54,
+    "end": 40.5,
+    "en": "One story is about artificial intelligence and permission."
+   },
+   {
+    "start": 40.5,
+    "end": 45.45,
+    "en": "The other is about electricity gliding with almost no resistance."
+   },
+   {
+    "start": 45.45,
+    "end": 45.95,
+    "en": "Ready?"
+   },
+   {
+    "start": 45.95,
+    "end": 46.94,
+    "en": "Let's begin!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "谷歌AI开关",
+  "blocks": [
+   {
+    "start": 55.96,
+    "end": 65.94,
+    "en": "Google has agreed to pay a record one billion dollars to settle charges from the United States Federal Trade Commission, the FTC."
+   },
+   {
+    "start": 65.94,
+    "end": 76.83,
+    "en": "The regulator says Google switched its Gemini chatbot on by default for children under thirteen, without clearly telling parents or getting their permission first."
+   },
+   {
+    "start": 76.83,
+    "end": 84.54,
+    "en": "It also says parents and schools could not easily turn the Gemini chat features in Search off."
+   },
+   {
+    "start": 84.54,
+    "end": 92.26,
+    "en": "Imagine a helpful robot vacuum moving into every room and hiding the off switch under the sofa."
+   },
+   {
+    "start": 92.26,
+    "end": 104.51,
+    "en": "Under the proposed settlement, which still needs a judge to approve it, the money is a civil penalty, so it goes to the government, not to families."
+   },
+   {
+    "start": 104.51,
+    "end": 116.76,
+    "en": "Google must delete children's Gemini data collected without proper consent, give parents and schools a real switch, and offer a version of Search without Gemini chat features."
+   },
+   {
+    "start": 116.76,
+    "end": 123.11,
+    "en": "That gives families ample choice and schools an advantage when they plan the curriculum."
+   },
+   {
+    "start": 123.11,
+    "end": 129.92,
+    "en": "The lesson is simple enough to grasp: before clever software starts helping, it should ask."
+   },
+   {
+    "start": 129.92,
+    "end": 136.72,
+    "en": "An adequate warning after the party is not the same as an invitation before it."
+   },
+   {
+    "start": 136.72,
+    "end": 142.62,
+    "en": "Trust, once corrupted by a surprise, is much harder to repair than software."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "超导逼近冰点",
+  "blocks": [
+   {
+    "start": 153.64,
+    "end": 157.53,
+    "en": "Now for some very cool science, almost literally."
+   },
+   {
+    "start": 157.53,
+    "end": 169.19,
+    "en": "Two teams at Jilin University independently observed superconductivity at two hundred and seventy kelvin or above in materials made from lanthanum, scandium and hydrogen."
+   },
+   {
+    "start": 169.19,
+    "end": 176.48,
+    "en": "That is about minus three degrees Celsius, close to the frost on a winter window."
+   },
+   {
+    "start": 176.48,
+    "end": 184.74,
+    "en": "In a superconductor, electricity can flow with zero resistance, so it does not waste energy as heat."
+   },
+   {
+    "start": 184.74,
+    "end": 193.97,
+    "en": "Used widely, that trick could help power lines consume far less electricity and make powerful magnets easier to run."
+   },
+   {
+    "start": 193.97,
+    "end": 198.83,
+    "en": "But here is the giant catch hiding beneath the headline."
+   },
+   {
+    "start": 198.83,
+    "end": 210.49,
+    "en": "The material only performs this trick under extreme pressure, millions of times the pressure of the atmosphere around us, squeezed inside special diamond equipment."
+   },
+   {
+    "start": 210.49,
+    "end": 219.24,
+    "en": "Nobody is taking home a souvenir for the kitchen, and no power station can borrow the result tomorrow."
+   },
+   {
+    "start": 219.24,
+    "end": 227.99,
+    "en": "Scientists describe tiny hydrogen cages around the metal atoms, and those cages seem to help the electrons behave."
+   },
+   {
+    "start": 227.99,
+    "end": 238.19,
+    "en": "The record matters because scientists can now foresee a path closer to everyday temperatures, even while the pressure remains wildly impractical."
+   },
+   {
+    "start": 238.19,
+    "end": 249.37,
+    "en": "Think of it as reaching the front door of a very fancy embassy, then discovering the door weighs as much as a mountain."
+   },
+   {
+    "start": 249.37,
+    "end": 253.74,
+    "en": "We are closer, but we are not inside yet."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 259.96,
+    "end": 262.47,
+    "en": "Today's idiom is \"break the ice.\""
+   },
+   {
+    "start": 262.47,
+    "end": 268.31,
+    "en": "It means to make people feel relaxed and start talking in a social situation."
+   },
+   {
+    "start": 268.31,
+    "end": 275.41,
+    "en": "A good question can break the ice at a party, although nobody should bring an actual hammer."
+   },
+   {
+    "start": 275.41,
+    "end": 282.09,
+    "en": "For example: \"She told a funny story to break the ice, and soon everyone was chatting.\""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 285.75,
+    "end": 292.78,
+    "en": "So, should every clever app ask before it switches itself on, even if asking is a little annoying?"
+   },
+   {
+    "start": 292.78,
+    "end": 298.64,
+    "en": "And if superconductors ever worked in your home, what would you use them for first?"
+   },
+   {
+    "start": 298.64,
+    "end": 302.94,
+    "en": "Answering is optional, but we would love to hear from you."
+   },
+   {
+    "start": 302.94,
+    "end": 305.28,
+    "en": "Share this episode with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 310.38,
+    "end": 311.8,
+    "en": "That's all for today."
+   },
+   {
+    "start": 311.8,
+    "end": 314.65,
+    "en": "Thank you for listening and learning with us."
+   },
+   {
+    "start": 314.65,
+    "end": 318.21,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 318.21,
+    "end": 318.57,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]
