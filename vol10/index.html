@@ -559,9 +559,24 @@ const BLOCKS = [{"start": 26.51, "end": 49.09, "en": "Hello, young explorers, an
 const CURSOR_LEAD = 0.9;
 const audio = document.getElementById('audio');
 const epVideo = document.getElementById('epVideo');
+// Playback intent: last medium the USER started wins. A pending seek
+// autoplay must never resurrect audio after the user paused it or
+// started the video (Dot QC 2026-12-19: seek+pause auto-resumed via
+// the 800ms fallback; video start was killed by audio restarting).
+let playbackIntent = null;   // 'audio' | 'video'
+let seekToken = 0;           // invalidates pending seek autoplay
+let pendingSeekAutoplay = false;
+function cancelPendingSeek() { seekToken++; pendingSeekAutoplay = false; }
 if (epVideo) {
-  epVideo.addEventListener('play', () => { if (!audio.paused) audio.pause(); });
-  audio.addEventListener('play', () => { if (!epVideo.paused) epVideo.pause(); });
+  epVideo.addEventListener('play', () => {
+    playbackIntent = 'video';
+    cancelPendingSeek();
+    if (!audio.paused) audio.pause();
+  });
+  audio.addEventListener('play', () => {
+    if (playbackIntent === 'video' && !epVideo.paused) { audio.pause(); return; }
+    if (!epVideo.paused) epVideo.pause();
+  });
 }
 const playBtn = document.getElementById('playBtn');
 const progress = document.getElementById('progress');
@@ -594,7 +609,8 @@ BLOCKS.forEach((b, i) => {
   div.addEventListener('click', () => {
     const t = audio.currentTime;
     if (t >= b.start && t < b.end) {
-      if (audio.paused) audio.play(); else audio.pause();
+      if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+      else { cancelPendingSeek(); audio.pause(); }
     } else {
       seekTo(b.start + 0.03, true);
     }
@@ -607,26 +623,37 @@ function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' 
 
 function seekTo(time, autoplay) {
   if (!blobReady) return;
+  if (autoplay) playbackIntent = 'audio';
+  const token = ++seekToken;
+  pendingSeekAutoplay = !!autoplay;
   seeking = true;
   const doSeek = () => {
     audio.currentTime = time;
   };
+  const finish = () => {
+    if (token === seekToken) pendingSeekAutoplay = false;
+    seeking = false;
+    // Only resume if this seek is still the latest user intent:
+    // a pause or video start after the seek cancels the autoplay.
+    if (autoplay && token === seekToken && playbackIntent === 'audio' && audio.paused) audio.play();
+  };
   const onSeeked = () => {
     audio.removeEventListener('seeked', onSeeked);
-    seeking = false;
-    if (autoplay && audio.paused) audio.play();
+    finish();
     updateHighlight();
   };
   audio.addEventListener('seeked', onSeeked);
   doSeek();
-  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); seeking = false; if (autoplay && audio.paused) audio.play(); }, 800);
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); finish(); }, 800);
 }
 
 playBtn.addEventListener('click', () => {
-  if (audio.paused) audio.play(); else audio.pause();
+  if (audio.paused && pendingSeekAutoplay) { cancelPendingSeek(); }
+  else if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+  else { cancelPendingSeek(); audio.pause(); }
 });
 audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
-audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; if (playbackIntent !== 'video') cancelPendingSeek(); });
 audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
 audio.addEventListener('timeupdate', () => {
   if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
