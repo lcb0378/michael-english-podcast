@@ -1,13 +1,13 @@
 {
  "id": "vol67",
  "title": "AI踩刹车与太空小虫回家",
- "words": 603,
- "duration": "5分48秒",
+ "words": 617,
+ "duration": "6分01秒",
  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/cover.png",
- "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/audio_v2.mp3",
- "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/video_v2.mp4",
- "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/Vol67_晚读讲义_AI踩刹车与太空小虫回家_v2.pdf",
- "pdfName": "Vol67_晚读讲义_AI踩刹车与太空小虫回家_v2.pdf",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/audio_v3.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/video_v3.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/Vol67_晚读讲义_AI踩刹车与太空小虫回家_v3.pdf",
+ "pdfName": "Vol67_晚读讲义_AI踩刹车与太空小虫回家_v3.pdf",
  "blocks": [
   {
    "start": 20.51,
@@ -529,7 +529,7 @@
   },
   {
    "start": 91.8,
-   "end": 178.05,
+   "end": 182.53,
    "en": "That is not a ban on all artificial intelligence research. Coding, finance models and most reinforcement learning are not the target. Anthropic also says it has changed training so public models improve more slowly at this research, aiming not to move substantially beyond Opus 5.5. Why? A clever method can let a model consume far less computing power, and good ideas travel fast. An honest admission sits inside the announcement: the blocks will not be perfect. You may feel sympathy for researchers caught by mistake. Some object that Anthropic's internal models have no such limits; it answers that it can guard and test what they discover. It also delayed its next major pretraining run by at least six weeks, mainly for security and alignment. Slowing down, it argues, gives safety work ample time to catch up. Wise caution, or an unfair advantage? That is now the argument.",
    "title": "AI踩刹车",
    "cn": "这并不是禁止所有人工智能研究。编程、金融模型和大多数强化学习都不是封锁目标。Anthropic 还说，它已经改变了训练方式，让公开模型在这类研究上进步得更慢，目标是不大幅超过 Opus 5.5。为什么？一个巧妙的方法能让模型消耗少得多的算力，而好想法传播得非常快。这份宣布里有一个诚实的承认：封锁不会完美无缺。你可能会同情那些被误伤的研究者。有人反对说，Anthropic 自家的内部模型没有这类限制；公司回应说，它能守住并测试自家模型发现的东西。它还把自家下一轮重大预训练至少推迟了六周，主要是为了安全和对齐。它认为，放慢速度能给安全工作充足的时间追赶上来。是明智的谨慎，还是不公平的优势？这正是现在争论的焦点。",
@@ -1125,1379 +1125,1435 @@
    ]
   },
   {
-   "start": 178.05,
-   "end": 227.59,
-   "en": "Meet some very small astronauts — nobody gave them helmets. Dozens of C. elegans nematode worms, each about one millimetre long, spent seven months in a miniature laboratory at the International Space Station. The science team began at the University of Exeter, the University of Leicester built the Fluorescent Deep Space Petri Pod, and the UK Space Agency paid for it. It was installed outside by a robotic arm, then brought back inside for the trip home; researchers controlled it from Earth. After millions of miles, the little crew splashed down in the Pacific Ocean, home with dignity and no luggage. No frequent flyer points, sadly.",
+   "start": 182.53,
+   "end": 239.27,
+   "en": "Meet some very small astronauts — nobody gave them helmets. Dozens of C. elegans nematode worms, each about one millimetre long, went up; as one lives only weeks, generation after generation kept the experiment going for seven months in a miniature laboratory at the International Space Station. The science team began at the University of Exeter, the University of Leicester built the Fluorescent Deep Space Petri Pod, and the UK Space Agency paid for it. It was installed outside by a robotic arm, then brought back inside for the trip home; researchers controlled it from Earth. After millions of miles, the little crew splashed down in the Pacific Ocean, home with dignity and no luggage. No frequent flyer points, sadly.",
    "title": "太空小虫回家",
-   "cn": "来认识几位非常小的宇航员——没人给它们发头盔。几十条秀丽隐杆线虫，每条大约一毫米长，在国际空间站的一个迷你实验室里待了七个月。科学团队起步于埃克塞特大学，莱斯特大学建造了这个“荧光深空培养舱”，英国航天局为它买单。培养舱先由机械臂装到空间站外，后来被移回站内，准备回家之旅；研究者在地球上远程控制它。飞行了几百万英里之后，这支小小的队伍溅落在太平洋里，带着尊严回家，一件行李都没有。可惜，没有常旅客积分。",
+   "cn": "来认识几位非常小的宇航员——没人给它们发头盔。几十条秀丽隐杆线虫，每条大约一毫米长，就这样上了天——一条线虫只能活几周，所以一代接一代，把实验在国际空间站的一个迷你实验室里做了七个月。科学团队起步于埃克塞特大学，莱斯特大学建造了这个“荧光深空培养舱”，英国航天局为它买单。培养舱先由机械臂装到空间站外，后来被移回站内，准备回家之旅；研究者在地球上远程控制它。飞行了几百万英里之后，这支小小的队伍溅落在太平洋里，带着尊严回家，一件行李都没有。可惜，没有常旅客积分。",
    "words": [
     {
      "w": "Meet",
-     "t": 178.05
+     "t": 182.53
     },
     {
      "w": "some",
-     "t": 178.31
+     "t": 182.79
     },
     {
      "w": "very",
-     "t": 178.55
+     "t": 183.03
     },
     {
      "w": "small",
-     "t": 178.91
+     "t": 183.35
     },
     {
      "w": "astronauts",
-     "t": 179.37
+     "t": 183.85
     },
     {
      "w": "—",
-     "t": 179.73
-    },
-    {
-     "w": "nobody",
-     "t": 180.69
-    },
-    {
-     "w": "gave",
-     "t": 180.91
-    },
-    {
-     "w": "them",
-     "t": 181.27
-    },
-    {
-     "w": "helmets.",
-     "t": 181.47
-    },
-    {
-     "w": "Dozens",
-     "t": 182.69
-    },
-    {
-     "w": "of",
-     "t": 183.09
-    },
-    {
-     "w": "C.",
-     "t": 183.72
-    },
-    {
-     "w": "elegans",
-     "t": 183.98
-    },
-    {
-     "w": "nematode",
      "t": 184.25
     },
     {
+     "w": "nobody",
+     "t": 185.11
+    },
+    {
+     "w": "gave",
+     "t": 185.27
+    },
+    {
+     "w": "them",
+     "t": 185.65
+    },
+    {
+     "w": "helmets.",
+     "t": 185.87
+    },
+    {
+     "w": "Dozens",
+     "t": 187.07
+    },
+    {
+     "w": "of",
+     "t": 187.43
+    },
+    {
+     "w": "C.",
+     "t": 188.12
+    },
+    {
+     "w": "elegans",
+     "t": 188.38
+    },
+    {
+     "w": "nematode",
+     "t": 188.65
+    },
+    {
      "w": "worms,",
-     "t": 185.07
+     "t": 189.49
     },
     {
      "w": "each",
-     "t": 185.85
+     "t": 189.81
     },
     {
      "w": "about",
-     "t": 185.99
+     "t": 190.43
     },
     {
      "w": "one",
-     "t": 186.31
+     "t": 190.77
     },
     {
      "w": "millimetre",
-     "t": 187.06
+     "t": 191.67
     },
     {
      "w": "long,",
-     "t": 187.35
+     "t": 192.01
     },
     {
-     "w": "spent",
-     "t": 188.25
+     "w": "went",
+     "t": 192.43
     },
     {
-     "w": "seven",
-     "t": 188.59
+     "w": "up;",
+     "t": 192.83
     },
     {
-     "w": "months",
-     "t": 189.23
+     "w": "as",
+     "t": 193.63
     },
     {
-     "w": "in",
-     "t": 189.61
+     "w": "one",
+     "t": 194.15
     },
     {
-     "w": "a",
-     "t": 189.89
+     "w": "lives",
+     "t": 194.33
     },
     {
-     "w": "miniature",
-     "t": 189.97
+     "w": "only",
+     "t": 194.63
     },
     {
-     "w": "laboratory",
-     "t": 190.49
+     "w": "weeks,",
+     "t": 194.97
     },
     {
-     "w": "at",
-     "t": 191.17
+     "w": "generation",
+     "t": 195.89
     },
     {
-     "w": "the",
-     "t": 191.65
-    },
-    {
-     "w": "International",
-     "t": 191.75
-    },
-    {
-     "w": "Space",
-     "t": 192.13
-    },
-    {
-     "w": "Station.",
-     "t": 192.77
-    },
-    {
-     "w": "The",
-     "t": 193.95
-    },
-    {
-     "w": "science",
-     "t": 194.37
-    },
-    {
-     "w": "team",
-     "t": 194.57
-    },
-    {
-     "w": "began",
-     "t": 195.07
-    },
-    {
-     "w": "at",
-     "t": 195.47
-    },
-    {
-     "w": "the",
-     "t": 195.71
-    },
-    {
-     "w": "University",
-     "t": 195.87
-    },
-    {
-     "w": "of",
+     "w": "after",
      "t": 196.39
     },
     {
-     "w": "Exeter,",
-     "t": 196.73
+     "w": "generation",
+     "t": 197.15
+    },
+    {
+     "w": "kept",
+     "t": 197.91
     },
     {
      "w": "the",
-     "t": 197.79
+     "t": 198.43
     },
     {
-     "w": "University",
-     "t": 197.87
+     "w": "experiment",
+     "t": 198.69
     },
     {
-     "w": "of",
-     "t": 198.21
-    },
-    {
-     "w": "Leicester",
-     "t": 198.55
-    },
-    {
-     "w": "built",
-     "t": 198.79
-    },
-    {
-     "w": "the",
-     "t": 199.41
-    },
-    {
-     "w": "Fluorescent",
-     "t": 199.63
-    },
-    {
-     "w": "Deep",
-     "t": 200.19
-    },
-    {
-     "w": "Space",
-     "t": 200.67
-    },
-    {
-     "w": "Petri",
-     "t": 201.53
-    },
-    {
-     "w": "Pod,",
-     "t": 201.93
-    },
-    {
-     "w": "and",
-     "t": 202.33
-    },
-    {
-     "w": "the",
-     "t": 202.71
-    },
-    {
-     "w": "UK",
-     "t": 202.83
-    },
-    {
-     "w": "Space",
-     "t": 203.01
-    },
-    {
-     "w": "Agency",
-     "t": 203.47
-    },
-    {
-     "w": "paid",
-     "t": 203.97
+     "w": "going",
+     "t": 199.13
     },
     {
      "w": "for",
-     "t": 204.45
+     "t": 199.53
     },
     {
-     "w": "it.",
-     "t": 204.81
+     "w": "seven",
+     "t": 199.81
     },
     {
-     "w": "It",
-     "t": 204.97
-    },
-    {
-     "w": "was",
-     "t": 205.45
-    },
-    {
-     "w": "installed",
-     "t": 206.01
-    },
-    {
-     "w": "outside",
-     "t": 206.59
-    },
-    {
-     "w": "by",
-     "t": 207.13
-    },
-    {
-     "w": "a",
-     "t": 207.71
-    },
-    {
-     "w": "robotic",
-     "t": 207.87
-    },
-    {
-     "w": "arm,",
-     "t": 208.23
-    },
-    {
-     "w": "then",
-     "t": 209.21
-    },
-    {
-     "w": "brought",
-     "t": 209.47
-    },
-    {
-     "w": "back",
-     "t": 209.81
-    },
-    {
-     "w": "inside",
-     "t": 210.23
-    },
-    {
-     "w": "for",
-     "t": 210.75
-    },
-    {
-     "w": "the",
-     "t": 211.05
-    },
-    {
-     "w": "trip",
-     "t": 211.15
-    },
-    {
-     "w": "home;",
-     "t": 211.37
-    },
-    {
-     "w": "researchers",
-     "t": 212.71
-    },
-    {
-     "w": "controlled",
-     "t": 212.75
-    },
-    {
-     "w": "it",
-     "t": 213.33
-    },
-    {
-     "w": "from",
-     "t": 213.63
-    },
-    {
-     "w": "Earth.",
-     "t": 213.83
-    },
-    {
-     "w": "After",
-     "t": 214.97
-    },
-    {
-     "w": "millions",
-     "t": 215.29
-    },
-    {
-     "w": "of",
-     "t": 215.69
-    },
-    {
-     "w": "miles,",
-     "t": 216.21
-    },
-    {
-     "w": "the",
-     "t": 217.15
-    },
-    {
-     "w": "little",
-     "t": 217.25
-    },
-    {
-     "w": "crew",
-     "t": 217.41
-    },
-    {
-     "w": "splashed",
-     "t": 217.75
-    },
-    {
-     "w": "down",
-     "t": 218.41
+     "w": "months",
+     "t": 200.23
     },
     {
      "w": "in",
-     "t": 218.81
+     "t": 200.77
+    },
+    {
+     "w": "a",
+     "t": 201.09
+    },
+    {
+     "w": "miniature",
+     "t": 201.21
+    },
+    {
+     "w": "laboratory",
+     "t": 201.87
+    },
+    {
+     "w": "at",
+     "t": 202.55
     },
     {
      "w": "the",
-     "t": 218.97
+     "t": 203.03
     },
     {
-     "w": "Pacific",
-     "t": 219.05
+     "w": "International",
+     "t": 203.13
     },
     {
-     "w": "Ocean,",
-     "t": 219.45
+     "w": "Space",
+     "t": 203.43
     },
     {
-     "w": "home",
-     "t": 220.47
+     "w": "Station.",
+     "t": 203.99
     },
     {
-     "w": "with",
-     "t": 220.79
+     "w": "The",
+     "t": 205.29
     },
     {
-     "w": "dignity",
-     "t": 221.05
+     "w": "science",
+     "t": 205.69
+    },
+    {
+     "w": "team",
+     "t": 205.91
+    },
+    {
+     "w": "began",
+     "t": 206.37
+    },
+    {
+     "w": "at",
+     "t": 206.81
+    },
+    {
+     "w": "the",
+     "t": 207.11
+    },
+    {
+     "w": "University",
+     "t": 207.27
+    },
+    {
+     "w": "of",
+     "t": 207.75
+    },
+    {
+     "w": "Exeter,",
+     "t": 208.07
+    },
+    {
+     "w": "the",
+     "t": 209.23
+    },
+    {
+     "w": "University",
+     "t": 209.35
+    },
+    {
+     "w": "of",
+     "t": 209.71
+    },
+    {
+     "w": "Leicester",
+     "t": 210.05
+    },
+    {
+     "w": "built",
+     "t": 210.33
+    },
+    {
+     "w": "the",
+     "t": 211.03
+    },
+    {
+     "w": "Fluorescent",
+     "t": 211.31
+    },
+    {
+     "w": "Deep",
+     "t": 212.09
+    },
+    {
+     "w": "Space",
+     "t": 212.59
+    },
+    {
+     "w": "Petri",
+     "t": 213.11
+    },
+    {
+     "w": "Pod,",
+     "t": 213.63
     },
     {
      "w": "and",
-     "t": 221.43
+     "t": 213.87
     },
     {
-     "w": "no",
+     "w": "the",
+     "t": 214.77
+    },
+    {
+     "w": "UK",
+     "t": 214.87
+    },
+    {
+     "w": "Space",
+     "t": 215.07
+    },
+    {
+     "w": "Agency",
+     "t": 215.57
+    },
+    {
+     "w": "paid",
+     "t": 216.11
+    },
+    {
+     "w": "for",
+     "t": 216.59
+    },
+    {
+     "w": "it.",
+     "t": 216.95
+    },
+    {
+     "w": "It",
+     "t": 217.95
+    },
+    {
+     "w": "was",
+     "t": 218.07
+    },
+    {
+     "w": "installed",
+     "t": 218.19
+    },
+    {
+     "w": "outside",
+     "t": 218.59
+    },
+    {
+     "w": "by",
+     "t": 219.19
+    },
+    {
+     "w": "a",
+     "t": 219.89
+    },
+    {
+     "w": "robotic",
+     "t": 220.07
+    },
+    {
+     "w": "arm,",
+     "t": 220.43
+    },
+    {
+     "w": "then",
+     "t": 221.49
+    },
+    {
+     "w": "brought",
+     "t": 221.71
+    },
+    {
+     "w": "back",
      "t": 222.01
     },
     {
-     "w": "luggage.",
-     "t": 222.53
+     "w": "inside",
+     "t": 222.33
     },
     {
-     "w": "No",
-     "t": 223.95
+     "w": "for",
+     "t": 222.69
     },
     {
-     "w": "frequent",
-     "t": 224.15
+     "w": "the",
+     "t": 223.31
     },
     {
-     "w": "flyer",
-     "t": 224.53
+     "w": "trip",
+     "t": 223.43
     },
     {
-     "w": "points,",
+     "w": "home;",
+     "t": 223.63
+    },
+    {
+     "w": "researchers",
+     "t": 224.61
+    },
+    {
+     "w": "controlled",
      "t": 224.97
     },
     {
+     "w": "it",
+     "t": 225.51
+    },
+    {
+     "w": "from",
+     "t": 225.77
+    },
+    {
+     "w": "Earth.",
+     "t": 225.93
+    },
+    {
+     "w": "After",
+     "t": 227.03
+    },
+    {
+     "w": "millions",
+     "t": 227.41
+    },
+    {
+     "w": "of",
+     "t": 227.85
+    },
+    {
+     "w": "miles,",
+     "t": 228.39
+    },
+    {
+     "w": "the",
+     "t": 229.37
+    },
+    {
+     "w": "little",
+     "t": 229.45
+    },
+    {
+     "w": "crew",
+     "t": 229.63
+    },
+    {
+     "w": "splashed",
+     "t": 229.97
+    },
+    {
+     "w": "down",
+     "t": 230.69
+    },
+    {
+     "w": "in",
+     "t": 231.07
+    },
+    {
+     "w": "the",
+     "t": 231.29
+    },
+    {
+     "w": "Pacific",
+     "t": 231.37
+    },
+    {
+     "w": "Ocean,",
+     "t": 231.79
+    },
+    {
+     "w": "home",
+     "t": 232.87
+    },
+    {
+     "w": "with",
+     "t": 233.11
+    },
+    {
+     "w": "dignity",
+     "t": 233.37
+    },
+    {
+     "w": "and",
+     "t": 233.69
+    },
+    {
+     "w": "no",
+     "t": 234.41
+    },
+    {
+     "w": "luggage.",
+     "t": 234.83
+    },
+    {
+     "w": "No",
+     "t": 236.07
+    },
+    {
+     "w": "frequent",
+     "t": 236.27
+    },
+    {
+     "w": "flyer",
+     "t": 236.65
+    },
+    {
+     "w": "points,",
+     "t": 237.03
+    },
+    {
      "w": "sadly.",
-     "t": 225.37
+     "t": 237.51
     }
    ]
   },
   {
-   "start": 227.59,
-   "end": 283.81,
+   "start": 239.27,
+   "end": 297.06,
    "en": "Why send worms where no worm has booked a holiday? Microgravity can weaken bones and muscles, shift fluids and harm vision; radiation can damage genes. These worms are common in laboratory research, so scientists can study how bodies respond to conditions astronauts face. By assessing how these tiny bodies cope, scientists hope to protect human welfare on long journeys to the Moon and Mars. The data may also help with food and waste in extreme places. For now, results are still being gathered, so nobody should claim a miracle cure yet. The worms are not allergic to applause, though. They have earned a small standing ovation.",
    "title": "太空小虫回家",
    "cn": "为什么把虫子送到从没有虫子订过假期的地方？微重力会让骨骼和肌肉变弱、让体液移位、损害视力；辐射会损伤基因。这些虫子在实验室研究里很常见，所以科学家能研究身体如何应对宇航员面对的环境。通过评估这些小小身体如何适应，科学家希望在前往月球和火星的长途旅行中保护人类的健康。这些数据还可能帮助解决极端环境下的食物和废物问题。目前结果还在收集之中，所以谁都不该宣称已经找到了神奇疗法。不过，这些虫子并不对掌声过敏。它们值得一次小小的起立鼓掌。",
    "words": [
     {
      "w": "Why",
-     "t": 227.59
+     "t": 239.27
     },
     {
      "w": "send",
-     "t": 227.59
+     "t": 239.53
     },
     {
      "w": "worms",
-     "t": 227.93
+     "t": 239.93
     },
     {
      "w": "where",
-     "t": 228.31
+     "t": 240.35
     },
     {
      "w": "no",
-     "t": 228.77
+     "t": 240.95
     },
     {
      "w": "worm",
-     "t": 229.11
+     "t": 241.31
     },
     {
      "w": "has",
-     "t": 229.45
+     "t": 241.77
     },
     {
      "w": "booked",
-     "t": 229.71
+     "t": 242.07
     },
     {
      "w": "a",
-     "t": 229.91
+     "t": 242.31
     },
     {
      "w": "holiday?",
-     "t": 230.11
+     "t": 242.49
     },
     {
      "w": "Microgravity",
-     "t": 231.65
+     "t": 243.83
     },
     {
      "w": "can",
-     "t": 232.17
+     "t": 244.51
     },
     {
      "w": "weaken",
-     "t": 232.65
-    },
-    {
-     "w": "bones",
-     "t": 233.01
-    },
-    {
-     "w": "and",
-     "t": 233.47
-    },
-    {
-     "w": "muscles,",
-     "t": 233.85
-    },
-    {
-     "w": "shift",
-     "t": 234.61
-    },
-    {
-     "w": "fluids",
-     "t": 235.03
-    },
-    {
-     "w": "and",
-     "t": 235.43
-    },
-    {
-     "w": "harm",
-     "t": 235.95
-    },
-    {
-     "w": "vision;",
-     "t": 236.25
-    },
-    {
-     "w": "radiation",
-     "t": 237.27
-    },
-    {
-     "w": "can",
-     "t": 238.03
-    },
-    {
-     "w": "damage",
-     "t": 238.47
-    },
-    {
-     "w": "genes.",
-     "t": 238.89
-    },
-    {
-     "w": "These",
-     "t": 240.47
-    },
-    {
-     "w": "worms",
-     "t": 240.69
-    },
-    {
-     "w": "are",
-     "t": 240.93
-    },
-    {
-     "w": "common",
-     "t": 241.21
-    },
-    {
-     "w": "in",
-     "t": 241.67
-    },
-    {
-     "w": "laboratory",
-     "t": 242.05
-    },
-    {
-     "w": "research,",
-     "t": 242.51
-    },
-    {
-     "w": "so",
-     "t": 243.99
-    },
-    {
-     "w": "scientists",
-     "t": 244.25
-    },
-    {
-     "w": "can",
      "t": 244.93
     },
     {
-     "w": "study",
-     "t": 245.29
-    },
-    {
-     "w": "how",
-     "t": 245.71
-    },
-    {
-     "w": "bodies",
-     "t": 245.99
-    },
-    {
-     "w": "respond",
-     "t": 246.29
-    },
-    {
-     "w": "to",
-     "t": 246.93
-    },
-    {
-     "w": "conditions",
-     "t": 247.37
-    },
-    {
-     "w": "astronauts",
-     "t": 247.83
-    },
-    {
-     "w": "face.",
-     "t": 248.39
-    },
-    {
-     "w": "By",
-     "t": 249.95
-    },
-    {
-     "w": "assessing",
-     "t": 250.25
-    },
-    {
-     "w": "how",
-     "t": 250.59
-    },
-    {
-     "w": "these",
-     "t": 250.99
-    },
-    {
-     "w": "tiny",
-     "t": 251.17
-    },
-    {
-     "w": "bodies",
-     "t": 251.65
-    },
-    {
-     "w": "cope,",
-     "t": 252.15
-    },
-    {
-     "w": "scientists",
-     "t": 253.31
-    },
-    {
-     "w": "hope",
-     "t": 253.73
-    },
-    {
-     "w": "to",
-     "t": 254.15
-    },
-    {
-     "w": "protect",
-     "t": 254.43
-    },
-    {
-     "w": "human",
-     "t": 254.89
-    },
-    {
-     "w": "welfare",
-     "t": 255.35
-    },
-    {
-     "w": "on",
-     "t": 255.97
-    },
-    {
-     "w": "long",
-     "t": 256.39
-    },
-    {
-     "w": "journeys",
-     "t": 256.77
-    },
-    {
-     "w": "to",
-     "t": 257.31
-    },
-    {
-     "w": "the",
-     "t": 257.63
-    },
-    {
-     "w": "Moon",
-     "t": 257.75
+     "w": "bones",
+     "t": 245.31
     },
     {
      "w": "and",
-     "t": 257.99
+     "t": 245.89
     },
     {
-     "w": "Mars.",
-     "t": 258.37
+     "w": "muscles,",
+     "t": 246.33
     },
     {
-     "w": "The",
-     "t": 259.77
+     "w": "shift",
+     "t": 247.33
     },
     {
-     "w": "data",
-     "t": 260.03
-    },
-    {
-     "w": "may",
-     "t": 260.25
-    },
-    {
-     "w": "also",
-     "t": 260.53
-    },
-    {
-     "w": "help",
-     "t": 260.91
-    },
-    {
-     "w": "with",
-     "t": 261.41
-    },
-    {
-     "w": "food",
-     "t": 261.59
+     "w": "fluids",
+     "t": 247.71
     },
     {
      "w": "and",
-     "t": 261.93
+     "t": 248.11
     },
     {
-     "w": "waste",
-     "t": 262.23
+     "w": "harm",
+     "t": 248.59
     },
     {
-     "w": "in",
-     "t": 262.49
+     "w": "vision;",
+     "t": 248.83
     },
     {
-     "w": "extreme",
-     "t": 262.89
+     "w": "radiation",
+     "t": 250.07
     },
     {
-     "w": "places.",
-     "t": 263.17
+     "w": "can",
+     "t": 250.41
     },
     {
-     "w": "For",
-     "t": 264.85
+     "w": "damage",
+     "t": 251.05
     },
     {
-     "w": "now,",
-     "t": 265.01
+     "w": "genes.",
+     "t": 251.47
     },
     {
-     "w": "results",
-     "t": 265.59
-    },
-    {
-     "w": "are",
-     "t": 265.95
-    },
-    {
-     "w": "still",
-     "t": 266.25
-    },
-    {
-     "w": "being",
-     "t": 266.67
-    },
-    {
-     "w": "gathered,",
-     "t": 266.89
-    },
-    {
-     "w": "so",
-     "t": 267.73
-    },
-    {
-     "w": "nobody",
-     "t": 267.85
-    },
-    {
-     "w": "should",
-     "t": 268.55
-    },
-    {
-     "w": "claim",
-     "t": 268.89
-    },
-    {
-     "w": "a",
-     "t": 269.19
-    },
-    {
-     "w": "miracle",
-     "t": 269.37
-    },
-    {
-     "w": "cure",
-     "t": 269.83
-    },
-    {
-     "w": "yet.",
-     "t": 270.33
-    },
-    {
-     "w": "The",
-     "t": 271.75
+     "w": "These",
+     "t": 252.91
     },
     {
      "w": "worms",
-     "t": 271.89
+     "t": 253.09
     },
     {
      "w": "are",
-     "t": 272.05
+     "t": 253.41
     },
     {
-     "w": "not",
-     "t": 272.35
+     "w": "common",
+     "t": 253.77
     },
     {
-     "w": "allergic",
-     "t": 272.81
+     "w": "in",
+     "t": 254.29
+    },
+    {
+     "w": "laboratory",
+     "t": 254.63
+    },
+    {
+     "w": "research,",
+     "t": 254.97
+    },
+    {
+     "w": "so",
+     "t": 256.35
+    },
+    {
+     "w": "scientists",
+     "t": 256.57
+    },
+    {
+     "w": "can",
+     "t": 257.23
+    },
+    {
+     "w": "study",
+     "t": 257.63
+    },
+    {
+     "w": "how",
+     "t": 258.07
+    },
+    {
+     "w": "bodies",
+     "t": 258.47
+    },
+    {
+     "w": "respond",
+     "t": 258.95
     },
     {
      "w": "to",
-     "t": 273.27
+     "t": 259.53
     },
     {
-     "w": "applause,",
-     "t": 273.55
+     "w": "conditions",
+     "t": 259.95
     },
     {
-     "w": "though.",
-     "t": 274.27
+     "w": "astronauts",
+     "t": 260.31
     },
     {
-     "w": "They",
-     "t": 275.01
+     "w": "face.",
+     "t": 260.91
     },
     {
-     "w": "have",
-     "t": 275.15
+     "w": "By",
+     "t": 262.49
     },
     {
-     "w": "earned",
-     "t": 275.29
+     "w": "assessing",
+     "t": 262.73
+    },
+    {
+     "w": "how",
+     "t": 263.19
+    },
+    {
+     "w": "these",
+     "t": 263.61
+    },
+    {
+     "w": "tiny",
+     "t": 263.93
+    },
+    {
+     "w": "bodies",
+     "t": 264.35
+    },
+    {
+     "w": "cope,",
+     "t": 264.91
+    },
+    {
+     "w": "scientists",
+     "t": 266.13
+    },
+    {
+     "w": "hope",
+     "t": 266.59
+    },
+    {
+     "w": "to",
+     "t": 266.97
+    },
+    {
+     "w": "protect",
+     "t": 267.21
+    },
+    {
+     "w": "human",
+     "t": 267.69
+    },
+    {
+     "w": "welfare",
+     "t": 268.27
+    },
+    {
+     "w": "on",
+     "t": 268.87
+    },
+    {
+     "w": "long",
+     "t": 269.27
+    },
+    {
+     "w": "journeys",
+     "t": 269.63
+    },
+    {
+     "w": "to",
+     "t": 270.23
+    },
+    {
+     "w": "the",
+     "t": 270.53
+    },
+    {
+     "w": "Moon",
+     "t": 270.63
+    },
+    {
+     "w": "and",
+     "t": 270.97
+    },
+    {
+     "w": "Mars.",
+     "t": 271.33
+    },
+    {
+     "w": "The",
+     "t": 272.41
+    },
+    {
+     "w": "data",
+     "t": 272.85
+    },
+    {
+     "w": "may",
+     "t": 273.09
+    },
+    {
+     "w": "also",
+     "t": 273.39
+    },
+    {
+     "w": "help",
+     "t": 273.71
+    },
+    {
+     "w": "with",
+     "t": 274.01
+    },
+    {
+     "w": "food",
+     "t": 274.21
+    },
+    {
+     "w": "and",
+     "t": 274.67
+    },
+    {
+     "w": "waste",
+     "t": 275.05
+    },
+    {
+     "w": "in",
+     "t": 275.43
+    },
+    {
+     "w": "extreme",
+     "t": 275.87
+    },
+    {
+     "w": "places.",
+     "t": 276.41
+    },
+    {
+     "w": "For",
+     "t": 277.97
+    },
+    {
+     "w": "now,",
+     "t": 278.23
+    },
+    {
+     "w": "results",
+     "t": 278.81
+    },
+    {
+     "w": "are",
+     "t": 279.13
+    },
+    {
+     "w": "still",
+     "t": 279.41
+    },
+    {
+     "w": "being",
+     "t": 279.77
+    },
+    {
+     "w": "gathered,",
+     "t": 280.09
+    },
+    {
+     "w": "so",
+     "t": 280.89
+    },
+    {
+     "w": "nobody",
+     "t": 281.01
+    },
+    {
+     "w": "should",
+     "t": 281.87
+    },
+    {
+     "w": "claim",
+     "t": 282.13
     },
     {
      "w": "a",
-     "t": 275.55
+     "t": 282.41
+    },
+    {
+     "w": "miracle",
+     "t": 282.57
+    },
+    {
+     "w": "cure",
+     "t": 283.05
+    },
+    {
+     "w": "yet.",
+     "t": 283.51
+    },
+    {
+     "w": "The",
+     "t": 284.73
+    },
+    {
+     "w": "worms",
+     "t": 284.89
+    },
+    {
+     "w": "are",
+     "t": 285.07
+    },
+    {
+     "w": "not",
+     "t": 285.39
+    },
+    {
+     "w": "allergic",
+     "t": 285.87
+    },
+    {
+     "w": "to",
+     "t": 286.51
+    },
+    {
+     "w": "applause,",
+     "t": 286.75
+    },
+    {
+     "w": "though.",
+     "t": 287.47
+    },
+    {
+     "w": "They",
+     "t": 288.17
+    },
+    {
+     "w": "have",
+     "t": 288.35
+    },
+    {
+     "w": "earned",
+     "t": 288.53
+    },
+    {
+     "w": "a",
+     "t": 288.81
     },
     {
      "w": "small",
-     "t": 275.79
+     "t": 288.99
     },
     {
      "w": "standing",
-     "t": 276.37
+     "t": 289.53
     },
     {
      "w": "ovation.",
-     "t": 277.01
+     "t": 290.15
     }
    ]
   },
   {
-   "start": 283.81,
-   "end": 307.98,
+   "start": 297.06,
+   "end": 321.23,
    "en": "Today's idiom is \"hit the brakes.\" It means to slow down or stop something quickly, not only a car. A company can hit the brakes on a project when speed looks dangerous. For example: \"The driver hit the brakes before the sharp turn on the oval track, and everyone stayed calm.\"",
    "title": "今日俚语",
    "cn": "今天的俚语是 “hit the brakes”。它的意思是迅速放慢或停下某件事，不只是停一辆车。当速度看起来危险时，一家公司可以对一个项目踩下刹车。比如：“The driver hit the brakes before the sharp turn on the oval track, and everyone stayed calm.”（司机在椭圆形赛道的急弯前踩下刹车，大家都保持了镇定。）",
    "words": [
     {
      "w": "Today's",
-     "t": 283.81
+     "t": 297.06
     },
     {
      "w": "idiom",
-     "t": 284.25
+     "t": 297.5
     },
     {
      "w": "is",
-     "t": 284.65
+     "t": 297.9
     },
     {
      "w": "\"hit",
-     "t": 284.95
+     "t": 298.2
     },
     {
      "w": "the",
-     "t": 285.37
+     "t": 298.62
     },
     {
      "w": "brakes.\"",
-     "t": 285.57
+     "t": 298.82
     },
     {
      "w": "It",
-     "t": 286.85
+     "t": 300.1
     },
     {
      "w": "means",
-     "t": 286.87
+     "t": 300.12
     },
     {
      "w": "to",
-     "t": 287.05
+     "t": 300.3
     },
     {
      "w": "slow",
-     "t": 287.39
+     "t": 300.64
     },
     {
      "w": "down",
-     "t": 287.79
+     "t": 301.04
     },
     {
      "w": "or",
-     "t": 288.17
+     "t": 301.42
     },
     {
      "w": "stop",
-     "t": 288.49
+     "t": 301.74
     },
     {
      "w": "something",
-     "t": 288.79
+     "t": 302.04
     },
     {
      "w": "quickly,",
-     "t": 289.29
+     "t": 302.54
     },
     {
      "w": "not",
-     "t": 290.23
+     "t": 303.48
     },
     {
      "w": "only",
-     "t": 290.41
+     "t": 303.66
     },
     {
      "w": "a",
-     "t": 290.85
+     "t": 304.1
     },
     {
      "w": "car.",
-     "t": 290.99
+     "t": 304.24
     },
     {
      "w": "A",
-     "t": 292.11
+     "t": 305.36
     },
     {
      "w": "company",
-     "t": 292.19
+     "t": 305.44
     },
     {
      "w": "can",
-     "t": 292.53
+     "t": 305.78
     },
     {
      "w": "hit",
-     "t": 292.83
+     "t": 306.08
     },
     {
      "w": "the",
-     "t": 293.15
+     "t": 306.4
     },
     {
      "w": "brakes",
-     "t": 293.31
+     "t": 306.56
     },
     {
      "w": "on",
-     "t": 293.57
+     "t": 306.82
     },
     {
      "w": "a",
-     "t": 293.85
+     "t": 307.1
     },
     {
      "w": "project",
-     "t": 293.93
+     "t": 307.18
     },
     {
      "w": "when",
-     "t": 294.39
+     "t": 307.64
     },
     {
      "w": "speed",
-     "t": 294.83
+     "t": 308.08
     },
     {
      "w": "looks",
-     "t": 295.29
+     "t": 308.54
     },
     {
      "w": "dangerous.",
-     "t": 295.59
+     "t": 308.84
     },
     {
      "w": "For",
-     "t": 297.07
+     "t": 310.32
     },
     {
      "w": "example:",
-     "t": 297.09
+     "t": 310.34
     },
     {
      "w": "\"The",
-     "t": 298.07
+     "t": 311.32
     },
     {
      "w": "driver",
-     "t": 298.15
+     "t": 311.4
     },
     {
      "w": "hit",
-     "t": 298.45
+     "t": 311.7
     },
     {
      "w": "the",
-     "t": 298.89
+     "t": 312.14
     },
     {
      "w": "brakes",
-     "t": 299.07
+     "t": 312.32
     },
     {
      "w": "before",
-     "t": 299.35
+     "t": 312.6
     },
     {
      "w": "the",
-     "t": 299.73
+     "t": 312.98
     },
     {
      "w": "sharp",
-     "t": 300.01
+     "t": 313.26
     },
     {
      "w": "turn",
-     "t": 300.37
+     "t": 313.62
     },
     {
      "w": "on",
-     "t": 300.75
+     "t": 314.0
     },
     {
      "w": "the",
-     "t": 301.05
+     "t": 314.3
     },
     {
      "w": "oval",
-     "t": 301.19
+     "t": 314.44
     },
     {
      "w": "track,",
-     "t": 301.45
+     "t": 314.7
     },
     {
      "w": "and",
-     "t": 301.95
+     "t": 315.2
     },
     {
      "w": "everyone",
-     "t": 302.43
+     "t": 315.68
     },
     {
      "w": "stayed",
-     "t": 303.23
+     "t": 316.48
     },
     {
      "w": "calm.\"",
-     "t": 303.73
+     "t": 316.98
     }
    ]
   },
   {
-   "start": 307.98,
-   "end": 330.72,
+   "start": 321.23,
+   "end": 343.97,
    "en": "So, should an AI company hit the brakes while rivals keep racing? And would you pay a deposit for seven months at a space station, if the snacks were excellent? Answering is optional, but we would love to hear from you. Share this episode with a friend.",
    "title": "结束语与互动问题",
    "cn": "那么，当竞争对手还在狂奔时，一家 AI 公司应该踩刹车吗？如果零食特别好吃，你愿意为在空间站待七个月付一笔订金吗？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。",
    "words": [
     {
      "w": "So,",
-     "t": 307.98
+     "t": 321.23
     },
     {
      "w": "should",
-     "t": 308.28
+     "t": 321.53
     },
     {
      "w": "an",
-     "t": 308.84
+     "t": 322.09
     },
     {
      "w": "AI",
-     "t": 309.04
+     "t": 322.29
     },
     {
      "w": "company",
-     "t": 309.38
+     "t": 322.63
     },
     {
      "w": "hit",
-     "t": 309.92
+     "t": 323.17
     },
     {
      "w": "the",
-     "t": 310.38
+     "t": 323.63
     },
     {
      "w": "brakes",
-     "t": 310.56
+     "t": 323.81
     },
     {
      "w": "while",
-     "t": 310.88
+     "t": 324.13
     },
     {
      "w": "rivals",
-     "t": 311.34
+     "t": 324.59
     },
     {
      "w": "keep",
-     "t": 311.86
+     "t": 325.11
     },
     {
      "w": "racing?",
-     "t": 312.24
+     "t": 325.49
     },
     {
      "w": "And",
-     "t": 313.52
+     "t": 326.77
     },
     {
      "w": "would",
-     "t": 313.66
+     "t": 326.91
     },
     {
      "w": "you",
-     "t": 314.0
+     "t": 327.25
     },
     {
      "w": "pay",
-     "t": 314.16
+     "t": 327.41
     },
     {
      "w": "a",
-     "t": 314.38
+     "t": 327.63
     },
     {
      "w": "deposit",
-     "t": 314.48
+     "t": 327.73
     },
     {
      "w": "for",
-     "t": 314.8
+     "t": 328.05
     },
     {
      "w": "seven",
-     "t": 315.3
+     "t": 328.55
     },
     {
      "w": "months",
-     "t": 315.68
+     "t": 328.93
     },
     {
      "w": "at",
-     "t": 316.06
+     "t": 329.31
     },
     {
      "w": "a",
-     "t": 316.34
+     "t": 329.59
     },
     {
      "w": "space",
-     "t": 316.42
+     "t": 329.67
     },
     {
      "w": "station,",
-     "t": 316.64
+     "t": 329.89
     },
     {
      "w": "if",
-     "t": 317.24
+     "t": 330.49
     },
     {
      "w": "the",
-     "t": 317.72
+     "t": 330.97
     },
     {
      "w": "snacks",
-     "t": 317.94
+     "t": 331.19
     },
     {
      "w": "were",
-     "t": 318.16
+     "t": 331.41
     },
     {
      "w": "excellent?",
-     "t": 318.56
+     "t": 331.81
     },
     {
      "w": "Answering",
-     "t": 320.12
+     "t": 333.37
     },
     {
      "w": "is",
-     "t": 320.48
+     "t": 333.73
     },
     {
      "w": "optional,",
-     "t": 320.62
+     "t": 333.87
     },
     {
      "w": "but",
-     "t": 321.22
+     "t": 334.47
     },
     {
      "w": "we",
-     "t": 321.66
+     "t": 334.91
     },
     {
      "w": "would",
-     "t": 321.9
+     "t": 335.15
     },
     {
      "w": "love",
-     "t": 322.08
+     "t": 335.33
     },
     {
      "w": "to",
-     "t": 322.44
+     "t": 335.69
     },
     {
      "w": "hear",
-     "t": 322.7
+     "t": 335.95
     },
     {
      "w": "from",
-     "t": 322.86
+     "t": 336.11
     },
     {
      "w": "you.",
-     "t": 323.16
+     "t": 336.41
     },
     {
      "w": "Share",
-     "t": 323.96
+     "t": 337.21
     },
     {
      "w": "this",
-     "t": 324.06
+     "t": 337.31
     },
     {
      "w": "episode",
-     "t": 324.28
+     "t": 337.53
     },
     {
      "w": "with",
-     "t": 324.52
+     "t": 337.77
     },
     {
      "w": "a",
-     "t": 324.9
+     "t": 338.15
     },
     {
      "w": "friend.",
-     "t": 324.98
+     "t": 338.23
     }
    ]
   },
   {
-   "start": 330.72,
-   "end": 339.16,
+   "start": 343.97,
+   "end": 352.41,
    "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!",
    "title": "告别",
    "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！",
    "words": [
     {
      "w": "That's",
-     "t": 330.72
+     "t": 343.97
     },
     {
      "w": "all",
-     "t": 331.04
+     "t": 344.29
     },
     {
      "w": "for",
-     "t": 331.18
+     "t": 344.43
     },
     {
      "w": "today.",
-     "t": 331.34
+     "t": 344.59
     },
     {
      "w": "Thank",
-     "t": 332.36
+     "t": 345.61
     },
     {
      "w": "you",
-     "t": 332.36
+     "t": 345.61
     },
     {
      "w": "for",
-     "t": 332.6
+     "t": 345.85
     },
     {
      "w": "listening",
-     "t": 332.74
+     "t": 345.99
     },
     {
      "w": "and",
-     "t": 333.1
+     "t": 346.35
     },
     {
      "w": "learning",
-     "t": 333.48
+     "t": 346.73
     },
     {
      "w": "with",
-     "t": 333.76
+     "t": 347.01
     },
     {
      "w": "us.",
-     "t": 334.06
+     "t": 347.31
     },
     {
      "w": "Keep",
-     "t": 334.94
+     "t": 348.19
     },
     {
      "w": "asking",
-     "t": 335.06
+     "t": 348.31
     },
     {
      "w": "questions",
-     "t": 335.46
+     "t": 348.71
     },
     {
      "w": "—",
-     "t": 335.9
+     "t": 349.15
     },
     {
      "w": "see",
-     "t": 336.66
+     "t": 349.91
     },
     {
      "w": "you",
-     "t": 336.72
+     "t": 349.97
     },
     {
      "w": "in",
-     "t": 336.86
+     "t": 350.11
     },
     {
      "w": "the",
-     "t": 337.0
+     "t": 350.25
     },
     {
      "w": "next",
-     "t": 337.08
+     "t": 350.33
     },
     {
      "w": "episode.",
-     "t": 337.26
+     "t": 350.51
     },
     {
      "w": "Goodbye!",
-     "t": 338.44
+     "t": 351.69
     }
    ]
   }
@@ -2619,7 +2675,7 @@
     "questions": [
      "What will the next Opus model refuse to help with?\nA. Writing ordinary computer code\nB. Pretraining research for large language models\nC. Finance models\nD. Booking holidays for worms",
      "What is NOT a target of the blocks?\nA. Most reinforcement learning work\nB. Training data for pretraining\nC. Model architectures\nD. Scaling research",
-     "Where did the worms spend seven months?\nA. Inside a kitchen cupboard\nB. On the Moon\nC. In a miniature laboratory at the space station\nD. In the Pacific Ocean",
+     "Where did the worm experiment spend seven months?\nA. Inside a kitchen cupboard\nB. On the Moon\nC. In a miniature laboratory at the space station\nD. In the Pacific Ocean",
      "Why do scientists study these worms?\nA. To teach them to drive\nB. To sell them as pets\nC. To give them frequent flyer points\nD. To learn how bodies cope with space conditions"
     ]
    }
@@ -3635,7 +3691,7 @@
       "children": [
        {
         "type": "text",
-        "text": "\"Dozens of C. elegans nematode worms... spent seven months in a miniature laboratory at the International Space Station.\""
+        "text": "\"generation after generation kept the experiment going for seven months in a miniature laboratory at the International Space Station.\""
        }
       ]
      },
@@ -3779,7 +3835,7 @@
        "answer": 0
       },
       {
-       "prompt": "The worms spent seven months at the station, ____ in a miniature laboratory.",
+       "prompt": "Generation after generation of worms kept the experiment going for seven months, ____ in a miniature laboratory.",
        "options": [
         "live",
         "living",
