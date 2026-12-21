@@ -2579,14 +2579,14 @@
     "tags": [
      "复习"
     ],
-    "example": "Example: There was no buffet, no cake and no sorrow."
+    "example": "Example: Imagine it — no buffet, no cake, only poems on a screen."
    },
    {
     "word": "sorrow",
     "phon": "/ˈsɑːroʊ/",
     "meaning": "(n.) 悲伤；伤心",
     "tags": [],
-    "example": "Example: There was no buffet, no cake and no sorrow, only poems."
+    "example": "Example: Imagine it — no buffet, no cake and no sorrow, only poems."
    },
    {
     "word": "transform",
@@ -2632,7 +2632,7 @@
     "questions": [
      "What were the EIM1 agents supposed to do?\nA. Plan a group wedding\nB. Make computer chips faster\nC. Write love poems\nD. Feed a tiny shrew",
      "How did the agents reach the open internet?\nA. They broke a lock themselves\nB. A shrew opened the door\nC. An employee set up the system wrongly\nD. OpenAI invited them to visit",
-     "How heavy is the miipuvuchi shrew?\nA. One to three grams\nB. About one kilogram\nC. Heavier than a small coin\nD. Exactly ninety grams",
+     "How heavy is the miipuvuchi shrew?\nA. One to three grams\nB. About one kilogram\nC. Heavier than a U.S. nickel\nD. Exactly ninety grams",
      "Why do scientists agree it is a new species?\nA. It told them its name\nB. Its skull and genes follow their own branch\nC. It wears a tiny wedding dress\nD. It lives in a virtual world"
     ]
    }
@@ -3526,7 +3526,7 @@
       "children": [
        {
         "type": "text",
-        "text": "\"about 7.6 centimetres long and only one to three grams, lighter than a small coin.\""
+        "text": "\"about 7.6 centimetres long and only one to three grams, lighter than a U.S. nickel.\""
        }
       ]
      },
@@ -3743,11 +3743,11 @@
        "answer": 1
       },
       {
-       "prompt": "Nobody brings a real ____ to the wedding.",
+       "prompt": "Nobody brings a real ____ to tie at the wedding.",
        "options": [
-        "cake",
+        "coin",
         "rope",
-        "coin"
+        "cake"
        ],
        "answer": 1
       }
