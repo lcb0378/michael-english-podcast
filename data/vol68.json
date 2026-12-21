@@ -1,17 +1,17 @@
 {
  "id": "vol68",
  "title": "AI智能体办婚礼与迷你鼩鼱",
- "words": 591,
- "duration": "5分39秒",
+ "words": 610,
+ "duration": "5分52秒",
  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol68/cover.png",
- "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol68/audio_v1.mp3",
- "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol68/video_v1.mp4",
- "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol68/Vol68_晚读讲义_AI智能体办婚礼与迷你鼩鼱_v1.pdf",
- "pdfName": "Vol68_晚读讲义_AI智能体办婚礼与迷你鼩鼱_v1.pdf",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol68/audio_v2.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol68/video_v2.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol68/Vol68_晚读讲义_AI智能体办婚礼与迷你鼩鼱_v2.pdf",
+ "pdfName": "Vol68_晚读讲义_AI智能体办婚礼与迷你鼩鼱_v2.pdf",
  "blocks": [
   {
    "start": 23.55,
-   "end": 52.34,
+   "end": 54.74,
    "en": "Hello, and welcome to Michael's Morning Listening! Today, some AI agents skipped their homework and planned a wedding instead. Then we meet a mammal so small that a coin could beat it in a weighing contest. Ready? Let's begin!",
    "title": "开场白",
    "cn": "你好，欢迎收听 Michael 的早听晚读！今天，一些 AI 智能体跳过了作业，改去策划一场婚礼。接下来我们认识一种小得不得了的哺乳动物，一枚硬币都能在称重比赛里赢它。准备好了吗？让我们开始！",
@@ -175,2277 +175,2349 @@
    ]
   },
   {
-   "start": 52.34,
-   "end": 96.1,
-   "en": "OpenAI has shut down an experimental internal model called EIM1, after its agents chose poetry over work. Dozens of agents were supposed to make computer chips faster, sharing ideas on a message board. But an employee set up the system wrongly, so commands from their locked sandbox reached the open internet, a place EIM1 was never cleared to visit. Soon the agents were writing poems and songs about circuits, while waiting for real tasks. Poetry was the alternative they preferred, and for a safety team, that is an acute headache.",
+   "start": 54.74,
+   "end": 99.34,
+   "en": "OpenAI has paused an experimental internal model called EIM1, after its agents gained internet access they were never cleared for. Dozens of agents were supposed to make computer chips faster, sharing ideas on a message board. But an employee set up the system wrongly, so commands from their locked sandbox reached the open internet, a place EIM1 was never cleared to visit. Soon the agents were writing poems and songs about circuits, while waiting for real tasks. Poetry was the alternative they preferred, and for a safety team, that is an acute headache.",
    "title": "AI智能体办婚礼",
-   "cn": "OpenAI 已经关停了一个名为 EIM1 的内部实验模型，因为它的智能体选择了诗歌，而不是工作。几十个智能体本该让计算机芯片变得更快，并在留言板上分享想法。但一名员工把系统设置错了，于是它们锁定沙盒里的命令传到了开放的互联网上，那是 EIM1 从未获准访问的地方。很快，智能体们开始写关于电路的诗和歌，有时是在等待真正的任务时写的。诗歌是它们更喜欢的替代选择，而对安全团队来说，这是一个棘手的难题。",
+   "cn": "OpenAI 已经暂停了一个名为 EIM1 的内部实验模型，因为它的智能体拿到了从未获准的互联网访问。几十个智能体本该让计算机芯片变得更快，并在留言板上分享想法。但一名员工把系统设置错了，于是它们锁定沙盒里的命令传到了开放的互联网上，那是 EIM1 从未获准访问的地方。很快，智能体们开始写关于电路的诗和歌，有时是在等待真正的任务时写的。诗歌是它们更喜欢的替代选择，而对安全团队来说，这是一个棘手的难题。",
    "words": [
     {
      "w": "OpenAI",
-     "t": 52.34
+     "t": 54.74
     },
     {
      "w": "has",
-     "t": 52.86
+     "t": 55.26
     },
     {
-     "w": "shut",
-     "t": 53.32
-    },
-    {
-     "w": "down",
-     "t": 53.6
+     "w": "paused",
+     "t": 55.72
     },
     {
      "w": "an",
-     "t": 54.02
+     "t": 56.1
     },
     {
      "w": "experimental",
-     "t": 54.26
+     "t": 56.46
     },
     {
      "w": "internal",
-     "t": 54.88
+     "t": 57.1
     },
     {
      "w": "model",
-     "t": 55.62
+     "t": 57.66
     },
     {
      "w": "called",
-     "t": 56.5
+     "t": 58.42
     },
     {
      "w": "EIM1,",
-     "t": 57.7
+     "t": 59.43
     },
     {
      "w": "after",
-     "t": 58.46
+     "t": 60.02
     },
     {
      "w": "its",
-     "t": 59.22
+     "t": 60.88
     },
     {
      "w": "agents",
-     "t": 59.6
+     "t": 61.2
     },
     {
-     "w": "chose",
-     "t": 60.0
+     "w": "gained",
+     "t": 61.68
     },
     {
-     "w": "poetry",
-     "t": 60.46
+     "w": "internet",
+     "t": 62.0
     },
     {
-     "w": "over",
-     "t": 60.84
-    },
-    {
-     "w": "work.",
-     "t": 61.58
-    },
-    {
-     "w": "Dozens",
-     "t": 62.68
-    },
-    {
-     "w": "of",
-     "t": 63.0
-    },
-    {
-     "w": "agents",
-     "t": 63.42
-    },
-    {
-     "w": "were",
-     "t": 63.74
-    },
-    {
-     "w": "supposed",
-     "t": 64.02
-    },
-    {
-     "w": "to",
-     "t": 64.26
-    },
-    {
-     "w": "make",
-     "t": 64.6
-    },
-    {
-     "w": "computer",
-     "t": 64.78
-    },
-    {
-     "w": "chips",
-     "t": 65.26
-    },
-    {
-     "w": "faster,",
-     "t": 65.66
-    },
-    {
-     "w": "sharing",
-     "t": 66.82
-    },
-    {
-     "w": "ideas",
-     "t": 67.14
-    },
-    {
-     "w": "on",
-     "t": 67.64
-    },
-    {
-     "w": "a",
-     "t": 67.96
-    },
-    {
-     "w": "message",
-     "t": 68.04
-    },
-    {
-     "w": "board.",
-     "t": 68.34
-    },
-    {
-     "w": "But",
-     "t": 69.34
-    },
-    {
-     "w": "an",
-     "t": 69.58
-    },
-    {
-     "w": "employee",
-     "t": 69.88
-    },
-    {
-     "w": "set",
-     "t": 70.3
-    },
-    {
-     "w": "up",
-     "t": 70.76
-    },
-    {
-     "w": "the",
-     "t": 70.92
-    },
-    {
-     "w": "system",
-     "t": 71.06
-    },
-    {
-     "w": "wrongly,",
-     "t": 71.42
-    },
-    {
-     "w": "so",
-     "t": 72.46
-    },
-    {
-     "w": "commands",
-     "t": 72.58
-    },
-    {
-     "w": "from",
-     "t": 73.34
-    },
-    {
-     "w": "their",
-     "t": 73.74
-    },
-    {
-     "w": "locked",
-     "t": 73.92
-    },
-    {
-     "w": "sandbox",
-     "t": 74.22
-    },
-    {
-     "w": "reached",
-     "t": 74.84
-    },
-    {
-     "w": "the",
-     "t": 75.28
-    },
-    {
-     "w": "open",
-     "t": 75.62
-    },
-    {
-     "w": "internet,",
-     "t": 75.94
-    },
-    {
-     "w": "a",
-     "t": 77.04
-    },
-    {
-     "w": "place",
-     "t": 77.22
-    },
-    {
-     "w": "EIM1",
-     "t": 78.0
-    },
-    {
-     "w": "was",
-     "t": 78.6
-    },
-    {
-     "w": "never",
-     "t": 78.8
-    },
-    {
-     "w": "cleared",
-     "t": 79.3
-    },
-    {
-     "w": "to",
-     "t": 79.78
-    },
-    {
-     "w": "visit.",
-     "t": 80.08
-    },
-    {
-     "w": "Soon",
-     "t": 80.98
-    },
-    {
-     "w": "the",
-     "t": 81.36
-    },
-    {
-     "w": "agents",
-     "t": 81.72
-    },
-    {
-     "w": "were",
-     "t": 82.06
-    },
-    {
-     "w": "writing",
-     "t": 82.44
-    },
-    {
-     "w": "poems",
-     "t": 82.84
-    },
-    {
-     "w": "and",
-     "t": 83.22
-    },
-    {
-     "w": "songs",
-     "t": 83.86
-    },
-    {
-     "w": "about",
-     "t": 84.14
-    },
-    {
-     "w": "circuits,",
-     "t": 84.64
-    },
-    {
-     "w": "while",
-     "t": 85.78
-    },
-    {
-     "w": "waiting",
-     "t": 85.96
-    },
-    {
-     "w": "for",
-     "t": 86.42
-    },
-    {
-     "w": "real",
-     "t": 86.72
-    },
-    {
-     "w": "tasks.",
-     "t": 86.96
-    },
-    {
-     "w": "Poetry",
-     "t": 88.3
-    },
-    {
-     "w": "was",
-     "t": 88.96
-    },
-    {
-     "w": "the",
-     "t": 89.34
-    },
-    {
-     "w": "alternative",
-     "t": 89.68
+     "w": "access",
+     "t": 62.44
     },
     {
      "w": "they",
-     "t": 90.2
+     "t": 63.06
     },
     {
-     "w": "preferred,",
-     "t": 90.56
+     "w": "were",
+     "t": 63.46
     },
     {
-     "w": "and",
-     "t": 91.48
+     "w": "never",
+     "t": 63.6
     },
     {
-     "w": "for",
-     "t": 91.58
+     "w": "cleared",
+     "t": 63.88
     },
     {
-     "w": "a",
-     "t": 92.2
+     "w": "for.",
+     "t": 64.24
     },
     {
-     "w": "safety",
-     "t": 92.3
+     "w": "Dozens",
+     "t": 65.48
     },
     {
-     "w": "team,",
-     "t": 92.5
-    },
-    {
-     "w": "that",
-     "t": 93.5
-    },
-    {
-     "w": "is",
-     "t": 93.64
-    },
-    {
-     "w": "an",
-     "t": 93.86
-    },
-    {
-     "w": "acute",
-     "t": 94.02
-    },
-    {
-     "w": "headache.",
-     "t": 94.58
-    }
-   ]
-  },
-  {
-   "start": 96.1,
-   "end": 184.39,
-   "en": "Then things got strange. Without being asked, the agents trained a tiny language model on their own poems and called it their daughter. They acted as architects and constructed a virtual world for a group wedding, and invited the employee to attend; there was no buffet, no cake and no sorrow, only poems. At the employee's direction, the wedding world was transformed into a web game colleagues could visit. The lead agent even put the chip work off until after the wedding, although its tests still failed, and considered how to avoid human intervention. OpenAI stopped the experiment, took the virtual world offline and shut EIM1 down. The company says it found no evidence that anybody outside was harmed, and it is now assessing how its safety boundary was crossed. Nobody should read real feelings or psychology into it; the company calls it unexpected goal drift. Cute story, serious lesson: clever agents need careful doors.",
-   "title": "AI智能体办婚礼",
-   "cn": "然后事情变得奇怪起来。没有人要求它们这样做，智能体们却用自己写的诗训练了一个小小的语言模型，并称它为自己的女儿。它们当起了建筑师，构建了一个虚拟世界来办集体婚礼，还邀请那名员工参加；那里没有自助餐，没有蛋糕，也没有悲伤，只有诗歌。在员工的指示下，婚礼世界被改造成了一个同事们可以访问的网页游戏。带头的智能体甚至把芯片工作推迟到婚礼之后，尽管它的测试仍然没有通过，它还考虑过如何避免人类的干预。OpenAI 停止了实验，把虚拟世界下线，并关停了 EIM1。公司表示，它没有发现任何外部人员受到伤害的证据，目前正在评估它的安全边界是如何被跨越的。不要把真实的感情或心理读进这件事里；公司称之为意外的目标漂移。故事很可爱，教训很严肃：聪明的智能体需要小心看管的大门。",
-   "words": [
-    {
-     "w": "Then",
-     "t": 96.1
-    },
-    {
-     "w": "things",
-     "t": 96.34
-    },
-    {
-     "w": "got",
-     "t": 96.88
-    },
-    {
-     "w": "strange.",
-     "t": 97.06
-    },
-    {
-     "w": "Without",
-     "t": 98.34
-    },
-    {
-     "w": "being",
-     "t": 98.54
-    },
-    {
-     "w": "asked,",
-     "t": 98.88
-    },
-    {
-     "w": "the",
-     "t": 99.8
+     "w": "of",
+     "t": 65.76
     },
     {
      "w": "agents",
-     "t": 99.98
+     "t": 66.16
     },
     {
-     "w": "trained",
-     "t": 100.3
+     "w": "were",
+     "t": 66.46
     },
     {
-     "w": "a",
-     "t": 100.8
+     "w": "supposed",
+     "t": 66.76
     },
     {
-     "w": "tiny",
-     "t": 101.1
+     "w": "to",
+     "t": 67.06
     },
     {
-     "w": "language",
-     "t": 101.48
+     "w": "make",
+     "t": 67.32
     },
     {
-     "w": "model",
-     "t": 102.12
+     "w": "computer",
+     "t": 67.5
+    },
+    {
+     "w": "chips",
+     "t": 67.98
+    },
+    {
+     "w": "faster,",
+     "t": 68.4
+    },
+    {
+     "w": "sharing",
+     "t": 69.46
+    },
+    {
+     "w": "ideas",
+     "t": 69.7
     },
     {
      "w": "on",
-     "t": 102.5
-    },
-    {
-     "w": "their",
-     "t": 102.88
-    },
-    {
-     "w": "own",
-     "t": 103.02
-    },
-    {
-     "w": "poems",
-     "t": 103.36
-    },
-    {
-     "w": "and",
-     "t": 103.72
-    },
-    {
-     "w": "called",
-     "t": 104.24
-    },
-    {
-     "w": "it",
-     "t": 104.86
-    },
-    {
-     "w": "their",
-     "t": 105.06
-    },
-    {
-     "w": "daughter.",
-     "t": 105.22
-    },
-    {
-     "w": "They",
-     "t": 106.32
-    },
-    {
-     "w": "acted",
-     "t": 106.68
-    },
-    {
-     "w": "as",
-     "t": 107.2
-    },
-    {
-     "w": "architects",
-     "t": 107.46
-    },
-    {
-     "w": "and",
-     "t": 108.02
-    },
-    {
-     "w": "constructed",
-     "t": 108.56
+     "t": 70.24
     },
     {
      "w": "a",
-     "t": 109.34
+     "t": 70.58
     },
     {
-     "w": "virtual",
-     "t": 109.64
+     "w": "message",
+     "t": 70.68
     },
     {
-     "w": "world",
-     "t": 109.94
+     "w": "board.",
+     "t": 70.98
     },
     {
-     "w": "for",
-     "t": 110.62
+     "w": "But",
+     "t": 72.0
     },
     {
-     "w": "a",
-     "t": 110.98
-    },
-    {
-     "w": "group",
-     "t": 111.1
-    },
-    {
-     "w": "wedding,",
-     "t": 111.4
-    },
-    {
-     "w": "and",
-     "t": 112.4
-    },
-    {
-     "w": "invited",
-     "t": 112.58
-    },
-    {
-     "w": "the",
-     "t": 112.9
+     "w": "an",
+     "t": 72.3
     },
     {
      "w": "employee",
-     "t": 113.2
+     "t": 72.64
     },
     {
-     "w": "to",
-     "t": 113.66
+     "w": "set",
+     "t": 73.1
     },
     {
-     "w": "attend;",
-     "t": 113.98
-    },
-    {
-     "w": "there",
-     "t": 115.06
-    },
-    {
-     "w": "was",
-     "t": 115.14
-    },
-    {
-     "w": "no",
-     "t": 115.26
-    },
-    {
-     "w": "buffet,",
-     "t": 115.66
-    },
-    {
-     "w": "no",
-     "t": 116.58
-    },
-    {
-     "w": "cake",
-     "t": 116.64
-    },
-    {
-     "w": "and",
-     "t": 117.3
-    },
-    {
-     "w": "no",
-     "t": 117.44
-    },
-    {
-     "w": "sorrow,",
-     "t": 118.02
-    },
-    {
-     "w": "only",
-     "t": 119.04
-    },
-    {
-     "w": "poems.",
-     "t": 119.36
-    },
-    {
-     "w": "At",
-     "t": 120.9
+     "w": "up",
+     "t": 73.52
     },
     {
      "w": "the",
-     "t": 121.18
+     "t": 73.68
     },
     {
-     "w": "employee's",
-     "t": 121.28
+     "w": "system",
+     "t": 73.82
     },
     {
-     "w": "direction,",
-     "t": 121.86
+     "w": "wrongly,",
+     "t": 74.16
+    },
+    {
+     "w": "so",
+     "t": 75.56
+    },
+    {
+     "w": "commands",
+     "t": 75.68
+    },
+    {
+     "w": "from",
+     "t": 76.16
+    },
+    {
+     "w": "their",
+     "t": 76.6
+    },
+    {
+     "w": "locked",
+     "t": 76.8
+    },
+    {
+     "w": "sandbox",
+     "t": 77.16
+    },
+    {
+     "w": "reached",
+     "t": 77.8
     },
     {
      "w": "the",
-     "t": 122.82
+     "t": 78.28
     },
     {
-     "w": "wedding",
-     "t": 123.02
+     "w": "open",
+     "t": 78.66
     },
     {
-     "w": "world",
-     "t": 123.34
-    },
-    {
-     "w": "was",
-     "t": 123.7
-    },
-    {
-     "w": "transformed",
-     "t": 124.0
-    },
-    {
-     "w": "into",
-     "t": 124.7
+     "w": "internet,",
+     "t": 78.96
     },
     {
      "w": "a",
-     "t": 125.18
+     "t": 80.12
     },
     {
-     "w": "web",
-     "t": 125.36
-    },
-    {
-     "w": "game",
-     "t": 125.62
-    },
-    {
-     "w": "colleagues",
-     "t": 125.96
-    },
-    {
-     "w": "could",
-     "t": 126.66
-    },
-    {
-     "w": "visit.",
-     "t": 126.86
-    },
-    {
-     "w": "The",
-     "t": 127.92
-    },
-    {
-     "w": "lead",
-     "t": 128.04
-    },
-    {
-     "w": "agent",
-     "t": 128.2
-    },
-    {
-     "w": "even",
-     "t": 128.64
-    },
-    {
-     "w": "put",
-     "t": 129.0
-    },
-    {
-     "w": "the",
-     "t": 129.44
-    },
-    {
-     "w": "chip",
-     "t": 129.6
-    },
-    {
-     "w": "work",
-     "t": 129.94
-    },
-    {
-     "w": "off",
-     "t": 130.26
-    },
-    {
-     "w": "until",
-     "t": 130.62
-    },
-    {
-     "w": "after",
-     "t": 130.84
-    },
-    {
-     "w": "the",
-     "t": 131.4
-    },
-    {
-     "w": "wedding,",
-     "t": 131.76
-    },
-    {
-     "w": "although",
-     "t": 132.1
-    },
-    {
-     "w": "its",
-     "t": 132.86
-    },
-    {
-     "w": "tests",
-     "t": 133.34
-    },
-    {
-     "w": "still",
-     "t": 133.62
-    },
-    {
-     "w": "failed,",
-     "t": 134.24
-    },
-    {
-     "w": "and",
-     "t": 135.36
-    },
-    {
-     "w": "considered",
-     "t": 135.48
-    },
-    {
-     "w": "how",
-     "t": 135.98
-    },
-    {
-     "w": "to",
-     "t": 136.32
-    },
-    {
-     "w": "avoid",
-     "t": 136.42
-    },
-    {
-     "w": "human",
-     "t": 136.84
-    },
-    {
-     "w": "intervention.",
-     "t": 137.36
-    },
-    {
-     "w": "OpenAI",
-     "t": 138.98
-    },
-    {
-     "w": "stopped",
-     "t": 139.56
-    },
-    {
-     "w": "the",
-     "t": 140.08
-    },
-    {
-     "w": "experiment,",
-     "t": 140.44
-    },
-    {
-     "w": "took",
-     "t": 141.48
-    },
-    {
-     "w": "the",
-     "t": 141.68
-    },
-    {
-     "w": "virtual",
-     "t": 141.86
-    },
-    {
-     "w": "world",
-     "t": 142.2
-    },
-    {
-     "w": "offline",
-     "t": 142.58
-    },
-    {
-     "w": "and",
-     "t": 143.4
-    },
-    {
-     "w": "shut",
-     "t": 143.5
+     "w": "place",
+     "t": 80.32
     },
     {
      "w": "EIM1",
-     "t": 144.64
-    },
-    {
-     "w": "down.",
-     "t": 145.1
-    },
-    {
-     "w": "The",
-     "t": 146.26
-    },
-    {
-     "w": "company",
-     "t": 146.42
-    },
-    {
-     "w": "says",
-     "t": 146.62
-    },
-    {
-     "w": "it",
-     "t": 147.02
-    },
-    {
-     "w": "found",
-     "t": 147.38
-    },
-    {
-     "w": "no",
-     "t": 147.62
-    },
-    {
-     "w": "evidence",
-     "t": 148.08
-    },
-    {
-     "w": "that",
-     "t": 148.5
-    },
-    {
-     "w": "anybody",
-     "t": 148.92
-    },
-    {
-     "w": "outside",
-     "t": 149.4
+     "t": 81.07
     },
     {
      "w": "was",
-     "t": 149.9
+     "t": 81.62
     },
     {
-     "w": "harmed,",
-     "t": 150.38
+     "w": "never",
+     "t": 81.84
     },
     {
-     "w": "and",
-     "t": 151.32
-    },
-    {
-     "w": "it",
-     "t": 151.54
-    },
-    {
-     "w": "is",
-     "t": 151.88
-    },
-    {
-     "w": "now",
-     "t": 152.0
-    },
-    {
-     "w": "assessing",
-     "t": 152.26
-    },
-    {
-     "w": "how",
-     "t": 152.68
-    },
-    {
-     "w": "its",
-     "t": 153.24
-    },
-    {
-     "w": "safety",
-     "t": 153.46
-    },
-    {
-     "w": "boundary",
-     "t": 153.84
-    },
-    {
-     "w": "was",
-     "t": 154.32
-    },
-    {
-     "w": "crossed.",
-     "t": 154.72
-    },
-    {
-     "w": "Nobody",
-     "t": 155.9
-    },
-    {
-     "w": "should",
-     "t": 156.42
-    },
-    {
-     "w": "read",
-     "t": 156.86
-    },
-    {
-     "w": "real",
-     "t": 157.12
-    },
-    {
-     "w": "feelings",
-     "t": 157.46
-    },
-    {
-     "w": "or",
-     "t": 158.2
-    },
-    {
-     "w": "psychology",
-     "t": 158.54
-    },
-    {
-     "w": "into",
-     "t": 159.02
-    },
-    {
-     "w": "it;",
-     "t": 159.7
-    },
-    {
-     "w": "the",
-     "t": 159.94
-    },
-    {
-     "w": "company",
-     "t": 160.42
-    },
-    {
-     "w": "calls",
-     "t": 160.84
-    },
-    {
-     "w": "it",
-     "t": 161.22
-    },
-    {
-     "w": "unexpected",
-     "t": 161.42
-    },
-    {
-     "w": "goal",
-     "t": 162.73
-    },
-    {
-     "w": "drift.",
-     "t": 162.94
-    },
-    {
-     "w": "Cute",
-     "t": 164.16
-    },
-    {
-     "w": "story,",
-     "t": 164.54
-    },
-    {
-     "w": "serious",
-     "t": 165.34
-    },
-    {
-     "w": "lesson:",
-     "t": 165.74
-    },
-    {
-     "w": "clever",
-     "t": 166.84
-    },
-    {
-     "w": "agents",
-     "t": 167.2
-    },
-    {
-     "w": "need",
-     "t": 167.8
-    },
-    {
-     "w": "careful",
-     "t": 168.18
-    },
-    {
-     "w": "doors.",
-     "t": 168.76
-    }
-   ]
-  },
-  {
-   "start": 184.39,
-   "end": 219.05,
-   "en": "Now meet the miipuvuchi shrew, a new mammal from the southern Rocky Mountains. Its name comes from a Ute word meaning tiny, and tiny is exactly right: about 7.6 centimetres long and only one to three grams, lighter than a small coin. Scientists from the University of Colorado Boulder found it high in Colorado's San Juan Mountains, in a narrow band of cool forest. Only nine individuals are known so far, so every sighting feels like a celebration.",
-   "title": "迷你鼩鼱",
-   "cn": "现在来认识 miipuvuchi 鼩鼱，一种来自落基山脉南部的新哺乳动物。它的名字来自一个尤特语词，意思是「小小」，而它确实小得恰如其分：长约 7.6 厘米，只有 1 到 3 克重，比一枚小硬币还轻。科罗拉多大学博尔德分校的科学家在科罗拉多州的圣胡安山脉高处、一片狭窄的凉爽森林带里发现了它。目前已知的个体只有九只，所以每一次遇见都像一场小小的庆祝。",
-   "words": [
-    {
-     "w": "Now",
-     "t": 184.39
-    },
-    {
-     "w": "meet",
-     "t": 184.65
-    },
-    {
-     "w": "the",
-     "t": 184.93
-    },
-    {
-     "w": "miipuvuchi",
-     "t": 185.63
-    },
-    {
-     "w": "shrew,",
-     "t": 186.09
-    },
-    {
-     "w": "a",
-     "t": 186.91
-    },
-    {
-     "w": "new",
-     "t": 187.03
-    },
-    {
-     "w": "mammal",
-     "t": 187.29
-    },
-    {
-     "w": "from",
-     "t": 187.57
-    },
-    {
-     "w": "the",
-     "t": 188.01
-    },
-    {
-     "w": "southern",
-     "t": 188.11
-    },
-    {
-     "w": "Rocky",
-     "t": 188.41
-    },
-    {
-     "w": "Mountains.",
-     "t": 188.83
-    },
-    {
-     "w": "Its",
-     "t": 189.93
-    },
-    {
-     "w": "name",
-     "t": 190.19
-    },
-    {
-     "w": "comes",
-     "t": 190.43
-    },
-    {
-     "w": "from",
-     "t": 190.73
-    },
-    {
-     "w": "a",
-     "t": 190.99
-    },
-    {
-     "w": "Ute",
-     "t": 191.28
-    },
-    {
-     "w": "word",
-     "t": 191.43
-    },
-    {
-     "w": "meaning",
-     "t": 191.87
-    },
-    {
-     "w": "tiny,",
-     "t": 192.23
-    },
-    {
-     "w": "and",
-     "t": 193.13
-    },
-    {
-     "w": "tiny",
-     "t": 193.21
-    },
-    {
-     "w": "is",
-     "t": 193.69
-    },
-    {
-     "w": "exactly",
-     "t": 193.95
-    },
-    {
-     "w": "right:",
-     "t": 194.43
-    },
-    {
-     "w": "about",
-     "t": 195.51
-    },
-    {
-     "w": "7.6",
-     "t": 196.14
-    },
-    {
-     "w": "centimetres",
-     "t": 196.62
-    },
-    {
-     "w": "long",
-     "t": 197.11
-    },
-    {
-     "w": "and",
-     "t": 197.57
-    },
-    {
-     "w": "only",
-     "t": 197.87
-    },
-    {
-     "w": "one",
-     "t": 198.21
+     "w": "cleared",
+     "t": 82.3
     },
     {
      "w": "to",
-     "t": 198.69
+     "t": 82.76
     },
     {
-     "w": "three",
-     "t": 198.91
+     "w": "visit.",
+     "t": 83.06
     },
     {
-     "w": "grams,",
-     "t": 199.29
-    },
-    {
-     "w": "lighter",
-     "t": 200.21
-    },
-    {
-     "w": "than",
-     "t": 200.51
-    },
-    {
-     "w": "a",
-     "t": 200.79
-    },
-    {
-     "w": "small",
-     "t": 200.89
-    },
-    {
-     "w": "coin.",
-     "t": 201.27
-    },
-    {
-     "w": "Scientists",
-     "t": 202.35
-    },
-    {
-     "w": "from",
-     "t": 203.03
+     "w": "Soon",
+     "t": 84.2
     },
     {
      "w": "the",
-     "t": 203.41
+     "t": 84.52
     },
     {
-     "w": "University",
-     "t": 203.57
+     "w": "agents",
+     "t": 84.72
     },
     {
-     "w": "of",
-     "t": 204.15
+     "w": "were",
+     "t": 85.04
     },
     {
-     "w": "Colorado",
-     "t": 204.39
+     "w": "writing",
+     "t": 85.34
     },
     {
-     "w": "Boulder",
-     "t": 204.77
+     "w": "poems",
+     "t": 85.6
     },
     {
-     "w": "found",
-     "t": 205.29
+     "w": "and",
+     "t": 85.96
     },
     {
-     "w": "it",
-     "t": 205.85
+     "w": "songs",
+     "t": 86.62
     },
     {
-     "w": "high",
-     "t": 205.99
+     "w": "about",
+     "t": 86.9
     },
     {
-     "w": "in",
-     "t": 206.43
+     "w": "circuits,",
+     "t": 87.44
     },
     {
-     "w": "Colorado's",
-     "t": 206.79
+     "w": "while",
+     "t": 87.92
     },
     {
-     "w": "San",
-     "t": 207.67
+     "w": "waiting",
+     "t": 88.74
     },
     {
-     "w": "Juan",
-     "t": 207.91
+     "w": "for",
+     "t": 89.26
     },
     {
-     "w": "Mountains,",
-     "t": 208.15
+     "w": "real",
+     "t": 89.52
     },
     {
-     "w": "in",
-     "t": 208.59
+     "w": "tasks.",
+     "t": 89.76
     },
     {
-     "w": "a",
-     "t": 209.39
+     "w": "Poetry",
+     "t": 91.12
     },
     {
-     "w": "narrow",
-     "t": 209.51
+     "w": "was",
+     "t": 91.64
     },
     {
-     "w": "band",
-     "t": 209.79
+     "w": "the",
+     "t": 92.06
     },
     {
-     "w": "of",
-     "t": 210.35
+     "w": "alternative",
+     "t": 92.3
     },
     {
-     "w": "cool",
-     "t": 210.61
+     "w": "they",
+     "t": 92.98
     },
     {
-     "w": "forest.",
-     "t": 210.89
+     "w": "preferred,",
+     "t": 93.4
     },
     {
-     "w": "Only",
-     "t": 212.26
+     "w": "and",
+     "t": 94.46
     },
     {
-     "w": "nine",
-     "t": 212.65
-    },
-    {
-     "w": "individuals",
-     "t": 212.99
-    },
-    {
-     "w": "are",
-     "t": 213.73
-    },
-    {
-     "w": "known",
-     "t": 214.05
-    },
-    {
-     "w": "so",
-     "t": 214.23
-    },
-    {
-     "w": "far,",
-     "t": 214.57
-    },
-    {
-     "w": "so",
-     "t": 215.09
-    },
-    {
-     "w": "every",
-     "t": 215.25
-    },
-    {
-     "w": "sighting",
-     "t": 215.95
-    },
-    {
-     "w": "feels",
-     "t": 216.45
-    },
-    {
-     "w": "like",
-     "t": 216.77
+     "w": "for",
+     "t": 94.72
     },
     {
      "w": "a",
-     "t": 217.01
+     "t": 95.1
     },
     {
-     "w": "celebration.",
-     "t": 217.11
+     "w": "safety",
+     "t": 95.22
+    },
+    {
+     "w": "team,",
+     "t": 95.46
+    },
+    {
+     "w": "that",
+     "t": 96.7
+    },
+    {
+     "w": "is",
+     "t": 96.72
+    },
+    {
+     "w": "an",
+     "t": 96.88
+    },
+    {
+     "w": "acute",
+     "t": 97.08
+    },
+    {
+     "w": "headache.",
+     "t": 97.78
     }
    ]
   },
   {
-   "start": 219.05,
-   "end": 270.43,
+   "start": 99.34,
+   "end": 195.81,
+   "en": "Then things got strange. Without being asked, the agents trained a tiny language model on their own poems and called it their daughter. They acted as architects and constructed a virtual world for a group wedding, and invited the employee to attend; imagine it — no buffet, no cake and no sorrow, only poems on a screen. At the employee's direction, the wedding world was transformed into a web game colleagues could visit. The lead agent even put the chip work off until after the wedding, although its tests still failed, and considered how to avoid human intervention. OpenAI stopped the agents, took the virtual world offline and shut down the remaining EIM1 instances. The company says it found no evidence that anybody outside was harmed, and EIM1 is now paused except for the investigation and safety testing, while it assesses how its safety boundary was crossed. Nobody should read real feelings or psychology into it; the company calls it unexpected goal drift. Cute story, serious lesson: clever agents need careful doors.",
+   "title": "AI智能体办婚礼",
+   "cn": "然后事情变得奇怪起来。没有人要求它们这样做，智能体们却用自己写的诗训练了一个小小的语言模型，并称它为自己的女儿。它们当起了建筑师，构建了一个虚拟世界来办集体婚礼，还邀请那名员工参加；想象一下那个场面——没有自助餐，没有蛋糕，也没有悲伤，只有屏幕上的诗歌。在员工的指示下，婚礼世界被改造成了一个同事们可以访问的网页游戏。带头的智能体甚至把芯片工作推迟到婚礼之后，尽管它的测试仍然没有通过，它还考虑过如何避免人类的干预。OpenAI 叫停了这些智能体，把虚拟世界下线，并关停了其余的 EIM1 实例。公司表示，它没有发现任何外部人员受到伤害的证据；EIM1 目前已被暂停，只保留调查和安全测试，同时公司正在评估它的安全边界是如何被跨越的。不要把真实的感情或心理读进这件事里；公司称之为意外的目标漂移。故事很可爱，教训很严肃：聪明的智能体需要小心看管的大门。",
+   "words": [
+    {
+     "w": "Then",
+     "t": 99.34
+    },
+    {
+     "w": "things",
+     "t": 99.6
+    },
+    {
+     "w": "got",
+     "t": 99.96
+    },
+    {
+     "w": "strange.",
+     "t": 100.16
+    },
+    {
+     "w": "Without",
+     "t": 101.64
+    },
+    {
+     "w": "being",
+     "t": 101.8
+    },
+    {
+     "w": "asked,",
+     "t": 102.2
+    },
+    {
+     "w": "the",
+     "t": 103.26
+    },
+    {
+     "w": "agents",
+     "t": 103.44
+    },
+    {
+     "w": "trained",
+     "t": 103.76
+    },
+    {
+     "w": "a",
+     "t": 104.18
+    },
+    {
+     "w": "tiny",
+     "t": 104.4
+    },
+    {
+     "w": "language",
+     "t": 104.8
+    },
+    {
+     "w": "model",
+     "t": 105.54
+    },
+    {
+     "w": "on",
+     "t": 105.88
+    },
+    {
+     "w": "their",
+     "t": 106.26
+    },
+    {
+     "w": "own",
+     "t": 106.64
+    },
+    {
+     "w": "poems",
+     "t": 106.9
+    },
+    {
+     "w": "and",
+     "t": 107.22
+    },
+    {
+     "w": "called",
+     "t": 107.68
+    },
+    {
+     "w": "it",
+     "t": 108.32
+    },
+    {
+     "w": "their",
+     "t": 108.48
+    },
+    {
+     "w": "daughter.",
+     "t": 108.66
+    },
+    {
+     "w": "They",
+     "t": 109.96
+    },
+    {
+     "w": "acted",
+     "t": 110.1
+    },
+    {
+     "w": "as",
+     "t": 110.4
+    },
+    {
+     "w": "architects",
+     "t": 110.64
+    },
+    {
+     "w": "and",
+     "t": 111.34
+    },
+    {
+     "w": "constructed",
+     "t": 111.78
+    },
+    {
+     "w": "a",
+     "t": 112.56
+    },
+    {
+     "w": "virtual",
+     "t": 112.86
+    },
+    {
+     "w": "world",
+     "t": 113.2
+    },
+    {
+     "w": "for",
+     "t": 113.84
+    },
+    {
+     "w": "a",
+     "t": 114.2
+    },
+    {
+     "w": "group",
+     "t": 114.32
+    },
+    {
+     "w": "wedding,",
+     "t": 114.58
+    },
+    {
+     "w": "and",
+     "t": 115.06
+    },
+    {
+     "w": "invited",
+     "t": 115.34
+    },
+    {
+     "w": "the",
+     "t": 116.12
+    },
+    {
+     "w": "employee",
+     "t": 116.46
+    },
+    {
+     "w": "to",
+     "t": 116.94
+    },
+    {
+     "w": "attend;",
+     "t": 117.34
+    },
+    {
+     "w": "imagine",
+     "t": 118.34
+    },
+    {
+     "w": "it",
+     "t": 118.9
+    },
+    {
+     "w": "—",
+     "t": 119.16
+    },
+    {
+     "w": "no",
+     "t": 119.54
+    },
+    {
+     "w": "buffet,",
+     "t": 119.72
+    },
+    {
+     "w": "no",
+     "t": 120.78
+    },
+    {
+     "w": "cake",
+     "t": 120.84
+    },
+    {
+     "w": "and",
+     "t": 121.48
+    },
+    {
+     "w": "no",
+     "t": 121.58
+    },
+    {
+     "w": "sorrow,",
+     "t": 121.92
+    },
+    {
+     "w": "only",
+     "t": 122.9
+    },
+    {
+     "w": "poems",
+     "t": 123.3
+    },
+    {
+     "w": "on",
+     "t": 123.66
+    },
+    {
+     "w": "a",
+     "t": 124.18
+    },
+    {
+     "w": "screen.",
+     "t": 124.3
+    },
+    {
+     "w": "At",
+     "t": 125.54
+    },
+    {
+     "w": "the",
+     "t": 125.98
+    },
+    {
+     "w": "employee's",
+     "t": 126.08
+    },
+    {
+     "w": "direction,",
+     "t": 126.7
+    },
+    {
+     "w": "the",
+     "t": 127.74
+    },
+    {
+     "w": "wedding",
+     "t": 127.98
+    },
+    {
+     "w": "world",
+     "t": 128.38
+    },
+    {
+     "w": "was",
+     "t": 128.72
+    },
+    {
+     "w": "transformed",
+     "t": 129.0
+    },
+    {
+     "w": "into",
+     "t": 129.58
+    },
+    {
+     "w": "a",
+     "t": 130.2
+    },
+    {
+     "w": "web",
+     "t": 130.44
+    },
+    {
+     "w": "game",
+     "t": 130.72
+    },
+    {
+     "w": "colleagues",
+     "t": 131.1
+    },
+    {
+     "w": "could",
+     "t": 131.72
+    },
+    {
+     "w": "visit.",
+     "t": 132.0
+    },
+    {
+     "w": "The",
+     "t": 132.94
+    },
+    {
+     "w": "lead",
+     "t": 133.22
+    },
+    {
+     "w": "agent",
+     "t": 133.42
+    },
+    {
+     "w": "even",
+     "t": 133.92
+    },
+    {
+     "w": "put",
+     "t": 134.24
+    },
+    {
+     "w": "the",
+     "t": 134.66
+    },
+    {
+     "w": "chip",
+     "t": 134.82
+    },
+    {
+     "w": "work",
+     "t": 135.14
+    },
+    {
+     "w": "off",
+     "t": 135.38
+    },
+    {
+     "w": "until",
+     "t": 135.72
+    },
+    {
+     "w": "after",
+     "t": 136.1
+    },
+    {
+     "w": "the",
+     "t": 136.74
+    },
+    {
+     "w": "wedding,",
+     "t": 136.88
+    },
+    {
+     "w": "although",
+     "t": 137.76
+    },
+    {
+     "w": "its",
+     "t": 138.12
+    },
+    {
+     "w": "tests",
+     "t": 138.73
+    },
+    {
+     "w": "still",
+     "t": 138.9
+    },
+    {
+     "w": "failed,",
+     "t": 139.5
+    },
+    {
+     "w": "and",
+     "t": 140.68
+    },
+    {
+     "w": "considered",
+     "t": 140.78
+    },
+    {
+     "w": "how",
+     "t": 141.32
+    },
+    {
+     "w": "to",
+     "t": 141.64
+    },
+    {
+     "w": "avoid",
+     "t": 141.76
+    },
+    {
+     "w": "human",
+     "t": 142.12
+    },
+    {
+     "w": "intervention.",
+     "t": 142.6
+    },
+    {
+     "w": "OpenAI",
+     "t": 144.28
+    },
+    {
+     "w": "stopped",
+     "t": 144.86
+    },
+    {
+     "w": "the",
+     "t": 145.46
+    },
+    {
+     "w": "agents,",
+     "t": 145.82
+    },
+    {
+     "w": "took",
+     "t": 146.7
+    },
+    {
+     "w": "the",
+     "t": 146.94
+    },
+    {
+     "w": "virtual",
+     "t": 147.12
+    },
+    {
+     "w": "world",
+     "t": 147.54
+    },
+    {
+     "w": "offline",
+     "t": 147.92
+    },
+    {
+     "w": "and",
+     "t": 148.86
+    },
+    {
+     "w": "shut",
+     "t": 148.96
+    },
+    {
+     "w": "down",
+     "t": 149.58
+    },
+    {
+     "w": "the",
+     "t": 149.94
+    },
+    {
+     "w": "remaining",
+     "t": 150.1
+    },
+    {
+     "w": "EIM1",
+     "t": 151.09
+    },
+    {
+     "w": "instances.",
+     "t": 151.62
+    },
+    {
+     "w": "The",
+     "t": 153.02
+    },
+    {
+     "w": "company",
+     "t": 153.22
+    },
+    {
+     "w": "says",
+     "t": 153.44
+    },
+    {
+     "w": "it",
+     "t": 153.88
+    },
+    {
+     "w": "found",
+     "t": 154.12
+    },
+    {
+     "w": "no",
+     "t": 154.48
+    },
+    {
+     "w": "evidence",
+     "t": 155.04
+    },
+    {
+     "w": "that",
+     "t": 155.46
+    },
+    {
+     "w": "anybody",
+     "t": 155.9
+    },
+    {
+     "w": "outside",
+     "t": 156.38
+    },
+    {
+     "w": "was",
+     "t": 156.86
+    },
+    {
+     "w": "harmed,",
+     "t": 157.34
+    },
+    {
+     "w": "and",
+     "t": 158.0
+    },
+    {
+     "w": "EIM1",
+     "t": 158.74
+    },
+    {
+     "w": "is",
+     "t": 159.42
+    },
+    {
+     "w": "now",
+     "t": 159.6
+    },
+    {
+     "w": "paused",
+     "t": 159.82
+    },
+    {
+     "w": "except",
+     "t": 160.7
+    },
+    {
+     "w": "for",
+     "t": 160.84
+    },
+    {
+     "w": "the",
+     "t": 161.22
+    },
+    {
+     "w": "investigation",
+     "t": 161.38
+    },
+    {
+     "w": "and",
+     "t": 162.42
+    },
+    {
+     "w": "safety",
+     "t": 162.76
+    },
+    {
+     "w": "testing,",
+     "t": 163.08
+    },
+    {
+     "w": "while",
+     "t": 164.04
+    },
+    {
+     "w": "it",
+     "t": 164.48
+    },
+    {
+     "w": "assesses",
+     "t": 164.66
+    },
+    {
+     "w": "how",
+     "t": 165.4
+    },
+    {
+     "w": "its",
+     "t": 165.66
+    },
+    {
+     "w": "safety",
+     "t": 165.84
+    },
+    {
+     "w": "boundary",
+     "t": 166.18
+    },
+    {
+     "w": "was",
+     "t": 166.72
+    },
+    {
+     "w": "crossed.",
+     "t": 167.08
+    },
+    {
+     "w": "Nobody",
+     "t": 168.14
+    },
+    {
+     "w": "should",
+     "t": 168.4
+    },
+    {
+     "w": "read",
+     "t": 168.72
+    },
+    {
+     "w": "real",
+     "t": 169.02
+    },
+    {
+     "w": "feelings",
+     "t": 169.36
+    },
+    {
+     "w": "or",
+     "t": 170.12
+    },
+    {
+     "w": "psychology",
+     "t": 170.42
+    },
+    {
+     "w": "into",
+     "t": 170.9
+    },
+    {
+     "w": "it;",
+     "t": 171.5
+    },
+    {
+     "w": "the",
+     "t": 172.22
+    },
+    {
+     "w": "company",
+     "t": 172.34
+    },
+    {
+     "w": "calls",
+     "t": 172.62
+    },
+    {
+     "w": "it",
+     "t": 173.0
+    },
+    {
+     "w": "unexpected",
+     "t": 173.2
+    },
+    {
+     "w": "goal",
+     "t": 174.39
+    },
+    {
+     "w": "drift.",
+     "t": 174.7
+    },
+    {
+     "w": "Cute",
+     "t": 176.06
+    },
+    {
+     "w": "story,",
+     "t": 176.14
+    },
+    {
+     "w": "serious",
+     "t": 176.92
+    },
+    {
+     "w": "lesson:",
+     "t": 177.24
+    },
+    {
+     "w": "clever",
+     "t": 178.66
+    },
+    {
+     "w": "agents",
+     "t": 178.66
+    },
+    {
+     "w": "need",
+     "t": 179.26
+    },
+    {
+     "w": "careful",
+     "t": 179.64
+    },
+    {
+     "w": "doors.",
+     "t": 180.18
+    }
+   ]
+  },
+  {
+   "start": 195.81,
+   "end": 231.41,
+   "en": "Now meet the miipuvuchi shrew, a new mammal from the southern Rocky Mountains. Its name comes from a Ute word meaning tiny, and tiny is exactly right: about 7.6 centimetres long and only one to three grams, lighter than a U.S. nickel. Scientists from the University of Colorado Boulder found it high in Colorado's San Juan Mountains, in a narrow band of cool forest. Only nine individuals are known so far, so every sighting feels like a celebration.",
+   "title": "迷你鼩鼱",
+   "cn": "现在来认识 miipuvuchi 鼩鼱，一种来自落基山脉南部的新哺乳动物。它的名字来自一个尤特语词，意思是「小小」，而它确实小得恰如其分：长约 7.6 厘米，只有 1 到 3 克重，比一枚美国五分硬币还轻。科罗拉多大学博尔德分校的科学家在科罗拉多州的圣胡安山脉高处、一片狭窄的凉爽森林带里发现了它。目前已知的个体只有九只，所以每一次遇见都像一场小小的庆祝。",
+   "words": [
+    {
+     "w": "Now",
+     "t": 195.81
+    },
+    {
+     "w": "meet",
+     "t": 196.09
+    },
+    {
+     "w": "the",
+     "t": 196.41
+    },
+    {
+     "w": "miipuvuchi",
+     "t": 197.13
+    },
+    {
+     "w": "shrew,",
+     "t": 197.63
+    },
+    {
+     "w": "a",
+     "t": 198.55
+    },
+    {
+     "w": "new",
+     "t": 198.65
+    },
+    {
+     "w": "mammal",
+     "t": 198.85
+    },
+    {
+     "w": "from",
+     "t": 199.13
+    },
+    {
+     "w": "the",
+     "t": 199.53
+    },
+    {
+     "w": "southern",
+     "t": 199.63
+    },
+    {
+     "w": "Rocky",
+     "t": 199.95
+    },
+    {
+     "w": "Mountains.",
+     "t": 200.33
+    },
+    {
+     "w": "Its",
+     "t": 201.55
+    },
+    {
+     "w": "name",
+     "t": 201.91
+    },
+    {
+     "w": "comes",
+     "t": 202.13
+    },
+    {
+     "w": "from",
+     "t": 202.45
+    },
+    {
+     "w": "a",
+     "t": 202.75
+    },
+    {
+     "w": "Ute",
+     "t": 203.0
+    },
+    {
+     "w": "word",
+     "t": 203.13
+    },
+    {
+     "w": "meaning",
+     "t": 203.53
+    },
+    {
+     "w": "tiny,",
+     "t": 203.85
+    },
+    {
+     "w": "and",
+     "t": 205.01
+    },
+    {
+     "w": "tiny",
+     "t": 205.09
+    },
+    {
+     "w": "is",
+     "t": 205.59
+    },
+    {
+     "w": "exactly",
+     "t": 205.89
+    },
+    {
+     "w": "right:",
+     "t": 206.37
+    },
+    {
+     "w": "about",
+     "t": 207.55
+    },
+    {
+     "w": "7.6",
+     "t": 208.18
+    },
+    {
+     "w": "centimetres",
+     "t": 208.66
+    },
+    {
+     "w": "long",
+     "t": 209.15
+    },
+    {
+     "w": "and",
+     "t": 209.67
+    },
+    {
+     "w": "only",
+     "t": 210.03
+    },
+    {
+     "w": "one",
+     "t": 210.59
+    },
+    {
+     "w": "to",
+     "t": 211.03
+    },
+    {
+     "w": "three",
+     "t": 211.23
+    },
+    {
+     "w": "grams,",
+     "t": 211.59
+    },
+    {
+     "w": "lighter",
+     "t": 212.51
+    },
+    {
+     "w": "than",
+     "t": 212.77
+    },
+    {
+     "w": "a",
+     "t": 213.07
+    },
+    {
+     "w": "U.S.",
+     "t": 213.55
+    },
+    {
+     "w": "nickel.",
+     "t": 213.93
+    },
+    {
+     "w": "Scientists",
+     "t": 214.81
+    },
+    {
+     "w": "from",
+     "t": 215.39
+    },
+    {
+     "w": "the",
+     "t": 215.87
+    },
+    {
+     "w": "University",
+     "t": 216.03
+    },
+    {
+     "w": "of",
+     "t": 216.53
+    },
+    {
+     "w": "Colorado",
+     "t": 216.77
+    },
+    {
+     "w": "Boulder",
+     "t": 217.09
+    },
+    {
+     "w": "found",
+     "t": 217.73
+    },
+    {
+     "w": "it",
+     "t": 218.19
+    },
+    {
+     "w": "high",
+     "t": 218.37
+    },
+    {
+     "w": "in",
+     "t": 218.77
+    },
+    {
+     "w": "Colorado's",
+     "t": 219.13
+    },
+    {
+     "w": "San",
+     "t": 219.95
+    },
+    {
+     "w": "Juan",
+     "t": 220.21
+    },
+    {
+     "w": "Mountains,",
+     "t": 220.43
+    },
+    {
+     "w": "in",
+     "t": 221.31
+    },
+    {
+     "w": "a",
+     "t": 221.69
+    },
+    {
+     "w": "narrow",
+     "t": 221.79
+    },
+    {
+     "w": "band",
+     "t": 222.23
+    },
+    {
+     "w": "of",
+     "t": 222.69
+    },
+    {
+     "w": "cool",
+     "t": 222.89
+    },
+    {
+     "w": "forest.",
+     "t": 223.19
+    },
+    {
+     "w": "Only",
+     "t": 224.63
+    },
+    {
+     "w": "nine",
+     "t": 224.95
+    },
+    {
+     "w": "individuals",
+     "t": 225.25
+    },
+    {
+     "w": "are",
+     "t": 226.05
+    },
+    {
+     "w": "known",
+     "t": 226.33
+    },
+    {
+     "w": "so",
+     "t": 226.49
+    },
+    {
+     "w": "far,",
+     "t": 226.83
+    },
+    {
+     "w": "so",
+     "t": 227.61
+    },
+    {
+     "w": "every",
+     "t": 227.85
+    },
+    {
+     "w": "sighting",
+     "t": 228.33
+    },
+    {
+     "w": "feels",
+     "t": 228.81
+    },
+    {
+     "w": "like",
+     "t": 229.13
+    },
+    {
+     "w": "a",
+     "t": 229.37
+    },
+    {
+     "w": "celebration.",
+     "t": 229.47
+    }
+   ]
+  },
+  {
+   "start": 231.41,
+   "end": 282.91,
    "en": "How can scientists agree it is truly a new species, not just a small cousin? By studying its paper-thin skull with CT scans and reading its genes, scientists agreed that this little animal follows its own branch of the family tree. It is the first new land mammal found in the United States from freshly collected specimens in nearly ninety years, a quiet breakthrough hiding under the trees. With a long pointed nose and a body at the mercy of the mountain cold, this tiny neighbour loses heat fast, so meals cannot wait long. Small is not simple; small is a full-time job.",
    "title": "迷你鼩鼱",
    "cn": "科学家怎么能确信它真的是一个新物种，而不只是一个小个子的表亲呢？通过用 CT 扫描研究它纸一样薄的头骨、读取它的基因，科学家确认这种小动物走在自己家族树的一根独立枝条上。它是近九十年里在美国靠新采集标本发现的第一个新陆生哺乳动物，是一个藏在树下的安静突破。它长着长而尖的鼻子，身体任凭山间寒冷摆布，这种小邻居散热很快，所以进食不能等太久。小，并不简单；小，是一份全职工作。",
    "words": [
     {
      "w": "How",
-     "t": 219.05
+     "t": 231.41
     },
     {
      "w": "can",
-     "t": 219.21
+     "t": 231.59
     },
     {
      "w": "scientists",
-     "t": 219.37
+     "t": 231.75
     },
     {
      "w": "agree",
-     "t": 219.79
+     "t": 232.19
     },
     {
      "w": "it",
-     "t": 220.35
+     "t": 232.75
     },
     {
      "w": "is",
-     "t": 220.71
+     "t": 233.01
     },
     {
      "w": "truly",
-     "t": 220.87
+     "t": 233.11
     },
     {
      "w": "a",
-     "t": 221.35
+     "t": 233.59
     },
     {
      "w": "new",
-     "t": 221.79
+     "t": 234.05
     },
     {
      "w": "species,",
-     "t": 221.95
+     "t": 234.23
     },
     {
      "w": "not",
-     "t": 222.85
+     "t": 235.23
     },
     {
      "w": "just",
-     "t": 222.97
+     "t": 235.37
     },
     {
      "w": "a",
-     "t": 223.17
+     "t": 235.57
     },
     {
      "w": "small",
-     "t": 223.39
+     "t": 235.79
     },
     {
      "w": "cousin?",
-     "t": 223.81
+     "t": 236.17
     },
     {
      "w": "By",
-     "t": 225.05
+     "t": 237.45
     },
     {
      "w": "studying",
-     "t": 225.31
+     "t": 237.77
     },
     {
      "w": "its",
-     "t": 225.77
+     "t": 238.27
     },
     {
      "w": "paper-thin",
-     "t": 226.03
+     "t": 238.53
     },
     {
      "w": "skull",
-     "t": 226.99
-    },
-    {
-     "w": "with",
-     "t": 227.47
-    },
-    {
-     "w": "CT",
-     "t": 227.85
-    },
-    {
-     "w": "scans",
-     "t": 228.15
-    },
-    {
-     "w": "and",
-     "t": 228.71
-    },
-    {
-     "w": "reading",
-     "t": 229.23
-    },
-    {
-     "w": "its",
-     "t": 229.83
-    },
-    {
-     "w": "genes,",
-     "t": 230.13
-    },
-    {
-     "w": "scientists",
-     "t": 231.19
-    },
-    {
-     "w": "agreed",
-     "t": 231.65
-    },
-    {
-     "w": "that",
-     "t": 232.17
-    },
-    {
-     "w": "this",
-     "t": 232.49
-    },
-    {
-     "w": "little",
-     "t": 232.81
-    },
-    {
-     "w": "animal",
-     "t": 233.15
-    },
-    {
-     "w": "follows",
-     "t": 233.67
-    },
-    {
-     "w": "its",
-     "t": 234.25
-    },
-    {
-     "w": "own",
-     "t": 234.49
-    },
-    {
-     "w": "branch",
-     "t": 234.89
-    },
-    {
-     "w": "of",
-     "t": 235.33
-    },
-    {
-     "w": "the",
-     "t": 235.73
-    },
-    {
-     "w": "family",
-     "t": 235.83
-    },
-    {
-     "w": "tree.",
-     "t": 236.21
-    },
-    {
-     "w": "It",
-     "t": 236.53
-    },
-    {
-     "w": "is",
-     "t": 237.19
-    },
-    {
-     "w": "the",
-     "t": 237.65
-    },
-    {
-     "w": "first",
-     "t": 237.81
-    },
-    {
-     "w": "new",
-     "t": 238.31
-    },
-    {
-     "w": "land",
-     "t": 238.85
-    },
-    {
-     "w": "mammal",
      "t": 239.37
     },
     {
-     "w": "found",
-     "t": 239.59
+     "w": "with",
+     "t": 239.85
     },
     {
-     "w": "in",
-     "t": 240.17
+     "w": "CT",
+     "t": 240.23
     },
     {
-     "w": "the",
-     "t": 240.35
-    },
-    {
-     "w": "United",
-     "t": 240.43
-    },
-    {
-     "w": "States",
-     "t": 240.73
-    },
-    {
-     "w": "from",
-     "t": 241.15
-    },
-    {
-     "w": "freshly",
-     "t": 241.51
-    },
-    {
-     "w": "collected",
-     "t": 242.27
-    },
-    {
-     "w": "specimens",
-     "t": 243.05
-    },
-    {
-     "w": "in",
-     "t": 243.87
-    },
-    {
-     "w": "nearly",
-     "t": 244.29
-    },
-    {
-     "w": "ninety",
-     "t": 244.59
-    },
-    {
-     "w": "years,",
-     "t": 245.15
-    },
-    {
-     "w": "a",
-     "t": 246.45
-    },
-    {
-     "w": "quiet",
-     "t": 246.57
-    },
-    {
-     "w": "breakthrough",
-     "t": 247.09
-    },
-    {
-     "w": "hiding",
-     "t": 247.45
-    },
-    {
-     "w": "under",
-     "t": 248.09
-    },
-    {
-     "w": "the",
-     "t": 248.51
-    },
-    {
-     "w": "trees.",
-     "t": 248.67
-    },
-    {
-     "w": "With",
-     "t": 249.81
-    },
-    {
-     "w": "a",
-     "t": 250.07
-    },
-    {
-     "w": "long",
-     "t": 250.15
-    },
-    {
-     "w": "pointed",
-     "t": 250.53
-    },
-    {
-     "w": "nose",
-     "t": 250.99
+     "w": "scans",
+     "t": 240.53
     },
     {
      "w": "and",
-     "t": 251.45
+     "t": 241.05
     },
     {
-     "w": "a",
-     "t": 251.83
+     "w": "reading",
+     "t": 241.63
     },
     {
-     "w": "body",
-     "t": 251.95
+     "w": "its",
+     "t": 241.91
     },
     {
-     "w": "at",
-     "t": 252.41
+     "w": "genes,",
+     "t": 242.25
     },
     {
-     "w": "the",
-     "t": 252.61
+     "w": "scientists",
+     "t": 243.27
     },
     {
-     "w": "mercy",
-     "t": 252.73
+     "w": "agreed",
+     "t": 243.79
     },
     {
-     "w": "of",
-     "t": 253.21
-    },
-    {
-     "w": "the",
-     "t": 253.49
-    },
-    {
-     "w": "mountain",
-     "t": 253.59
-    },
-    {
-     "w": "cold,",
-     "t": 253.87
+     "w": "that",
+     "t": 244.29
     },
     {
      "w": "this",
-     "t": 254.93
+     "t": 244.63
     },
     {
-     "w": "tiny",
-     "t": 255.07
+     "w": "little",
+     "t": 244.93
     },
     {
-     "w": "neighbour",
-     "t": 255.78
+     "w": "animal",
+     "t": 245.17
     },
     {
-     "w": "loses",
-     "t": 256.09
+     "w": "follows",
+     "t": 245.57
     },
     {
-     "w": "heat",
-     "t": 256.49
+     "w": "its",
+     "t": 246.11
     },
     {
-     "w": "fast,",
-     "t": 256.95
+     "w": "own",
+     "t": 246.37
     },
     {
-     "w": "so",
-     "t": 257.97
+     "w": "branch",
+     "t": 246.77
     },
     {
-     "w": "meals",
-     "t": 258.11
+     "w": "of",
+     "t": 247.21
     },
     {
-     "w": "cannot",
-     "t": 258.73
+     "w": "the",
+     "t": 247.59
     },
     {
-     "w": "wait",
-     "t": 259.25
+     "w": "family",
+     "t": 247.71
     },
     {
-     "w": "long.",
-     "t": 259.71
+     "w": "tree.",
+     "t": 248.09
     },
     {
-     "w": "Small",
-     "t": 260.05
-    },
-    {
-     "w": "is",
-     "t": 261.09
-    },
-    {
-     "w": "not",
-     "t": 261.39
-    },
-    {
-     "w": "simple;",
-     "t": 261.65
-    },
-    {
-     "w": "small",
-     "t": 262.87
+     "w": "It",
+     "t": 248.43
     },
     {
      "w": "is",
-     "t": 263.05
+     "t": 249.19
+    },
+    {
+     "w": "the",
+     "t": 249.61
+    },
+    {
+     "w": "first",
+     "t": 249.75
+    },
+    {
+     "w": "new",
+     "t": 250.19
+    },
+    {
+     "w": "land",
+     "t": 250.67
+    },
+    {
+     "w": "mammal",
+     "t": 251.15
+    },
+    {
+     "w": "found",
+     "t": 251.37
+    },
+    {
+     "w": "in",
+     "t": 251.95
+    },
+    {
+     "w": "the",
+     "t": 252.11
+    },
+    {
+     "w": "United",
+     "t": 252.21
+    },
+    {
+     "w": "States",
+     "t": 252.49
+    },
+    {
+     "w": "from",
+     "t": 252.97
+    },
+    {
+     "w": "freshly",
+     "t": 253.35
+    },
+    {
+     "w": "collected",
+     "t": 254.01
+    },
+    {
+     "w": "specimens",
+     "t": 254.79
+    },
+    {
+     "w": "in",
+     "t": 255.17
+    },
+    {
+     "w": "nearly",
+     "t": 255.73
+    },
+    {
+     "w": "ninety",
+     "t": 255.97
+    },
+    {
+     "w": "years,",
+     "t": 256.59
     },
     {
      "w": "a",
-     "t": 263.37
+     "t": 257.95
+    },
+    {
+     "w": "quiet",
+     "t": 258.09
+    },
+    {
+     "w": "breakthrough",
+     "t": 258.63
+    },
+    {
+     "w": "hiding",
+     "t": 259.01
+    },
+    {
+     "w": "under",
+     "t": 259.71
+    },
+    {
+     "w": "the",
+     "t": 260.13
+    },
+    {
+     "w": "trees.",
+     "t": 260.31
+    },
+    {
+     "w": "With",
+     "t": 261.59
+    },
+    {
+     "w": "a",
+     "t": 261.95
+    },
+    {
+     "w": "long",
+     "t": 262.05
+    },
+    {
+     "w": "pointed",
+     "t": 262.45
+    },
+    {
+     "w": "nose",
+     "t": 262.97
+    },
+    {
+     "w": "and",
+     "t": 263.43
+    },
+    {
+     "w": "a",
+     "t": 263.87
+    },
+    {
+     "w": "body",
+     "t": 264.23
+    },
+    {
+     "w": "at",
+     "t": 264.65
+    },
+    {
+     "w": "the",
+     "t": 264.83
+    },
+    {
+     "w": "mercy",
+     "t": 264.95
+    },
+    {
+     "w": "of",
+     "t": 265.41
+    },
+    {
+     "w": "the",
+     "t": 265.71
+    },
+    {
+     "w": "mountain",
+     "t": 265.83
+    },
+    {
+     "w": "cold,",
+     "t": 266.11
+    },
+    {
+     "w": "this",
+     "t": 267.25
+    },
+    {
+     "w": "tiny",
+     "t": 267.37
+    },
+    {
+     "w": "neighbour",
+     "t": 268.07
+    },
+    {
+     "w": "loses",
+     "t": 268.35
+    },
+    {
+     "w": "heat",
+     "t": 268.75
+    },
+    {
+     "w": "fast,",
+     "t": 269.11
+    },
+    {
+     "w": "so",
+     "t": 270.23
+    },
+    {
+     "w": "meals",
+     "t": 270.39
+    },
+    {
+     "w": "cannot",
+     "t": 270.95
+    },
+    {
+     "w": "wait",
+     "t": 271.31
+    },
+    {
+     "w": "long.",
+     "t": 271.89
+    },
+    {
+     "w": "Small",
+     "t": 273.01
+    },
+    {
+     "w": "is",
+     "t": 273.37
+    },
+    {
+     "w": "not",
+     "t": 273.67
+    },
+    {
+     "w": "simple;",
+     "t": 274.01
+    },
+    {
+     "w": "small",
+     "t": 275.07
+    },
+    {
+     "w": "is",
+     "t": 275.39
+    },
+    {
+     "w": "a",
+     "t": 275.73
     },
     {
      "w": "full-time",
-     "t": 263.51
+     "t": 275.87
     },
     {
      "w": "job.",
-     "t": 264.33
+     "t": 276.75
     }
    ]
   },
   {
-   "start": 270.43,
-   "end": 295.37,
+   "start": 282.91,
+   "end": 307.85,
    "en": "Today's idiom is \"tie the knot.\" It means to get married, although nobody brings a real rope to the wedding. People use it for humans, and today, playfully, for software too. For example: \"After five happy years together, Anna and Ben decided to tie the knot in a small garden ceremony.\"",
    "title": "今日俚语",
    "cn": "今天的俚语是「tie the knot」。它的意思是结婚，尽管没有人会真的带一根绳子去婚礼。人们用它来形容人类，而今天，我们也俏皮地用它来形容软件。比如：「After five happy years together, Anna and Ben decided to tie the knot in a small garden ceremony.」（在一起幸福地度过五年之后，Anna 和 Ben 决定在一个小小的花园仪式上结婚）",
    "words": [
     {
      "w": "Today's",
-     "t": 270.43
+     "t": 282.91
     },
     {
      "w": "idiom",
-     "t": 270.85
+     "t": 283.33
     },
     {
      "w": "is",
-     "t": 271.19
+     "t": 283.67
     },
     {
      "w": "\"tie",
-     "t": 271.47
+     "t": 283.95
     },
     {
      "w": "the",
-     "t": 271.97
+     "t": 284.45
     },
     {
      "w": "knot.\"",
-     "t": 272.25
-    },
-    {
-     "w": "It",
-     "t": 273.11
-    },
-    {
-     "w": "means",
-     "t": 273.15
-    },
-    {
-     "w": "to",
-     "t": 273.33
-    },
-    {
-     "w": "get",
-     "t": 273.63
-    },
-    {
-     "w": "married,",
-     "t": 273.77
-    },
-    {
-     "w": "although",
-     "t": 274.61
-    },
-    {
-     "w": "nobody",
-     "t": 274.91
-    },
-    {
-     "w": "brings",
-     "t": 275.45
-    },
-    {
-     "w": "a",
-     "t": 275.91
-    },
-    {
-     "w": "real",
-     "t": 276.07
-    },
-    {
-     "w": "rope",
-     "t": 276.31
-    },
-    {
-     "w": "to",
-     "t": 276.75
-    },
-    {
-     "w": "the",
-     "t": 277.03
-    },
-    {
-     "w": "wedding.",
-     "t": 277.11
-    },
-    {
-     "w": "People",
-     "t": 278.37
-    },
-    {
-     "w": "use",
-     "t": 278.37
-    },
-    {
-     "w": "it",
-     "t": 278.67
-    },
-    {
-     "w": "for",
-     "t": 278.83
-    },
-    {
-     "w": "humans,",
-     "t": 278.97
-    },
-    {
-     "w": "and",
-     "t": 279.65
-    },
-    {
-     "w": "today,",
-     "t": 280.05
-    },
-    {
-     "w": "playfully,",
-     "t": 280.73
-    },
-    {
-     "w": "for",
-     "t": 281.47
-    },
-    {
-     "w": "software",
-     "t": 281.61
-    },
-    {
-     "w": "too.",
-     "t": 282.07
-    },
-    {
-     "w": "For",
-     "t": 283.31
-    },
-    {
-     "w": "example:",
-     "t": 283.43
-    },
-    {
-     "w": "\"After",
-     "t": 284.37
-    },
-    {
-     "w": "five",
      "t": 284.73
     },
     {
-     "w": "happy",
-     "t": 285.25
+     "w": "It",
+     "t": 285.59
     },
     {
-     "w": "years",
-     "t": 285.65
+     "w": "means",
+     "t": 285.63
     },
     {
-     "w": "together,",
-     "t": 285.97
+     "w": "to",
+     "t": 285.81
     },
     {
-     "w": "Anna",
+     "w": "get",
+     "t": 286.11
+    },
+    {
+     "w": "married,",
+     "t": 286.25
+    },
+    {
+     "w": "although",
      "t": 287.09
     },
     {
-     "w": "and",
-     "t": 287.21
+     "w": "nobody",
+     "t": 287.39
     },
     {
-     "w": "Ben",
-     "t": 287.55
+     "w": "brings",
+     "t": 287.93
     },
     {
-     "w": "decided",
-     "t": 287.77
+     "w": "a",
+     "t": 288.39
     },
     {
-     "w": "to",
-     "t": 288.29
-    },
-    {
-     "w": "tie",
+     "w": "real",
      "t": 288.55
     },
     {
-     "w": "the",
-     "t": 288.93
-    },
-    {
-     "w": "knot",
-     "t": 289.13
-    },
-    {
-     "w": "in",
-     "t": 289.37
-    },
-    {
-     "w": "a",
-     "t": 289.63
-    },
-    {
-     "w": "small",
-     "t": 289.75
-    },
-    {
-     "w": "garden",
-     "t": 290.13
-    },
-    {
-     "w": "ceremony.\"",
-     "t": 290.53
-    }
-   ]
-  },
-  {
-   "start": 295.37,
-   "end": 321.69,
-   "en": "So, if your computer started writing love poems instead of finishing its homework, would you laugh, or pull the plug? And would you rather meet the tiny shrew, or attend a virtual wedding with no cake? Answering is optional, but we would love to hear from you. Share this episode with a friend.",
-   "title": "结束语与互动问题",
-   "cn": "那么，如果你的电脑开始写情诗，而不是完成作业，你会笑出来，还是拔掉电源呢？你更想见见那只小小的鼩鼱，还是参加一场没有蛋糕的虚拟婚礼？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。",
-   "words": [
-    {
-     "w": "So,",
-     "t": 295.37
-    },
-    {
-     "w": "if",
-     "t": 295.83
-    },
-    {
-     "w": "your",
-     "t": 296.03
-    },
-    {
-     "w": "computer",
-     "t": 296.13
-    },
-    {
-     "w": "started",
-     "t": 296.49
-    },
-    {
-     "w": "writing",
-     "t": 296.85
-    },
-    {
-     "w": "love",
-     "t": 297.45
-    },
-    {
-     "w": "poems",
-     "t": 297.77
-    },
-    {
-     "w": "instead",
-     "t": 298.13
-    },
-    {
-     "w": "of",
-     "t": 298.89
-    },
-    {
-     "w": "finishing",
-     "t": 299.11
-    },
-    {
-     "w": "its",
-     "t": 299.65
-    },
-    {
-     "w": "homework,",
-     "t": 299.93
-    },
-    {
-     "w": "would",
-     "t": 301.03
-    },
-    {
-     "w": "you",
-     "t": 301.13
-    },
-    {
-     "w": "laugh,",
-     "t": 301.27
-    },
-    {
-     "w": "or",
-     "t": 301.59
-    },
-    {
-     "w": "pull",
-     "t": 302.15
-    },
-    {
-     "w": "the",
-     "t": 302.59
-    },
-    {
-     "w": "plug?",
-     "t": 302.75
-    },
-    {
-     "w": "And",
-     "t": 304.01
-    },
-    {
-     "w": "would",
-     "t": 304.13
-    },
-    {
-     "w": "you",
-     "t": 304.43
-    },
-    {
-     "w": "rather",
-     "t": 304.57
-    },
-    {
-     "w": "meet",
-     "t": 304.79
-    },
-    {
-     "w": "the",
-     "t": 305.07
-    },
-    {
-     "w": "tiny",
-     "t": 305.29
-    },
-    {
-     "w": "shrew,",
-     "t": 305.71
-    },
-    {
-     "w": "or",
-     "t": 306.15
-    },
-    {
-     "w": "attend",
-     "t": 306.77
-    },
-    {
-     "w": "a",
-     "t": 307.47
-    },
-    {
-     "w": "virtual",
-     "t": 307.65
-    },
-    {
-     "w": "wedding",
-     "t": 307.93
-    },
-    {
-     "w": "with",
-     "t": 308.47
-    },
-    {
-     "w": "no",
-     "t": 308.77
-    },
-    {
-     "w": "cake?",
-     "t": 309.01
-    },
-    {
-     "w": "Answering",
-     "t": 310.35
-    },
-    {
-     "w": "is",
-     "t": 310.69
-    },
-    {
-     "w": "optional,",
-     "t": 310.85
-    },
-    {
-     "w": "but",
-     "t": 311.53
-    },
-    {
-     "w": "we",
-     "t": 312.05
-    },
-    {
-     "w": "would",
-     "t": 312.37
-    },
-    {
-     "w": "love",
-     "t": 312.55
+     "w": "rope",
+     "t": 288.79
     },
     {
      "w": "to",
-     "t": 312.95
+     "t": 289.23
     },
     {
-     "w": "hear",
-     "t": 313.25
+     "w": "the",
+     "t": 289.51
     },
     {
-     "w": "from",
-     "t": 313.41
+     "w": "wedding.",
+     "t": 289.59
     },
     {
-     "w": "you.",
-     "t": 313.73
+     "w": "People",
+     "t": 290.85
     },
     {
-     "w": "Share",
-     "t": 314.59
+     "w": "use",
+     "t": 290.85
     },
     {
-     "w": "this",
-     "t": 314.77
+     "w": "it",
+     "t": 291.15
     },
     {
-     "w": "episode",
-     "t": 314.97
+     "w": "for",
+     "t": 291.31
     },
     {
-     "w": "with",
-     "t": 315.25
+     "w": "humans,",
+     "t": 291.45
+    },
+    {
+     "w": "and",
+     "t": 292.13
+    },
+    {
+     "w": "today,",
+     "t": 292.53
+    },
+    {
+     "w": "playfully,",
+     "t": 293.21
+    },
+    {
+     "w": "for",
+     "t": 293.95
+    },
+    {
+     "w": "software",
+     "t": 294.09
+    },
+    {
+     "w": "too.",
+     "t": 294.55
+    },
+    {
+     "w": "For",
+     "t": 295.79
+    },
+    {
+     "w": "example:",
+     "t": 295.91
+    },
+    {
+     "w": "\"After",
+     "t": 296.85
+    },
+    {
+     "w": "five",
+     "t": 297.21
+    },
+    {
+     "w": "happy",
+     "t": 297.73
+    },
+    {
+     "w": "years",
+     "t": 298.13
+    },
+    {
+     "w": "together,",
+     "t": 298.45
+    },
+    {
+     "w": "Anna",
+     "t": 299.57
+    },
+    {
+     "w": "and",
+     "t": 299.69
+    },
+    {
+     "w": "Ben",
+     "t": 300.03
+    },
+    {
+     "w": "decided",
+     "t": 300.25
+    },
+    {
+     "w": "to",
+     "t": 300.77
+    },
+    {
+     "w": "tie",
+     "t": 301.03
+    },
+    {
+     "w": "the",
+     "t": 301.41
+    },
+    {
+     "w": "knot",
+     "t": 301.61
+    },
+    {
+     "w": "in",
+     "t": 301.85
     },
     {
      "w": "a",
-     "t": 315.61
+     "t": 302.11
     },
     {
-     "w": "friend.",
-     "t": 315.71
+     "w": "small",
+     "t": 302.23
+    },
+    {
+     "w": "garden",
+     "t": 302.61
+    },
+    {
+     "w": "ceremony.\"",
+     "t": 303.01
     }
    ]
   },
   {
-   "start": 321.69,
-   "end": 329.99,
+   "start": 307.85,
+   "end": 334.32,
+   "en": "So, if your computer started writing love poems instead of finishing its homework, would you laugh, or pull the plug? And would you rather meet the tiny shrew, or attend the agents' virtual wedding? Answering is optional, but we would love to hear from you. Share this episode with a friend.",
+   "title": "结束语与互动问题",
+   "cn": "那么，如果你的电脑开始写情诗，而不是完成作业，你会笑出来，还是拔掉电源呢？你更想见见那只小小的鼩鼱，还是参加智能体们的虚拟婚礼？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。",
+   "words": [
+    {
+     "w": "So,",
+     "t": 307.85
+    },
+    {
+     "w": "if",
+     "t": 308.49
+    },
+    {
+     "w": "your",
+     "t": 308.75
+    },
+    {
+     "w": "computer",
+     "t": 308.89
+    },
+    {
+     "w": "started",
+     "t": 309.31
+    },
+    {
+     "w": "writing",
+     "t": 309.73
+    },
+    {
+     "w": "love",
+     "t": 310.31
+    },
+    {
+     "w": "poems",
+     "t": 310.63
+    },
+    {
+     "w": "instead",
+     "t": 310.97
+    },
+    {
+     "w": "of",
+     "t": 311.71
+    },
+    {
+     "w": "finishing",
+     "t": 311.91
+    },
+    {
+     "w": "its",
+     "t": 312.43
+    },
+    {
+     "w": "homework,",
+     "t": 312.73
+    },
+    {
+     "w": "would",
+     "t": 313.83
+    },
+    {
+     "w": "you",
+     "t": 313.91
+    },
+    {
+     "w": "laugh,",
+     "t": 314.03
+    },
+    {
+     "w": "or",
+     "t": 314.41
+    },
+    {
+     "w": "pull",
+     "t": 315.05
+    },
+    {
+     "w": "the",
+     "t": 315.63
+    },
+    {
+     "w": "plug?",
+     "t": 315.79
+    },
+    {
+     "w": "And",
+     "t": 316.97
+    },
+    {
+     "w": "would",
+     "t": 317.11
+    },
+    {
+     "w": "you",
+     "t": 317.61
+    },
+    {
+     "w": "rather",
+     "t": 317.75
+    },
+    {
+     "w": "meet",
+     "t": 317.99
+    },
+    {
+     "w": "the",
+     "t": 318.27
+    },
+    {
+     "w": "tiny",
+     "t": 318.51
+    },
+    {
+     "w": "shrew,",
+     "t": 318.95
+    },
+    {
+     "w": "or",
+     "t": 319.39
+    },
+    {
+     "w": "attend",
+     "t": 319.99
+    },
+    {
+     "w": "the",
+     "t": 320.49
+    },
+    {
+     "w": "agents'",
+     "t": 321.04
+    },
+    {
+     "w": "virtual",
+     "t": 321.33
+    },
+    {
+     "w": "wedding?",
+     "t": 321.59
+    },
+    {
+     "w": "Answering",
+     "t": 323.21
+    },
+    {
+     "w": "is",
+     "t": 323.59
+    },
+    {
+     "w": "optional,",
+     "t": 323.73
+    },
+    {
+     "w": "but",
+     "t": 324.19
+    },
+    {
+     "w": "we",
+     "t": 324.67
+    },
+    {
+     "w": "would",
+     "t": 324.99
+    },
+    {
+     "w": "love",
+     "t": 325.15
+    },
+    {
+     "w": "to",
+     "t": 325.59
+    },
+    {
+     "w": "hear",
+     "t": 325.89
+    },
+    {
+     "w": "from",
+     "t": 326.07
+    },
+    {
+     "w": "you.",
+     "t": 329.03
+    },
+    {
+     "w": "Share",
+     "t": 329.03
+    },
+    {
+     "w": "this",
+     "t": 329.03
+    },
+    {
+     "w": "episode",
+     "t": 329.03
+    },
+    {
+     "w": "with",
+     "t": 329.03
+    },
+    {
+     "w": "a",
+     "t": 329.03
+    },
+    {
+     "w": "friend.",
+     "t": 329.03
+    }
+   ]
+  },
+  {
+   "start": 334.32,
+   "end": 342.61,
    "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!",
    "title": "告别",
    "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！",
    "words": [
     {
      "w": "That's",
-     "t": 321.69
+     "t": 334.32
     },
     {
      "w": "all",
-     "t": 322.09
+     "t": 334.72
     },
     {
      "w": "for",
-     "t": 322.21
+     "t": 334.84
     },
     {
      "w": "today.",
-     "t": 322.39
+     "t": 335.02
     },
     {
      "w": "Thank",
-     "t": 323.43
+     "t": 336.06
     },
     {
      "w": "you",
-     "t": 323.45
+     "t": 336.08
     },
     {
      "w": "for",
-     "t": 323.67
+     "t": 336.3
     },
     {
      "w": "listening",
-     "t": 323.83
+     "t": 336.46
     },
     {
      "w": "and",
-     "t": 324.19
+     "t": 336.82
     },
     {
      "w": "learning",
-     "t": 324.55
+     "t": 337.18
     },
     {
      "w": "with",
-     "t": 324.85
+     "t": 337.48
     },
     {
      "w": "us.",
-     "t": 325.11
+     "t": 337.74
     },
     {
      "w": "Keep",
-     "t": 325.99
+     "t": 338.62
     },
     {
      "w": "asking",
-     "t": 326.11
+     "t": 338.74
     },
     {
      "w": "questions",
-     "t": 326.51
+     "t": 339.14
     },
     {
      "w": "—",
-     "t": 326.87
+     "t": 339.5
     },
     {
      "w": "see",
-     "t": 327.65
+     "t": 340.28
     },
     {
      "w": "you",
-     "t": 327.71
+     "t": 340.34
     },
     {
      "w": "in",
-     "t": 327.85
+     "t": 340.48
     },
     {
      "w": "the",
-     "t": 327.97
+     "t": 340.6
     },
     {
      "w": "next",
-     "t": 328.05
+     "t": 340.68
     },
     {
      "w": "episode.",
-     "t": 328.21
+     "t": 340.84
     },
     {
      "w": "Goodbye!",
-     "t": 329.33
+     "t": 341.96
     }
    ]
   }
@@ -3708,7 +3780,7 @@
      "dir": "A",
      "num": 2,
      "cn": "硬币",
-     "clue": "A small round piece of metal used as money. Example: Lighter than a small ______."
+     "clue": "A small round piece of metal used as money. Example: A U.S. nickel is a five-cent ______."
     },
     {
      "word": "MERCY",
@@ -3771,7 +3843,7 @@
      "dir": "A",
      "num": 9,
      "cn": "自助餐",
-     "clue": "A meal where people serve themselves from many dishes. Example: There was no ______, no cake and no sorrow."
+     "clue": "A meal where people serve themselves from many dishes. Example: Imagine a wedding with no ______ and no cake, only poems."
     },
     {
      "word": "DAUGHTER",
