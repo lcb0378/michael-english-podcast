@@ -11,10 +11,10 @@
  "blocks": [
   {
    "start": 24.35,
-   "end": 41.47,
-   "en": "Hello, and welcome to Michael's Morning Listening! Today, Intel has won a huge promise in China — but not yet a firm order. Then we travel to a lonely young planet that may have three newborn moons. Ready? Let's begin!",
+   "end": 27.99,
+   "en": "Hello, and welcome to Michael's Morning Listening!",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！",
    "title": "开场白",
-   "cn": "你好，欢迎收听 Michael 的早听晚读！今天，英特尔在中国赢得了一份巨大的承诺——但还不是正式订单。接下来我们前往一颗孤独的年轻行星，它可能有三颗新生月亮。准备好了吗？让我们开始！",
    "words": [
     {
      "w": "Hello,",
@@ -43,7 +43,16 @@
     {
      "w": "Listening!",
      "t": 26.67
-    },
+    }
+   ]
+  },
+  {
+   "start": 27.99,
+   "end": 34.23,
+   "en": "Today, Intel has won a huge promise in China — but not yet a firm order.",
+   "cn": "今天，英特尔在中国赢得了一份巨大的承诺——但还不是正式订单。",
+   "title": "开场白",
+   "words": [
     {
      "w": "Today,",
      "t": 27.99
@@ -107,7 +116,16 @@
     {
      "w": "order.",
      "t": 32.85
-    },
+    }
+   ]
+  },
+  {
+   "start": 34.23,
+   "end": 39.87,
+   "en": "Then we travel to a lonely young planet that may have three newborn moons.",
+   "cn": "接下来我们前往一颗孤独的年轻行星，它可能有三颗新生月亮。",
+   "title": "开场白",
+   "words": [
     {
      "w": "Then",
      "t": 34.23
@@ -163,11 +181,29 @@
     {
      "w": "moons.",
      "t": 38.43
-    },
+    }
+   ]
+  },
+  {
+   "start": 39.87,
+   "end": 40.73,
+   "en": "Ready?",
+   "cn": "准备好了吗？",
+   "title": "开场白",
+   "words": [
     {
      "w": "Ready?",
      "t": 39.87
-    },
+    }
+   ]
+  },
+  {
+   "start": 40.73,
+   "end": 41.47,
+   "en": "Let's begin!",
+   "cn": "让我们开始！",
+   "title": "开场白",
+   "words": [
     {
      "w": "Let's",
      "t": 40.73
@@ -180,10 +216,10 @@
   },
   {
    "start": 60.24,
-   "end": 96.88,
-   "en": "Intel may have found a large opening in China. Three people familiar with the matter told Reuters that ByteDance, Alibaba and Tencent are among the customers that have committed to buy more than two million of Intel's new AI chips, called Crescent Island. The promise could be worth more than twenty billion dollars. But here is the honest admission: no firm orders have been placed yet for this commitment. A promise is exciting, but it is not money in the bank, and nobody has left a deposit on the table.",
+   "end": 63.92,
+   "en": "Intel may have found a large opening in China.",
+   "cn": "英特尔可能在中国找到了一个很大的机会。",
    "title": "英特尔芯片意向",
-   "cn": "英特尔可能在中国找到了一个很大的机会。三位知情人士告诉路透社，字节跳动、阿里巴巴和腾讯是承诺购买超过两百万颗英特尔新 AI 芯片 Crescent Island 的客户之一。这份承诺的潜在价值可能超过两百亿美元。但这里有一个诚实的说明：这份承诺尚无正式订单。一份承诺令人兴奋，但它不是银行里的钱，也没有人把订金放在桌上。",
    "words": [
     {
      "w": "Intel",
@@ -220,7 +256,16 @@
     {
      "w": "China.",
      "t": 62.78
-    },
+    }
+   ]
+  },
+  {
+   "start": 63.92,
+   "end": 78.1,
+   "en": "Three people familiar with the matter told Reuters that ByteDance, Alibaba and Tencent are among the customers that have committed to buy more than two million of Intel's new AI chips, called Crescent Island.",
+   "cn": "三位知情人士告诉路透社，字节跳动、阿里巴巴和腾讯是承诺购买超过两百万颗英特尔新 AI 芯片 Crescent Island 的客户之一。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "Three",
      "t": 63.92
@@ -356,7 +401,16 @@
     {
      "w": "Island.",
      "t": 77.04
-    },
+    }
+   ]
+  },
+  {
+   "start": 78.1,
+   "end": 82.2,
+   "en": "The promise could be worth more than twenty billion dollars.",
+   "cn": "这份承诺的潜在价值可能超过两百亿美元。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "The",
      "t": 78.1
@@ -396,7 +450,16 @@
     {
      "w": "dollars.",
      "t": 81.73
-    },
+    }
+   ]
+  },
+  {
+   "start": 82.2,
+   "end": 88.8,
+   "en": "But here is the honest admission: no firm orders have been placed yet for this commitment.",
+   "cn": "但这里有一个诚实的说明：这份承诺尚无正式订单。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "But",
      "t": 82.2
@@ -460,7 +523,16 @@
     {
      "w": "commitment.",
      "t": 87.82
-    },
+    }
+   ]
+  },
+  {
+   "start": 88.8,
+   "end": 96.88,
+   "en": "A promise is exciting, but it is not money in the bank, and nobody has left a deposit on the table.",
+   "cn": "一份承诺令人兴奋，但它不是银行里的钱，也没有人把订金放在桌上。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "A",
      "t": 88.8
@@ -549,10 +621,10 @@
   },
   {
    "start": 96.88,
-   "end": 151.34,
-   "en": "Why the interest? Shipments of a rival Nvidia chip to China have been suspended, so Intel offers Crescent Island as an alternative. One source put the price at eight thousand to eleven thousand dollars each — imagine a tiny circuit with the price tag of a small car. It has large memory and works closely with Intel's own processors. Intel says it can supply over five hundred thousand a year and aims for one million, although mass production is still ahead. Intel declined to discuss unnamed customers, and the three companies did not respond. So the architects of this deal must still negotiate and assess every detail. With caution, we can say the race has changed; we must not assume it is already won.",
+   "end": 98.3,
+   "en": "Why the interest?",
+   "cn": "为什么大家这么感兴趣？",
    "title": "英特尔芯片意向",
-   "cn": "为什么大家这么感兴趣？因为竞争对手英伟达一款芯片对中国的出货已被暂停，所以英特尔把 Crescent Island 作为替代选择。一位消息人士说，每颗芯片的价格在八千到一万一千美元之间——想象一下，一块小小的电路，标价却像一辆小汽车。它内存很大，并能与英特尔自己的处理器密切配合。英特尔表示，它每年可供应超过五十万颗，目标是一百万颗，尽管量产仍在前方。英特尔拒绝讨论未具名的客户，三家公司也没有回应。所以这笔交易的缔造者们仍须谈判，并评估每一个细节。谨慎地说，我们可以说这场竞赛已经改变；但我们绝不能假定它已经赢了。",
    "words": [
     {
      "w": "Why",
@@ -565,7 +637,16 @@
     {
      "w": "interest?",
      "t": 97.3
-    },
+    }
+   ]
+  },
+  {
+   "start": 98.3,
+   "end": 107.1,
+   "en": "Shipments of a rival Nvidia chip to China have been suspended, so Intel offers Crescent Island as an alternative.",
+   "cn": "因为竞争对手英伟达一款芯片对中国的出货已被暂停，所以英特尔把 Crescent Island 作为替代选择。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "Shipments",
      "t": 98.3
@@ -641,7 +722,16 @@
     {
      "w": "alternative.",
      "t": 105.68
-    },
+    }
+   ]
+  },
+  {
+   "start": 107.1,
+   "end": 116.82,
+   "en": "One source put the price at eight thousand to eleven thousand dollars each — imagine a tiny circuit with the price tag of a small car.",
+   "cn": "一位消息人士说，每颗芯片的价格在八千到一万一千美元之间——想象一下，一块小小的电路，标价却像一辆小汽车。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "One",
      "t": 107.1
@@ -745,7 +835,16 @@
     {
      "w": "car.",
      "t": 115.8
-    },
+    }
+   ]
+  },
+  {
+   "start": 116.82,
+   "end": 122.12,
+   "en": "It has large memory and works closely with Intel's own processors.",
+   "cn": "它内存很大，并能与英特尔自己的处理器密切配合。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "It",
      "t": 116.82
@@ -789,7 +888,16 @@
     {
      "w": "processors.",
      "t": 120.7
-    },
+    }
+   ]
+  },
+  {
+   "start": 122.12,
+   "end": 131.94,
+   "en": "Intel says it can supply over five hundred thousand a year and aims for one million, although mass production is still ahead.",
+   "cn": "英特尔表示，它每年可供应超过五十万颗，目标是一百万颗，尽管量产仍在前方。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "Intel",
      "t": 122.12
@@ -877,7 +985,16 @@
     {
      "w": "ahead.",
      "t": 130.86
-    },
+    }
+   ]
+  },
+  {
+   "start": 131.94,
+   "end": 138.52,
+   "en": "Intel declined to discuss unnamed customers, and the three companies did not respond.",
+   "cn": "英特尔拒绝讨论未具名的客户，三家公司也没有回应。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "Intel",
      "t": 131.94
@@ -929,7 +1046,16 @@
     {
      "w": "respond.",
      "t": 137.26
-    },
+    }
+   ]
+  },
+  {
+   "start": 138.52,
+   "end": 144.61,
+   "en": "So the architects of this deal must still negotiate and assess every detail.",
+   "cn": "所以这笔交易的缔造者们仍须谈判，并评估每一个细节。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "So",
      "t": 138.52
@@ -981,7 +1107,16 @@
     {
      "w": "detail.",
      "t": 143.48
-    },
+    }
+   ]
+  },
+  {
+   "start": 144.61,
+   "end": 151.34,
+   "en": "With caution, we can say the race has changed; we must not assume it is already won.",
+   "cn": "谨慎地说，我们可以说这场竞赛已经改变；但我们绝不能假定它已经赢了。",
+   "title": "英特尔芯片意向",
+   "words": [
     {
      "w": "With",
      "t": 144.61
@@ -1054,10 +1189,10 @@
   },
   {
    "start": 168.12,
-   "end": 204.3,
-   "en": "Now fly to the Orion Nebula, about one thousand five hundred light-years away — no travel agency can sell you that ticket. There, the James Webb Space Telescope has watched STORM 58, a young planet about eight and a half times as heavy as Jupiter. Only about a million years old, it still glows with heat from its birth and appears to have no star of its own. Imagine a warm, lonely giant drifting through a stellar nursery, in the glare of huge young stars.",
+   "end": 177.3,
+   "en": "Now fly to the Orion Nebula, about one thousand five hundred light-years away — no travel agency can sell you that ticket.",
+   "cn": "现在飞往猎户座星云，它距离我们约一千五百光年——没有哪家旅行社能卖给你那张票。",
    "title": "候选新生月亮",
-   "cn": "现在飞往猎户座星云，它距离我们约一千五百光年——没有哪家旅行社能卖给你那张票。在那里，詹姆斯·韦布空间望远镜一直在观测 STORM 58，一颗约八点五倍木星质量的年轻行星。它只有约一百万岁，仍带着诞生时的热量发光，而且似乎没有自己的恒星。想象一个温暖而孤独的巨人，漂浮在一座恒星育婴房里，沐浴在巨大年轻恒星刺眼的光芒中。",
    "words": [
     {
      "w": "Now",
@@ -1146,7 +1281,16 @@
     {
      "w": "ticket.",
      "t": 176.06
-    },
+    }
+   ]
+  },
+  {
+   "start": 177.3,
+   "end": 186.72,
+   "en": "There, the James Webb Space Telescope has watched STORM 58, a young planet about eight and a half times as heavy as Jupiter.",
+   "cn": "在那里，詹姆斯·韦布空间望远镜一直在观测 STORM 58，一颗约八点五倍木星质量的年轻行星。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "There,",
      "t": 177.3
@@ -1238,7 +1382,16 @@
     {
      "w": "Jupiter.",
      "t": 185.58
-    },
+    }
+   ]
+  },
+  {
+   "start": 186.72,
+   "end": 195.36,
+   "en": "Only about a million years old, it still glows with heat from its birth and appears to have no star of its own.",
+   "cn": "它只有约一百万岁，仍带着诞生时的热量发光，而且似乎没有自己的恒星。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "Only",
      "t": 186.72
@@ -1330,7 +1483,16 @@
     {
      "w": "own.",
      "t": 194.22
-    },
+    }
+   ]
+  },
+  {
+   "start": 195.36,
+   "end": 204.3,
+   "en": "Imagine a warm, lonely giant drifting through a stellar nursery, in the glare of huge young stars.",
+   "cn": "想象一个温暖而孤独的巨人，漂浮在一座恒星育婴房里，沐浴在巨大年轻恒星刺眼的光芒中。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "Imagine",
      "t": 195.36
@@ -1403,10 +1565,10 @@
   },
   {
    "start": 204.3,
-   "end": 265.04,
-   "en": "As astronomers watched, STORM 58 kept dimming in a regular way. The best explanation may be three candidate exomoons passing in front of it, each briefly blocking a little light — like three shy dancers crossing a stage. If real, these possible moons are three to seven times Earth's size and race around the planet in about a day to a few days. That would transform our picture of how moons are born. But scientists are allergic to jumping to conclusions: dust clumps could also cause the dips, and they must weed out that explanation. More watching is needed. If the candidates continue to appear on schedule, they could become the first moons confirmed beyond our solar system. For now, the light seems to bounce with a secret — three small shadows, still waiting for proof.",
+   "end": 210.2,
+   "en": "As astronomers watched, STORM 58 kept dimming in a regular way.",
+   "cn": "天文学家观测时，STORM 58 不断有规律地变暗。",
    "title": "候选新生月亮",
-   "cn": "天文学家观测时，STORM 58 不断有规律地变暗。最好的解释可能是三颗候选系外卫星从它前面经过，每一颗都短暂地挡住一点光——就像三位害羞的舞者穿过舞台。如果它们是真的，这些可能的月亮大小是地球的三到七倍，并在一到几天左右绕行星一圈。那将改变我们对月亮如何诞生的认识。但科学家对匆忙下结论「过敏」：尘埃团块也可能造成这些变暗，他们必须先排除那种解释。还需要更多观测。如果这些候选体继续按时出现，它们可能成为太阳系外首批被证实的月亮。目前，这束光似乎带着一个秘密在跳动——三道小小的影子，仍在等待证据。",
    "words": [
     {
      "w": "As",
@@ -1451,7 +1613,16 @@
     {
      "w": "way.",
      "t": 208.92
-    },
+    }
+   ]
+  },
+  {
+   "start": 210.2,
+   "end": 222.24,
+   "en": "The best explanation may be three candidate exomoons passing in front of it, each briefly blocking a little light — like three shy dancers crossing a stage.",
+   "cn": "最好的解释可能是三颗候选系外卫星从它前面经过，每一颗都短暂地挡住一点光——就像三位害羞的舞者穿过舞台。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "The",
      "t": 210.2
@@ -1559,7 +1730,16 @@
     {
      "w": "stage.",
      "t": 221.14
-    },
+    }
+   ]
+  },
+  {
+   "start": 222.24,
+   "end": 232.34,
+   "en": "If real, these possible moons are three to seven times Earth's size and race around the planet in about a day to a few days.",
+   "cn": "如果它们是真的，这些可能的月亮大小是地球的三到七倍，并在一到几天左右绕行星一圈。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "If",
      "t": 222.24
@@ -1659,7 +1839,16 @@
     {
      "w": "days.",
      "t": 231.34
-    },
+    }
+   ]
+  },
+  {
+   "start": 232.34,
+   "end": 236.6,
+   "en": "That would transform our picture of how moons are born.",
+   "cn": "那将改变我们对月亮如何诞生的认识。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "That",
      "t": 232.34
@@ -1699,7 +1888,16 @@
     {
      "w": "born.",
      "t": 235.44
-    },
+    }
+   ]
+  },
+  {
+   "start": 236.6,
+   "end": 246.84,
+   "en": "But scientists are allergic to jumping to conclusions: dust clumps could also cause the dips, and they must weed out that explanation.",
+   "cn": "但科学家对匆忙下结论「过敏」：尘埃团块也可能造成这些变暗，他们必须先排除那种解释。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "But",
      "t": 236.6
@@ -1787,7 +1985,16 @@
     {
      "w": "explanation.",
      "t": 245.42
-    },
+    }
+   ]
+  },
+  {
+   "start": 246.84,
+   "end": 248.82,
+   "en": "More watching is needed.",
+   "cn": "还需要更多观测。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "More",
      "t": 246.84
@@ -1803,7 +2010,16 @@
     {
      "w": "needed.",
      "t": 247.96
-    },
+    }
+   ]
+  },
+  {
+   "start": 248.82,
+   "end": 257.44,
+   "en": "If the candidates continue to appear on schedule, they could become the first moons confirmed beyond our solar system.",
+   "cn": "如果这些候选体继续按时出现，它们可能成为太阳系外首批被证实的月亮。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "If",
      "t": 248.82
@@ -1879,7 +2095,16 @@
     {
      "w": "system.",
      "t": 256.08
-    },
+    }
+   ]
+  },
+  {
+   "start": 257.44,
+   "end": 265.04,
+   "en": "For now, the light seems to bounce with a secret — three small shadows, still waiting for proof.",
+   "cn": "目前，这束光似乎带着一个秘密在跳动——三道小小的影子，仍在等待证据。",
+   "title": "候选新生月亮",
+   "words": [
     {
      "w": "For",
      "t": 257.44
@@ -1956,10 +2181,10 @@
   },
   {
    "start": 270.38,
-   "end": 291.59,
-   "en": "Today's idiom is \"shoot for the moon.\" It means to aim very high and try for something ambitious, even if success is not certain. Intel and the moon hunters are both shooting for the moon. For example: \"Our little team decided to shoot for the moon and build an app for the whole city.\"",
+   "end": 273.76,
+   "en": "Today's idiom is \"shoot for the moon.\"",
+   "cn": "今天的俚语是「shoot for the moon」。",
    "title": "今日俚语",
-   "cn": "今天的俚语是「shoot for the moon」。它的意思是目标定得很高，去尝试一件雄心勃勃的事，即使成功并不确定。英特尔和猎月者们都在向月亮进发。比如：「Our little team decided to shoot for the moon and build an app for the whole city」（我们的小团队决定放手一搏，为整座城市开发一款应用）。",
    "words": [
     {
      "w": "Today's",
@@ -1988,7 +2213,16 @@
     {
      "w": "moon.\"",
      "t": 272.6
-    },
+    }
+   ]
+  },
+  {
+   "start": 273.76,
+   "end": 281.12,
+   "en": "It means to aim very high and try for something ambitious, even if success is not certain.",
+   "cn": "它的意思是目标定得很高，去尝试一件雄心勃勃的事，即使成功并不确定。",
+   "title": "今日俚语",
+   "words": [
     {
      "w": "It",
      "t": 273.76
@@ -2056,7 +2290,16 @@
     {
      "w": "certain.",
      "t": 279.38
-    },
+    }
+   ]
+  },
+  {
+   "start": 281.12,
+   "end": 285.12,
+   "en": "Intel and the moon hunters are both shooting for the moon.",
+   "cn": "英特尔和猎月者们都在向月亮进发。",
+   "title": "今日俚语",
+   "words": [
     {
      "w": "Intel",
      "t": 281.12
@@ -2100,7 +2343,16 @@
     {
      "w": "moon.",
      "t": 283.96
-    },
+    }
+   ]
+  },
+  {
+   "start": 285.12,
+   "end": 291.59,
+   "en": "For example: \"Our little team decided to shoot for the moon and build an app for the whole city.\"",
+   "cn": "比如：「Our little team decided to shoot for the moon and build an app for the whole city」（我们的小团队决定放手一搏，为整座城市开发一款应用）。",
+   "title": "今日俚语",
+   "words": [
     {
      "w": "For",
      "t": 285.12
@@ -2181,10 +2433,10 @@
   },
   {
    "start": 295.17,
-   "end": 315.03,
-   "en": "So, which promise excites you more: two million AI chips that are not ordered yet, or three candidate moons that are not confirmed yet? Would you wait for proof, or start celebrating early? Answering is optional, but we would love to hear from you. Share this episode with a friend.",
+   "end": 305.51,
+   "en": "So, which promise excites you more: two million AI chips that are not ordered yet, or three candidate moons that are not confirmed yet?",
+   "cn": "那么，哪一份承诺更让你兴奋：两百万颗尚未下单的 AI 芯片，还是三颗尚未证实的候选月亮？",
    "title": "结束语与互动问题",
-   "cn": "那么，哪一份承诺更让你兴奋：两百万颗尚未下单的 AI 芯片，还是三颗尚未证实的候选月亮？你会等待证据，还是提前庆祝？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。",
    "words": [
     {
      "w": "So,",
@@ -2281,7 +2533,16 @@
     {
      "w": "yet?",
      "t": 304.27
-    },
+    }
+   ]
+  },
+  {
+   "start": 305.51,
+   "end": 309.55,
+   "en": "Would you wait for proof, or start celebrating early?",
+   "cn": "你会等待证据，还是提前庆祝？",
+   "title": "结束语与互动问题",
+   "words": [
     {
      "w": "Would",
      "t": 305.51
@@ -2317,7 +2578,16 @@
     {
      "w": "early?",
      "t": 307.89
-    },
+    }
+   ]
+  },
+  {
+   "start": 309.55,
+   "end": 313.17,
+   "en": "Answering is optional, but we would love to hear from you.",
+   "cn": "回答是可选的，但我们很想听听你的想法。",
+   "title": "结束语与互动问题",
+   "words": [
     {
      "w": "Answering",
      "t": 309.55
@@ -2361,7 +2631,16 @@
     {
      "w": "you.",
      "t": 312.61
-    },
+    }
+   ]
+  },
+  {
+   "start": 313.17,
+   "end": 315.03,
+   "en": "Share this episode with a friend.",
+   "cn": "把这期节目分享给一位朋友吧。",
+   "title": "结束语与互动问题",
+   "words": [
     {
      "w": "Share",
      "t": 313.17
@@ -2390,10 +2669,10 @@
   },
   {
    "start": 320.13,
-   "end": 328.62,
-   "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!",
+   "end": 321.79,
+   "en": "That's all for today.",
+   "cn": "今天的节目就到这里。",
    "title": "告别",
-   "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！",
    "words": [
     {
      "w": "That's",
@@ -2410,7 +2689,16 @@
     {
      "w": "today.",
      "t": 320.81
-    },
+    }
+   ]
+  },
+  {
+   "start": 321.79,
+   "end": 324.37,
+   "en": "Thank you for listening and learning with us.",
+   "cn": "谢谢你的收听，也谢谢你和我们一起学习。",
+   "title": "告别",
+   "words": [
     {
      "w": "Thank",
      "t": 321.79
@@ -2442,7 +2730,16 @@
     {
      "w": "us.",
      "t": 323.53
-    },
+    }
+   ]
+  },
+  {
+   "start": 324.37,
+   "end": 327.95,
+   "en": "Keep asking questions — see you in the next episode.",
+   "cn": "继续提问——下期节目再见。",
+   "title": "告别",
+   "words": [
     {
      "w": "Keep",
      "t": 324.37
@@ -2482,7 +2779,16 @@
     {
      "w": "episode.",
      "t": 326.75
-    },
+    }
+   ]
+  },
+  {
+   "start": 327.95,
+   "end": 328.62,
+   "en": "Goodbye!",
+   "cn": "再见！",
+   "title": "告别",
+   "words": [
     {
      "w": "Goodbye!",
      "t": 327.95
