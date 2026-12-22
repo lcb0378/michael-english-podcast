@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.69 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol69/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol69/cover.png" controls playsinline preload="metadata"></video>
+<h1>🌙 Vol.69 · 英特尔芯片意向与候选新生月亮</h1>
+<div class="meta">英文 596 词 ｜ 音频 5分38秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol69/story-chip.png" alt="英特尔芯片意向">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol69/story-moon.png" alt="候选新生月亮">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">shoot for the moon</span> <span class="phon">/ʃuːt fɔːr ðə muːn/</span> (习语) 向月亮进发；志存高远，放手一搏<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Intel and the moon hunters are both <b>shooting for the moon</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">commit</span> <span class="phon">/kəˈmɪt/</span> (v.) 承诺；致力于（commit to do 承诺做某事）<br>
+  
+  <div class="example">Example: Customers have <b>committed</b> to buy more than two million chips.</div>
+</div>
+<div class="vocab">
+  <span class="word">admission</span> <span class="phon">/ədˈmɪʃn/</span> (n.) 承认；说明<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Here is the honest <b>admission</b>: no firm orders yet.</div>
+</div>
+<div class="vocab">
+  <span class="word">deposit</span> <span class="phon">/dɪˈpɑːzɪt/</span> (n.) 订金；押金；存款<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Nobody has left a <b>deposit</b> on the table.</div>
+</div>
+<div class="vocab">
+  <span class="word">circuit</span> <span class="phon">/ˈsɜːrkɪt/</span> (n.) 电路；回路<br>
+  
+  <div class="example">Example: Imagine a tiny <b>circuit</b> with the price tag of a small car.</div>
+</div>
+<div class="vocab">
+  <span class="word">negotiate</span> <span class="phon">/nɪˈɡoʊʃieɪt/</span> (v.) 谈判；协商<br>
+  
+  <div class="example">Example: They must still <b>negotiate</b> every detail.</div>
+</div>
+<div class="vocab">
+  <span class="word">assess</span> <span class="phon">/əˈses/</span> (v.) 评估；评定<br>
+  
+  <div class="example">Example: They must <b>assess</b> every detail with caution.</div>
+</div>
+<div class="vocab">
+  <span class="word">caution</span> <span class="phon">/ˈkɔːʃn/</span> (n.) 小心；谨慎<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: With <b>caution</b>, we can say the race has changed.</div>
+</div>
+<div class="vocab">
+  <span class="word">candidate</span> <span class="phon">/ˈkændɪdət/</span> (adj./n.) 候选的；候选者<br>
+  
+  <div class="example">Example: Three <b>candidate</b> exomoons may be passing in front of it.</div>
+</div>
+<div class="vocab">
+  <span class="word">glare</span> <span class="phon">/ɡler/</span> (n.) 刺眼的光<br>
+  
+  <div class="example">Example: A lonely giant in the <b>glare</b> of huge young stars.</div>
+</div>
+<div class="vocab">
+  <span class="word">allergic</span> <span class="phon">/əˈlɜːrdʒɪk/</span> (adj.) 过敏的（be allergic to 对……过敏；此处为幽默说法）<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Scientists are <b>allergic</b> to jumping to conclusions.</div>
+</div>
+<div class="vocab">
+  <span class="word">weed out</span> <span class="phon">/wiːd aʊt/</span> (短语) 排除；剔除<br>
+  
+  <div class="example">Example: They must <b>weed out</b> that explanation first.</div>
+</div>
+<div class="vocab">
+  <span class="word">transform</span> <span class="phon">/trænsˈfɔːrm/</span> (v.) 使改变；彻底改变<br>
+  
+  <div class="example">Example: That would <b>transform</b> our picture of how moons are born.</div>
+</div>
+<div class="vocab">
+  <span class="word">bounce</span> <span class="phon">/baʊns/</span> (v.) 弹跳；反射<br>
+  
+  <div class="example">Example: The light seems to <b>bounce</b> with a secret.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 8, "ncols": 18, "words": [{"word": "CAUTION", "row": 0, "col": 6, "dir": "D", "num": 1, "cn": "小心；谨慎", "clue": "Care taken to avoid danger or mistakes. Example: With ______, we can say the race has changed."}, {"word": "JUPITER", "row": 0, "col": 10, "dir": "A", "num": 2, "cn": "木星", "clue": "The largest planet in our solar system. Example: The planet is about eight and a half times as heavy as ______."}, {"word": "PROMISE", "row": 0, "col": 12, "dir": "D", "num": 3, "cn": "承诺；诺言", "clue": "A statement that you will definitely do something. Example: A ______ is exciting, but it is not money in the bank."}, {"word": "DEPOSIT", "row": 1, "col": 8, "dir": "D", "num": 4, "cn": "订金；押金", "clue": "Money paid in advance as part of a larger payment. Example: Nobody has left a ______ on the table."}, {"word": "NEBULA", "row": 2, "col": 2, "dir": "D", "num": 5, "cn": "星云", "clue": "A huge cloud of gas and dust in space. Example: Fly to the Orion ______, about one thousand five hundred light-years away."}, {"word": "BOUNCE", "row": 2, "col": 4, "dir": "D", "num": 6, "cn": "弹跳；反射", "clue": "To spring back after hitting something. Example: The light seems to ______ with a secret."}, {"word": "EXOMOON", "row": 2, "col": 8, "dir": "A", "num": 7, "cn": "系外卫星", "clue": "A moon that orbits a planet beyond our solar system. Example: Each candidate ______ briefly blocks a little light."}, {"word": "CIRCUIT", "row": 4, "col": 11, "dir": "A", "num": 8, "cn": "电路", "clue": "The paths that electricity travels along in a machine. Example: Imagine a tiny ______ with the price tag of a small car."}, {"word": "CANDIDATE", "row": 6, "col": 4, "dir": "A", "num": 9, "cn": "候选的；候选者", "clue": "Possible, but not yet confirmed or chosen. Example: The best explanation may be three ______ exomoons."}, {"word": "GLARE", "row": 7, "col": 0, "dir": "A", "num": 10, "cn": "刺眼的光", "clue": "Very bright light that is difficult to look at. Example: A lonely giant drifting in the ______ of huge young stars."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, filledId = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { if (filledId[i] !== undefined) delete used[filledId[i]]; delete filled[i]; delete filledId[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; filledId[sel] = i; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; filledId = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. What have ByteDance, Alibaba and Tencent done, according to the sources?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. Committed to buy more than two million Intel AI chips</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. Placed firm orders for more than two million chips</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. Bought Intel itself</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Confirmed three new moons</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. What is the reported price of each Crescent Island chip?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. Eight hundred to one thousand one hundred dollars</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. Twenty billion dollars</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Eight thousand to eleven thousand dollars</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. Five hundred thousand dollars</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What did the James Webb Space Telescope see at STORM 58?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. Three confirmed moons with flags on them</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Regular dimming that may be caused by three candidate exomoons</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. A star exactly like our Sun</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Dust clumps proved beyond doubt</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. Why are the possible moons not confirmed yet?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. The planet has disappeared</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. Nobody is interested</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. The moons are too friendly</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. Dust clumps could also cause the dips, so more watching is needed</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：D</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [0, 2, 1, 3];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">But here is the honest admission: no firm orders have been placed yet for this commitment.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>here is …</i> 是倒装的引出结构：「这里有一个……」，把听众的注意力引到冒号后面的重点上。</li>
+  <li><i>no firm orders have been placed yet</i> 是<b>现在完成时被动语态</b>：<i>have been + 过去分词 placed</i>。主语 orders 是复数，所以用 have；yet 放在句尾，表示「到目前为止还没有」。</li>
+  <li><i>firm</i> 在这里不是「公司」，而是形容词「确定的、正式的」：firm orders = 正式订单。这正是本期新闻的关键区别——有承诺（commitment），尚无正式订单。</li>
+  <li><i>for this commitment</i> 说明范围：「就这份承诺而言」。加上这个范围，表述才准确。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">But scientists are allergic to jumping to conclusions: dust clumps could also cause the dips, and they must weed out that explanation.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>be allergic to + 动名词</i>：to 是介词，后面接 <i>jumping</i>，不能接 jump。字面是「对……过敏」，这里是幽默说法，表示科学家极不愿意匆忙下结论。</li>
+  <li><i>jump to conclusions</i> 是固定短语：「匆忙得出结论」。</li>
+  <li>冒号后面给出理由：<i>dust clumps could also cause the dips</i>，<i>could + 动词原形</i>表示「可能」——尘埃团块也可能造成变暗，所以候选月亮还不能算证实。</li>
+  <li><i>must weed out</i>：must 后接动词原形；weed out 字面是「除草」，引申为「排除、剔除」一种解释。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. 现在完成时被动（have been done）：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">No firm orders ____ yet for this commitment.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">has been placed</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">have placed</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">have been placed</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：have been placed</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">The candidate moons ____ yet.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">has not been confirmed</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">have not been confirmed</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">have not confirmed</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：have not been confirmed</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">Three small shadows ____ in the light.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">have been seen</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">has been seen</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">have seen</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：have been seen</p>
+</div>
+<p class="p4-gname">B. be allergic to + 动名词：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Scientists are allergic to ____ to conclusions.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">jumping</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">jumped</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">jump</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：jumping</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">Good reporters are allergic to ____ stories without checking.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">publish</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">publishing</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">published</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：publishing</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">Careful buyers are allergic to ____ without a firm order.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">paid</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">paying</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">pay</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：paying</p>
+</div>
+<p class="p4-gname">C. 俚语 shoot for the moon：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">It means to aim very ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">low</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">slowly</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">high</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：high</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">Intel and the moon hunters are shooting for the ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">moon</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">sun</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">star</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：moon</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">It means to try for something ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">tiny</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">ordinary</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">ambitious</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：ambitious</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>But here is the honest admission: no firm orders have been placed yet for this commitment.</li>
+<li>But scientists are allergic to jumping to conclusions: dust clumps could also cause the dips, and they must weed out that explanation.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[2, 1, 0], [0, 1, 1], [2, 0, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">1</span><span class="cwl">C</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">2</span><span class="cwl">J</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwn">3</span><span class="cwl">P</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">B</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">X</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">B</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">T</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">9</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">10</span><span class="cwl">G</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr></table></div>1 竖 → <b>CAUTION</b>（小心；谨慎）<br>2 横 → <b>JUPITER</b>（木星）<br>3 竖 → <b>PROMISE</b>（承诺；诺言）<br>4 竖 → <b>DEPOSIT</b>（订金；押金）<br>5 竖 → <b>NEBULA</b>（星云）<br>6 竖 → <b>BOUNCE</b>（弹跳；反射）<br>7 横 → <b>EXOMOON</b>（系外卫星）<br>8 横 → <b>CIRCUIT</b>（电路）<br>9 横 → <b>CANDIDATE</b>（候选的；候选者）<br>10 横 → <b>GLARE</b>（刺眼的光）<br><br><b>B. Single Choice:</b><br>
+1 → <b>A</b>. The text says the customers have <i>"committed to buy more than two million"</i> chips, and <i>"no firm orders have been placed yet for this commitment."</i><br>
+2 → <b>C</b>. The text says: <i>"eight thousand to eleven thousand dollars each."</i><br>
+3 → <b>B</b>. The text says STORM 58 <i>"kept dimming in a regular way"</i> and the best explanation <i>"may be three candidate exomoons."</i><br>
+4 → <b>D</b>. The text says: <i>"dust clumps could also cause the dips"</i> and <i>"More watching is needed."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. have been placed  2. have not been confirmed  3. have been seen<br>
+B. 1. jumping  2. publishing  3. paying<br>
+C. 1. high  2. moon  3. ambitious<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol69/Vol69_晚读讲义_英特尔芯片意向与候选新生月亮_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 24.35, "end": 41.47, "en": "Hello, and welcome to Michael's Morning Listening! Today, Intel has won a huge promise in China — but not yet a firm order. Then we travel to a lonely young planet that may have three newborn moons. Ready? Let's begin!", "title": "开场白", "cn": "你好，欢迎收听 Michael 的早听晚读！今天，英特尔在中国赢得了一份巨大的承诺——但还不是正式订单。接下来我们前往一颗孤独的年轻行星，它可能有三颗新生月亮。准备好了吗？让我们开始！", "words": [{"w": "Hello,", "t": 24.35}, {"w": "and", "t": 24.79}, {"w": "welcome", "t": 25.03}, {"w": "to", "t": 25.51}, {"w": "Michael's", "t": 25.75}, {"w": "Morning", "t": 26.45}, {"w": "Listening!", "t": 26.67}, {"w": "Today,", "t": 27.99}, {"w": "Intel", "t": 28.57}, {"w": "has", "t": 28.83}, {"w": "won", "t": 29.33}, {"w": "a", "t": 29.51}, {"w": "huge", "t": 29.63}, {"w": "promise", "t": 29.99}, {"w": "in", "t": 30.53}, {"w": "China", "t": 30.85}, {"w": "—", "t": 31.13}, {"w": "but", "t": 31.61}, {"w": "not", "t": 31.73}, {"w": "yet", "t": 32.13}, {"w": "a", "t": 32.41}, {"w": "firm", "t": 32.55}, {"w": "order.", "t": 32.85}, {"w": "Then", "t": 34.23}, {"w": "we", "t": 34.39}, {"w": "travel", "t": 34.61}, {"w": "to", "t": 34.83}, {"w": "a", "t": 35.21}, {"w": "lonely", "t": 35.37}, {"w": "young", "t": 35.71}, {"w": "planet", "t": 36.21}, {"w": "that", "t": 36.77}, {"w": "may", "t": 37.11}, {"w": "have", "t": 37.43}, {"w": "three", "t": 37.61}, {"w": "newborn", "t": 38.09}, {"w": "moons.", "t": 38.43}, {"w": "Ready?", "t": 39.87}, {"w": "Let's", "t": 40.73}, {"w": "begin!", "t": 40.83}]}, {"start": 60.24, "end": 96.88, "en": "Intel may have found a large opening in China. Three people familiar with the matter told Reuters that ByteDance, Alibaba and Tencent are among the customers that have committed to buy more than two million of Intel's new AI chips, called Crescent Island. The promise could be worth more than twenty billion dollars. But here is the honest admission: no firm orders have been placed yet for this commitment. A promise is exciting, but it is not money in the bank, and nobody has left a deposit on the table.", "title": "英特尔芯片意向", "cn": "英特尔可能在中国找到了一个很大的机会。三位知情人士告诉路透社，字节跳动、阿里巴巴和腾讯是承诺购买超过两百万颗英特尔新 AI 芯片 Crescent Island 的客户之一。这份承诺的潜在价值可能超过两百亿美元。但这里有一个诚实的说明：这份承诺尚无正式订单。一份承诺令人兴奋，但它不是银行里的钱，也没有人把订金放在桌上。", "words": [{"w": "Intel", "t": 60.24}, {"w": "may", "t": 60.56}, {"w": "have", "t": 61.04}, {"w": "found", "t": 61.3}, {"w": "a", "t": 61.6}, {"w": "large", "t": 61.74}, {"w": "opening", "t": 62.1}, {"w": "in", "t": 62.56}, {"w": "China.", "t": 62.78}, {"w": "Three", "t": 63.92}, {"w": "people", "t": 64.2}, {"w": "familiar", "t": 64.58}, {"w": "with", "t": 64.98}, {"w": "the", "t": 65.32}, {"w": "matter", "t": 65.44}, {"w": "told", "t": 65.66}, {"w": "Reuters", "t": 66.08}, {"w": "that", "t": 66.38}, {"w": "ByteDance,", "t": 66.84}, {"w": "Alibaba", "t": 68.0}, {"w": "and", "t": 68.82}, {"w": "Tencent", "t": 68.82}, {"w": "are", "t": 69.67}, {"w": "among", "t": 70.04}, {"w": "the", "t": 70.24}, {"w": "customers", "t": 70.44}, {"w": "that", "t": 70.8}, {"w": "have", "t": 71.18}, {"w": "committed", "t": 71.3}, {"w": "to", "t": 71.72}, {"w": "buy", "t": 72.0}, {"w": "more", "t": 72.22}, {"w": "than", "t": 72.5}, {"w": "two", "t": 72.68}, {"w": "million", "t": 73.1}, {"w": "of", "t": 73.76}, {"w": "Intel's", "t": 74.12}, {"w": "new", "t": 74.68}, {"w": "AI", "t": 74.94}, {"w": "chips,", "t": 75.32}, {"w": "called", "t": 76.23}, {"w": "Crescent", "t": 76.6}, {"w": "Island.", "t": 77.04}, {"w": "The", "t": 78.1}, {"w": "promise", "t": 78.5}, {"w": "could", "t": 78.82}, {"w": "be", "t": 79.24}, {"w": "worth", "t": 79.44}, {"w": "more", "t": 79.66}, {"w": "than", "t": 79.92}, {"w": "twenty", "t": 80.08}, {"w": "billion", "t": 80.5}, {"w": "dollars.", "t": 81.73}, {"w": "But", "t": 82.2}, {"w": "here", "t": 82.76}, {"w": "is", "t": 83.14}, {"w": "the", "t": 83.32}, {"w": "honest", "t": 83.44}, {"w": "admission:", "t": 83.84}, {"w": "no", "t": 85.02}, {"w": "firm", "t": 85.42}, {"w": "orders", "t": 85.8}, {"w": "have", "t": 86.2}, {"w": "been", "t": 86.56}, {"w": "placed", "t": 86.7}, {"w": "yet", "t": 86.96}, {"w": "for", "t": 87.38}, {"w": "this", "t": 87.66}, {"w": "commitment.", "t": 87.82}, {"w": "A", "t": 88.8}, {"w": "promise", "t": 89.16}, {"w": "is", "t": 89.56}, {"w": "exciting,", "t": 89.8}, {"w": "but", "t": 90.26}, {"w": "it", "t": 90.76}, {"w": "is", "t": 91.32}, {"w": "not", "t": 91.44}, {"w": "money", "t": 91.84}, {"w": "in", "t": 92.18}, {"w": "the", "t": 92.48}, {"w": "bank,", "t": 92.58}, {"w": "and", "t": 93.28}, {"w": "nobody", "t": 93.36}, {"w": "has", "t": 94.06}, {"w": "left", "t": 94.42}, {"w": "a", "t": 94.66}, {"w": "deposit", "t": 94.8}, {"w": "on", "t": 95.12}, {"w": "the", "t": 95.58}, {"w": "table.", "t": 95.68}]}, {"start": 96.88, "end": 151.34, "en": "Why the interest? Shipments of a rival Nvidia chip to China have been suspended, so Intel offers Crescent Island as an alternative. One source put the price at eight thousand to eleven thousand dollars each — imagine a tiny circuit with the price tag of a small car. It has large memory and works closely with Intel's own processors. Intel says it can supply over five hundred thousand a year and aims for one million, although mass production is still ahead. Intel declined to discuss unnamed customers, and the three companies did not respond. So the architects of this deal must still negotiate and assess every detail. With caution, we can say the race has changed; we must not assume it is already won.", "title": "英特尔芯片意向", "cn": "为什么大家这么感兴趣？因为竞争对手英伟达一款芯片对中国的出货已被暂停，所以英特尔把 Crescent Island 作为替代选择。一位消息人士说，每颗芯片的价格在八千到一万一千美元之间——想象一下，一块小小的电路，标价却像一辆小汽车。它内存很大，并能与英特尔自己的处理器密切配合。英特尔表示，它每年可供应超过五十万颗，目标是一百万颗，尽管量产仍在前方。英特尔拒绝讨论未具名的客户，三家公司也没有回应。所以这笔交易的缔造者们仍须谈判，并评估每一个细节。谨慎地说，我们可以说这场竞赛已经改变；但我们绝不能假定它已经赢了。", "words": [{"w": "Why", "t": 96.88}, {"w": "the", "t": 97.12}, {"w": "interest?", "t": 97.3}, {"w": "Shipments", "t": 98.3}, {"w": "of", "t": 98.88}, {"w": "a", "t": 99.06}, {"w": "rival", "t": 99.16}, {"w": "Nvidia", "t": 99.6}, {"w": "chip", "t": 100.14}, {"w": "to", "t": 100.72}, {"w": "China", "t": 100.94}, {"w": "have", "t": 101.22}, {"w": "been", "t": 101.66}, {"w": "suspended,", "t": 101.82}, {"w": "so", "t": 103.1}, {"w": "Intel", "t": 103.32}, {"w": "offers", "t": 103.68}, {"w": "Crescent", "t": 104.3}, {"w": "Island", "t": 104.68}, {"w": "as", "t": 105.16}, {"w": "an", "t": 105.58}, {"w": "alternative.", "t": 105.68}, {"w": "One", "t": 107.1}, {"w": "source", "t": 107.34}, {"w": "put", "t": 107.64}, {"w": "the", "t": 107.96}, {"w": "price", "t": 108.1}, {"w": "at", "t": 108.36}, {"w": "eight", "t": 108.6}, {"w": "thousand", "t": 109.33}, {"w": "to", "t": 109.66}, {"w": "eleven", "t": 109.88}, {"w": "thousand", "t": 110.73}, {"w": "dollars", "t": 111.05}, {"w": "each", "t": 111.38}, {"w": "—", "t": 111.7}, {"w": "imagine", "t": 112.22}, {"w": "a", "t": 112.74}, {"w": "tiny", "t": 113.0}, {"w": "circuit", "t": 113.42}, {"w": "with", "t": 114.0}, {"w": "the", "t": 114.3}, {"w": "price", "t": 114.5}, {"w": "tag", "t": 114.86}, {"w": "of", "t": 115.22}, {"w": "a", "t": 115.4}, {"w": "small", "t": 115.5}, {"w": "car.", "t": 115.8}, {"w": "It", "t": 116.82}, {"w": "has", "t": 117.24}, {"w": "large", "t": 117.38}, {"w": "memory", "t": 117.68}, {"w": "and", "t": 118.12}, {"w": "works", "t": 118.62}, {"w": "closely", "t": 119.06}, {"w": "with", "t": 119.6}, {"w": "Intel's", "t": 120.04}, {"w": "own", "t": 120.58}, {"w": "processors.", "t": 120.7}, {"w": "Intel", "t": 122.12}, {"w": "says", "t": 122.58}, {"w": "it", "t": 123.0}, {"w": "can", "t": 123.16}, {"w": "supply", "t": 123.3}, {"w": "over", "t": 123.62}, {"w": "five", "t": 124.56}, {"w": "hundred", "t": 125.01}, {"w": "thousand", "t": 125.46}, {"w": "a", "t": 125.92}, {"w": "year", "t": 126.08}, {"w": "and", "t": 126.5}, {"w": "aims", "t": 127.06}, {"w": "for", "t": 127.28}, {"w": "one", "t": 127.56}, {"w": "million,", "t": 127.98}, {"w": "although", "t": 129.04}, {"w": "mass", "t": 129.4}, {"w": "production", "t": 129.82}, {"w": "is", "t": 130.26}, {"w": "still", "t": 130.62}, {"w": "ahead.", "t": 130.86}, {"w": "Intel", "t": 131.94}, {"w": "declined", "t": 132.32}, {"w": "to", "t": 133.06}, {"w": "discuss", "t": 133.4}, {"w": "unnamed", "t": 133.74}, {"w": "customers,", "t": 134.28}, {"w": "and", "t": 135.6}, {"w": "the", "t": 135.82}, {"w": "three", "t": 135.96}, {"w": "companies", "t": 136.14}, {"w": "did", "t": 136.5}, {"w": "not", "t": 136.92}, {"w": "respond.", "t": 137.26}, {"w": "So", "t": 138.52}, {"w": "the", "t": 138.72}, {"w": "architects", "t": 139.04}, {"w": "of", "t": 139.46}, {"w": "this", "t": 139.84}, {"w": "deal", "t": 139.98}, {"w": "must", "t": 140.24}, {"w": "still", "t": 140.56}, {"w": "negotiate", "t": 141.06}, {"w": "and", "t": 141.7}, {"w": "assess", "t": 142.24}, {"w": "every", "t": 142.78}, {"w": "detail.", "t": 143.48}, {"w": "With", "t": 144.61}, {"w": "caution,", "t": 144.92}, {"w": "we", "t": 145.84}, {"w": "can", "t": 145.92}, {"w": "say", "t": 146.08}, {"w": "the", "t": 146.32}, {"w": "race", "t": 146.44}, {"w": "has", "t": 146.76}, {"w": "changed;", "t": 147.06}, {"w": "we", "t": 148.4}, {"w": "must", "t": 148.44}, {"w": "not", "t": 148.6}, {"w": "assume", "t": 149.08}, {"w": "it", "t": 149.66}, {"w": "is", "t": 149.9}, {"w": "already", "t": 150.04}, {"w": "won.", "t": 150.52}]}, {"start": 168.12, "end": 204.3, "en": "Now fly to the Orion Nebula, about one thousand five hundred light-years away — no travel agency can sell you that ticket. There, the James Webb Space Telescope has watched STORM 58, a young planet about eight and a half times as heavy as Jupiter. Only about a million years old, it still glows with heat from its birth and appears to have no star of its own. Imagine a warm, lonely giant drifting through a stellar nursery, in the glare of huge young stars.", "title": "候选新生月亮", "cn": "现在飞往猎户座星云，它距离我们约一千五百光年——没有哪家旅行社能卖给你那张票。在那里，詹姆斯·韦布空间望远镜一直在观测 STORM 58，一颗约八点五倍木星质量的年轻行星。它只有约一百万岁，仍带着诞生时的热量发光，而且似乎没有自己的恒星。想象一个温暖而孤独的巨人，漂浮在一座恒星育婴房里，沐浴在巨大年轻恒星刺眼的光芒中。", "words": [{"w": "Now", "t": 168.12}, {"w": "fly", "t": 168.42}, {"w": "to", "t": 168.82}, {"w": "the", "t": 169.04}, {"w": "Orion", "t": 169.14}, {"w": "Nebula,", "t": 169.46}, {"w": "about", "t": 170.6}, {"w": "one", "t": 170.74}, {"w": "thousand", "t": 171.5}, {"w": "five", "t": 171.75}, {"w": "hundred", "t": 172.0}, {"w": "light-years", "t": 172.26}, {"w": "away", "t": 173.06}, {"w": "—", "t": 173.38}, {"w": "no", "t": 174.08}, {"w": "travel", "t": 174.36}, {"w": "agency", "t": 174.7}, {"w": "can", "t": 175.26}, {"w": "sell", "t": 175.48}, {"w": "you", "t": 175.72}, {"w": "that", "t": 175.84}, {"w": "ticket.", "t": 176.06}, {"w": "There,", "t": 177.3}, {"w": "the", "t": 177.98}, {"w": "James", "t": 178.1}, {"w": "Webb", "t": 178.38}, {"w": "Space", "t": 178.78}, {"w": "Telescope", "t": 179.06}, {"w": "has", "t": 179.72}, {"w": "watched", "t": 180.02}, {"w": "STORM", "t": 180.3}, {"w": "58,", "t": 181.0}, {"w": "a", "t": 182.28}, {"w": "young", "t": 182.58}, {"w": "planet", "t": 182.82}, {"w": "about", "t": 183.26}, {"w": "eight", "t": 183.58}, {"w": "and", "t": 184.0}, {"w": "a", "t": 184.2}, {"w": "half", "t": 184.28}, {"w": "times", "t": 184.5}, {"w": "as", "t": 184.88}, {"w": "heavy", "t": 185.1}, {"w": "as", "t": 185.34}, {"w": "Jupiter.", "t": 185.58}, {"w": "Only", "t": 186.72}, {"w": "about", "t": 187.1}, {"w": "a", "t": 187.34}, {"w": "million", "t": 187.56}, {"w": "years", "t": 187.96}, {"w": "old,", "t": 188.52}, {"w": "it", "t": 189.14}, {"w": "still", "t": 189.24}, {"w": "glows", "t": 189.68}, {"w": "with", "t": 190.34}, {"w": "heat", "t": 190.54}, {"w": "from", "t": 190.86}, {"w": "its", "t": 191.14}, {"w": "birth", "t": 191.3}, {"w": "and", "t": 191.6}, {"w": "appears", "t": 191.96}, {"w": "to", "t": 192.62}, {"w": "have", "t": 192.86}, {"w": "no", "t": 193.0}, {"w": "star", "t": 193.36}, {"w": "of", "t": 193.78}, {"w": "its", "t": 194.08}, {"w": "own.", "t": 194.22}, {"w": "Imagine", "t": 195.36}, {"w": "a", "t": 195.78}, {"w": "warm,", "t": 196.12}, {"w": "lonely", "t": 196.62}, {"w": "giant", "t": 197.58}, {"w": "drifting", "t": 198.32}, {"w": "through", "t": 198.78}, {"w": "a", "t": 199.38}, {"w": "stellar", "t": 199.5}, {"w": "nursery,", "t": 199.88}, {"w": "in", "t": 200.82}, {"w": "the", "t": 201.24}, {"w": "glare", "t": 201.34}, {"w": "of", "t": 201.74}, {"w": "huge", "t": 202.06}, {"w": "young", "t": 202.4}, {"w": "stars.", "t": 202.92}]}, {"start": 204.3, "end": 265.04, "en": "As astronomers watched, STORM 58 kept dimming in a regular way. The best explanation may be three candidate exomoons passing in front of it, each briefly blocking a little light — like three shy dancers crossing a stage. If real, these possible moons are three to seven times Earth's size and race around the planet in about a day to a few days. That would transform our picture of how moons are born. But scientists are allergic to jumping to conclusions: dust clumps could also cause the dips, and they must weed out that explanation. More watching is needed. If the candidates continue to appear on schedule, they could become the first moons confirmed beyond our solar system. For now, the light seems to bounce with a secret — three small shadows, still waiting for proof.", "title": "候选新生月亮", "cn": "天文学家观测时，STORM 58 不断有规律地变暗。最好的解释可能是三颗候选系外卫星从它前面经过，每一颗都短暂地挡住一点光——就像三位害羞的舞者穿过舞台。如果它们是真的，这些可能的月亮大小是地球的三到七倍，并在一到几天左右绕行星一圈。那将改变我们对月亮如何诞生的认识。但科学家对匆忙下结论「过敏」：尘埃团块也可能造成这些变暗，他们必须先排除那种解释。还需要更多观测。如果这些候选体继续按时出现，它们可能成为太阳系外首批被证实的月亮。目前，这束光似乎带着一个秘密在跳动——三道小小的影子，仍在等待证据。", "words": [{"w": "As", "t": 204.3}, {"w": "astronomers", "t": 204.56}, {"w": "watched,", "t": 204.86}, {"w": "STORM", "t": 206.24}, {"w": "58", "t": 206.38}, {"w": "kept", "t": 206.94}, {"w": "dimming", "t": 207.48}, {"w": "in", "t": 208.14}, {"w": "a", "t": 208.34}, {"w": "regular", "t": 208.42}, {"w": "way.", "t": 208.92}, {"w": "The", "t": 210.2}, {"w": "best", "t": 210.32}, {"w": "explanation", "t": 210.68}, {"w": "may", "t": 211.16}, {"w": "be", "t": 211.92}, {"w": "three", "t": 212.1}, {"w": "candidate", "t": 212.62}, {"w": "exomoons", "t": 213.26}, {"w": "passing", "t": 214.22}, {"w": "in", "t": 214.82}, {"w": "front", "t": 215.2}, {"w": "of", "t": 215.44}, {"w": "it,", "t": 215.62}, {"w": "each", "t": 216.16}, {"w": "briefly", "t": 216.4}, {"w": "blocking", "t": 216.92}, {"w": "a", "t": 217.46}, {"w": "little", "t": 217.84}, {"w": "light", "t": 217.98}, {"w": "—", "t": 218.28}, {"w": "like", "t": 218.94}, {"w": "three", "t": 219.08}, {"w": "shy", "t": 219.38}, {"w": "dancers", "t": 219.78}, {"w": "crossing", "t": 220.34}, {"w": "a", "t": 220.76}, {"w": "stage.", "t": 221.14}, {"w": "If", "t": 222.24}, {"w": "real,", "t": 222.6}, {"w": "these", "t": 223.34}, {"w": "possible", "t": 223.46}, {"w": "moons", "t": 224.04}, {"w": "are", "t": 224.42}, {"w": "three", "t": 224.82}, {"w": "to", "t": 225.54}, {"w": "seven", "t": 225.74}, {"w": "times", "t": 226.32}, {"w": "Earth's", "t": 226.64}, {"w": "size", "t": 227.18}, {"w": "and", "t": 227.56}, {"w": "race", "t": 227.84}, {"w": "around", "t": 228.5}, {"w": "the", "t": 229.0}, {"w": "planet", "t": 229.16}, {"w": "in", "t": 229.52}, {"w": "about", "t": 229.76}, {"w": "a", "t": 229.98}, {"w": "day", "t": 230.16}, {"w": "to", "t": 230.6}, {"w": "a", "t": 230.9}, {"w": "few", "t": 231.06}, {"w": "days.", "t": 231.34}, {"w": "That", "t": 232.34}, {"w": "would", "t": 232.78}, {"w": "transform", "t": 232.92}, {"w": "our", "t": 233.52}, {"w": "picture", "t": 234.14}, {"w": "of", "t": 234.46}, {"w": "how", "t": 234.76}, {"w": "moons", "t": 234.88}, {"w": "are", "t": 235.16}, {"w": "born.", "t": 235.44}, {"w": "But", "t": 236.6}, {"w": "scientists", "t": 236.76}, {"w": "are", "t": 237.38}, {"w": "allergic", "t": 237.82}, {"w": "to", "t": 238.52}, {"w": "jumping", "t": 238.9}, {"w": "to", "t": 239.3}, {"w": "conclusions:", "t": 239.52}, {"w": "dust", "t": 240.84}, {"w": "clumps", "t": 241.18}, {"w": "could", "t": 241.76}, {"w": "also", "t": 241.98}, {"w": "cause", "t": 242.36}, {"w": "the", "t": 242.9}, {"w": "dips,", "t": 243.08}, {"w": "and", "t": 243.46}, {"w": "they", "t": 243.7}, {"w": "must", "t": 244.28}, {"w": "weed", "t": 244.42}, {"w": "out", "t": 244.78}, {"w": "that", "t": 245.2}, {"w": "explanation.", "t": 245.42}, {"w": "More", "t": 246.84}, {"w": "watching", "t": 247.22}, {"w": "is", "t": 247.72}, {"w": "needed.", "t": 247.96}, {"w": "If", "t": 248.82}, {"w": "the", "t": 249.18}, {"w": "candidates", "t": 249.34}, {"w": "continue", "t": 249.72}, {"w": "to", "t": 250.42}, {"w": "appear", "t": 250.8}, {"w": "on", "t": 251.14}, {"w": "schedule,", "t": 251.34}, {"w": "they", "t": 252.42}, {"w": "could", "t": 252.64}, {"w": "become", "t": 252.82}, {"w": "the", "t": 253.12}, {"w": "first", "t": 253.34}, {"w": "moons", "t": 253.76}, {"w": "confirmed", "t": 254.12}, {"w": "beyond", "t": 254.66}, {"w": "our", "t": 255.34}, {"w": "solar", "t": 255.78}, {"w": "system.", "t": 256.08}, {"w": "For", "t": 257.44}, {"w": "now,", "t": 257.64}, {"w": "the", "t": 258.18}, {"w": "light", "t": 258.28}, {"w": "seems", "t": 258.56}, {"w": "to", "t": 258.92}, {"w": "bounce", "t": 259.14}, {"w": "with", "t": 259.54}, {"w": "a", "t": 259.9}, {"w": "secret", "t": 260.0}, {"w": "—", "t": 260.42}, {"w": "three", "t": 261.38}, {"w": "small", "t": 261.6}, {"w": "shadows,", "t": 262.02}, {"w": "still", "t": 262.68}, {"w": "waiting", "t": 263.44}, {"w": "for", "t": 263.88}, {"w": "proof.", "t": 264.22}]}, {"start": 270.38, "end": 291.59, "en": "Today's idiom is \"shoot for the moon.\" It means to aim very high and try for something ambitious, even if success is not certain. Intel and the moon hunters are both shooting for the moon. For example: \"Our little team decided to shoot for the moon and build an app for the whole city.\"", "title": "今日俚语", "cn": "今天的俚语是「shoot for the moon」。它的意思是目标定得很高，去尝试一件雄心勃勃的事，即使成功并不确定。英特尔和猎月者们都在向月亮进发。比如：「Our little team decided to shoot for the moon and build an app for the whole city」（我们的小团队决定放手一搏，为整座城市开发一款应用）。", "words": [{"w": "Today's", "t": 270.38}, {"w": "idiom", "t": 270.82}, {"w": "is", "t": 271.2}, {"w": "\"shoot", "t": 271.52}, {"w": "for", "t": 272.14}, {"w": "the", "t": 272.46}, {"w": "moon.\"", "t": 272.6}, {"w": "It", "t": 273.76}, {"w": "means", "t": 273.78}, {"w": "to", "t": 273.98}, {"w": "aim", "t": 274.3}, {"w": "very", "t": 274.7}, {"w": "high", "t": 275.14}, {"w": "and", "t": 275.58}, {"w": "try", "t": 275.94}, {"w": "for", "t": 276.28}, {"w": "something", "t": 276.52}, {"w": "ambitious,", "t": 276.84}, {"w": "even", "t": 278.18}, {"w": "if", "t": 278.34}, {"w": "success", "t": 278.5}, {"w": "is", "t": 278.84}, {"w": "not", "t": 279.18}, {"w": "certain.", "t": 279.38}, {"w": "Intel", "t": 281.12}, {"w": "and", "t": 281.12}, {"w": "the", "t": 281.6}, {"w": "moon", "t": 281.76}, {"w": "hunters", "t": 281.98}, {"w": "are", "t": 282.34}, {"w": "both", "t": 282.72}, {"w": "shooting", "t": 283.04}, {"w": "for", "t": 283.5}, {"w": "the", "t": 283.84}, {"w": "moon.", "t": 283.96}, {"w": "For", "t": 285.12}, {"w": "example:", "t": 285.18}, {"w": "\"Our", "t": 286.34}, {"w": "little", "t": 286.62}, {"w": "team", "t": 286.84}, {"w": "decided", "t": 287.24}, {"w": "to", "t": 287.7}, {"w": "shoot", "t": 287.96}, {"w": "for", "t": 288.28}, {"w": "the", "t": 288.54}, {"w": "moon", "t": 288.66}, {"w": "and", "t": 288.94}, {"w": "build", "t": 289.3}, {"w": "an", "t": 289.72}, {"w": "app", "t": 289.88}, {"w": "for", "t": 290.16}, {"w": "the", "t": 290.44}, {"w": "whole", "t": 290.56}, {"w": "city.\"", "t": 290.8}]}, {"start": 295.17, "end": 315.03, "en": "So, which promise excites you more: two million AI chips that are not ordered yet, or three candidate moons that are not confirmed yet? Would you wait for proof, or start celebrating early? Answering is optional, but we would love to hear from you. Share this episode with a friend.", "title": "结束语与互动问题", "cn": "那么，哪一份承诺更让你兴奋：两百万颗尚未下单的 AI 芯片，还是三颗尚未证实的候选月亮？你会等待证据，还是提前庆祝？回答是可选的，但我们很想听听你的想法。把这期节目分享给一位朋友吧。", "words": [{"w": "So,", "t": 295.17}, {"w": "which", "t": 295.73}, {"w": "promise", "t": 295.99}, {"w": "excites", "t": 296.43}, {"w": "you", "t": 296.93}, {"w": "more:", "t": 297.17}, {"w": "two", "t": 298.09}, {"w": "million", "t": 298.13}, {"w": "AI", "t": 298.43}, {"w": "chips", "t": 298.87}, {"w": "that", "t": 299.37}, {"w": "are", "t": 299.67}, {"w": "not", "t": 299.79}, {"w": "ordered", "t": 300.09}, {"w": "yet,", "t": 300.53}, {"w": "or", "t": 301.57}, {"w": "three", "t": 301.63}, {"w": "candidate", "t": 302.01}, {"w": "moons", "t": 302.57}, {"w": "that", "t": 302.93}, {"w": "are", "t": 303.35}, {"w": "not", "t": 303.47}, {"w": "confirmed", "t": 303.77}, {"w": "yet?", "t": 304.27}, {"w": "Would", "t": 305.51}, {"w": "you", "t": 305.57}, {"w": "wait", "t": 305.67}, {"w": "for", "t": 305.85}, {"w": "proof,", "t": 306.07}, {"w": "or", "t": 306.83}, {"w": "start", "t": 307.01}, {"w": "celebrating", "t": 307.45}, {"w": "early?", "t": 307.89}, {"w": "Answering", "t": 309.55}, {"w": "is", "t": 309.95}, {"w": "optional,", "t": 310.11}, {"w": "but", "t": 310.61}, {"w": "we", "t": 311.05}, {"w": "would", "t": 311.45}, {"w": "love", "t": 311.59}, {"w": "to", "t": 311.95}, {"w": "hear", "t": 312.15}, {"w": "from", "t": 312.33}, {"w": "you.", "t": 312.61}, {"w": "Share", "t": 313.17}, {"w": "this", "t": 313.35}, {"w": "episode", "t": 313.55}, {"w": "with", "t": 313.85}, {"w": "a", "t": 314.21}, {"w": "friend.", "t": 314.29}]}, {"start": 320.13, "end": 328.62, "en": "That's all for today. Thank you for listening and learning with us. Keep asking questions — see you in the next episode. Goodbye!", "title": "告别", "cn": "今天的节目就到这里。谢谢你的收听，也谢谢你和我们一起学习。继续提问——下期节目再见。再见！", "words": [{"w": "That's", "t": 320.13}, {"w": "all", "t": 320.49}, {"w": "for", "t": 320.63}, {"w": "today.", "t": 320.81}, {"w": "Thank", "t": 321.79}, {"w": "you", "t": 321.81}, {"w": "for", "t": 322.05}, {"w": "listening", "t": 322.21}, {"w": "and", "t": 322.59}, {"w": "learning", "t": 322.95}, {"w": "with", "t": 323.25}, {"w": "us.", "t": 323.53}, {"w": "Keep", "t": 324.37}, {"w": "asking", "t": 324.49}, {"w": "questions", "t": 324.87}, {"w": "—", "t": 325.35}, {"w": "see", "t": 326.13}, {"w": "you", "t": 326.21}, {"w": "in", "t": 326.35}, {"w": "the", "t": 326.47}, {"w": "next", "t": 326.55}, {"w": "episode.", "t": 326.75}, {"w": "Goodbye!", "t": 327.95}]}];
+const CURSOR_LEAD = 0;  // 0 with real aligned word times; 0.9 only for even-division fallback
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+// Playback intent: last medium the USER started wins. A pending seek
+// autoplay must never resurrect audio after the user paused it or
+// started the video (Dot QC 2026-12-19: seek+pause auto-resumed via
+// the 800ms fallback; video start was killed by audio restarting).
+let playbackIntent = null;   // 'audio' | 'video'
+let seekToken = 0;           // invalidates pending seek autoplay
+let pendingSeekAutoplay = false;
+function cancelPendingSeek() { seekToken++; pendingSeekAutoplay = false; }
+if (epVideo) {
+  epVideo.addEventListener('play', () => {
+    playbackIntent = 'video';
+    cancelPendingSeek();
+    if (!audio.paused) audio.pause();
+  });
+  audio.addEventListener('play', () => {
+    if (playbackIntent === 'video' && !epVideo.paused) { audio.pause(); return; }
+    if (!epVideo.paused) epVideo.pause();
+  });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol69/audio_v1.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+      else { cancelPendingSeek(); audio.pause(); }
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  if (autoplay) playbackIntent = 'audio';
+  const token = ++seekToken;
+  pendingSeekAutoplay = !!autoplay;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const finish = () => {
+    if (token === seekToken) pendingSeekAutoplay = false;
+    seeking = false;
+    // Only resume if this seek is still the latest user intent:
+    // a pause or video start after the seek cancels the autoplay.
+    if (autoplay && token === seekToken && playbackIntent === 'audio' && audio.paused) audio.play();
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    finish();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); finish(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused && pendingSeekAutoplay) { cancelPendingSeek(); }
+  else if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+  else { cancelPendingSeek(); audio.pause(); }
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; if (playbackIntent !== 'video') cancelPendingSeek(); });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
