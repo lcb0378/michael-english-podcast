@@ -35,69 +35,84 @@
   "title": "英特尔芯片意向",
   "blocks": [
    {
-    "start": 60.24,
-    "end": 63.92,
-    "en": "Intel may have found a large opening in China."
+    "start": 61.05,
+    "end": 64.19,
+    "en": "Intel may have found an opening in China."
    },
    {
-    "start": 63.92,
-    "end": 78.1,
-    "en": "Three people familiar with the matter told Reuters that ByteDance, Alibaba and Tencent are among the customers that have committed to buy more than two million of Intel's new AI chips, called Crescent Island."
+    "start": 64.19,
+    "end": 77.67,
+    "en": "Reuters reported, citing three people familiar with the matter, that ByteDance, Alibaba and Tencent are among the customers eyeing Intel's new AI chips, called Crescent Island."
    },
    {
-    "start": 78.1,
-    "end": 82.2,
-    "en": "The promise could be worth more than twenty billion dollars."
+    "start": 77.67,
+    "end": 85.89,
+    "en": "One source said customers have committed to buy more than two million, a promise that could be worth more than twenty billion dollars."
    },
    {
-    "start": 82.2,
-    "end": 88.8,
+    "start": 85.89,
+    "end": 88.45,
+    "en": "Some cloud firms have ordered already."
+   },
+   {
+    "start": 88.45,
+    "end": 96.17,
     "en": "But here is the honest admission: no firm orders have been placed yet for this commitment."
    },
    {
-    "start": 88.8,
-    "end": 96.88,
-    "en": "A promise is exciting, but it is not money in the bank, and nobody has left a deposit on the table."
+    "start": 96.17,
+    "end": 100.51,
+    "en": "A promise is exciting, but it is not money in the bank."
    },
    {
-    "start": 96.88,
-    "end": 98.3,
+    "start": 100.51,
+    "end": 103.39,
+    "en": "A deposit would be something different."
+   },
+   {
+    "start": 103.39,
+    "end": 104.65,
     "en": "Why the interest?"
    },
    {
-    "start": 98.3,
-    "end": 107.1,
-    "en": "Shipments of a rival Nvidia chip to China have been suspended, so Intel offers Crescent Island as an alternative."
+    "start": 104.65,
+    "end": 113.61,
+    "en": "A rival Nvidia chip's shipments to China have been suspended, so Intel offers Crescent Island as an alternative."
    },
    {
-    "start": 107.1,
-    "end": 116.82,
-    "en": "One source put the price at eight thousand to eleven thousand dollars each — imagine a tiny circuit with the price tag of a small car."
+    "start": 113.61,
+    "end": 122.79,
+    "en": "One source put the price at eight thousand to eleven thousand dollars each, for a tiny circuit priced like a small car."
    },
    {
-    "start": 116.82,
-    "end": 122.12,
-    "en": "It has large memory and works closely with Intel's own processors."
+    "start": 122.79,
+    "end": 127.09,
+    "en": "Large memory lets it work closely with Intel processors."
    },
    {
-    "start": 122.12,
-    "end": 131.94,
-    "en": "Intel says it can supply over five hundred thousand a year and aims for one million, although mass production is still ahead."
+    "start": 127.09,
+    "end": 136.25,
+    "en": "Two sources said Intel had told customers it could supply more than half a million chips a year, with a target of one million."
    },
    {
-    "start": 131.94,
-    "end": 138.52,
-    "en": "Intel declined to discuss unnamed customers, and the three companies did not respond."
+    "start": 136.25,
+    "end": 138.93,
+    "en": "Mass production is still ahead."
    },
    {
-    "start": 138.52,
-    "end": 144.61,
-    "en": "So the architects of this deal must still negotiate and assess every detail."
+    "start": 138.93,
+    "end": 145.37,
+    "en": "Intel declined to discuss unnamed customers; the three companies did not respond."
    },
    {
-    "start": 144.61,
-    "end": 151.34,
-    "en": "With caution, we can say the race has changed; we must not assume it is already won."
+    "start": 145.37,
+    "end": 150.23,
+    "en": "The deal's architects must negotiate and assess every detail."
+   },
+   {
+    "start": 150.23,
+    "end": 156.33,
+    "en": "With caution, we can say the race has changed, not assume it is already won."
    }
   ]
  },
@@ -106,64 +121,69 @@
   "title": "候选新生月亮",
   "blocks": [
    {
-    "start": 168.12,
-    "end": 177.3,
-    "en": "Now fly to the Orion Nebula, about one thousand five hundred light-years away — no travel agency can sell you that ticket."
+    "start": 172.87,
+    "end": 181.71,
+    "en": "Now fly to the Orion Nebula, about one thousand five hundred light-years away — no travel agency sells that ticket."
    },
    {
-    "start": 177.3,
-    "end": 186.72,
-    "en": "There, the James Webb Space Telescope has watched STORM 58, a young planet about eight and a half times as heavy as Jupiter."
+    "start": 181.71,
+    "end": 191.09,
+    "en": "There, the James Webb Space Telescope has watched STORM 58, a young planet about eight and a half times Jupiter's mass."
    },
    {
-    "start": 186.72,
-    "end": 195.36,
-    "en": "Only about a million years old, it still glows with heat from its birth and appears to have no star of its own."
+    "start": 191.09,
+    "end": 197.69,
+    "en": "About a million years old, it glows from its birth and may not orbit a star of its own."
    },
    {
-    "start": 195.36,
-    "end": 204.3,
-    "en": "Imagine a warm, lonely giant drifting through a stellar nursery, in the glare of huge young stars."
+    "start": 197.69,
+    "end": 205.63,
+    "en": "Imagine a lonely giant drifting in a stellar nursery, in the glare of huge young stars."
    },
    {
-    "start": 204.3,
-    "end": 210.2,
-    "en": "As astronomers watched, STORM 58 kept dimming in a regular way."
+    "start": 205.63,
+    "end": 213.09,
+    "en": "As astronomers watched, STORM 58 dimmed several times, with one similar dip coming back."
    },
    {
-    "start": 210.2,
-    "end": 222.24,
-    "en": "The best explanation may be three candidate exomoons passing in front of it, each briefly blocking a little light — like three shy dancers crossing a stage."
+    "start": 213.09,
+    "end": 225.03,
+    "en": "The best explanation may be three candidate exomoons passing in front, each briefly blocking a little light — like three shy dancers crossing a stage."
    },
    {
-    "start": 222.24,
-    "end": 232.34,
-    "en": "If real, these possible moons are three to seven times Earth's size and race around the planet in about a day to a few days."
+    "start": 225.03,
+    "end": 233.63,
+    "en": "If real, they are estimated at three to seven times Earth's size and orbit in about a day to a few days."
    },
    {
-    "start": 232.34,
-    "end": 236.6,
-    "en": "That would transform our picture of how moons are born."
+    "start": 233.63,
+    "end": 239.57,
+    "en": "Only one candidate signal has repeated; the others still need to be seen again."
    },
    {
-    "start": 236.6,
-    "end": 246.84,
+    "start": 239.57,
+    "end": 243.69,
+    "en": "That would transform how we picture moons being born."
+   },
+   {
+    "start": 243.69,
+    "end": 253.93,
     "en": "But scientists are allergic to jumping to conclusions: dust clumps could also cause the dips, and they must weed out that explanation."
    },
    {
-    "start": 246.84,
-    "end": 248.82,
+    "start": 253.93,
+    "end": 255.75,
     "en": "More watching is needed."
    },
    {
-    "start": 248.82,
-    "end": 257.44,
-    "en": "If the candidates continue to appear on schedule, they could become the first moons confirmed beyond our solar system."
+    "start": 255.75,
+    "end": 263.55,
+    "en": "If more watching confirms them, they could become the first moons confirmed beyond our solar system."
    },
    {
-    "start": 257.44,
-    "end": 265.04,
-    "en": "For now, the light seems to bounce with a secret — three small shadows, still waiting for proof."
+    "start": 263.55,
+    "end": 270.9,
+    "en": "For now, three small shadows are still waiting for proof, and the light seems to bounce with a secret."
    }
   ]
  },
@@ -172,23 +192,23 @@
   "title": "今日俚语",
   "blocks": [
    {
-    "start": 270.38,
-    "end": 273.76,
+    "start": 276.24,
+    "end": 279.62,
     "en": "Today's idiom is \"shoot for the moon.\""
    },
    {
-    "start": 273.76,
-    "end": 281.12,
+    "start": 279.62,
+    "end": 286.67,
     "en": "It means to aim very high and try for something ambitious, even if success is not certain."
    },
    {
-    "start": 281.12,
-    "end": 285.12,
+    "start": 286.67,
+    "end": 290.98,
     "en": "Intel and the moon hunters are both shooting for the moon."
    },
    {
-    "start": 285.12,
-    "end": 291.59,
+    "start": 290.98,
+    "end": 297.45,
     "en": "For example: \"Our little team decided to shoot for the moon and build an app for the whole city.\""
    }
   ]
@@ -198,23 +218,23 @@
   "title": "结束语与互动问题",
   "blocks": [
    {
-    "start": 295.17,
-    "end": 305.51,
+    "start": 301.03,
+    "end": 311.37,
     "en": "So, which promise excites you more: two million AI chips that are not ordered yet, or three candidate moons that are not confirmed yet?"
    },
    {
-    "start": 305.51,
-    "end": 309.55,
+    "start": 311.37,
+    "end": 315.41,
     "en": "Would you wait for proof, or start celebrating early?"
    },
    {
-    "start": 309.55,
-    "end": 313.17,
+    "start": 315.41,
+    "end": 319.03,
     "en": "Answering is optional, but we would love to hear from you."
    },
    {
-    "start": 313.17,
-    "end": 315.03,
+    "start": 319.03,
+    "end": 320.89,
     "en": "Share this episode with a friend."
    }
   ]
@@ -224,23 +244,23 @@
   "title": "告别",
   "blocks": [
    {
-    "start": 320.13,
-    "end": 321.79,
+    "start": 325.99,
+    "end": 327.65,
     "en": "That's all for today."
    },
    {
-    "start": 321.79,
-    "end": 324.37,
+    "start": 327.65,
+    "end": 330.23,
     "en": "Thank you for listening and learning with us."
    },
    {
-    "start": 324.37,
-    "end": 327.95,
+    "start": 330.23,
+    "end": 333.81,
     "en": "Keep asking questions — see you in the next episode."
    },
    {
-    "start": 327.95,
-    "end": 328.62,
+    "start": 333.81,
+    "end": 334.48,
     "en": "Goodbye!"
    }
   ]
