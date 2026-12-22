@@ -6,8 +6,8 @@
  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/cover.png",
  "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/audio_v4.mp3",
  "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/video_v4.mp4",
- "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/Vol67_晚读讲义_AI踩刹车与太空小虫回家_v4.pdf",
- "pdfName": "Vol67_晚读讲义_AI踩刹车与太空小虫回家_v4.pdf",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol67/Vol67_晚读讲义_AI踩刹车与太空小虫回家_v5.pdf",
+ "pdfName": "Vol67_晚读讲义_AI踩刹车与太空小虫回家_v5.pdf",
  "blocks": [
   {
    "start": 20.51,
@@ -3827,7 +3827,7 @@
        "answer": 0
       },
       {
-       "prompt": "The worm experiment lasted about seven months, ____ in a miniature laboratory.",
+       "prompt": "The worms travelled to the space station, ____ in a miniature laboratory.",
        "options": [
         "live",
         "living",
