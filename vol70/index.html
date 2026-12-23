@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.70 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol70/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol70/cover.png" controls playsinline preload="metadata"></video>
+<h1>🚀 Vol.70 · 筷子接星舰与皮肤呼吸的裸鼹鼠</h1>
+<div class="meta">英文 597 词 ｜ 音频 5分55秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol70/story-rocket.png" alt="筷子接星舰">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol70/story-molerat.png" alt="皮肤呼吸的裸鼹鼠">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">catch your breath</span> <span class="phon">/kætʃ jɔːr breθ/</span> (习语) 喘口气；休息一下恢复呼吸<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: Both stories help us <b>catch our breath</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">booster</span> <span class="phon">/ˈbuːstər/</span> (n.) 助推器（火箭的第一级）<br>
+  <span class="tag blue">趣味词汇</span>
+  <div class="example">Example: The Super Heavy <b>booster</b> came back to the tower.</div>
+</div>
+<div class="vocab">
+  <span class="word">upper</span> <span class="phon">/ˈʌpər/</span> (adj.) 上面的；上部的（upper stage 上面级）<br>
+  
+  <div class="example">Example: The <b>upper</b> stage kept flying into orbit.</div>
+</div>
+<div class="vocab">
+  <span class="word">orbital</span> <span class="phon">/ˈɔːrbɪtl/</span> (adj.) 轨道的（能进入地球轨道的）<br>
+  <span class="tag blue">趣味词汇</span>
+  <div class="example">Example: A whole <b>orbital</b> rocket was recovered.</div>
+</div>
+<div class="vocab">
+  <span class="word">acute</span> <span class="phon">/əˈkjuːt/</span> (adj.) 急性的；剧烈的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: One wrong move meant an <b>acute</b> headache for everyone.</div>
+</div>
+<div class="vocab">
+  <span class="word">mercy</span> <span class="phon">/ˈmɜːrsi/</span> (n.) 怜悯（at the mercy of 任凭……摆布）<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: It was not left at the <b>mercy</b> of gravity and the ocean.</div>
+</div>
+<div class="vocab">
+  <span class="word">breakthrough</span> <span class="phon">/ˈbreɪkθruː/</span> (n.) 突破；突破性进展<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: He called it a fundamental <b>breakthrough</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">relay</span> <span class="phon">/ˈriːleɪ/</span> (n.) 接力（relay race 接力赛）<br>
+  
+  <div class="example">Example: Think of it as a <b>relay</b> race.</div>
+</div>
+<div class="vocab">
+  <span class="word">acquaintance</span> <span class="phon">/əˈkweɪntəns/</span> (n.) 熟人；相识的人<br>
+  
+  <div class="example">Example: The tower was an old <b>acquaintance</b> on the ground.</div>
+</div>
+<div class="vocab">
+  <span class="word">profession</span> <span class="phon">/prəˈfeʃn/</span> (n.) 职业；专业<br>
+  
+  <div class="example">Example: Rocket-catching is becoming a real <b>profession</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">motto</span> <span class="phon">/ˈmɑːtoʊ/</span> (n.) 座右铭；格言<br>
+  
+  <div class="example">Example: The <b>motto</b> is clear: catch it, check it, fly it again.</div>
+</div>
+<div class="vocab">
+  <span class="word">mammal</span> <span class="phon">/ˈmæml/</span> (n.) 哺乳动物<br>
+  <span class="tag blue">趣味词汇</span>
+  <div class="example">Example: The naked mole-rat is a wrinkly <b>mammal</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">chamber</span> <span class="phon">/ˈtʃeɪmbər/</span> (n.) 室；舱（测量舱）<br>
+  <span class="tag blue">趣味词汇</span>
+  <div class="example">Example: Researchers tested them in a <b>chamber</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">athletic</span> <span class="phon">/æθˈletɪk/</span> (adj.) 运动的；体格健壮的<br>
+  
+  <div class="example">Example: An <b>athletic</b> adult cannot breathe through its back.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 11, "ncols": 10, "words": [{"word": "OXYGEN", "row": 0, "col": 2, "dir": "A", "num": 1, "cn": "氧气", "clue": "The gas in air that animals need to breathe. Example: Newborns took in part of their ______ through the skin."}, {"word": "EAGLE", "row": 0, "col": 6, "dir": "D", "num": 2, "cn": "鹰", "clue": "A large bird with very sharp eyesight. Example: Engineers watched with ______ eyes, unwilling to blink."}, {"word": "RELAY", "row": 0, "col": 9, "dir": "D", "num": 3, "cn": "接力", "clue": "A race in which team members take turns. Example: Think of it as a ______ race where nobody drops the baton."}, {"word": "BURROW", "row": 4, "col": 0, "dir": "D", "num": 4, "cn": "洞穴；地洞", "clue": "A hole or tunnel dug by an animal for shelter. Example: In stale ______ air, skin breathing became weaker."}, {"word": "MERCY", "row": 4, "col": 5, "dir": "A", "num": 5, "cn": "怜悯；任凭摆布", "clue": "In the phrase at the mercy of, completely controlled by something. Example: The rocket was not left at the ______ of gravity and the ocean."}, {"word": "CHAMBER", "row": 4, "col": 8, "dir": "D", "num": 6, "cn": "测量舱；室", "clue": "A closed space or room used for a special purpose. Example: Researchers tested seventy-two naked mole-rats in a ______."}, {"word": "MAMMAL", "row": 6, "col": 4, "dir": "A", "num": 7, "cn": "哺乳动物", "clue": "A warm-blooded animal that feeds its young with milk. Example: The naked mole-rat is a small, wrinkly ______."}, {"word": "MOTTO", "row": 6, "col": 4, "dir": "D", "num": 8, "cn": "座右铭", "clue": "A short sentence that expresses a belief or aim. Example: Rocket-catching has a clear ______: catch it, check it, fly it again."}, {"word": "ORBITAL", "row": 8, "col": 0, "dir": "A", "num": 9, "cn": "轨道的", "clue": "Related to a path around a planet in space. Example: A whole ______ rocket, both parts, was recovered in one mission."}, {"word": "BOOSTER", "row": 10, "col": 2, "dir": "A", "num": 10, "cn": "助推器", "clue": "The powerful first part of a rocket that pushes it into the sky. Example: About six and a half minutes later, the Super Heavy ______ came back."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    nums[w.row + ',' + w.col] = w.num;
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, filledId = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { if (filledId[i] !== undefined) delete used[filledId[i]]; delete filled[i]; delete filledId[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; filledId[sel] = i; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; filledId = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. What happened for the first time on Starship&#x27;s sixteenth test flight?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. A rocket reached orbit</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. A whole orbital rocket, both parts, was recovered in one mission</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. A tower was built in Texas</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. Twenty-four satellites were launched by one rocket for the first time</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. How long did the ship stay in space before the tower caught it?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. About twenty-two and a half hours</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. About six and a half minutes</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. About twenty-four hours exactly</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. About two days</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What did the Canadian researchers measure?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. How fast naked mole-rats can dig</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. How long naked mole-rats can hold their breath</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. The temperature of underground burrows</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. Breathing through the lungs and through the skin at the same time</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：D</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. Which statement about skin breathing is correct?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. Adults breathe through the skin more than newborns</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. It became stronger in stale burrow air</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. Newborns took in about two point four percent of their oxygen through the skin on average</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. Most mammals exchange most of their gases through the skin</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：C</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 0, 3, 2];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">For the first time, a whole orbital rocket, both parts, was recovered in one mission, not left at the mercy of gravity and the ocean.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li>主干是 <i>a whole orbital rocket … was recovered</i>：<b>一般过去时被动语态</b> <i>was + 过去分词 recovered</i>。火箭是被回收的，所以用被动；主语 rocket 是单数，所以用 was。</li>
+  <li><i>both parts</i> 是插入的同位说明，用两个逗号隔开，补充说明 whole 指的是「两个部分都包括」。读的时候可以先跳过它看主干，再回头补上。</li>
+  <li><i>not left at the mercy of …</i> 是省略了 was 的并列被动结构：<i>was recovered …, not left …</i>。at the mercy of 是固定短语，意为「任凭……摆布」。</li>
+  <li><i>For the first time</i> 放在句首，强调「这是第一次」，是本期新闻的核心信息。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">In normal air, newborns took in about two point four percent of their oxygen through the skin on average, and one pup reached twenty-three point seven percent.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>two point four percent of their oxygen</i>：百分比结构是 <i>数字 + percent of + 名词</i>，percent 本身不加 s。小数读作 point，如 two point four = 2.4。</li>
+  <li><i>took in</i> 是动词短语「吸入」；<i>through the skin</i> 说明途径「通过皮肤」，through 表示穿过一个通道或表面。</li>
+  <li><i>on average</i> 是固定短语「平均而言」，放在句中说明 2.4% 是平均值，不是每一只都一样——后半句一只幼崽达到 23.7% 正好形成对比。</li>
+  <li><i>and</i> 连接两个并列分句：前句讲平均，后句讲最高个例。读数据类句子时，先分清「平均」和「个例」就不会误读。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. 一般过去时被动（was/were done）：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">A whole orbital rocket ____ in one mission.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">is recovered</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">was recovered</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">was recover</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：was recovered</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">Both parts ____ by the same tower.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">were catch</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">were caught</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">was caught</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：were caught</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">Skin breathing ____ in a special chamber.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">was measured</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">was measure</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">is measured</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：was measured</p>
+</div>
+<p class="p4-gname">B. 百分比与途径（percent of / through / on average）：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Newborns took in about two point four ____ their oxygen through the skin.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">percent of</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">percents of</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">percent in</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：percent of</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">Carbon dioxide left straight ____ the skin.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">along</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">across</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">through</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：through</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">About five point three percent left through the skin ____.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">on the average of</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">in average</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">on average</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：on average</p>
+</div>
+<p class="p4-gname">C. 俚语 catch your breath：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">After running up the stairs, I sat down to catch my ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">breath</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">air</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">wind</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：breath</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">It means to rest until your breathing is ____ again.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">common</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">usual</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">normal</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：normal</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">It means to rest after exercise or ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">excited</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">excitement</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">exciting</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：excitement</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>For the first time, a whole orbital rocket, both parts, was recovered in one mission, not left at the mercy of gravity and the ocean.</li>
+<li>In normal air, newborns took in about two point four percent of their oxygen through the skin on average, and one pup reached twenty-three point seven percent.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[1, 1, 0], [0, 2, 2], [0, 2, 1]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">1</span><span class="cwl">O</span></td><td class="cwc"><span class="cwl">X</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwc"><span class="cwl">G</span></td><td class="cwc"><span class="cwn">2</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">R</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td></tr><tr><td class="cwc"><span class="cwn">4</span><span class="cwl">B</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">M</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwn">6</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">Y</span></td></tr><tr><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">M</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">M</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">L</span></td></tr><tr><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">9</span><span class="cwl">O</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">B</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">B</span></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">W</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">B</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td></tr></table></div>1 横 → <b>OXYGEN</b>（氧气）<br>2 竖 → <b>EAGLE</b>（鹰）<br>3 竖 → <b>RELAY</b>（接力）<br>4 竖 → <b>BURROW</b>（洞穴；地洞）<br>5 横 → <b>MERCY</b>（怜悯；任凭摆布）<br>6 竖 → <b>CHAMBER</b>（测量舱；室）<br>7 横 → <b>MAMMAL</b>（哺乳动物）<br>8 竖 → <b>MOTTO</b>（座右铭）<br>9 横 → <b>ORBITAL</b>（轨道的）<br>10 横 → <b>BOOSTER</b>（助推器）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says: <i>"For the first time, a whole orbital rocket, both parts, was recovered in one mission."</i><br>
+2 → <b>A</b>. The ship <i>"stayed in space for about twenty-two and a half hours"</i> before the same tower caught it. Six and a half minutes was the booster's return time.<br>
+3 → <b>D</b>. Each head stayed separate from the body, <i>"so lung breathing and skin breathing could be measured at the same time."</i><br>
+4 → <b>C</b>. The text says newborns took in <i>"about two point four percent of their oxygen through the skin on average."</i> Skin breathing fades with growth and became weaker in stale burrow air.<br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. was recovered  2. were caught  3. was measured<br>
+B. 1. percent of  2. through  3. on average<br>
+C. 1. breath  2. normal  3. excitement<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol70/Vol70_晚读讲义_筷子接星舰与皮肤呼吸的裸鼹鼠_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 26.11, "end": 29.79, "en": "Hello, and welcome to Michael's Morning Listening!", "cn": "你好，欢迎收听 Michael 的早听晚读！", "title": "开场白", "words": [{"w": "Hello,", "t": 26.11}, {"w": "and", "t": 26.71}, {"w": "welcome", "t": 26.91}, {"w": "to", "t": 27.37}, {"w": "Michael's", "t": 27.61}, {"w": "Morning", "t": 28.25}, {"w": "Listening!", "t": 28.51}]}, {"start": 29.79, "end": 36.65, "en": "Today, a giant rocket came home in two pieces, and a tower caught both like chopsticks.", "cn": "今天，一枚巨型火箭分两半回家，一座塔像筷子一样把两半都接住了。", "title": "开场白", "words": [{"w": "Today,", "t": 29.79}, {"w": "a", "t": 30.33}, {"w": "giant", "t": 30.43}, {"w": "rocket", "t": 30.81}, {"w": "came", "t": 31.25}, {"w": "home", "t": 31.65}, {"w": "in", "t": 31.95}, {"w": "two", "t": 32.11}, {"w": "pieces,", "t": 32.35}, {"w": "and", "t": 33.39}, {"w": "a", "t": 33.49}, {"w": "tower", "t": 33.63}, {"w": "caught", "t": 34.07}, {"w": "both", "t": 34.39}, {"w": "like", "t": 34.85}, {"w": "chopsticks.", "t": 35.11}]}, {"start": 36.65, "end": 41.53, "en": "Then we meet a wrinkly mammal that breathes partly through its skin.", "cn": "接下来我们认识一只皱巴巴的哺乳动物，它能部分地用皮肤呼吸。", "title": "开场白", "words": [{"w": "Then", "t": 36.65}, {"w": "we", "t": 36.93}, {"w": "meet", "t": 37.21}, {"w": "a", "t": 37.43}, {"w": "wrinkly", "t": 37.59}, {"w": "mammal", "t": 38.17}, {"w": "that", "t": 38.45}, {"w": "breathes", "t": 38.93}, {"w": "partly", "t": 39.53}, {"w": "through", "t": 39.83}, {"w": "its", "t": 40.25}, {"w": "skin.", "t": 40.39}]}, {"start": 41.53, "end": 42.49, "en": "Ready?", "cn": "准备好了吗？", "title": "开场白", "words": [{"w": "Ready?", "t": 41.53}]}, {"start": 42.49, "end": 43.23, "en": "Let's begin!", "cn": "让我们开始！", "title": "开场白", "words": [{"w": "Let's", "t": 42.49}, {"w": "begin!", "t": 42.59}]}, {"start": 63.85, "end": 68.19, "en": "SpaceX has done something no one had ever done before.", "cn": "SpaceX 做了一件从未有人做过的事。", "title": "筷子接星舰", "words": [{"w": "SpaceX", "t": 63.85}, {"w": "has", "t": 64.21}, {"w": "done", "t": 64.73}, {"w": "something", "t": 64.97}, {"w": "no", "t": 65.43}, {"w": "one", "t": 65.95}, {"w": "had", "t": 66.21}, {"w": "ever", "t": 66.37}, {"w": "done", "t": 66.79}, {"w": "before.", "t": 67.03}]}, {"start": 68.19, "end": 74.21, "en": "On its sixteenth Starship test flight, the rocket lifted off from Starbase in Texas.", "cn": "在星舰第十六次试飞中，火箭从得克萨斯州的星舰基地升空。", "title": "筷子接星舰", "words": [{"w": "On", "t": 68.19}, {"w": "its", "t": 68.31}, {"w": "sixteenth", "t": 68.8}, {"w": "Starship", "t": 69.17}, {"w": "test", "t": 69.63}, {"w": "flight,", "t": 69.89}, {"w": "the", "t": 70.67}, {"w": "rocket", "t": 70.89}, {"w": "lifted", "t": 71.09}, {"w": "off", "t": 71.59}, {"w": "from", "t": 71.97}, {"w": "Starbase", "t": 72.19}, {"w": "in", "t": 72.77}, {"w": "Texas.", "t": 73.03}]}, {"start": 74.21, "end": 82.03, "en": "About six and a half minutes later, the Super Heavy booster came back, and the tower caught it with two metal arms.", "cn": "大约六分半钟后，超重型助推器返回，发射塔用两条金属臂接住了它。", "title": "筷子接星舰", "words": [{"w": "About", "t": 74.21}, {"w": "six", "t": 74.37}, {"w": "and", "t": 74.79}, {"w": "a", "t": 75.01}, {"w": "half", "t": 75.07}, {"w": "minutes", "t": 75.25}, {"w": "later,", "t": 75.47}, {"w": "the", "t": 76.35}, {"w": "Super", "t": 76.51}, {"w": "Heavy", "t": 76.77}, {"w": "booster", "t": 77.17}, {"w": "came", "t": 77.41}, {"w": "back,", "t": 77.83}, {"w": "and", "t": 78.77}, {"w": "the", "t": 78.85}, {"w": "tower", "t": 78.95}, {"w": "caught", "t": 79.29}, {"w": "it", "t": 79.65}, {"w": "with", "t": 79.93}, {"w": "two", "t": 80.07}, {"w": "metal", "t": 80.43}, {"w": "arms.", "t": 80.75}]}, {"start": 82.03, "end": 87.21, "en": "People call those arms chopsticks — lunch, only much louder.", "cn": "人们把那两条臂叫作「筷子」——像一顿午餐，只是响得多。", "title": "筷子接星舰", "words": [{"w": "People", "t": 82.03}, {"w": "call", "t": 82.17}, {"w": "those", "t": 82.45}, {"w": "arms", "t": 82.63}, {"w": "chopsticks", "t": 82.93}, {"w": "—", "t": 83.73}, {"w": "lunch,", "t": 84.27}, {"w": "only", "t": 84.51}, {"w": "much", "t": 85.19}, {"w": "louder.", "t": 85.81}]}, {"start": 87.21, "end": 91.46, "en": "This newer, stronger booster version had never been caught before.", "cn": "这个更新、更强的助推器版本此前从未被接住过。", "title": "筷子接星舰", "words": [{"w": "This", "t": 87.21}, {"w": "newer,", "t": 87.37}, {"w": "stronger", "t": 87.67}, {"w": "booster", "t": 88.59}, {"w": "version", "t": 88.89}, {"w": "had", "t": 89.47}, {"w": "never", "t": 89.69}, {"w": "been", "t": 90.07}, {"w": "caught", "t": 90.39}, {"w": "before.", "t": 90.65}]}, {"start": 91.46, "end": 96.35, "en": "The upper stage, the ship itself, kept flying into orbit.", "cn": "上面级，也就是飞船本身，继续飞入轨道。", "title": "筷子接星舰", "words": [{"w": "The", "t": 91.46}, {"w": "upper", "t": 91.83}, {"w": "stage,", "t": 92.17}, {"w": "the", "t": 92.63}, {"w": "ship", "t": 93.05}, {"w": "itself,", "t": 93.35}, {"w": "kept", "t": 94.33}, {"w": "flying", "t": 94.55}, {"w": "into", "t": 94.99}, {"w": "orbit.", "t": 95.29}]}, {"start": 96.35, "end": 103.95, "en": "It released twenty-four new Starlink satellites, then stayed in space for about twenty-two and a half hours.", "cn": "它释放了二十四颗新的星链卫星，然后在太空停留了约二十二个半小时。", "title": "筷子接星舰", "words": [{"w": "It", "t": 96.35}, {"w": "released", "t": 96.47}, {"w": "twenty-four", "t": 96.91}, {"w": "new", "t": 97.35}, {"w": "Starlink", "t": 98.07}, {"w": "satellites,", "t": 98.73}, {"w": "then", "t": 99.89}, {"w": "stayed", "t": 100.13}, {"w": "in", "t": 100.51}, {"w": "space", "t": 100.77}, {"w": "for", "t": 100.99}, {"w": "about", "t": 101.39}, {"w": "twenty-two", "t": 101.77}, {"w": "and", "t": 102.21}, {"w": "a", "t": 102.63}, {"w": "half", "t": 102.69}, {"w": "hours.", "t": 102.93}]}, {"start": 103.95, "end": 108.69, "en": "Then the ship came home, and the same tower caught it too.", "cn": "然后飞船也回家了，同一座塔也接住了它。", "title": "筷子接星舰", "words": [{"w": "Then", "t": 103.95}, {"w": "the", "t": 104.53}, {"w": "ship", "t": 104.83}, {"w": "came", "t": 105.21}, {"w": "home,", "t": 105.43}, {"w": "and", "t": 105.75}, {"w": "the", "t": 106.03}, {"w": "same", "t": 106.35}, {"w": "tower", "t": 106.59}, {"w": "caught", "t": 106.97}, {"w": "it", "t": 107.33}, {"w": "too.", "t": 107.53}]}, {"start": 108.69, "end": 117.27, "en": "Engineers watched with eagle eyes, unwilling to blink, since one wrong move meant an acute headache for everyone.", "cn": "工程师们像鹰一样睁大眼睛，不愿眨眼，因为一个错误动作就会让所有人急性头痛。", "title": "筷子接星舰", "words": [{"w": "Engineers", "t": 108.69}, {"w": "watched", "t": 108.97}, {"w": "with", "t": 109.45}, {"w": "eagle", "t": 109.77}, {"w": "eyes,", "t": 110.13}, {"w": "unwilling", "t": 111.13}, {"w": "to", "t": 111.53}, {"w": "blink,", "t": 111.89}, {"w": "since", "t": 112.75}, {"w": "one", "t": 112.93}, {"w": "wrong", "t": 113.43}, {"w": "move", "t": 113.67}, {"w": "meant", "t": 114.11}, {"w": "an", "t": 114.45}, {"w": "acute", "t": 114.67}, {"w": "headache", "t": 115.27}, {"w": "for", "t": 115.69}, {"w": "everyone.", "t": 116.03}]}, {"start": 117.27, "end": 128.17, "en": "For the first time, a whole orbital rocket, both parts, was recovered in one mission, not left at the mercy of gravity and the ocean.", "cn": "这是第一次，一枚完整的轨道级火箭、两个部分，在同一次任务中被回收，而不是被丢给重力和海洋摆布。", "title": "筷子接星舰", "words": [{"w": "For", "t": 117.27}, {"w": "the", "t": 117.83}, {"w": "first", "t": 117.91}, {"w": "time,", "t": 118.13}, {"w": "a", "t": 118.49}, {"w": "whole", "t": 118.81}, {"w": "orbital", "t": 119.25}, {"w": "rocket,", "t": 119.73}, {"w": "both", "t": 120.19}, {"w": "parts,", "t": 120.75}, {"w": "was", "t": 121.23}, {"w": "recovered", "t": 121.97}, {"w": "in", "t": 122.31}, {"w": "one", "t": 122.69}, {"w": "mission,", "t": 123.07}, {"w": "not", "t": 124.21}, {"w": "left", "t": 124.47}, {"w": "at", "t": 124.93}, {"w": "the", "t": 125.17}, {"w": "mercy", "t": 125.25}, {"w": "of", "t": 125.65}, {"w": "gravity", "t": 125.87}, {"w": "and", "t": 126.44}, {"w": "the", "t": 126.71}, {"w": "ocean.", "t": 126.83}]}, {"start": 128.17, "end": 133.39, "en": "Elon Musk informed everyone both were in good shape and would fly again.", "cn": "埃隆·马斯克告诉大家，两部分状态良好，还会再次飞行。", "title": "筷子接星舰", "words": [{"w": "Elon", "t": 128.17}, {"w": "Musk", "t": 128.43}, {"w": "informed", "t": 128.79}, {"w": "everyone", "t": 129.15}, {"w": "both", "t": 129.79}, {"w": "were", "t": 130.31}, {"w": "in", "t": 130.57}, {"w": "good", "t": 130.73}, {"w": "shape", "t": 130.99}, {"w": "and", "t": 131.33}, {"w": "would", "t": 131.65}, {"w": "fly", "t": 131.91}, {"w": "again.", "t": 132.19}]}, {"start": 133.39, "end": 138.51, "en": "He called it a fundamental breakthrough for making life multiplanetary.", "cn": "他称这是使生命成为多行星物种的根本性突破。", "title": "筷子接星舰", "words": [{"w": "He", "t": 133.39}, {"w": "called", "t": 133.51}, {"w": "it", "t": 133.69}, {"w": "a", "t": 133.87}, {"w": "fundamental", "t": 133.99}, {"w": "breakthrough", "t": 134.55}, {"w": "for", "t": 135.27}, {"w": "making", "t": 135.83}, {"w": "life", "t": 136.11}, {"w": "multiplanetary.", "t": 137.43}]}, {"start": 138.51, "end": 142.73, "en": "Think of it as a relay race where nobody drops the baton.", "cn": "把它想成一场接力赛，没有人掉棒。", "title": "筷子接星舰", "words": [{"w": "Think", "t": 138.51}, {"w": "of", "t": 138.81}, {"w": "it", "t": 138.93}, {"w": "as", "t": 139.03}, {"w": "a", "t": 139.19}, {"w": "relay", "t": 139.31}, {"w": "race", "t": 139.67}, {"w": "where", "t": 140.31}, {"w": "nobody", "t": 140.49}, {"w": "drops", "t": 140.95}, {"w": "the", "t": 141.41}, {"w": "baton.", "t": 141.65}]}, {"start": 142.73, "end": 149.13, "en": "The tower, an old acquaintance on the ground, refused to let either runner fall.", "cn": "那座塔，这位等在地面的老熟人，拒绝让任何一位跑者掉下去。", "title": "筷子接星舰", "words": [{"w": "The", "t": 142.73}, {"w": "tower,", "t": 142.91}, {"w": "an", "t": 143.67}, {"w": "old", "t": 143.75}, {"w": "acquaintance", "t": 144.15}, {"w": "on", "t": 144.51}, {"w": "the", "t": 145.01}, {"w": "ground,", "t": 145.13}, {"w": "refused", "t": 145.89}, {"w": "to", "t": 146.17}, {"w": "let", "t": 146.81}, {"w": "either", "t": 146.97}, {"w": "runner", "t": 147.68}, {"w": "fall.", "t": 147.89}]}, {"start": 149.13, "end": 156.99, "en": "Rocket-catching is becoming a real profession, with a clear motto: catch it, check it, fly it again.", "cn": "接火箭正在成为一门真正的职业，座右铭很清楚：接住它、检查它、再让它飞。", "title": "筷子接星舰", "words": [{"w": "Rocket-catching", "t": 149.13}, {"w": "is", "t": 149.71}, {"w": "becoming", "t": 150.11}, {"w": "a", "t": 150.49}, {"w": "real", "t": 150.75}, {"w": "profession,", "t": 151.05}, {"w": "with", "t": 152.05}, {"w": "a", "t": 152.39}, {"w": "clear", "t": 152.47}, {"w": "motto:", "t": 152.79}, {"w": "catch", "t": 154.01}, {"w": "it,", "t": 154.03}, {"w": "check", "t": 154.65}, {"w": "it,", "t": 154.83}, {"w": "fly", "t": 155.41}, {"w": "it", "t": 155.69}, {"w": "again.", "t": 155.89}]}, {"start": 156.99, "end": 164.24, "en": "Reuse could avoid throwing away a whole rocket after one flight, making space travel far cheaper.", "cn": "重复使用可以避免一次飞行后扔掉整枚火箭，让太空旅行便宜得多。", "title": "筷子接星舰", "words": [{"w": "Reuse", "t": 156.99}, {"w": "could", "t": 157.53}, {"w": "avoid", "t": 157.83}, {"w": "throwing", "t": 158.27}, {"w": "away", "t": 158.61}, {"w": "a", "t": 158.99}, {"w": "whole", "t": 159.17}, {"w": "rocket", "t": 159.45}, {"w": "after", "t": 159.87}, {"w": "one", "t": 160.31}, {"w": "flight,", "t": 160.59}, {"w": "making", "t": 161.65}, {"w": "space", "t": 161.83}, {"w": "travel", "t": 162.15}, {"w": "far", "t": 162.55}, {"w": "cheaper.", "t": 163.11}]}, {"start": 184.86, "end": 193.76, "en": "Now shrink from a giant rocket to a small, wrinkly, almost hairless mammal: the naked mole-rat.", "cn": "现在，从巨型火箭缩小到一只小小的、皱巴巴的、几乎没毛的哺乳动物：裸鼹鼠。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Now", "t": 184.86}, {"w": "shrink", "t": 185.12}, {"w": "from", "t": 185.6}, {"w": "a", "t": 185.98}, {"w": "giant", "t": 186.14}, {"w": "rocket", "t": 186.56}, {"w": "to", "t": 187.04}, {"w": "a", "t": 187.54}, {"w": "small,", "t": 187.72}, {"w": "wrinkly,", "t": 188.58}, {"w": "almost", "t": 189.52}, {"w": "hairless", "t": 189.7}, {"w": "mammal:", "t": 190.48}, {"w": "the", "t": 191.6}, {"w": "naked", "t": 191.7}, {"w": "mole-rat.", "t": 192.24}]}, {"start": 193.76, "end": 206.42, "en": "Most mammals breathe only through their lungs, so scientists wondered: could this underground animal also exchange gases through its skin, a little like a frog?", "cn": "大多数哺乳动物只用肺呼吸，所以科学家们好奇：这种地下动物也能像青蛙一样、通过皮肤交换气体吗？", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Most", "t": 193.76}, {"w": "mammals", "t": 194.12}, {"w": "breathe", "t": 194.36}, {"w": "only", "t": 194.84}, {"w": "through", "t": 195.38}, {"w": "their", "t": 195.74}, {"w": "lungs,", "t": 195.94}, {"w": "so", "t": 196.64}, {"w": "scientists", "t": 196.8}, {"w": "wondered:", "t": 197.44}, {"w": "could", "t": 198.64}, {"w": "this", "t": 198.74}, {"w": "underground", "t": 199.0}, {"w": "animal", "t": 199.36}, {"w": "also", "t": 200.26}, {"w": "exchange", "t": 201.0}, {"w": "gases", "t": 201.36}, {"w": "through", "t": 202.2}, {"w": "its", "t": 202.68}, {"w": "skin,", "t": 202.84}, {"w": "a", "t": 203.8}, {"w": "little", "t": 203.92}, {"w": "like", "t": 204.28}, {"w": "a", "t": 204.5}, {"w": "frog?", "t": 204.62}]}, {"start": 206.42, "end": 213.08, "en": "Canadian researchers tested seventy-two naked mole-rats, newborns to adults, in a chamber.", "cn": "加拿大研究人员在一个测量舱里测试了七十二只裸鼹鼠，从新生幼崽到成年个体。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Canadian", "t": 206.42}, {"w": "researchers", "t": 206.44}, {"w": "tested", "t": 206.82}, {"w": "seventy-two", "t": 207.65}, {"w": "naked", "t": 208.24}, {"w": "mole-rats,", "t": 208.94}, {"w": "newborns", "t": 210.22}, {"w": "to", "t": 210.78}, {"w": "adults,", "t": 210.92}, {"w": "in", "t": 211.28}, {"w": "a", "t": 211.82}, {"w": "chamber.", "t": 211.92}]}, {"start": 213.08, "end": 220.88, "en": "Each head stayed separate from the body, so lung breathing and skin breathing could be measured at the same time.", "cn": "每只的头与身体分开，这样就能同时测量肺呼吸和皮肤呼吸。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Each", "t": 213.08}, {"w": "head", "t": 213.44}, {"w": "stayed", "t": 213.82}, {"w": "separate", "t": 214.16}, {"w": "from", "t": 214.8}, {"w": "the", "t": 215.1}, {"w": "body,", "t": 215.22}, {"w": "so", "t": 215.82}, {"w": "lung", "t": 215.96}, {"w": "breathing", "t": 216.62}, {"w": "and", "t": 217.14}, {"w": "skin", "t": 217.42}, {"w": "breathing", "t": 217.74}, {"w": "could", "t": 218.22}, {"w": "be", "t": 218.5}, {"w": "measured", "t": 218.64}, {"w": "at", "t": 218.96}, {"w": "the", "t": 219.24}, {"w": "same", "t": 219.38}, {"w": "time.", "t": 219.76}]}, {"start": 220.88, "end": 225.82, "en": "A tiny two-room hotel, with very strict housekeeping.", "cn": "一间小小的双人间旅馆，客房服务非常严格。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "A", "t": 220.88}, {"w": "tiny", "t": 220.98}, {"w": "two-room", "t": 221.32}, {"w": "hotel,", "t": 222.18}, {"w": "with", "t": 222.72}, {"w": "very", "t": 223.08}, {"w": "strict", "t": 223.7}, {"w": "housekeeping.", "t": 224.18}]}, {"start": 225.82, "end": 227.78, "en": "The answer was yes.", "cn": "答案是肯定的。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "The", "t": 225.82}, {"w": "answer", "t": 226.06}, {"w": "was", "t": 226.32}, {"w": "yes.", "t": 226.54}]}, {"start": 227.78, "end": 238.94, "en": "In normal air, newborns took in about two point four percent of their oxygen through the skin on average, and one pup reached twenty-three point seven percent.", "cn": "在正常空气中，新生幼崽平均约百分之二点四的氧气通过皮肤吸入，有一只幼崽达到了百分之二十三点七。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "In", "t": 227.78}, {"w": "normal", "t": 227.96}, {"w": "air,", "t": 228.22}, {"w": "newborns", "t": 229.36}, {"w": "took", "t": 229.82}, {"w": "in", "t": 230.0}, {"w": "about", "t": 230.2}, {"w": "two", "t": 230.44}, {"w": "point", "t": 230.94}, {"w": "four", "t": 230.96}, {"w": "percent", "t": 231.83}, {"w": "of", "t": 232.04}, {"w": "their", "t": 232.28}, {"w": "oxygen", "t": 232.42}, {"w": "through", "t": 232.94}, {"w": "the", "t": 233.32}, {"w": "skin", "t": 233.46}, {"w": "on", "t": 233.86}, {"w": "average,", "t": 234.16}, {"w": "and", "t": 235.02}, {"w": "one", "t": 235.38}, {"w": "pup", "t": 235.66}, {"w": "reached", "t": 236.02}, {"w": "twenty-three", "t": 236.52}, {"w": "point", "t": 236.9}, {"w": "seven", "t": 237.08}, {"w": "percent.", "t": 238.92}]}, {"start": 238.94, "end": 246.72, "en": "Across all ages, about five point three percent of the carbon dioxide left straight through the skin.", "cn": "各年龄平均约百分之五点三的二氧化碳直接从皮肤排出。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Across", "t": 238.94}, {"w": "all", "t": 239.8}, {"w": "ages,", "t": 240.22}, {"w": "about", "t": 241.08}, {"w": "five", "t": 241.28}, {"w": "point", "t": 241.88}, {"w": "three", "t": 241.9}, {"w": "percent", "t": 242.69}, {"w": "of", "t": 242.9}, {"w": "the", "t": 243.14}, {"w": "carbon", "t": 243.24}, {"w": "dioxide", "t": 243.5}, {"w": "left", "t": 243.92}, {"w": "straight", "t": 244.64}, {"w": "through", "t": 245.16}, {"w": "the", "t": 245.52}, {"w": "skin.", "t": 245.66}]}, {"start": 246.72, "end": 252.7, "en": "Even adults pushed out more than one percent that way, rare for a mammal.", "cn": "就连成年个体也以这种方式排出超过百分之一，这对哺乳动物来说很少见。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Even", "t": 246.72}, {"w": "adults", "t": 247.06}, {"w": "pushed", "t": 247.42}, {"w": "out", "t": 247.92}, {"w": "more", "t": 248.24}, {"w": "than", "t": 248.46}, {"w": "one", "t": 248.64}, {"w": "percent", "t": 249.34}, {"w": "that", "t": 249.6}, {"w": "way,", "t": 249.92}, {"w": "rare", "t": 250.76}, {"w": "for", "t": 251.04}, {"w": "a", "t": 251.42}, {"w": "mammal.", "t": 251.56}]}, {"start": 252.7, "end": 260.13, "en": "The trick fades with growth, so an athletic adult cannot just hold its breath and breathe through its back.", "cn": "这个本事随着长大而减弱，所以一只体格健壮的成年鼹鼠不能简单地屏住呼吸、用后背呼吸。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "The", "t": 252.7}, {"w": "trick", "t": 252.86}, {"w": "fades", "t": 253.04}, {"w": "with", "t": 253.48}, {"w": "growth,", "t": 253.84}, {"w": "so", "t": 254.56}, {"w": "an", "t": 254.72}, {"w": "athletic", "t": 255.18}, {"w": "adult", "t": 255.7}, {"w": "cannot", "t": 256.14}, {"w": "just", "t": 256.6}, {"w": "hold", "t": 256.96}, {"w": "its", "t": 257.4}, {"w": "breath", "t": 257.62}, {"w": "and", "t": 257.94}, {"w": "breathe", "t": 258.32}, {"w": "through", "t": 258.7}, {"w": "its", "t": 259.02}, {"w": "back.", "t": 259.18}]}, {"start": 260.13, "end": 267.58, "en": "Their secret is a slow way of life, thin skin, and blood vessels close to the surface.", "cn": "它们的秘密是缓慢的生活方式、薄薄的皮肤，以及靠近表面的血管。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Their", "t": 260.13}, {"w": "secret", "t": 260.48}, {"w": "is", "t": 260.82}, {"w": "a", "t": 261.3}, {"w": "slow", "t": 261.46}, {"w": "way", "t": 261.9}, {"w": "of", "t": 262.3}, {"w": "life,", "t": 262.44}, {"w": "thin", "t": 263.06}, {"w": "skin,", "t": 263.38}, {"w": "and", "t": 264.32}, {"w": "blood", "t": 264.6}, {"w": "vessels", "t": 264.94}, {"w": "close", "t": 265.34}, {"w": "to", "t": 265.86}, {"w": "the", "t": 266.22}, {"w": "surface.", "t": 266.32}]}, {"start": 267.58, "end": 274.68, "en": "In stale burrow air, skin breathing actually became weaker, so it is no magic shield.", "cn": "在陈旧的洞穴空气中，皮肤呼吸反而变弱了，所以它不是魔法盾牌。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "In", "t": 267.58}, {"w": "stale", "t": 267.72}, {"w": "burrow", "t": 268.02}, {"w": "air,", "t": 268.64}, {"w": "skin", "t": 269.32}, {"w": "breathing", "t": 269.6}, {"w": "actually", "t": 269.92}, {"w": "became", "t": 270.58}, {"w": "weaker,", "t": 271.04}, {"w": "so", "t": 271.98}, {"w": "it", "t": 272.18}, {"w": "is", "t": 272.58}, {"w": "no", "t": 272.68}, {"w": "magic", "t": 272.88}, {"w": "shield.", "t": 273.38}]}, {"start": 274.68, "end": 283.9, "en": "Still, it is a result of great import, and the meaning is delightful: this little animal has a second doorway for air.", "cn": "尽管如此，这仍是一个意义重大的结果，其含义令人愉快——这只小动物有一扇第二扇空气之门。", "title": "皮肤呼吸的裸鼹鼠", "words": [{"w": "Still,", "t": 274.68}, {"w": "it", "t": 275.32}, {"w": "is", "t": 275.58}, {"w": "a", "t": 275.7}, {"w": "result", "t": 275.82}, {"w": "of", "t": 276.12}, {"w": "great", "t": 276.36}, {"w": "import,", "t": 276.82}, {"w": "and", "t": 277.78}, {"w": "the", "t": 277.92}, {"w": "meaning", "t": 278.24}, {"w": "is", "t": 278.46}, {"w": "delightful:", "t": 278.78}, {"w": "this", "t": 280.32}, {"w": "little", "t": 280.46}, {"w": "animal", "t": 280.64}, {"w": "has", "t": 281.1}, {"w": "a", "t": 281.48}, {"w": "second", "t": 281.64}, {"w": "doorway", "t": 282.18}, {"w": "for", "t": 282.78}, {"w": "air.", "t": 283.14}]}, {"start": 291.32, "end": 294.3, "en": "Today's idiom is \"catch your breath.\"", "cn": "今天的俚语是「catch your breath」。", "title": "今日俚语", "words": [{"w": "Today's", "t": 291.32}, {"w": "idiom", "t": 291.74}, {"w": "is", "t": 292.12}, {"w": "\"catch", "t": 292.4}, {"w": "your", "t": 292.94}, {"w": "breath.\"", "t": 293.2}]}, {"start": 294.3, "end": 300.2, "en": "It means to rest until your breathing is normal again after exercise or excitement.", "cn": "它的意思是运动或激动之后休息一下，直到呼吸恢复正常。", "title": "今日俚语", "words": [{"w": "It", "t": 294.3}, {"w": "means", "t": 294.34}, {"w": "to", "t": 294.52}, {"w": "rest", "t": 294.84}, {"w": "until", "t": 295.2}, {"w": "your", "t": 295.6}, {"w": "breathing", "t": 295.92}, {"w": "is", "t": 296.3}, {"w": "normal", "t": 296.56}, {"w": "again", "t": 296.86}, {"w": "after", "t": 297.38}, {"w": "exercise", "t": 297.8}, {"w": "or", "t": 298.44}, {"w": "excitement.", "t": 298.92}]}, {"start": 300.2, "end": 307.44, "en": "A tower caught a rocket; a mole-rat breathes through its skin; both help us catch our breath.", "cn": "一座塔接住了一枚火箭；一只鼹鼠用皮肤呼吸；两个故事都帮我们喘口气。", "title": "今日俚语", "words": [{"w": "A", "t": 300.2}, {"w": "tower", "t": 300.3}, {"w": "caught", "t": 300.74}, {"w": "a", "t": 301.04}, {"w": "rocket;", "t": 301.22}, {"w": "a", "t": 302.32}, {"w": "mole-rat", "t": 302.34}, {"w": "breathes", "t": 302.96}, {"w": "through", "t": 303.64}, {"w": "its", "t": 303.84}, {"w": "skin;", "t": 303.98}, {"w": "both", "t": 305.28}, {"w": "help", "t": 305.3}, {"w": "us", "t": 305.52}, {"w": "catch", "t": 305.74}, {"w": "our", "t": 306.08}, {"w": "breath.", "t": 306.36}]}, {"start": 307.44, "end": 312.58, "en": "For example: \"After running up the stairs, I sat down to catch my breath.\"", "cn": "比如：「After running up the stairs, I sat down to catch my breath」（跑上楼梯后，我坐下来喘口气）。", "title": "今日俚语", "words": [{"w": "For", "t": 307.44}, {"w": "example:", "t": 307.52}, {"w": "\"After", "t": 308.38}, {"w": "running", "t": 308.8}, {"w": "up", "t": 309.1}, {"w": "the", "t": 309.36}, {"w": "stairs,", "t": 309.5}, {"w": "I", "t": 310.36}, {"w": "sat", "t": 310.42}, {"w": "down", "t": 310.62}, {"w": "to", "t": 311.02}, {"w": "catch", "t": 311.18}, {"w": "my", "t": 311.48}, {"w": "breath.\"", "t": 311.78}]}, {"start": 316.4, "end": 323.62, "en": "Which amazed you more: a tower grabbing a rocket, or a mole-rat breathing through its skin?", "cn": "哪一个更让你惊讶：一座塔抓住一枚火箭，还是一只鼹鼠用皮肤呼吸？", "title": "结束语与互动问题", "words": [{"w": "Which", "t": 316.4}, {"w": "amazed", "t": 316.62}, {"w": "you", "t": 316.9}, {"w": "more:", "t": 317.34}, {"w": "a", "t": 318.2}, {"w": "tower", "t": 318.22}, {"w": "grabbing", "t": 318.58}, {"w": "a", "t": 318.92}, {"w": "rocket,", "t": 319.22}, {"w": "or", "t": 319.52}, {"w": "a", "t": 320.36}, {"w": "mole-rat", "t": 320.7}, {"w": "breathing", "t": 321.4}, {"w": "through", "t": 321.72}, {"w": "its", "t": 322.18}, {"w": "skin?", "t": 322.32}]}, {"start": 323.62, "end": 329.42, "en": "Would you ride a rocket that had already flown, or watch one more flight first?", "cn": "你愿意乘坐一枚已经飞过的火箭，还是先再看一次飞行？", "title": "结束语与互动问题", "words": [{"w": "Would", "t": 323.62}, {"w": "you", "t": 323.72}, {"w": "ride", "t": 323.82}, {"w": "a", "t": 324.06}, {"w": "rocket", "t": 324.22}, {"w": "that", "t": 324.64}, {"w": "had", "t": 324.96}, {"w": "already", "t": 325.12}, {"w": "flown,", "t": 325.62}, {"w": "or", "t": 325.98}, {"w": "watch", "t": 326.62}, {"w": "one", "t": 327.12}, {"w": "more", "t": 327.58}, {"w": "flight", "t": 327.8}, {"w": "first?", "t": 328.1}]}, {"start": 329.42, "end": 332.7, "en": "Share your answer, and share this episode with a friend.", "cn": "分享你的答案，也把这期节目分享给一位朋友。", "title": "结束语与互动问题", "words": [{"w": "Share", "t": 329.42}, {"w": "your", "t": 329.62}, {"w": "answer,", "t": 329.82}, {"w": "and", "t": 330.2}, {"w": "share", "t": 330.74}, {"w": "this", "t": 331.08}, {"w": "episode", "t": 331.3}, {"w": "with", "t": 331.58}, {"w": "a", "t": 331.92}, {"w": "friend.", "t": 332.0}]}, {"start": 337.56, "end": 339.12, "en": "That's all for today.", "cn": "今天的节目就到这里。", "title": "告别", "words": [{"w": "That's", "t": 337.56}, {"w": "all", "t": 337.88}, {"w": "for", "t": 338.02}, {"w": "today.", "t": 338.2}]}, {"start": 339.12, "end": 341.66, "en": "Thank you for listening and learning with us.", "cn": "谢谢你的收听，也谢谢你和我们一起学习。", "title": "告别", "words": [{"w": "Thank", "t": 339.12}, {"w": "you", "t": 339.16}, {"w": "for", "t": 339.4}, {"w": "listening", "t": 339.52}, {"w": "and", "t": 339.88}, {"w": "learning", "t": 340.24}, {"w": "with", "t": 340.54}, {"w": "us.", "t": 340.84}]}, {"start": 341.66, "end": 345.22, "en": "Keep asking questions — see you in the next episode.", "cn": "继续提问——下期节目再见。", "title": "告别", "words": [{"w": "Keep", "t": 341.66}, {"w": "asking", "t": 341.76}, {"w": "questions", "t": 342.16}, {"w": "—", "t": 342.68}, {"w": "see", "t": 343.48}, {"w": "you", "t": 343.56}, {"w": "in", "t": 343.68}, {"w": "the", "t": 343.8}, {"w": "next", "t": 343.86}, {"w": "episode.", "t": 344.02}]}, {"start": 345.22, "end": 345.9, "en": "Goodbye!", "cn": "再见！", "title": "告别", "words": [{"w": "Goodbye!", "t": 345.22}]}];
+const CURSOR_LEAD = 0;  // 0 with real aligned word times; 0.9 only for even-division fallback
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+// Playback intent: last medium the USER started wins. A pending seek
+// autoplay must never resurrect audio after the user paused it or
+// started the video (Dot QC 2026-12-19: seek+pause auto-resumed via
+// the 800ms fallback; video start was killed by audio restarting).
+let playbackIntent = null;   // 'audio' | 'video'
+let seekToken = 0;           // invalidates pending seek autoplay
+let pendingSeekAutoplay = false;
+function cancelPendingSeek() { seekToken++; pendingSeekAutoplay = false; }
+if (epVideo) {
+  epVideo.addEventListener('play', () => {
+    playbackIntent = 'video';
+    cancelPendingSeek();
+    if (!audio.paused) audio.pause();
+  });
+  audio.addEventListener('play', () => {
+    if (playbackIntent === 'video' && !epVideo.paused) { audio.pause(); return; }
+    if (!epVideo.paused) epVideo.pause();
+  });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol70/audio_v1.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+      else { cancelPendingSeek(); audio.pause(); }
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  if (autoplay) playbackIntent = 'audio';
+  const token = ++seekToken;
+  pendingSeekAutoplay = !!autoplay;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const finish = () => {
+    if (token === seekToken) pendingSeekAutoplay = false;
+    seeking = false;
+    // Only resume if this seek is still the latest user intent:
+    // a pause or video start after the seek cancels the autoplay.
+    if (autoplay && token === seekToken && playbackIntent === 'audio' && audio.paused) audio.play();
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    finish();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); finish(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused && pendingSeekAutoplay) { cancelPendingSeek(); }
+  else if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+  else { cancelPendingSeek(); audio.pause(); }
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; if (playbackIntent !== 'video') cancelPendingSeek(); });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
