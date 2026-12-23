@@ -35,83 +35,88 @@
   "title": "筷子接星舰",
   "blocks": [
    {
-    "start": 63.85,
-    "end": 68.19,
+    "start": 63.69,
+    "end": 67.85,
     "en": "SpaceX has done something no one had ever done before."
    },
    {
-    "start": 68.19,
-    "end": 74.21,
+    "start": 67.85,
+    "end": 74.09,
     "en": "On its sixteenth Starship test flight, the rocket lifted off from Starbase in Texas."
    },
    {
-    "start": 74.21,
-    "end": 82.03,
+    "start": 74.09,
+    "end": 81.93,
     "en": "About six and a half minutes later, the Super Heavy booster came back, and the tower caught it with two metal arms."
    },
    {
-    "start": 82.03,
-    "end": 87.21,
+    "start": 81.93,
+    "end": 87.15,
     "en": "People call those arms chopsticks — lunch, only much louder."
    },
    {
-    "start": 87.21,
-    "end": 91.46,
+    "start": 87.15,
+    "end": 91.63,
     "en": "This newer, stronger booster version had never been caught before."
    },
    {
-    "start": 91.46,
-    "end": 96.35,
+    "start": 91.63,
+    "end": 96.51,
     "en": "The upper stage, the ship itself, kept flying into orbit."
    },
    {
-    "start": 96.35,
-    "end": 103.95,
-    "en": "It released twenty-four new Starlink satellites, then stayed in space for about twenty-two and a half hours."
+    "start": 96.51,
+    "end": 100.37,
+    "en": "It released twenty-four new Starlink satellites."
    },
    {
-    "start": 103.95,
-    "end": 108.69,
+    "start": 100.37,
+    "end": 104.09,
+    "en": "The whole flight lasted about twenty-two and a half hours."
+   },
+   {
+    "start": 104.09,
+    "end": 108.39,
     "en": "Then the ship came home, and the same tower caught it too."
    },
    {
-    "start": 108.69,
-    "end": 117.27,
+    "start": 108.39,
+    "end": 116.97,
     "en": "Engineers watched with eagle eyes, unwilling to blink, since one wrong move meant an acute headache for everyone."
    },
    {
-    "start": 117.27,
-    "end": 128.17,
+    "start": 116.97,
+    "end": 127.27,
     "en": "For the first time, a whole orbital rocket, both parts, was recovered in one mission, not left at the mercy of gravity and the ocean."
    },
    {
-    "start": 128.17,
-    "end": 133.39,
+    "start": 127.27,
+    "end": 132.63,
     "en": "Elon Musk informed everyone both were in good shape and would fly again."
    },
    {
-    "start": 133.39,
-    "end": 138.51,
+    "start": 132.63,
+    "end": 138.03,
     "en": "He called it a fundamental breakthrough for making life multiplanetary."
    },
    {
-    "start": 138.51,
-    "end": 142.73,
+    "start": 138.03,
+    "end": 142.41,
     "en": "Think of it as a relay race where nobody drops the baton."
    },
    {
-    "start": 142.73,
-    "end": 149.13,
+    "start": 142.41,
+    "end": 148.65,
     "en": "The tower, an old acquaintance on the ground, refused to let either runner fall."
    },
    {
-    "start": 149.13,
-    "end": 156.99,
+    "start": 148.65,
+    "end": 156.83,
     "en": "Rocket-catching is becoming a real profession, with a clear motto: catch it, check it, fly it again."
    },
    {
-    "start": 156.99,
-    "end": 164.24,
+    "start": 156.83,
+    "end": 164.17,
     "en": "Reuse could avoid throwing away a whole rocket after one flight, making space travel far cheaper."
    }
   ]
@@ -121,69 +126,69 @@
   "title": "皮肤呼吸的裸鼹鼠",
   "blocks": [
    {
-    "start": 184.86,
-    "end": 193.76,
+    "start": 189.27,
+    "end": 197.57,
     "en": "Now shrink from a giant rocket to a small, wrinkly, almost hairless mammal: the naked mole-rat."
    },
    {
-    "start": 193.76,
-    "end": 206.42,
+    "start": 197.57,
+    "end": 209.59,
     "en": "Most mammals breathe only through their lungs, so scientists wondered: could this underground animal also exchange gases through its skin, a little like a frog?"
    },
    {
-    "start": 206.42,
-    "end": 213.08,
+    "start": 209.59,
+    "end": 216.25,
     "en": "Canadian researchers tested seventy-two naked mole-rats, newborns to adults, in a chamber."
    },
    {
-    "start": 213.08,
-    "end": 220.88,
-    "en": "Each head stayed separate from the body, so lung breathing and skin breathing could be measured at the same time."
+    "start": 216.25,
+    "end": 227.95,
+    "en": "The two chambers separated the air around each animal's head from the air around its body, so lung and skin gas exchange could be measured at the same time."
    },
    {
-    "start": 220.88,
-    "end": 225.82,
+    "start": 227.95,
+    "end": 232.85,
     "en": "A tiny two-room hotel, with very strict housekeeping."
    },
    {
-    "start": 225.82,
-    "end": 227.78,
+    "start": 232.85,
+    "end": 234.83,
     "en": "The answer was yes."
    },
    {
-    "start": 227.78,
-    "end": 238.94,
-    "en": "In normal air, newborns took in about two point four percent of their oxygen through the skin on average, and one pup reached twenty-three point seven percent."
+    "start": 234.83,
+    "end": 242.54,
+    "en": "In normal air, newborns took in some oxygen through the skin, with one pup reaching twenty-three point seven percent."
    },
    {
-    "start": 238.94,
-    "end": 246.72,
-    "en": "Across all ages, about five point three percent of the carbon dioxide left straight through the skin."
+    "start": 242.54,
+    "end": 251.69,
+    "en": "Across all ages, about five point three percent of the carbon dioxide left straight through the skin on average."
    },
    {
-    "start": 246.72,
-    "end": 252.7,
-    "en": "Even adults pushed out more than one percent that way, rare for a mammal."
+    "start": 251.69,
+    "end": 261.65,
+    "en": "Even adults pushed out more than one percent that way, mostly carbon dioxide leaving rather than oxygen coming in, rare for a mammal."
    },
    {
-    "start": 252.7,
-    "end": 260.13,
+    "start": 261.65,
+    "end": 269.67,
     "en": "The trick fades with growth, so an athletic adult cannot just hold its breath and breathe through its back."
    },
    {
-    "start": 260.13,
-    "end": 267.58,
+    "start": 269.67,
+    "end": 276.93,
     "en": "Their secret is a slow way of life, thin skin, and blood vessels close to the surface."
    },
    {
-    "start": 267.58,
-    "end": 274.68,
+    "start": 276.93,
+    "end": 283.93,
     "en": "In stale burrow air, skin breathing actually became weaker, so it is no magic shield."
    },
    {
-    "start": 274.68,
-    "end": 283.9,
-    "en": "Still, it is a result of great import, and the meaning is delightful: this little animal has a second doorway for air."
+    "start": 283.93,
+    "end": 293.57,
+    "en": "Still, it is a result of great import, and the meaning is delightful: this little animal has a second doorway for gas exchange."
    }
   ]
  },
@@ -192,23 +197,23 @@
   "title": "今日俚语",
   "blocks": [
    {
-    "start": 291.32,
-    "end": 294.3,
+    "start": 300.99,
+    "end": 303.97,
     "en": "Today's idiom is \"catch your breath.\""
    },
    {
-    "start": 294.3,
-    "end": 300.2,
+    "start": 303.97,
+    "end": 309.87,
     "en": "It means to rest until your breathing is normal again after exercise or excitement."
    },
    {
-    "start": 300.2,
-    "end": 307.44,
+    "start": 309.87,
+    "end": 317.11,
     "en": "A tower caught a rocket; a mole-rat breathes through its skin; both help us catch our breath."
    },
    {
-    "start": 307.44,
-    "end": 312.58,
+    "start": 317.11,
+    "end": 322.25,
     "en": "For example: \"After running up the stairs, I sat down to catch my breath.\""
    }
   ]
@@ -218,18 +223,18 @@
   "title": "结束语与互动问题",
   "blocks": [
    {
-    "start": 316.4,
-    "end": 323.62,
+    "start": 326.07,
+    "end": 333.29,
     "en": "Which amazed you more: a tower grabbing a rocket, or a mole-rat breathing through its skin?"
    },
    {
-    "start": 323.62,
-    "end": 329.42,
+    "start": 333.29,
+    "end": 339.09,
     "en": "Would you ride a rocket that had already flown, or watch one more flight first?"
    },
    {
-    "start": 329.42,
-    "end": 332.7,
+    "start": 339.09,
+    "end": 342.36,
     "en": "Share your answer, and share this episode with a friend."
    }
   ]
@@ -239,23 +244,23 @@
   "title": "告别",
   "blocks": [
    {
-    "start": 337.56,
-    "end": 339.12,
+    "start": 347.22,
+    "end": 348.78,
     "en": "That's all for today."
    },
    {
-    "start": 339.12,
-    "end": 341.66,
+    "start": 348.78,
+    "end": 351.32,
     "en": "Thank you for listening and learning with us."
    },
    {
-    "start": 341.66,
-    "end": 345.22,
+    "start": 351.32,
+    "end": 354.88,
     "en": "Keep asking questions — see you in the next episode."
    },
    {
-    "start": 345.22,
-    "end": 345.9,
+    "start": 354.88,
+    "end": 355.57,
     "en": "Goodbye!"
    }
   ]
