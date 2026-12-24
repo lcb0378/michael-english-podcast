@@ -4,33 +4,33 @@
   "title": "开场白",
   "blocks": [
    {
-    "start": 24.75,
-    "end": 28.35,
+    "start": 27.71,
+    "end": 31.27,
     "en": "Hello, and welcome to Michael's Morning Listening!"
    },
    {
-    "start": 28.35,
-    "end": 38.39,
-    "en": "Today, two astronauts have gone outside the International Space Station to fix its cooling system, like careful plumbers with no bakery break."
+    "start": 31.27,
+    "end": 41.25,
+    "en": "Today, two astronauts have gone outside the International Space Station to fix its cooling system, like careful plumbers working in space."
    },
    {
-    "start": 38.39,
-    "end": 43.61,
+    "start": 41.25,
+    "end": 46.43,
     "en": "Then we meet an ancient penguin whose name carries a message of peace."
    },
    {
-    "start": 43.61,
-    "end": 48.35,
+    "start": 46.43,
+    "end": 51.51,
     "en": "One story is about keeping cool; the other is naturally cool."
    },
    {
-    "start": 48.35,
-    "end": 49.39,
+    "start": 51.51,
+    "end": 52.25,
     "en": "Ready?"
    },
    {
-    "start": 49.39,
-    "end": 50.15,
+    "start": 52.25,
+    "end": 53.07,
     "en": "Let's begin!"
    }
   ]
@@ -40,63 +40,63 @@
   "title": "出舱修空调",
   "blocks": [
    {
-    "start": 71.17,
-    "end": 76.57,
+    "start": 74.09,
+    "end": 79.49,
     "en": "Imagine your home has two air conditioners, and one suddenly stops."
    },
    {
-    "start": 76.57,
-    "end": 86.49,
+    "start": 79.49,
+    "end": 89.51,
     "en": "That is close to what happened on the International Space Station, which has two external cooling circuits carrying heat away from its electronics."
    },
    {
-    "start": 86.49,
-    "end": 91.67,
+    "start": 89.51,
+    "end": 94.71,
     "en": "One shut down after its pump stopped, and restarting it failed."
    },
    {
-    "start": 91.67,
-    "end": 99.39,
+    "start": 94.71,
+    "end": 102.33,
     "en": "Do not assume the crew was in immediate danger: NASA informed everyone that all seven astronauts were safe."
    },
    {
-    "start": 99.39,
-    "end": 108.97,
+    "start": 102.33,
+    "end": 112.13,
     "en": "The other circuit worked normally, but there was no full backup if it also failed, so some nonessential equipment was powered down."
    },
    {
-    "start": 108.97,
-    "end": 117.25,
+    "start": 112.13,
+    "end": 120.33,
     "en": "That is why Anil Menon and Joshua Kutryk went outside on a spacewalk planned to last about seven hours."
    },
    {
-    "start": 117.25,
-    "end": 124.91,
+    "start": 120.33,
+    "end": 127.86,
     "en": "Their first job was to disconnect power, data and fluid lines from the failed pump and prepare a spare."
    },
    {
-    "start": 124.91,
-    "end": 136.09,
+    "start": 127.86,
+    "end": 139.07,
     "en": "The best candidate was already accessible at the station: a spare pump weighing seven hundred and eighty pounds on Earth — no pocket-sized repair."
    },
    {
-    "start": 136.09,
-    "end": 144.21,
+    "start": 139.07,
+    "end": 147.07,
     "en": "On a later spacewalk, the plan is to remove the old pump, install the spare and reconnect the lines."
    },
    {
-    "start": 144.21,
-    "end": 150.43,
+    "start": 147.07,
+    "end": 153.29,
     "en": "A third trip may still be needed, because space repairs tend to take their time."
    },
    {
-    "start": 150.43,
-    "end": 156.33,
+    "start": 153.29,
+    "end": 159.29,
     "en": "NASA's chief joked that the cooling system seems to enjoy disrupting the holidays."
    },
    {
-    "start": 156.33,
-    "end": 162.8,
+    "start": 159.29,
+    "end": 165.71,
     "en": "Funny, but the work is serious: restore the backup, and let the station keep its cool."
    }
   ]
@@ -106,69 +106,69 @@
   "title": "和平企鹅",
   "blocks": [
    {
-    "start": 189.58,
-    "end": 197.1,
+    "start": 192.49,
+    "end": 199.69,
     "en": "Now travel from a hot problem in orbit to a cold place with a warm past: Antarctica."
    },
    {
-    "start": 197.1,
-    "end": 206.56,
+    "start": 199.69,
+    "end": 209.17,
     "en": "Scientists have described a fossil penguin from a nearly complete skeleton found on Marambio Island, near the Antarctic Peninsula."
    },
    {
-    "start": 206.56,
-    "end": 213.7,
+    "start": 209.17,
+    "end": 215.67,
     "en": "Its name, Girotapperdyptes ati, is so long it deserves its own seat."
    },
    {
-    "start": 213.7,
-    "end": 219.58,
+    "start": 215.67,
+    "end": 221.97,
     "en": "It lived about thirty-seven million years ago, when Antarctica was much warmer."
    },
    {
-    "start": 219.58,
-    "end": 226.88,
+    "start": 221.97,
+    "end": 229.41,
     "en": "This was no fantasy bird: its backbone, wings, legs and parts of its skull were preserved."
    },
    {
-    "start": 226.88,
-    "end": 236.3,
+    "start": 229.41,
+    "end": 239.47,
     "en": "From its leg bones, researchers assess its body mass at about eleven point nine kilograms, about the size of a modern king penguin."
    },
    {
-    "start": 236.3,
-    "end": 241.68,
+    "start": 239.47,
+    "end": 244.61,
     "en": "They also estimate its longest dive could have lasted about eight minutes."
    },
    {
-    "start": 241.68,
-    "end": 247.88,
+    "start": 244.61,
+    "end": 251.37,
     "en": "Do not misunderstand that number: it is an estimate from bones, not a timed swim."
    },
    {
-    "start": 247.88,
-    "end": 259.46,
+    "start": 251.37,
+    "end": 261.79,
     "en": "The name ati comes from the initials AT, for the Antarctic Treaty, which keeps Antarctica for peace and scientific cooperation."
    },
    {
-    "start": 259.46,
-    "end": 263.1,
+    "start": 261.79,
+    "end": 265.77,
     "en": "So this penguin carries peace in its name."
    },
    {
-    "start": 263.1,
-    "end": 270.56,
+    "start": 265.77,
+    "end": 272.99,
     "en": "Peace is not just an abstract idea here; it is written beside an ancient diver's bones."
    },
    {
-    "start": 270.56,
-    "end": 277.06,
+    "start": 272.99,
+    "end": 279.81,
     "en": "Think of nature as the architect, and the skeleton as a message in a very cold bottle."
    },
    {
-    "start": 277.06,
-    "end": 287.75,
-    "en": "It cannot bounce back to tell its story, but its bones speak clearly: even a fossil can remind us to protect a peaceful place."
+    "start": 279.81,
+    "end": 290.18,
+    "en": "It cannot come back to life to tell its story, but its bones speak clearly: even a fossil can remind us to protect a peaceful place."
    }
   ]
  },
@@ -177,23 +177,23 @@
   "title": "今日俚语",
   "blocks": [
    {
-    "start": 295.33,
-    "end": 298.13,
+    "start": 297.76,
+    "end": 300.56,
     "en": "Today's idiom is \"keep your cool.\""
    },
    {
-    "start": 298.13,
-    "end": 303.17,
+    "start": 300.56,
+    "end": 305.58,
     "en": "It means to stay calm when something goes wrong or feels stressful."
    },
    {
-    "start": 303.17,
-    "end": 310.61,
+    "start": 305.58,
+    "end": 313.2,
     "en": "The astronauts must keep their cool while fixing a cooling system, and the penguin lived in a cool land."
    },
    {
-    "start": 310.61,
-    "end": 317.31,
+    "start": 313.2,
+    "end": 319.74,
     "en": "For example: \"When the computer froze just before I could submit my work, I kept my cool.\""
    }
   ]
@@ -203,18 +203,18 @@
   "title": "结束语与互动问题",
   "blocks": [
    {
-    "start": 321.05,
-    "end": 330.17,
+    "start": 323.48,
+    "end": 332.62,
     "en": "Which story would you choose: a spacewalk to fix a giant cooling pump, or a fossil penguin with peace in its name?"
    },
    {
-    "start": 330.17,
-    "end": 336.71,
+    "start": 332.62,
+    "end": 339.24,
     "en": "Would you rather float outside a space station, or dig carefully in Antarctic rocks?"
    },
    {
-    "start": 336.71,
-    "end": 339.81,
+    "start": 339.24,
+    "end": 342.24,
     "en": "Share your answer, and share this episode with a friend."
    }
   ]
@@ -224,23 +224,23 @@
   "title": "告别",
   "blocks": [
    {
-    "start": 345.07,
-    "end": 346.71,
+    "start": 347.5,
+    "end": 349.24,
     "en": "That's all for today."
    },
    {
-    "start": 346.71,
-    "end": 349.33,
+    "start": 349.24,
+    "end": 351.88,
     "en": "Thank you for listening and learning with us."
    },
    {
-    "start": 349.33,
-    "end": 352.95,
+    "start": 351.88,
+    "end": 355.44,
     "en": "Keep asking questions — see you in the next episode."
    },
    {
-    "start": 352.95,
-    "end": 353.6,
+    "start": 355.44,
+    "end": 356.03,
     "en": "Goodbye!"
    }
   ]
