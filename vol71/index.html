@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.71 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol71/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol71/cover.png" controls playsinline preload="metadata"></video>
+<h1>🛰️ Vol.71 · 出舱修空调与和平企鹅</h1>
+<div class="meta">英文 598 词 ｜ 音频 6分03秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol71/story-iss.png" alt="出舱修空调">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol71/story-penguin.png" alt="和平企鹅">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+<h2>📚 Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">keep your cool</span> <span class="phon">/kiːp jɔːr kuːl/</span> (习语) 保持冷静；沉住气<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: The astronauts must <b>keep their cool</b> while fixing a cooling system.</div>
+</div>
+<div class="vocab">
+  <span class="word">circuit</span> <span class="phon">/ˈsɜːrkɪt/</span> (n.) 回路；电路<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: The other <b>circuit</b> worked normally.</div>
+</div>
+<div class="vocab">
+  <span class="word">assume</span> <span class="phon">/əˈsuːm/</span> (v.) 以为；假定<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Do not <b>assume</b> the crew was in immediate danger.</div>
+</div>
+<div class="vocab">
+  <span class="word">candidate</span> <span class="phon">/ˈkændɪdət/</span> (n.) 候选者；候选物<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: The best <b>candidate</b> was already accessible at the station.</div>
+</div>
+<div class="vocab">
+  <span class="word">accessible</span> <span class="phon">/əkˈsesəbl/</span> (adj.) 可取用的；易接近的<br>
+  
+  <div class="example">Example: The spare pump was already <b>accessible</b> at the station.</div>
+</div>
+<div class="vocab">
+  <span class="word">assess</span> <span class="phon">/əˈses/</span> (v.) 评估；估算<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Researchers <b>assess</b> its body mass at about eleven point nine kilograms.</div>
+</div>
+<div class="vocab">
+  <span class="word">fossil</span> <span class="phon">/ˈfɑːsl/</span> (n.) 化石<br>
+  <span class="tag blue">趣味词汇</span>
+  <div class="example">Example: Scientists have described a <b>fossil</b> penguin.</div>
+</div>
+<div class="vocab">
+  <span class="word">skeleton</span> <span class="phon">/ˈskelɪtn/</span> (n.) 骨架<br>
+  <span class="tag blue">趣味词汇</span>
+  <div class="example">Example: The <b>skeleton</b> is like a message in a very cold bottle.</div>
+</div>
+<div class="vocab">
+  <span class="word">treaty</span> <span class="phon">/ˈtriːti/</span> (n.) 条约<br>
+  <span class="tag blue">趣味词汇</span>
+  <div class="example">Example: The Antarctic <b>Treaty</b> keeps Antarctica for peace and scientific cooperation.</div>
+</div>
+<div class="vocab">
+  <span class="word">abstract</span> <span class="phon">/ˈæbstrækt/</span> (adj.) 抽象的<br>
+  
+  <div class="example">Example: Peace is not just an <b>abstract</b> idea here.</div>
+</div>
+<div class="vocab">
+  <span class="word">architect</span> <span class="phon">/ˈɑːrkɪtekt/</span> (n.) 建筑师<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Think of nature as the <b>architect</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">misunderstand</span> <span class="phon">/ˌmɪsʌndərˈstænd/</span> (v.) 误解；误会<br>
+  
+  <div class="example">Example: Do not <b>misunderstand</b> that number.</div>
+</div>
+<div class="vocab">
+  <span class="word">fantasy</span> <span class="phon">/ˈfæntəsi/</span> (n.) 幻想；空想<br>
+  
+  <div class="example">Example: This was no <b>fantasy</b> bird.</div>
+</div>
+<div class="vocab">
+  <span class="word">bounce</span> <span class="phon">/baʊns/</span> (v.) 弹跳；弹回<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: It cannot <b>bounce</b> back to tell its story.</div>
+</div>
+<div class="vocab">
+  <span class="word">tend</span> <span class="phon">/tend/</span> (v.) 往往会；趋向<br>
+  
+  <div class="example">Example: Space repairs <b>tend</b> to take their time.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 9, "ncols": 15, "words": [{"word": "SPARE", "row": 0, "col": 0, "dir": "A", "num": 1, "cn": "备用的", "clue": "Kept ready to use if the first one breaks. Example: Their first job was to prepare a ______."}, {"word": "PENGUIN", "row": 0, "col": 1, "dir": "D", "num": 2, "cn": "企鹅", "clue": "A black-and-white sea bird that swims but cannot fly. Example: Researchers assess its body mass at about eleven point nine kilograms, about the size of a modern king ______."}, {"word": "ARCHITECT", "row": 0, "col": 6, "dir": "D", "num": 3, "cn": "建筑师", "clue": "A person who designs buildings. Example: Think of nature as the ______."}, {"word": "ABSTRACT", "row": 0, "col": 6, "dir": "A", "num": 4, "cn": "抽象的", "clue": "Existing as an idea, not as a physical thing. Example: Peace is not just an ______ idea here."}, {"word": "SKELETON", "row": 0, "col": 8, "dir": "D", "num": 5, "cn": "骨架", "clue": "All the bones of a body joined together. Example: Think of nature as the architect, and the ______ as a message in a very cold bottle."}, {"word": "FOSSIL", "row": 3, "col": 10, "dir": "D", "num": 6, "cn": "化石", "clue": "The preserved remains of a living thing from long ago. Example: Scientists have described a ______ penguin from a nearly complete skeleton."}, {"word": "TREATY", "row": 3, "col": 13, "dir": "D", "num": 7, "cn": "条约", "clue": "A formal agreement between countries. Example: The name ati comes from the initials AT, for the Antarctic ______."}, {"word": "PUMP", "row": 4, "col": 4, "dir": "D", "num": 8, "cn": "泵", "clue": "A machine that moves liquid or gas through pipes. Example: One circuit shut down after its ______ stopped."}, {"word": "CIRCUIT", "row": 5, "col": 0, "dir": "A", "num": 9, "cn": "回路；电路", "clue": "A closed path that something travels around, like heat or electricity. Example: The other ______ worked normally."}, {"word": "CANDIDATE", "row": 7, "col": 6, "dir": "A", "num": 10, "cn": "候选者；候选物", "clue": "A person or thing chosen as a possible choice for a job. Example: The best ______ was already accessible at the station."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    { const k = w.row + ',' + w.col; nums[k] = (nums[k] === undefined || nums[k] === w.num) ? w.num : nums[k] + '/' + w.num; }
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, filledId = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { if (filledId[i] !== undefined) delete used[filledId[i]]; delete filled[i]; delete filledId[i]; delete marks[i]; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; filledId[sel] = i; used[i] = true; delete marks[sel];
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; filledId = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. What went wrong on the International Space Station?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. Both cooling circuits stopped at the same time</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. One external cooling circuit shut down after its pump stopped</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. The astronauts ran out of air</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. A spare pump was lost in space</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. What was the spacewalkers&#x27; first job outside?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. To disconnect lines from the failed pump and prepare a spare</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. To install the spare pump and finish the whole repair</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. To bring the failed pump back to Earth</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. To build a third cooling circuit</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. How do researchers know the penguin&#x27;s mass and longest dive?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. They weighed the living bird and timed its swim</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. They read the numbers on its skeleton</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. They estimated both from measurements of its leg bones</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. A modern king penguin told them</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. Where does the name ati come from?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. The initials AT, for the Antarctic Treaty</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. The island where the skeleton was found</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. The scientist who found the bones</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. A word meaning king penguin</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：A</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 0, 2, 0];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Do not assume the crew was in immediate danger: NASA informed everyone that all seven astronauts were safe.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>Do not assume …</i> 是<b>否定祈使句</b>：<i>Do not + 动词原形</i>，意思是「不要以为……」。assume 后面直接跟一个完整的句子 <i>the crew was in immediate danger</i>，中间省略了 that。</li>
+  <li>冒号后面给出理由：<i>NASA informed everyone that …</i>。inform someone that + 句子 = 「告知某人某事」，that 引导的从句是被告知的内容。</li>
+  <li><i>all seven astronauts were safe</i>：主语是复数 astronauts，所以 be 动词用 were；safe 是形容词「安全的」。</li>
+  <li>整句的逻辑是先纠正误解、再给事实：不要以为危险——因为官方已告知大家，乘组安全。读新闻时看到 Do not assume，后面往往跟着真正的事实。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">Do not misunderstand that number: it is an estimate from bones, not a timed swim.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li>同样是 <i>Do not + 动词原形</i> 的否定祈使句：<i>Do not misunderstand that number</i> = 「不要误解那个数字」。mis- 是表示「错误」的前缀，misunderstand 就是「理解错了」。</li>
+  <li><i>it is an estimate from bones</i>：estimate 在这里是名词「估计值」，前面用 an；from bones 说明这个估计的来源是骨骼。</li>
+  <li><i>not a timed swim</i> 与前面的 an estimate 并列对比：<i>it is X, not Y</i> = 「它是 X，不是 Y」。timed 是过去分词作形容词，意为「计了时的」。</li>
+  <li>这一句提醒读者分清「推算」和「实测」：八分钟是算出来的，不是有人拿着秒表测出来的。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. 否定祈使与 inform that：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">Do not ____ the crew was in danger.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">assumed</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">assumes</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">assume</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：assume</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">NASA ____ everyone that all seven astronauts were safe.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">informed</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">informs</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">inform</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：informed</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">NASA informed everyone ____ all seven astronauts were safe.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">which</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">that</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">what</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：that</p>
+</div>
+<p class="p4-gname">B. estimate 与对比结构：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Do not ____ that number.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">misunderstand</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">misunderstands</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">misunderstood</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：misunderstand</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">It is an ____ from bones.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">estimated</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">estimating</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">estimate</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：estimate</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">It is not a ____ swim.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">time</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">timed</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">timing</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：timed</p>
+</div>
+<p class="p4-gname">C. 俚语 keep your cool：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">Stay calm and keep your ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">cold</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">cool</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">warm</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：cool</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">It means to stay ____ when something goes wrong.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">silent</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">busy</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">calm</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：calm</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">When the computer froze, I ____ my cool.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">kept</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">keeps</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">keep</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：kept</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>Do not assume the crew was in immediate danger: NASA informed everyone that all seven astronauts were safe.</li>
+<li>Do not misunderstand that number: it is an estimate from bones, not a timed swim.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[2, 0, 1], [0, 2, 1], [1, 2, 0]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwc"><span class="cwn">1</span><span class="cwl">S</span></td><td class="cwc"><span class="cwn">2</span><span class="cwl">P</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">3/4</span><span class="cwl">A</span></td><td class="cwc"><span class="cwl">B</span></td><td class="cwc"><span class="cwn">5</span><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">K</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">C</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">F</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">T</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">9</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">P</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">C</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td></tr></table></div>1 横 → <b>SPARE</b>（备用的）<br>2 竖 → <b>PENGUIN</b>（企鹅）<br>3 竖 → <b>ARCHITECT</b>（建筑师）<br>4 横 → <b>ABSTRACT</b>（抽象的）<br>5 竖 → <b>SKELETON</b>（骨架）<br>6 竖 → <b>FOSSIL</b>（化石）<br>7 竖 → <b>TREATY</b>（条约）<br>8 竖 → <b>PUMP</b>（泵）<br>9 横 → <b>CIRCUIT</b>（回路；电路）<br>10 横 → <b>CANDIDATE</b>（候选者；候选物）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says one circuit <i>"shut down after its pump stopped, and restarting it failed."</i> The other circuit worked normally.<br>
+2 → <b>A</b>. <i>"Their first job was to disconnect power, data and fluid lines from the failed pump and prepare a spare."</i> Installing the spare was the plan for a later spacewalk.<br>
+3 → <b>C</b>. The mass was assessed <i>"from its leg bones"</i>, and the dive time is <i>"an estimate from bones, not a timed swim."</i><br>
+4 → <b>A</b>. <i>"The name ati comes from the initials AT, for the Antarctic Treaty."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. assume  2. informed  3. that<br>
+B. 1. misunderstand  2. estimate  3. timed<br>
+C. 1. cool  2. calm  3. kept<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol71/Vol71_晚读讲义_出舱修空调与和平企鹅_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 24.75, "end": 28.35, "en": "Hello, and welcome to Michael's Morning Listening!", "cn": "你好，欢迎收听 Michael 的早听晚读！", "title": "开场白", "words": [{"w": "Hello,", "t": 24.75}, {"w": "and", "t": 25.01}, {"w": "welcome", "t": 25.45}, {"w": "to", "t": 25.97}, {"w": "Michael's", "t": 26.19}, {"w": "Morning", "t": 26.87}, {"w": "Listening!", "t": 27.11}]}, {"start": 28.35, "end": 38.39, "en": "Today, two astronauts have gone outside the International Space Station to fix its cooling system, like careful plumbers with no bakery break.", "cn": "今天，两位宇航员走出国际空间站去修冷却系统，像两位没有面包店休息时间的修理工。", "title": "开场白", "words": [{"w": "Today,", "t": 28.35}, {"w": "two", "t": 28.93}, {"w": "astronauts", "t": 29.23}, {"w": "have", "t": 29.59}, {"w": "gone", "t": 30.13}, {"w": "outside", "t": 30.31}, {"w": "the", "t": 30.87}, {"w": "International", "t": 31.29}, {"w": "Space", "t": 31.57}, {"w": "Station", "t": 32.19}, {"w": "to", "t": 32.67}, {"w": "fix", "t": 33.03}, {"w": "its", "t": 33.23}, {"w": "cooling", "t": 33.45}, {"w": "system,", "t": 33.73}, {"w": "like", "t": 34.89}, {"w": "careful", "t": 35.03}, {"w": "plumbers", "t": 35.51}, {"w": "with", "t": 36.11}, {"w": "no", "t": 36.41}, {"w": "bakery", "t": 36.75}, {"w": "break.", "t": 37.13}]}, {"start": 38.39, "end": 43.61, "en": "Then we meet an ancient penguin whose name carries a message of peace.", "cn": "接下来我们认识一只古企鹅，它的名字带着和平的讯息。", "title": "开场白", "words": [{"w": "Then", "t": 38.39}, {"w": "we", "t": 38.59}, {"w": "meet", "t": 38.83}, {"w": "an", "t": 39.03}, {"w": "ancient", "t": 39.17}, {"w": "penguin", "t": 39.71}, {"w": "whose", "t": 40.47}, {"w": "name", "t": 40.65}, {"w": "carries", "t": 41.13}, {"w": "a", "t": 41.51}, {"w": "message", "t": 41.75}, {"w": "of", "t": 42.07}, {"w": "peace.", "t": 42.29}]}, {"start": 43.61, "end": 48.35, "en": "One story is about keeping cool; the other is naturally cool.", "cn": "一个故事讲的是保持冷静，另一个天生就很酷。", "title": "开场白", "words": [{"w": "One", "t": 43.61}, {"w": "story", "t": 43.75}, {"w": "is", "t": 44.07}, {"w": "about", "t": 44.35}, {"w": "keeping", "t": 44.53}, {"w": "cool;", "t": 44.87}, {"w": "the", "t": 45.87}, {"w": "other", "t": 46.07}, {"w": "is", "t": 46.23}, {"w": "naturally", "t": 46.43}, {"w": "cool.", "t": 47.03}]}, {"start": 48.35, "end": 49.39, "en": "Ready?", "cn": "准备好了吗？", "title": "开场白", "words": [{"w": "Ready?", "t": 48.35}]}, {"start": 49.39, "end": 50.15, "en": "Let's begin!", "cn": "让我们开始！", "title": "开场白", "words": [{"w": "Let's", "t": 49.39}, {"w": "begin!", "t": 49.51}]}, {"start": 71.17, "end": 76.57, "en": "Imagine your home has two air conditioners, and one suddenly stops.", "cn": "想象一下你家有两台空调，其中一台突然停了。", "title": "出舱修空调", "words": [{"w": "Imagine", "t": 71.17}, {"w": "your", "t": 71.47}, {"w": "home", "t": 71.75}, {"w": "has", "t": 72.05}, {"w": "two", "t": 72.31}, {"w": "air", "t": 72.71}, {"w": "conditioners,", "t": 73.07}, {"w": "and", "t": 74.09}, {"w": "one", "t": 74.17}, {"w": "suddenly", "t": 74.57}, {"w": "stops.", "t": 75.17}]}, {"start": 76.57, "end": 86.49, "en": "That is close to what happened on the International Space Station, which has two external cooling circuits carrying heat away from its electronics.", "cn": "国际空间站遇到的情况与此相近，它有两套外部冷却回路，把电子设备的热量带走。", "title": "出舱修空调", "words": [{"w": "That", "t": 76.57}, {"w": "is", "t": 76.79}, {"w": "close", "t": 76.93}, {"w": "to", "t": 77.27}, {"w": "what", "t": 77.65}, {"w": "happened", "t": 77.79}, {"w": "on", "t": 78.15}, {"w": "the", "t": 78.43}, {"w": "International", "t": 78.61}, {"w": "Space", "t": 78.97}, {"w": "Station,", "t": 79.61}, {"w": "which", "t": 80.51}, {"w": "has", "t": 80.59}, {"w": "two", "t": 80.79}, {"w": "external", "t": 81.25}, {"w": "cooling", "t": 81.93}, {"w": "circuits", "t": 82.35}, {"w": "carrying", "t": 83.01}, {"w": "heat", "t": 83.71}, {"w": "away", "t": 84.15}, {"w": "from", "t": 84.45}, {"w": "its", "t": 84.81}, {"w": "electronics.", "t": 84.93}]}, {"start": 86.49, "end": 91.67, "en": "One shut down after its pump stopped, and restarting it failed.", "cn": "其中一套在泵停转后停机，重启也失败了。", "title": "出舱修空调", "words": [{"w": "One", "t": 86.49}, {"w": "shut", "t": 86.79}, {"w": "down", "t": 87.11}, {"w": "after", "t": 87.53}, {"w": "its", "t": 87.93}, {"w": "pump", "t": 88.11}, {"w": "stopped,", "t": 88.33}, {"w": "and", "t": 88.77}, {"w": "restarting", "t": 89.11}, {"w": "it", "t": 90.23}, {"w": "failed.", "t": 90.33}]}, {"start": 91.67, "end": 99.39, "en": "Do not assume the crew was in immediate danger: NASA informed everyone that all seven astronauts were safe.", "cn": "不要以为乘组处于迫在眉睫的危险中：NASA 已告知大家，七名宇航员全部安全。", "title": "出舱修空调", "words": [{"w": "Do", "t": 91.67}, {"w": "not", "t": 91.81}, {"w": "assume", "t": 92.15}, {"w": "the", "t": 92.61}, {"w": "crew", "t": 92.83}, {"w": "was", "t": 93.03}, {"w": "in", "t": 93.31}, {"w": "immediate", "t": 93.45}, {"w": "danger:", "t": 93.71}, {"w": "NASA", "t": 95.13}, {"w": "informed", "t": 95.31}, {"w": "everyone", "t": 95.71}, {"w": "that", "t": 96.55}, {"w": "all", "t": 96.87}, {"w": "seven", "t": 97.23}, {"w": "astronauts", "t": 97.61}, {"w": "were", "t": 97.85}, {"w": "safe.", "t": 98.39}]}, {"start": 99.39, "end": 108.97, "en": "The other circuit worked normally, but there was no full backup if it also failed, so some nonessential equipment was powered down.", "cn": "另一套回路工作正常，但如果它也出故障就没有完整备份，所以一些非必要设备被断电了。", "title": "出舱修空调", "words": [{"w": "The", "t": 99.39}, {"w": "other", "t": 99.73}, {"w": "circuit", "t": 99.99}, {"w": "worked", "t": 100.31}, {"w": "normally,", "t": 100.69}, {"w": "but", "t": 101.47}, {"w": "there", "t": 101.61}, {"w": "was", "t": 102.17}, {"w": "no", "t": 102.29}, {"w": "full", "t": 102.63}, {"w": "backup", "t": 102.97}, {"w": "if", "t": 103.47}, {"w": "it", "t": 103.89}, {"w": "also", "t": 103.99}, {"w": "failed,", "t": 104.31}, {"w": "so", "t": 105.19}, {"w": "some", "t": 105.35}, {"w": "nonessential", "t": 106.32}, {"w": "equipment", "t": 106.63}, {"w": "was", "t": 107.19}, {"w": "powered", "t": 107.51}, {"w": "down.", "t": 107.83}]}, {"start": 108.97, "end": 117.25, "en": "That is why Anil Menon and Joshua Kutryk went outside on a spacewalk planned to last about seven hours.", "cn": "这就是 Anil Menon 和 Joshua Kutryk 出舱的原因，这次出舱计划持续约七小时。", "title": "出舱修空调", "words": [{"w": "That", "t": 108.97}, {"w": "is", "t": 109.43}, {"w": "why", "t": 109.57}, {"w": "Anil", "t": 110.04}, {"w": "Menon", "t": 110.25}, {"w": "and", "t": 110.79}, {"w": "Joshua", "t": 111.05}, {"w": "Kutryk", "t": 111.78}, {"w": "went", "t": 112.15}, {"w": "outside", "t": 112.71}, {"w": "on", "t": 113.11}, {"w": "a", "t": 113.51}, {"w": "spacewalk", "t": 113.61}, {"w": "planned", "t": 114.41}, {"w": "to", "t": 114.71}, {"w": "last", "t": 115.03}, {"w": "about", "t": 115.27}, {"w": "seven", "t": 115.59}, {"w": "hours.", "t": 116.09}]}, {"start": 117.25, "end": 124.91, "en": "Their first job was to disconnect power, data and fluid lines from the failed pump and prepare a spare.", "cn": "他们的第一项任务是断开坏泵的电力、数据和流体管线，并备好备用泵。", "title": "出舱修空调", "words": [{"w": "Their", "t": 117.25}, {"w": "first", "t": 117.53}, {"w": "job", "t": 117.79}, {"w": "was", "t": 118.25}, {"w": "to", "t": 118.51}, {"w": "disconnect", "t": 118.73}, {"w": "power,", "t": 119.25}, {"w": "data", "t": 120.31}, {"w": "and", "t": 120.71}, {"w": "fluid", "t": 120.95}, {"w": "lines", "t": 121.25}, {"w": "from", "t": 121.61}, {"w": "the", "t": 121.99}, {"w": "failed", "t": 122.15}, {"w": "pump", "t": 122.45}, {"w": "and", "t": 122.75}, {"w": "prepare", "t": 123.11}, {"w": "a", "t": 123.71}, {"w": "spare.", "t": 123.93}]}, {"start": 124.91, "end": 136.09, "en": "The best candidate was already accessible at the station: a spare pump weighing seven hundred and eighty pounds on Earth — no pocket-sized repair.", "cn": "最佳候选已经在空间站上、可以取用：一台在地球上重七百八十磅的备用泵——这可不是能装进口袋的维修。", "title": "出舱修空调", "words": [{"w": "The", "t": 124.91}, {"w": "best", "t": 125.25}, {"w": "candidate", "t": 125.59}, {"w": "was", "t": 126.15}, {"w": "already", "t": 126.45}, {"w": "accessible", "t": 127.01}, {"w": "at", "t": 127.49}, {"w": "the", "t": 127.93}, {"w": "station:", "t": 128.03}, {"w": "a", "t": 129.15}, {"w": "spare", "t": 129.21}, {"w": "pump", "t": 129.53}, {"w": "weighing", "t": 129.99}, {"w": "seven", "t": 130.48}, {"w": "hundred", "t": 130.65}, {"w": "and", "t": 130.81}, {"w": "eighty", "t": 130.98}, {"w": "pounds", "t": 131.15}, {"w": "on", "t": 132.57}, {"w": "Earth", "t": 132.87}, {"w": "—", "t": 133.17}, {"w": "no", "t": 133.75}, {"w": "pocket-sized", "t": 133.95}, {"w": "repair.", "t": 134.83}]}, {"start": 136.09, "end": 144.21, "en": "On a later spacewalk, the plan is to remove the old pump, install the spare and reconnect the lines.", "cn": "在后续一次出舱中，计划是拆下旧泵、装上备用泵并重新连接管线。", "title": "出舱修空调", "words": [{"w": "On", "t": 136.09}, {"w": "a", "t": 136.39}, {"w": "later", "t": 136.49}, {"w": "spacewalk,", "t": 136.79}, {"w": "the", "t": 138.05}, {"w": "plan", "t": 138.21}, {"w": "is", "t": 138.43}, {"w": "to", "t": 138.67}, {"w": "remove", "t": 138.87}, {"w": "the", "t": 139.29}, {"w": "old", "t": 139.65}, {"w": "pump,", "t": 139.83}, {"w": "install", "t": 140.65}, {"w": "the", "t": 140.97}, {"w": "spare", "t": 141.25}, {"w": "and", "t": 142.11}, {"w": "reconnect", "t": 142.25}, {"w": "the", "t": 142.67}, {"w": "lines.", "t": 143.01}]}, {"start": 144.21, "end": 150.43, "en": "A third trip may still be needed, because space repairs tend to take their time.", "cn": "可能还需要第三次出舱，因为太空维修往往很花时间。", "title": "出舱修空调", "words": [{"w": "A", "t": 144.21}, {"w": "third", "t": 144.31}, {"w": "trip", "t": 144.63}, {"w": "may", "t": 144.99}, {"w": "still", "t": 145.37}, {"w": "be", "t": 145.77}, {"w": "needed,", "t": 145.99}, {"w": "because", "t": 146.29}, {"w": "space", "t": 146.83}, {"w": "repairs", "t": 147.57}, {"w": "tend", "t": 147.91}, {"w": "to", "t": 148.43}, {"w": "take", "t": 148.67}, {"w": "their", "t": 149.01}, {"w": "time.", "t": 149.19}]}, {"start": 150.43, "end": 156.33, "en": "NASA's chief joked that the cooling system seems to enjoy disrupting the holidays.", "cn": "NASA 的负责人打趣说，这套冷却系统似乎就爱搅乱假期。", "title": "出舱修空调", "words": [{"w": "NASA's", "t": 150.43}, {"w": "chief", "t": 150.93}, {"w": "joked", "t": 151.15}, {"w": "that", "t": 151.57}, {"w": "the", "t": 151.93}, {"w": "cooling", "t": 152.17}, {"w": "system", "t": 152.53}, {"w": "seems", "t": 153.07}, {"w": "to", "t": 153.47}, {"w": "enjoy", "t": 153.65}, {"w": "disrupting", "t": 154.15}, {"w": "the", "t": 154.91}, {"w": "holidays.", "t": 155.11}]}, {"start": 156.33, "end": 162.8, "en": "Funny, but the work is serious: restore the backup, and let the station keep its cool.", "cn": "这话好笑，但工作很严肃：恢复备份，让空间站保持冷静凉爽。", "title": "出舱修空调", "words": [{"w": "Funny,", "t": 156.33}, {"w": "but", "t": 156.91}, {"w": "the", "t": 157.07}, {"w": "work", "t": 157.31}, {"w": "is", "t": 157.53}, {"w": "serious:", "t": 157.73}, {"w": "restore", "t": 158.73}, {"w": "the", "t": 159.33}, {"w": "backup,", "t": 159.55}, {"w": "and", "t": 159.89}, {"w": "let", "t": 160.61}, {"w": "the", "t": 160.77}, {"w": "station", "t": 160.93}, {"w": "keep", "t": 161.29}, {"w": "its", "t": 161.81}, {"w": "cool.", "t": 162.05}]}, {"start": 189.58, "end": 197.1, "en": "Now travel from a hot problem in orbit to a cold place with a warm past: Antarctica.", "cn": "现在从轨道上的炎热难题，前往一个有着温暖过去的寒冷之地：南极洲。", "title": "和平企鹅", "words": [{"w": "Now", "t": 189.58}, {"w": "travel", "t": 189.86}, {"w": "from", "t": 190.22}, {"w": "a", "t": 190.72}, {"w": "hot", "t": 190.88}, {"w": "problem", "t": 191.22}, {"w": "in", "t": 191.72}, {"w": "orbit", "t": 191.88}, {"w": "to", "t": 192.24}, {"w": "a", "t": 192.64}, {"w": "cold", "t": 192.84}, {"w": "place", "t": 193.28}, {"w": "with", "t": 193.88}, {"w": "a", "t": 194.08}, {"w": "warm", "t": 194.18}, {"w": "past:", "t": 194.48}, {"w": "Antarctica.", "t": 195.7}]}, {"start": 197.1, "end": 206.56, "en": "Scientists have described a fossil penguin from a nearly complete skeleton found on Marambio Island, near the Antarctic Peninsula.", "cn": "科学家们根据在南极半岛附近马兰比奥岛发现的一具近乎完整的骨架，描述了一种化石企鹅。", "title": "和平企鹅", "words": [{"w": "Scientists", "t": 197.1}, {"w": "have", "t": 197.74}, {"w": "described", "t": 198.2}, {"w": "a", "t": 198.68}, {"w": "fossil", "t": 198.88}, {"w": "penguin", "t": 199.24}, {"w": "from", "t": 200.06}, {"w": "a", "t": 200.24}, {"w": "nearly", "t": 200.4}, {"w": "complete", "t": 200.9}, {"w": "skeleton", "t": 201.58}, {"w": "found", "t": 202.16}, {"w": "on", "t": 202.68}, {"w": "Marambio", "t": 203.32}, {"w": "Island,", "t": 203.64}, {"w": "near", "t": 204.14}, {"w": "the", "t": 204.6}, {"w": "Antarctic", "t": 204.78}, {"w": "Peninsula.", "t": 205.24}]}, {"start": 206.56, "end": 213.7, "en": "Its name, Girotapperdyptes ati, is so long it deserves its own seat.", "cn": "它的名字 Girotapperdyptes ati 长得值得拥有自己的座位。", "title": "和平企鹅", "words": [{"w": "Its", "t": 206.56}, {"w": "name,", "t": 207.04}, {"w": "Girotapperdyptes", "t": 208.27}, {"w": "ati,", "t": 209.18}, {"w": "is", "t": 210.08}, {"w": "so", "t": 210.36}, {"w": "long", "t": 210.78}, {"w": "it", "t": 211.26}, {"w": "deserves", "t": 211.54}, {"w": "its", "t": 211.92}, {"w": "own", "t": 212.26}, {"w": "seat.", "t": 212.44}]}, {"start": 213.7, "end": 219.58, "en": "It lived about thirty-seven million years ago, when Antarctica was much warmer.", "cn": "它生活在约三千七百万年前，那时南极洲温暖得多。", "title": "和平企鹅", "words": [{"w": "It", "t": 213.7}, {"w": "lived", "t": 213.8}, {"w": "about", "t": 213.96}, {"w": "thirty-seven", "t": 214.48}, {"w": "million", "t": 214.92}, {"w": "years", "t": 215.72}, {"w": "ago,", "t": 216.22}, {"w": "when", "t": 216.56}, {"w": "Antarctica", "t": 216.9}, {"w": "was", "t": 217.4}, {"w": "much", "t": 217.86}, {"w": "warmer.", "t": 218.26}]}, {"start": 219.58, "end": 226.88, "en": "This was no fantasy bird: its backbone, wings, legs and parts of its skull were preserved.", "cn": "这可不是幻想中的鸟：它的脊柱、翅膀、腿和部分头骨都保存了下来。", "title": "和平企鹅", "words": [{"w": "This", "t": 219.58}, {"w": "was", "t": 219.8}, {"w": "no", "t": 219.92}, {"w": "fantasy", "t": 220.08}, {"w": "bird:", "t": 220.5}, {"w": "its", "t": 221.48}, {"w": "backbone,", "t": 221.64}, {"w": "wings,", "t": 222.78}, {"w": "legs", "t": 223.42}, {"w": "and", "t": 223.94}, {"w": "parts", "t": 224.02}, {"w": "of", "t": 224.4}, {"w": "its", "t": 224.62}, {"w": "skull", "t": 224.74}, {"w": "were", "t": 225.1}, {"w": "preserved.", "t": 225.46}]}, {"start": 226.88, "end": 236.3, "en": "From its leg bones, researchers assess its body mass at about eleven point nine kilograms, about the size of a modern king penguin.", "cn": "根据它的腿骨，研究人员评估其体重约为十一点九公斤，大小与现代王企鹅相近。", "title": "和平企鹅", "words": [{"w": "From", "t": 226.88}, {"w": "its", "t": 227.06}, {"w": "leg", "t": 227.2}, {"w": "bones,", "t": 227.44}, {"w": "researchers", "t": 228.24}, {"w": "assess", "t": 228.56}, {"w": "its", "t": 229.16}, {"w": "body", "t": 229.48}, {"w": "mass", "t": 229.76}, {"w": "at", "t": 230.2}, {"w": "about", "t": 230.56}, {"w": "eleven", "t": 230.9}, {"w": "point", "t": 231.58}, {"w": "nine", "t": 231.92}, {"w": "kilograms,", "t": 232.26}, {"w": "about", "t": 233.36}, {"w": "the", "t": 233.66}, {"w": "size", "t": 233.82}, {"w": "of", "t": 234.12}, {"w": "a", "t": 234.28}, {"w": "modern", "t": 234.4}, {"w": "king", "t": 234.76}, {"w": "penguin.", "t": 235.22}]}, {"start": 236.3, "end": 241.68, "en": "They also estimate its longest dive could have lasted about eight minutes.", "cn": "他们还推算，它最长的一次潜水可能持续约八分钟。", "title": "和平企鹅", "words": [{"w": "They", "t": 236.3}, {"w": "also", "t": 236.76}, {"w": "estimate", "t": 236.96}, {"w": "its", "t": 237.4}, {"w": "longest", "t": 237.76}, {"w": "dive", "t": 238.26}, {"w": "could", "t": 238.86}, {"w": "have", "t": 239.26}, {"w": "lasted", "t": 239.4}, {"w": "about", "t": 239.68}, {"w": "eight", "t": 240.06}, {"w": "minutes.", "t": 240.52}]}, {"start": 241.68, "end": 247.88, "en": "Do not misunderstand that number: it is an estimate from bones, not a timed swim.", "cn": "不要误解这个数字：它是从骨骼推算的估计值，不是一次计时的游泳。", "title": "和平企鹅", "words": [{"w": "Do", "t": 241.68}, {"w": "not", "t": 241.94}, {"w": "misunderstand", "t": 242.36}, {"w": "that", "t": 242.9}, {"w": "number:", "t": 243.5}, {"w": "it", "t": 244.28}, {"w": "is", "t": 244.36}, {"w": "an", "t": 244.48}, {"w": "estimate", "t": 244.62}, {"w": "from", "t": 245.1}, {"w": "bones,", "t": 245.6}, {"w": "not", "t": 246.5}, {"w": "a", "t": 246.68}, {"w": "timed", "t": 246.98}, {"w": "swim.", "t": 247.44}]}, {"start": 247.88, "end": 259.46, "en": "The name ati comes from the initials AT, for the Antarctic Treaty, which keeps Antarctica for peace and scientific cooperation.", "cn": "ati 这个名字来自缩写 AT，即《南极条约》，该条约使南极洲用于和平与科学合作。", "title": "和平企鹅", "words": [{"w": "The", "t": 247.88}, {"w": "name", "t": 248.84}, {"w": "ati", "t": 249.24}, {"w": "comes", "t": 249.92}, {"w": "from", "t": 250.32}, {"w": "the", "t": 250.68}, {"w": "initials", "t": 250.9}, {"w": "AT,", "t": 251.3}, {"w": "for", "t": 251.82}, {"w": "the", "t": 252.6}, {"w": "Antarctic", "t": 252.78}, {"w": "Treaty,", "t": 253.48}, {"w": "which", "t": 254.84}, {"w": "keeps", "t": 254.92}, {"w": "Antarctica", "t": 255.28}, {"w": "for", "t": 255.66}, {"w": "peace", "t": 256.22}, {"w": "and", "t": 256.62}, {"w": "scientific", "t": 257.02}, {"w": "cooperation.", "t": 257.66}]}, {"start": 259.46, "end": 263.1, "en": "So this penguin carries peace in its name.", "cn": "所以这只企鹅的名字里带着和平。", "title": "和平企鹅", "words": [{"w": "So", "t": 259.46}, {"w": "this", "t": 259.62}, {"w": "penguin", "t": 259.98}, {"w": "carries", "t": 260.54}, {"w": "peace", "t": 260.96}, {"w": "in", "t": 261.38}, {"w": "its", "t": 261.76}, {"w": "name.", "t": 261.9}]}, {"start": 263.1, "end": 270.56, "en": "Peace is not just an abstract idea here; it is written beside an ancient diver's bones.", "cn": "在这里，和平不只是一个抽象概念；它写在一只古代潜水者的骨骼旁。", "title": "和平企鹅", "words": [{"w": "Peace", "t": 263.1}, {"w": "is", "t": 263.38}, {"w": "not", "t": 263.6}, {"w": "just", "t": 263.82}, {"w": "an", "t": 264.1}, {"w": "abstract", "t": 264.3}, {"w": "idea", "t": 264.86}, {"w": "here;", "t": 265.68}, {"w": "it", "t": 266.62}, {"w": "is", "t": 266.72}, {"w": "written", "t": 266.84}, {"w": "beside", "t": 267.2}, {"w": "an", "t": 267.92}, {"w": "ancient", "t": 268.1}, {"w": "diver's", "t": 268.62}, {"w": "bones.", "t": 269.38}]}, {"start": 270.56, "end": 277.06, "en": "Think of nature as the architect, and the skeleton as a message in a very cold bottle.", "cn": "把大自然想成建筑师，把这具骨架想成冷瓶子里的一封信。", "title": "和平企鹅", "words": [{"w": "Think", "t": 270.56}, {"w": "of", "t": 270.9}, {"w": "nature", "t": 271.02}, {"w": "as", "t": 271.26}, {"w": "the", "t": 271.72}, {"w": "architect,", "t": 271.84}, {"w": "and", "t": 272.22}, {"w": "the", "t": 272.86}, {"w": "skeleton", "t": 273.2}, {"w": "as", "t": 273.58}, {"w": "a", "t": 274.08}, {"w": "message", "t": 274.2}, {"w": "in", "t": 274.7}, {"w": "a", "t": 274.98}, {"w": "very", "t": 275.1}, {"w": "cold", "t": 275.64}, {"w": "bottle.", "t": 276.04}]}, {"start": 277.06, "end": 287.75, "en": "It cannot bounce back to tell its story, but its bones speak clearly: even a fossil can remind us to protect a peaceful place.", "cn": "它不能弹回来讲述自己的故事，但它的骨骼说得很清楚：即使是化石，也能提醒我们保护一个和平的地方。", "title": "和平企鹅", "words": [{"w": "It", "t": 277.06}, {"w": "cannot", "t": 277.46}, {"w": "bounce", "t": 277.74}, {"w": "back", "t": 278.22}, {"w": "to", "t": 278.68}, {"w": "tell", "t": 278.96}, {"w": "its", "t": 279.16}, {"w": "story,", "t": 279.32}, {"w": "but", "t": 280.42}, {"w": "its", "t": 280.52}, {"w": "bones", "t": 280.64}, {"w": "speak", "t": 281.14}, {"w": "clearly:", "t": 281.66}, {"w": "even", "t": 283.22}, {"w": "a", "t": 283.5}, {"w": "fossil", "t": 283.62}, {"w": "can", "t": 284.08}, {"w": "remind", "t": 284.54}, {"w": "us", "t": 284.86}, {"w": "to", "t": 285.22}, {"w": "protect", "t": 285.44}, {"w": "a", "t": 285.9}, {"w": "peaceful", "t": 286.22}, {"w": "place.", "t": 286.64}]}, {"start": 295.33, "end": 298.13, "en": "Today's idiom is \"keep your cool.\"", "cn": "今天的俚语是「keep your cool」。", "title": "今日俚语", "words": [{"w": "Today's", "t": 295.33}, {"w": "idiom", "t": 295.79}, {"w": "is", "t": 296.17}, {"w": "\"keep", "t": 296.45}, {"w": "your", "t": 296.89}, {"w": "cool.\"", "t": 297.15}]}, {"start": 298.13, "end": 303.17, "en": "It means to stay calm when something goes wrong or feels stressful.", "cn": "它的意思是出问题或感到压力时保持冷静。", "title": "今日俚语", "words": [{"w": "It", "t": 298.13}, {"w": "means", "t": 298.19}, {"w": "to", "t": 298.37}, {"w": "stay", "t": 298.73}, {"w": "calm", "t": 299.19}, {"w": "when", "t": 299.59}, {"w": "something", "t": 299.97}, {"w": "goes", "t": 300.31}, {"w": "wrong", "t": 300.53}, {"w": "or", "t": 300.95}, {"w": "feels", "t": 301.29}, {"w": "stressful.", "t": 301.57}]}, {"start": 303.17, "end": 310.61, "en": "The astronauts must keep their cool while fixing a cooling system, and the penguin lived in a cool land.", "cn": "宇航员在修冷却系统时必须保持冷静，而企鹅生活在寒冷的土地上。", "title": "今日俚语", "words": [{"w": "The", "t": 303.17}, {"w": "astronauts", "t": 303.21}, {"w": "must", "t": 303.57}, {"w": "keep", "t": 304.11}, {"w": "their", "t": 304.49}, {"w": "cool", "t": 304.73}, {"w": "while", "t": 305.01}, {"w": "fixing", "t": 305.41}, {"w": "a", "t": 305.81}, {"w": "cooling", "t": 306.03}, {"w": "system,", "t": 306.27}, {"w": "and", "t": 307.49}, {"w": "the", "t": 307.67}, {"w": "penguin", "t": 307.83}, {"w": "lived", "t": 308.45}, {"w": "in", "t": 308.71}, {"w": "a", "t": 308.97}, {"w": "cool", "t": 309.07}, {"w": "land.", "t": 309.37}]}, {"start": 310.61, "end": 317.31, "en": "For example: \"When the computer froze just before I could submit my work, I kept my cool.\"", "cn": "比如：「When the computer froze just before I could submit my work, I kept my cool」（就在我提交工作之前电脑死机了，我保持了冷静）。", "title": "今日俚语", "words": [{"w": "For", "t": 310.61}, {"w": "example:", "t": 310.83}, {"w": "\"When", "t": 311.75}, {"w": "the", "t": 312.07}, {"w": "computer", "t": 312.25}, {"w": "froze", "t": 312.79}, {"w": "just", "t": 313.15}, {"w": "before", "t": 313.75}, {"w": "I", "t": 314.03}, {"w": "could", "t": 314.37}, {"w": "submit", "t": 314.51}, {"w": "my", "t": 314.73}, {"w": "work,", "t": 315.03}, {"w": "I", "t": 315.85}, {"w": "kept", "t": 315.99}, {"w": "my", "t": 316.27}, {"w": "cool.\"", "t": 316.61}]}, {"start": 321.05, "end": 330.17, "en": "Which story would you choose: a spacewalk to fix a giant cooling pump, or a fossil penguin with peace in its name?", "cn": "你会选哪个故事：出舱修一台巨型冷却泵，还是一只名字里有和平的化石企鹅？", "title": "结束语与互动问题", "words": [{"w": "Which", "t": 321.05}, {"w": "story", "t": 321.31}, {"w": "would", "t": 321.61}, {"w": "you", "t": 321.91}, {"w": "choose:", "t": 322.05}, {"w": "a", "t": 322.71}, {"w": "spacewalk", "t": 323.03}, {"w": "to", "t": 323.73}, {"w": "fix", "t": 323.95}, {"w": "a", "t": 324.19}, {"w": "giant", "t": 324.45}, {"w": "cooling", "t": 324.95}, {"w": "pump,", "t": 325.33}, {"w": "or", "t": 325.77}, {"w": "a", "t": 326.59}, {"w": "fossil", "t": 326.91}, {"w": "penguin", "t": 327.19}, {"w": "with", "t": 327.93}, {"w": "peace", "t": 328.09}, {"w": "in", "t": 328.53}, {"w": "its", "t": 328.87}, {"w": "name?", "t": 328.99}]}, {"start": 330.17, "end": 336.71, "en": "Would you rather float outside a space station, or dig carefully in Antarctic rocks?", "cn": "你更愿意漂浮在空间站外，还是在南极的岩石中小心挖掘？", "title": "结束语与互动问题", "words": [{"w": "Would", "t": 330.17}, {"w": "you", "t": 330.25}, {"w": "rather", "t": 330.37}, {"w": "float", "t": 330.61}, {"w": "outside", "t": 331.17}, {"w": "a", "t": 331.55}, {"w": "space", "t": 331.79}, {"w": "station,", "t": 331.99}, {"w": "or", "t": 332.43}, {"w": "dig", "t": 333.43}, {"w": "carefully", "t": 333.79}, {"w": "in", "t": 334.37}, {"w": "Antarctic", "t": 334.71}, {"w": "rocks?", "t": 335.05}]}, {"start": 336.71, "end": 339.81, "en": "Share your answer, and share this episode with a friend.", "cn": "分享你的答案，也把这期节目分享给一位朋友。", "title": "结束语与互动问题", "words": [{"w": "Share", "t": 336.71}, {"w": "your", "t": 336.75}, {"w": "answer,", "t": 336.93}, {"w": "and", "t": 337.29}, {"w": "share", "t": 337.89}, {"w": "this", "t": 338.17}, {"w": "episode", "t": 338.39}, {"w": "with", "t": 338.73}, {"w": "a", "t": 339.07}, {"w": "friend.", "t": 339.49}]}, {"start": 345.07, "end": 346.71, "en": "That's all for today.", "cn": "今天的节目就到这里。", "title": "告别", "words": [{"w": "That's", "t": 345.07}, {"w": "all", "t": 345.39}, {"w": "for", "t": 345.51}, {"w": "today.", "t": 345.69}]}, {"start": 346.71, "end": 349.33, "en": "Thank you for listening and learning with us.", "cn": "谢谢你的收听，也谢谢你和我们一起学习。", "title": "告别", "words": [{"w": "Thank", "t": 346.71}, {"w": "you", "t": 346.75}, {"w": "for", "t": 346.99}, {"w": "listening", "t": 347.13}, {"w": "and", "t": 347.53}, {"w": "learning", "t": 347.91}, {"w": "with", "t": 348.23}, {"w": "us.", "t": 348.51}]}, {"start": 349.33, "end": 352.95, "en": "Keep asking questions — see you in the next episode.", "cn": "继续提问——下期节目再见。", "title": "告别", "words": [{"w": "Keep", "t": 349.33}, {"w": "asking", "t": 349.45}, {"w": "questions", "t": 349.81}, {"w": "—", "t": 350.19}, {"w": "see", "t": 351.05}, {"w": "you", "t": 351.13}, {"w": "in", "t": 351.27}, {"w": "the", "t": 351.39}, {"w": "next", "t": 351.47}, {"w": "episode.", "t": 351.67}]}, {"start": 352.95, "end": 353.6, "en": "Goodbye!", "cn": "再见！", "title": "告别", "words": [{"w": "Goodbye!", "t": 352.95}]}];
+const CURSOR_LEAD = 0;  // 0 with real aligned word times; 0.9 only for even-division fallback
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+// Playback intent: last medium the USER started wins. A pending seek
+// autoplay must never resurrect audio after the user paused it or
+// started the video (Dot QC 2026-12-19: seek+pause auto-resumed via
+// the 800ms fallback; video start was killed by audio restarting).
+let playbackIntent = null;   // 'audio' | 'video'
+let seekToken = 0;           // invalidates pending seek autoplay
+let pendingSeekAutoplay = false;
+function cancelPendingSeek() { seekToken++; pendingSeekAutoplay = false; }
+if (epVideo) {
+  epVideo.addEventListener('play', () => {
+    playbackIntent = 'video';
+    cancelPendingSeek();
+    if (!audio.paused) audio.pause();
+  });
+  audio.addEventListener('play', () => {
+    if (playbackIntent === 'video' && !epVideo.paused) { audio.pause(); return; }
+    if (!epVideo.paused) epVideo.pause();
+  });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol71/audio_v1.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+      else { cancelPendingSeek(); audio.pause(); }
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  if (autoplay) playbackIntent = 'audio';
+  const token = ++seekToken;
+  pendingSeekAutoplay = !!autoplay;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const finish = () => {
+    if (token === seekToken) pendingSeekAutoplay = false;
+    seeking = false;
+    // Only resume if this seek is still the latest user intent:
+    // a pause or video start after the seek cancels the autoplay.
+    if (autoplay && token === seekToken && playbackIntent === 'audio' && audio.paused) audio.play();
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    finish();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); finish(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused && pendingSeekAutoplay) { cancelPendingSeek(); }
+  else if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+  else { cancelPendingSeek(); audio.pause(); }
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; if (playbackIntent !== 'video') cancelPendingSeek(); });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
