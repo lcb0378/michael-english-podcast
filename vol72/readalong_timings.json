@@ -1,0 +1,573 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 30.11,
+    "end": 35.33,
+    "en": "Hello, and welcome to Michael's Morning Listening — our weekend special!"
+   },
+   {
+    "start": 35.33,
+    "end": 41.59,
+    "en": "I am on Team Talk, and today we are debating a question that sounds like a fairy tale."
+   },
+   {
+    "start": 41.59,
+    "end": 50.83,
+    "en": "A global competition called XPRIZE Interspecies Communication offers ten million dollars over three years."
+   },
+   {
+    "start": 50.83,
+    "end": 58.39,
+    "en": "Teams must demonstrate real two-way communication with wild animals, using the animals' own signals."
+   },
+   {
+    "start": 58.39,
+    "end": 63.71,
+    "en": "Not tricks, not guessing, and not teaching a parrot to order pizza."
+   },
+   {
+    "start": 63.71,
+    "end": 69.11,
+    "en": "The exchanges must be ethical, repeatable and properly checked."
+   },
+   {
+    "start": 69.11,
+    "end": 73.07,
+    "en": "At most ten teams will reach the final attempt."
+   },
+   {
+    "start": 73.07,
+    "end": 79.23,
+    "en": "So, should we learn to answer wild animals, or should we quietly leave the room?"
+   },
+   {
+    "start": 79.58,
+    "end": 82.5,
+    "en": "And I am on Team Space."
+   },
+   {
+    "start": 82.5,
+    "end": 94.22,
+    "en": "Before anyone pioneer rushes in with a microphone, remember one fundamental fact: the animals never sent us an invitation."
+   },
+   {
+    "start": 94.22,
+    "end": 99.32,
+    "en": "A whale song is not a hotel bell waiting for room service."
+   },
+   {
+    "start": 99.32,
+    "end": 104.06,
+    "en": "An elephant rumble is not a message in our group chat."
+   },
+   {
+    "start": 104.06,
+    "end": 112.54,
+    "en": "These signals belong to animal lives that were complete long before our clever machines arrived."
+   },
+   {
+    "start": 112.54,
+    "end": 115.26,
+    "en": "My opponent calls it listening."
+   },
+   {
+    "start": 115.26,
+    "end": 121.32,
+    "en": "I ask a simpler question: who gave us permission to join the conversation?"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "第一回合：听懂能保护吗",
+  "blocks": [
+   {
+    "start": 127.62,
+    "end": 131.02,
+    "en": "Let me answer that permission question first."
+   },
+   {
+    "start": 131.02,
+    "end": 136.4,
+    "en": "The competition says animal participation must always be voluntary."
+   },
+   {
+    "start": 136.4,
+    "end": 141.8,
+    "en": "If an animal moves away or shows refusal, the team must stop."
+   },
+   {
+    "start": 141.8,
+    "end": 147.8,
+    "en": "Persisting can mean disqualification, so the animal holds the off switch."
+   },
+   {
+    "start": 147.8,
+    "end": 150.68,
+    "en": "That is not disturbance with a smile."
+   },
+   {
+    "start": 150.68,
+    "end": 156.25,
+    "en": "That is a careful knock on the door, and no answer means we walk away."
+   },
+   {
+    "start": 156.25,
+    "end": 162.58,
+    "en": "Teams must also pass ethics gateways before they even attempt an exchange."
+   },
+   {
+    "start": 162.58,
+    "end": 166.32,
+    "en": "Now imagine what careful listening could inform."
+   },
+   {
+    "start": 166.32,
+    "end": 172.42,
+    "en": "A ship and a whale could warn each other when migration routes cross busy shipping lanes."
+   },
+   {
+    "start": 172.42,
+    "end": 178.8,
+    "en": "Farmers and elephants could signal each other and avoid a midnight argument over crops."
+   },
+   {
+    "start": 178.8,
+    "end": 189.98,
+    "en": "Scientists have spent decades listening, and modern artificial intelligence, sensing tools and field biology finally give us better ears."
+   },
+   {
+    "start": 189.98,
+    "end": 193.76,
+    "en": "This competition does not demand a weekend miracle."
+   },
+   {
+    "start": 193.76,
+    "end": 203.36,
+    "en": "It gives teams three years to observe first, test ideas carefully, and pass ethics reviews before attempting a reply."
+   },
+   {
+    "start": 203.36,
+    "end": 207.56,
+    "en": "Today we protect animals by guessing what they need."
+   },
+   {
+    "start": 207.56,
+    "end": 218.0,
+    "en": "Tomorrow an eagle, a wolf or a whale might tell us where danger is, what hurts, or when our noise becomes too much."
+   },
+   {
+    "start": 218.0,
+    "end": 222.23,
+    "en": "Guessing is kind, but understanding is kinder."
+   },
+   {
+    "start": 222.58,
+    "end": 226.68,
+    "en": "My opponent makes it sound like a polite knock."
+   },
+   {
+    "start": 226.68,
+    "end": 230.88,
+    "en": "But who decides whether the knock was welcome?"
+   },
+   {
+    "start": 230.88,
+    "end": 237.92,
+    "en": "Humans write the rules, humans employ the machines, and humans collect the prize."
+   },
+   {
+    "start": 237.92,
+    "end": 245.0,
+    "en": "An animal may approach because it is curious, confused or hoping for food."
+   },
+   {
+    "start": 245.0,
+    "end": 251.04,
+    "en": "That is not informed consent, and it is certainly not a signed agreement."
+   },
+   {
+    "start": 251.04,
+    "end": 256.36,
+    "en": "Calling every approach voluntary does not make it so."
+   },
+   {
+    "start": 256.36,
+    "end": 261.42,
+    "en": "There is also the needle in this haystack: meaning."
+   },
+   {
+    "start": 261.42,
+    "end": 269.48,
+    "en": "A signal may warn of danger, call a friend, or simply say that lunch was excellent."
+   },
+   {
+    "start": 269.48,
+    "end": 277.8,
+    "en": "If we answer wrongly, we may teach wild animals that humans are part of their social world."
+   },
+   {
+    "start": 277.8,
+    "end": 281.6,
+    "en": "And there is a quieter danger too."
+   },
+   {
+    "start": 281.6,
+    "end": 292.88,
+    "en": "Every hour spent performing for our machines is an hour not spent feeding, resting, mating or teaching the young."
+   },
+   {
+    "start": 292.88,
+    "end": 303.58,
+    "en": "Even a friendly interruption is still an interruption, and wild lives run on tight budgets of time and energy."
+   },
+   {
+    "start": 303.58,
+    "end": 306.68,
+    "en": "That lesson can be dangerous."
+   },
+   {
+    "start": 306.68,
+    "end": 317.1,
+    "en": "An athletic young elephant that trusts our signals may walk toward roads, farms or people who mean it harm."
+   },
+   {
+    "start": 317.1,
+    "end": 328.94,
+    "en": "Curiosity is lovely in a classroom, but in the wild it can violate the one rule that keeps animals safe: keep your distance."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "第二回合：谁来决定停",
+  "blocks": [
+   {
+    "start": 334.92,
+    "end": 337.98,
+    "en": "So what does respect look like?"
+   },
+   {
+    "start": 337.98,
+    "end": 345.28,
+    "en": "It looks like watching quietly, protecting homes, and fixing our own behaviour first."
+   },
+   {
+    "start": 345.28,
+    "end": 355.72,
+    "en": "We already know ships are loud, farms need fences, and forests should not become laundry rooms for human rubbish."
+   },
+   {
+    "start": 355.72,
+    "end": 361.69,
+    "en": "We do not need a whale to register a complaint before we slow a ship down."
+   },
+   {
+    "start": 361.69,
+    "end": 368.96,
+    "en": "We do not need an elephant to send a message before we leave a safe path between farms."
+   },
+   {
+    "start": 368.96,
+    "end": 376.26,
+    "en": "Waiting for animals to explain the obvious is not respect; it is delay."
+   },
+   {
+    "start": 376.26,
+    "end": 380.56,
+    "en": "And once a tool exists, who controls it?"
+   },
+   {
+    "start": 380.56,
+    "end": 387.99,
+    "en": "The competition bans weaponising animals or using them for military purposes, which is good."
+   },
+   {
+    "start": 387.99,
+    "end": 395.58,
+    "en": "But a ban inside one prize cannot govern every copycat outside it."
+   },
+   {
+    "start": 395.58,
+    "end": 405.96,
+    "en": "My opponent promises that animals can refuse, but refusal must be noticed by the very people hoping for a breakthrough."
+   },
+   {
+    "start": 405.96,
+    "end": 415.18,
+    "en": "A tired researcher, a ticking clock and a huge prize are not a recipe for perfect patience."
+   },
+   {
+    "start": 415.18,
+    "end": 421.44,
+    "en": "Good rules matter, yet incentives whisper loudly too."
+   },
+   {
+    "start": 421.44,
+    "end": 426.92,
+    "en": "An old acquaintance of mine says every new door needs a lock."
+   },
+   {
+    "start": 426.92,
+    "end": 435.8,
+    "en": "This door opens into another species' private life, and we have not yet proved we can guard the key."
+   },
+   {
+    "start": 436.15,
+    "end": 439.95,
+    "en": "My opponent is right that we should fix our behaviour now."
+   },
+   {
+    "start": 439.95,
+    "end": 445.11,
+    "en": "But that is an argument for listening sooner, not for covering our ears."
+   },
+   {
+    "start": 445.11,
+    "end": 451.69,
+    "en": "A fence helps, yet an elephant may know a better path that no human map has noticed."
+   },
+   {
+    "start": 451.69,
+    "end": 455.73,
+    "en": "She warns that tools can be misused, and I agree."
+   },
+   {
+    "start": 455.73,
+    "end": 463.83,
+    "en": "That is exactly why the rules demand ethics reviews, welfare checks and a total ban on military use."
+   },
+   {
+    "start": 463.83,
+    "end": 471.33,
+    "en": "A careful adjustment to the rules is better than pretending the science will politely disappear."
+   },
+   {
+    "start": 471.33,
+    "end": 476.25,
+    "en": "She also worries that an answer may be in vain if we misunderstand."
+   },
+   {
+    "start": 476.25,
+    "end": 486.97,
+    "en": "But the winning test is strict: both sides must interpret signals, respond, and shape what happens next, again and again."
+   },
+   {
+    "start": 486.97,
+    "end": 491.0,
+    "en": "A lucky guess does not win ten million dollars."
+   },
+   {
+    "start": 491.0,
+    "end": 496.93,
+    "en": "Nor does listening replace fences, quiet oceans or protected forests."
+   },
+   {
+    "start": 496.93,
+    "end": 502.35,
+    "en": "It sits beside them, the way a good map sits beside strong boots."
+   },
+   {
+    "start": 502.35,
+    "end": 509.15,
+    "en": "The map does not walk the path for you, but it stops you marching cheerfully into the river."
+   },
+   {
+    "start": 509.15,
+    "end": 512.11,
+    "en": "Think of it as learning a neighbour's language."
+   },
+   {
+    "start": 512.11,
+    "end": 518.57,
+    "en": "You do not learn it to control the neighbour; you learn it so you stop shouting through the wall."
+   },
+   {
+    "start": 518.57,
+    "end": 523.33,
+    "en": "For animals, that exercise in humility could save lives."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 534.67,
+    "end": 538.95,
+    "en": "Today's idiom is \"let sleeping dogs lie.\""
+   },
+   {
+    "start": 538.95,
+    "end": 545.67,
+    "en": "It means do not disturb a quiet situation, because waking it may create trouble."
+   },
+   {
+    "start": 545.67,
+    "end": 550.81,
+    "en": "If the dog is asleep and peaceful, walk past softly."
+   },
+   {
+    "start": 550.81,
+    "end": 556.39,
+    "en": "Notice, the idiom does not say the dog has nothing to tell us."
+   },
+   {
+    "start": 556.39,
+    "end": 561.65,
+    "en": "It says our curiosity is not always a good enough reason to wake it."
+   },
+   {
+    "start": 561.65,
+    "end": 566.34,
+    "en": "Sometimes the kindest sentence is silence."
+   },
+   {
+    "start": 566.69,
+    "end": 572.07,
+    "en": "For example: \"The old argument is over, so let sleeping dogs lie.\""
+   },
+   {
+    "start": 572.07,
+    "end": 577.95,
+    "en": "Or: \"Let sleeping dogs lie, unless the dog is trying to warn you about a fire.\""
+   },
+   {
+    "start": 577.95,
+    "end": 579.01,
+    "en": "See?"
+   },
+   {
+    "start": 579.01,
+    "end": 581.27,
+    "en": "Even the idiom needs judgement."
+   },
+   {
+    "start": 581.27,
+    "end": 590.65,
+    "en": "We should never poke a sleeping animal for fun, but if it wakes and speaks, politely listening is not the same as disturbing it."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结辩",
+  "blocks": [
+   {
+    "start": 597.27,
+    "end": 599.59,
+    "en": "Here is my closing case."
+   },
+   {
+    "start": 599.59,
+    "end": 606.71,
+    "en": "This is not about teaching animals to talk like us, and it is not a religion of clever machines."
+   },
+   {
+    "start": 606.71,
+    "end": 614.53,
+    "en": "It is about meeting wild neighbours in their own signals, on their terms, with the right to refuse."
+   },
+   {
+    "start": 614.53,
+    "end": 623.51,
+    "en": "If a whale can warn a ship, or an elephant can choose a safer path with a farmer, silence stops looking respectful."
+   },
+   {
+    "start": 623.51,
+    "end": 626.39,
+    "en": "Silence becomes the expensive mistake."
+   },
+   {
+    "start": 626.39,
+    "end": 633.66,
+    "en": "Team Talk says: knock softly, listen carefully, and accept no for an answer."
+   },
+   {
+    "start": 634.01,
+    "end": 635.61,
+    "en": "And here is mine."
+   },
+   {
+    "start": 635.61,
+    "end": 645.19,
+    "en": "Wild animals are not puzzles placed here for our entertainment, and a prize can turn wonder into a race."
+   },
+   {
+    "start": 645.19,
+    "end": 649.67,
+    "en": "The fastest team may not be the gentlest listener."
+   },
+   {
+    "start": 649.67,
+    "end": 656.01,
+    "en": "Protect the forest, quiet the ocean, and leave safe paths first."
+   },
+   {
+    "start": 656.01,
+    "end": 660.59,
+    "en": "If animals choose to come closer, we can watch with respect."
+   },
+   {
+    "start": 660.59,
+    "end": 669.49,
+    "en": "Until then, Team Space says the most loving answer may be to let sleeping dogs lie."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 675.79,
+    "end": 677.89,
+    "en": "Now it is your turn."
+   },
+   {
+    "start": 677.89,
+    "end": 680.49,
+    "en": "Team Talk or Team Space?"
+   },
+   {
+    "start": 680.49,
+    "end": 689.67,
+    "en": "If a wild animal could answer one question, what would you ask, and would asking it help the animal or only satisfy you?"
+   },
+   {
+    "start": 689.67,
+    "end": 693.29,
+    "en": "Say your answer aloud, and defend it like a debater."
+   },
+   {
+    "start": 693.64,
+    "end": 702.18,
+    "en": "Tell us your verdict — and be honest, especially if your first question is whether the animal likes you."
+   },
+   {
+    "start": 702.18,
+    "end": 705.5,
+    "en": "That is all for our weekend special."
+   },
+   {
+    "start": 705.5,
+    "end": 709.6,
+    "en": "Thank you for listening, and thank you for thinking with us."
+   },
+   {
+    "start": 709.6,
+    "end": 714.84,
+    "en": "Keep asking big questions, and we will see you in the next episode."
+   },
+   {
+    "start": 714.84,
+    "end": 715.62,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]

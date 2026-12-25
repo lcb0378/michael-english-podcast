@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.72 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol72/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol72/cover.png" controls playsinline preload="metadata"></video>
+<h1>🐋 Vol.72 · 和动物聊天还是别打扰？</h1>
+<div class="meta">英文 1343 词 ｜ 音频 12分05秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn">▶</button>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol72/story-talk.png" alt="聊天派">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol72/story-space.png" alt="安静派">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+<h2>📚 Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">let sleeping dogs lie</span> <span class="phon">/let ˈsliːpɪŋ dɔːɡz laɪ/</span> (俚语) 让睡着的狗躺着；不要打扰安静的局面，以免惹麻烦<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: If the dog is asleep and peaceful, <b>let sleeping dogs lie</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">pioneer</span> <span class="phon">/ˌpaɪəˈnɪr/</span> (n.) 先锋；拓荒者<br>
+  
+  <div class="example">Example: Before any <b>pioneer</b> rushes in with a microphone, remember the animals never invited us.</div>
+</div>
+<div class="vocab">
+  <span class="word">fundamental</span> <span class="phon">/ˌfʌndəˈmentl/</span> (adj.) 基本的，根本的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Remember one <b>fundamental</b> fact: the animals never sent us an invitation.</div>
+</div>
+<div class="vocab">
+  <span class="word">inform</span> <span class="phon">/ɪnˈfɔːrm/</span> (v.) 通知；告知<br>
+  
+  <div class="example">Example: Imagine what careful listening could <b>inform</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">employ</span> <span class="phon">/ɪmˈplɔɪ/</span> (v.) 使用，采用；雇用<br>
+  
+  <div class="example">Example: Humans <b>employ</b> the machines, and humans collect the prize.</div>
+</div>
+<div class="vocab">
+  <span class="word">needle</span> <span class="phon">/ˈniːdl/</span> (n.) 针<br>
+  
+  <div class="example">Example: There is also the <b>needle</b> in this haystack: meaning.</div>
+</div>
+<div class="vocab">
+  <span class="word">athletic</span> <span class="phon">/æθˈletɪk/</span> (adj.) 运动的，健壮的<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: An <b>athletic</b> young elephant that trusts our signals may walk toward roads.</div>
+</div>
+<div class="vocab">
+  <span class="word">violate</span> <span class="phon">/ˈvaɪəleɪt/</span> (v.) 违反；侵犯<br>
+  
+  <div class="example">Example: It can <b>violate</b> the one rule that keeps animals safe.</div>
+</div>
+<div class="vocab">
+  <span class="word">register</span> <span class="phon">/ˈredʒɪstər/</span> (v.) 登记；注册<br>
+  
+  <div class="example">Example: We do not need a whale to <b>register</b> a complaint.</div>
+</div>
+<div class="vocab">
+  <span class="word">laundry</span> <span class="phon">/ˈlɔːndri/</span> (n.) 洗衣房；要洗的衣服<br>
+  
+  <div class="example">Example: Forests should not become <b>laundry</b> rooms for human rubbish.</div>
+</div>
+<div class="vocab">
+  <span class="word">acquaintance</span> <span class="phon">/əˈkweɪntəns/</span> (n.) 熟人；相识<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: An old <b>acquaintance</b> of mine says every new door needs a lock.</div>
+</div>
+<div class="vocab">
+  <span class="word">adjustment</span> <span class="phon">/əˈdʒʌstmənt/</span> (n.) 调整，调节<br>
+  
+  <div class="example">Example: A careful <b>adjustment</b> to the rules is better than pretending.</div>
+</div>
+<div class="vocab">
+  <span class="word">vain</span> <span class="phon">/veɪn/</span> (adj.) 徒劳的；无结果的<br>
+  
+  <div class="example">Example: An answer may be in <b>vain</b> if we misunderstand.</div>
+</div>
+<div class="vocab">
+  <span class="word">eagle</span> <span class="phon">/ˈiːɡl/</span> (n.) 鹰<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: An <b>eagle</b>, a wolf or a whale might tell us where danger is.</div>
+</div>
+<div class="vocab">
+  <span class="word">religion</span> <span class="phon">/rɪˈlɪdʒən/</span> (n.) 宗教；宗教信仰<br>
+  
+  <div class="example">Example: It is not a <b>religion</b> of clever machines.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3 class="p3h">A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { margin: 5px 0; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 7, "ncols": 18, "words": [{"word": "SIGNAL", "row": 0, "col": 2, "dir": "D", "num": 1, "cn": "信号", "clue": "A sign or sound that sends a message. Example: Teams must use the animals' own ______s."}, {"word": "PIONEER", "row": 0, "col": 4, "dir": "D", "num": 2, "cn": "先锋", "clue": "One of the first people to try something new. Example: Before any ______ rushes in with a microphone, remember the animals never invited us."}, {"word": "NEEDLE", "row": 0, "col": 6, "dir": "D", "num": 3, "cn": "针", "clue": "A thin sharp tool used for sewing. Example: There is also the ______ in this haystack: meaning."}, {"word": "REFUSAL", "row": 0, "col": 9, "dir": "D", "num": 4, "cn": "拒绝", "clue": "Saying no to something. Example: If an animal shows ______, the team must stop."}, {"word": "VIOLATE", "row": 0, "col": 11, "dir": "D", "num": 5, "cn": "违反", "clue": "To break a rule or agreement. Example: It can ______ the one rule that keeps animals safe."}, {"word": "REGISTER", "row": 1, "col": 8, "dir": "A", "num": 6, "cn": "登记", "clue": "To record something officially. Example: We do not need a whale to ______ a complaint."}, {"word": "LAUNDRY", "row": 3, "col": 11, "dir": "A", "num": 7, "cn": "洗衣房", "clue": "A place or room for washing clothes. Example: Forests should not become ______ rooms for human rubbish."}, {"word": "WHALE", "row": 4, "col": 0, "dir": "A", "num": 8, "cn": "鲸鱼", "clue": "A very large sea animal that breathes air. Example: A ship and a ______ could warn each other."}, {"word": "ELEPHANT", "row": 5, "col": 4, "dir": "A", "num": 9, "cn": "大象", "clue": "A huge grey animal with a long trunk. Example: Farmers and ______s could signal each other."}, {"word": "ETHICS", "row": 6, "col": 11, "dir": "A", "num": 10, "cn": "伦理", "clue": "Rules about what is right and wrong. Example: Teams must also pass ______ gateways."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    { const k = w.row + ',' + w.col; nums[k] = (nums[k] === undefined || nums[k] === w.num) ? w.num : nums[k] + '/' + w.num; }
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, filledId = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<p class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</p>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => cl.onclick = () => select(+cl.dataset.i));
+  }
+  function select(i) {
+    if (filled[i]) { if (filledId[i] !== undefined) delete used[filledId[i]]; delete filled[i]; delete filledId[i]; delete marks[i]; document.getElementById('cwScore').textContent = ''; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; filledId[sel] = i; used[i] = true; delete marks[sel]; document.getElementById('cwScore').textContent = '';
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; filledId = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. What must teams demonstrate to win the competition?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. A parrot ordering pizza</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. Real two-way communication with wild animals, using the animals&#x27; own signals</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. The fastest ship in the ocean</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. A whale singing a human song</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. What must a team do if an animal moves away or shows refusal?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. Follow it quietly</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. Offer it more food</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. Stop the attempt</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. Play the signal louder</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：C</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. Why does Team Space worry about an animal approaching?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. Approaching may mean curiosity or confusion, not informed consent</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. Animals never move</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. Microphones are too heavy</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. The prize is too small</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What does &quot;let sleeping dogs lie&quot; mean?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. Dogs should sleep all day</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. Always wake quiet animals</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. Never listen to animals</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. Do not disturb a quiet situation, because waking it may create trouble</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：D</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [1, 2, 0, 3];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">If an animal moves away or shows refusal, the team must stop.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>If an animal moves away or shows refusal</i> 是 if 引导的条件从句：if（如果）+ an animal（动物）+ moves away（走开）or shows refusal（或表现出拒绝）。主语 an animal 是单数，所以动词用 moves、shows，两个动词由 or 并列。</li>
+  <li><i>the team must stop</i> 是主句：the team（团队）+ must（必须）+ stop（停下）。must 是情态动词，后面直接跟动词原形，不能说 must to stop。</li>
+  <li>整句的逻辑是「条件 + 强制结果」：只要动物表现出拒绝，结果就不是商量，而是必须停下。</li>
+  <li>整句的意思是：如果一只动物走开或表现出拒绝，团队就必须停下。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">That is not informed consent, and it is certainly not a signed agreement.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li>这是一个由 and 连接的并列句，前后两个分句结构相同：<i>That is not …</i> 与 <i>it is certainly not …</i>，都是「主语 + is + not + 名词短语」。</li>
+  <li><i>informed consent</i> 是固定说法，意为「知情同意」：informed（已被告知的）修饰 consent（同意）。</li>
+  <li><i>certainly</i> 是副词「当然、肯定」，放在 is 和 not 之间，加强否定的语气；<i>a signed agreement</i> 是「一份签好的协议」，signed 是过去分词作定语。</li>
+  <li>整句的意思是：那不是知情同意，当然也不是一份签好的协议。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. if 条件句与 must：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">If an animal ____ away, the team must stop.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">move</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">moved</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">moves</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：moves</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">If an animal shows refusal, the team ____ stop.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">must to</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">must</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">may</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：must</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">If it ____ and speaks, politely listening is not disturbing it.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">wake</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">woke</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">wakes</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：wakes</p>
+</div>
+<p class="p4-gname">B. 自愿与伦理规则：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">Animal participation must always be ____.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">volunteer</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">voluntary</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">voluntarily</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：voluntary</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">Teams must also pass ethics ____.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">gateways</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">gateway</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">gate</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：gateways</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">Persisting can mean ____.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">disqualification</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">disqualify</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">disqualified</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：disqualification</p>
+</div>
+<p class="p4-gname">C. 俚语 let sleeping dogs lie：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">Let sleeping ____ lie.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">dogs</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">cats</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">birds</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：dogs</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">Do not ____ a quiet situation.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">disturbed</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">disturb</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">disturbing</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：disturb</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">Sometimes the kindest sentence is ____.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">silently</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">silent</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">silence</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：silence</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>If an animal moves away or shows refusal, the team must stop.</li>
+<li>That is not informed consent, and it is certainly not a signed agreement.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[2, 1, 2], [1, 0, 0], [0, 1, 2]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">1</span><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">2</span><span class="cwl">P</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">3</span><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">R</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">5</span><span class="cwl">V</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">I</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">6</span><span class="cwl">R</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">G</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">F</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">L</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">U</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">Y</span></td></tr><tr><td class="cwc"><span class="cwn">8</span><span class="cwl">W</span></td><td class="cwc"><span class="cwl">H</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">A</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">9</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">P</span></td><td class="cwc"><span class="cwl">H</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">N</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">E</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">H</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">C</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td></tr></table></div>1 竖 → <b>SIGNAL</b>（信号）<br>2 竖 → <b>PIONEER</b>（先锋）<br>3 竖 → <b>NEEDLE</b>（针）<br>4 竖 → <b>REFUSAL</b>（拒绝）<br>5 竖 → <b>VIOLATE</b>（违反）<br>6 横 → <b>REGISTER</b>（登记）<br>7 横 → <b>LAUNDRY</b>（洗衣房）<br>8 横 → <b>WHALE</b>（鲸鱼）<br>9 横 → <b>ELEPHANT</b>（大象）<br>10 横 → <b>ETHICS</b>（伦理）<br><br><b>B. Single Choice:</b><br>
+1 → <b>B</b>. The text says: <i>"Teams must demonstrate real two-way communication with wild animals, using the animals' own signals."</i><br>
+2 → <b>C</b>. The text says: <i>"If an animal moves away or shows refusal, the team must stop."</i><br>
+3 → <b>A</b>. The text says: <i>"An animal may approach because it is curious, confused or hoping for food. That is not informed consent."</i><br>
+4 → <b>D</b>. The text says: <i>"It means do not disturb a quiet situation, because waking it may create trouble."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. moves  2. must  3. wakes<br>
+B. 1. voluntary  2. gateways  3. disqualification<br>
+C. 1. dogs  2. disturb  3. silence<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you in the next episode of Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol72/Vol72_晚读讲义_和动物聊天还是别打扰_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 30.11, "end": 35.33, "en": "Hello, and welcome to Michael's Morning Listening — our weekend special!", "cn": "你好，欢迎收听 Michael 的早听晚读——我们的周末特别节目！", "title": "开场白", "words": [{"w": "Hello,", "t": 30.11}, {"w": "and", "t": 30.47}, {"w": "welcome", "t": 30.71}, {"w": "to", "t": 31.15}, {"w": "Michael's", "t": 31.39}, {"w": "Morning", "t": 32.15}, {"w": "Listening", "t": 32.41}, {"w": "—", "t": 33.03}, {"w": "our", "t": 33.25}, {"w": "weekend", "t": 33.49}, {"w": "special!", "t": 33.87}]}, {"start": 35.33, "end": 41.59, "en": "I am on Team Talk, and today we are debating a question that sounds like a fairy tale.", "cn": "我是「聊天派」，今天我们要辩论一个听起来像童话的问题。", "title": "开场白", "words": [{"w": "I", "t": 35.33}, {"w": "am", "t": 35.63}, {"w": "on", "t": 35.77}, {"w": "Team", "t": 35.93}, {"w": "Talk,", "t": 36.21}, {"w": "and", "t": 37.15}, {"w": "today", "t": 37.27}, {"w": "we", "t": 37.65}, {"w": "are", "t": 37.89}, {"w": "debating", "t": 38.01}, {"w": "a", "t": 38.33}, {"w": "question", "t": 38.71}, {"w": "that", "t": 39.15}, {"w": "sounds", "t": 39.41}, {"w": "like", "t": 39.83}, {"w": "a", "t": 40.09}, {"w": "fairy", "t": 40.21}, {"w": "tale.", "t": 40.53}]}, {"start": 41.59, "end": 50.83, "en": "A global competition called XPRIZE Interspecies Communication offers ten million dollars over three years.", "cn": "一场名为 XPRIZE 跨物种沟通的全球竞赛，在三年里提供一千万美元奖金。", "title": "开场白", "words": [{"w": "A", "t": 41.59}, {"w": "global", "t": 41.97}, {"w": "competition", "t": 42.31}, {"w": "called", "t": 43.15}, {"w": "XPRIZE", "t": 44.24}, {"w": "Interspecies", "t": 44.79}, {"w": "Communication", "t": 45.67}, {"w": "offers", "t": 46.19}, {"w": "ten", "t": 47.33}, {"w": "million", "t": 47.99}, {"w": "dollars", "t": 48.39}, {"w": "over", "t": 48.44}, {"w": "three", "t": 49.23}, {"w": "years.", "t": 49.63}]}, {"start": 50.83, "end": 58.39, "en": "Teams must demonstrate real two-way communication with wild animals, using the animals' own signals.", "cn": "参赛团队必须用动物自己的信号，证明能与野生动物进行真正的双向沟通。", "title": "开场白", "words": [{"w": "Teams", "t": 50.83}, {"w": "must", "t": 51.03}, {"w": "demonstrate", "t": 51.37}, {"w": "real", "t": 51.91}, {"w": "two-way", "t": 52.49}, {"w": "communication", "t": 53.39}, {"w": "with", "t": 53.79}, {"w": "wild", "t": 54.37}, {"w": "animals,", "t": 54.63}, {"w": "using", "t": 55.77}, {"w": "the", "t": 56.11}, {"w": "animals'", "t": 56.55}, {"w": "own", "t": 56.77}, {"w": "signals.", "t": 57.07}]}, {"start": 58.39, "end": 63.71, "en": "Not tricks, not guessing, and not teaching a parrot to order pizza.", "cn": "不是耍把戏，不是瞎猜，也不是教鹦鹉点披萨。", "title": "开场白", "words": [{"w": "Not", "t": 58.39}, {"w": "tricks,", "t": 58.61}, {"w": "not", "t": 59.45}, {"w": "guessing,", "t": 59.49}, {"w": "and", "t": 60.49}, {"w": "not", "t": 60.81}, {"w": "teaching", "t": 61.01}, {"w": "a", "t": 61.35}, {"w": "parrot", "t": 61.51}, {"w": "to", "t": 61.99}, {"w": "order", "t": 62.15}, {"w": "pizza.", "t": 62.35}]}, {"start": 63.71, "end": 69.11, "en": "The exchanges must be ethical, repeatable and properly checked.", "cn": "这些交流必须合乎伦理、可以重复，并经过认真验证。", "title": "开场白", "words": [{"w": "The", "t": 63.71}, {"w": "exchanges", "t": 63.83}, {"w": "must", "t": 64.17}, {"w": "be", "t": 64.61}, {"w": "ethical,", "t": 64.83}, {"w": "repeatable", "t": 65.97}, {"w": "and", "t": 67.17}, {"w": "properly", "t": 67.21}, {"w": "checked.", "t": 67.81}]}, {"start": 69.11, "end": 73.07, "en": "At most ten teams will reach the final attempt.", "cn": "最多十支团队能进入最后的尝试。", "title": "开场白", "words": [{"w": "At", "t": 69.11}, {"w": "most", "t": 69.23}, {"w": "ten", "t": 69.91}, {"w": "teams", "t": 70.17}, {"w": "will", "t": 70.63}, {"w": "reach", "t": 70.89}, {"w": "the", "t": 71.09}, {"w": "final", "t": 71.31}, {"w": "attempt.", "t": 71.65}]}, {"start": 73.07, "end": 79.23, "en": "So, should we learn to answer wild animals, or should we quietly leave the room?", "cn": "那么，我们应该学会回应野生动物，还是应该悄悄离开房间？", "title": "开场白", "words": [{"w": "So,", "t": 73.07}, {"w": "should", "t": 73.55}, {"w": "we", "t": 73.81}, {"w": "learn", "t": 73.95}, {"w": "to", "t": 74.35}, {"w": "answer", "t": 74.61}, {"w": "wild", "t": 75.03}, {"w": "animals,", "t": 75.35}, {"w": "or", "t": 76.09}, {"w": "should", "t": 76.31}, {"w": "we", "t": 77.11}, {"w": "quietly", "t": 77.25}, {"w": "leave", "t": 77.87}, {"w": "the", "t": 78.37}, {"w": "room?", "t": 78.57}]}, {"start": 79.58, "end": 82.5, "en": "And I am on Team Space.", "cn": "我是「安静派」。", "title": "开场白", "words": [{"w": "And", "t": 79.58}, {"w": "I", "t": 79.76}, {"w": "am", "t": 80.14}, {"w": "on", "t": 80.58}, {"w": "Team", "t": 80.74}, {"w": "Space.", "t": 81.1}]}, {"start": 82.5, "end": 94.22, "en": "Before anyone pioneer rushes in with a microphone, remember one fundamental fact: the animals never sent us an invitation.", "cn": "在任何先锋举着麦克风冲进去之前，请记住一个根本事实：动物从来没有给我们发过邀请。", "title": "开场白", "words": [{"w": "Before", "t": 82.5}, {"w": "anyone", "t": 82.82}, {"w": "pioneer", "t": 83.44}, {"w": "rushes", "t": 84.32}, {"w": "in", "t": 85.08}, {"w": "with", "t": 85.52}, {"w": "a", "t": 85.74}, {"w": "microphone,", "t": 85.86}, {"w": "remember", "t": 87.1}, {"w": "one", "t": 87.38}, {"w": "fundamental", "t": 88.08}, {"w": "fact:", "t": 88.94}, {"w": "the", "t": 90.26}, {"w": "animals", "t": 90.3}, {"w": "never", "t": 90.78}, {"w": "sent", "t": 91.6}, {"w": "us", "t": 92.22}, {"w": "an", "t": 92.5}, {"w": "invitation.", "t": 92.78}]}, {"start": 94.22, "end": 99.32, "en": "A whale song is not a hotel bell waiting for room service.", "cn": "鲸鱼的歌声不是等着客房服务的酒店铃铛。", "title": "开场白", "words": [{"w": "A", "t": 94.22}, {"w": "whale", "t": 94.24}, {"w": "song", "t": 94.54}, {"w": "is", "t": 95.0}, {"w": "not", "t": 95.46}, {"w": "a", "t": 95.98}, {"w": "hotel", "t": 96.26}, {"w": "bell", "t": 96.52}, {"w": "waiting", "t": 97.02}, {"w": "for", "t": 97.42}, {"w": "room", "t": 97.84}, {"w": "service.", "t": 98.06}]}, {"start": 99.32, "end": 104.06, "en": "An elephant rumble is not a message in our group chat.", "cn": "大象的低鸣也不是我们群聊里的一条消息。", "title": "开场白", "words": [{"w": "An", "t": 99.32}, {"w": "elephant", "t": 99.44}, {"w": "rumble", "t": 99.9}, {"w": "is", "t": 100.52}, {"w": "not", "t": 100.86}, {"w": "a", "t": 101.44}, {"w": "message", "t": 101.74}, {"w": "in", "t": 102.14}, {"w": "our", "t": 102.48}, {"w": "group", "t": 102.6}, {"w": "chat.", "t": 102.88}]}, {"start": 104.06, "end": 112.54, "en": "These signals belong to animal lives that were complete long before our clever machines arrived.", "cn": "这些信号属于动物的生活，而它们的生活早在我们聪明的机器到来之前就已经完整了。", "title": "开场白", "words": [{"w": "These", "t": 104.06}, {"w": "signals", "t": 104.12}, {"w": "belong", "t": 104.6}, {"w": "to", "t": 105.38}, {"w": "animal", "t": 105.78}, {"w": "lives", "t": 106.28}, {"w": "that", "t": 106.82}, {"w": "were", "t": 107.3}, {"w": "complete", "t": 107.48}, {"w": "long", "t": 108.02}, {"w": "before", "t": 108.98}, {"w": "our", "t": 109.8}, {"w": "clever", "t": 110.12}, {"w": "machines", "t": 110.52}, {"w": "arrived.", "t": 111.08}]}, {"start": 112.54, "end": 115.26, "en": "My opponent calls it listening.", "cn": "我的对手称之为倾听。", "title": "开场白", "words": [{"w": "My", "t": 112.54}, {"w": "opponent", "t": 112.76}, {"w": "calls", "t": 113.26}, {"w": "it", "t": 113.72}, {"w": "listening.", "t": 113.94}]}, {"start": 115.26, "end": 121.32, "en": "I ask a simpler question: who gave us permission to join the conversation?", "cn": "我问一个更简单的问题：谁给了我们加入这场对话的许可？", "title": "开场白", "words": [{"w": "I", "t": 115.26}, {"w": "ask", "t": 115.54}, {"w": "a", "t": 115.88}, {"w": "simpler", "t": 116.1}, {"w": "question:", "t": 116.48}, {"w": "who", "t": 117.88}, {"w": "gave", "t": 117.94}, {"w": "us", "t": 118.16}, {"w": "permission", "t": 118.4}, {"w": "to", "t": 118.7}, {"w": "join", "t": 119.5}, {"w": "the", "t": 119.8}, {"w": "conversation?", "t": 120.08}]}, {"start": 127.62, "end": 131.02, "en": "Let me answer that permission question first.", "cn": "让我先回答这个许可问题。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Let", "t": 127.62}, {"w": "me", "t": 127.82}, {"w": "answer", "t": 127.94}, {"w": "that", "t": 128.28}, {"w": "permission", "t": 128.54}, {"w": "question", "t": 128.88}, {"w": "first.", "t": 129.56}]}, {"start": 131.02, "end": 136.4, "en": "The competition says animal participation must always be voluntary.", "cn": "竞赛规定，动物的参与必须始终是自愿的。", "title": "第一回合：听懂能保护吗", "words": [{"w": "The", "t": 131.02}, {"w": "competition", "t": 131.08}, {"w": "says", "t": 131.44}, {"w": "animal", "t": 132.0}, {"w": "participation", "t": 132.44}, {"w": "must", "t": 133.16}, {"w": "always", "t": 133.84}, {"w": "be", "t": 134.48}, {"w": "voluntary.", "t": 134.94}]}, {"start": 136.4, "end": 141.8, "en": "If an animal moves away or shows refusal, the team must stop.", "cn": "如果一只动物走开或表现出拒绝，团队就必须停下。", "title": "第一回合：听懂能保护吗", "words": [{"w": "If", "t": 136.4}, {"w": "an", "t": 136.46}, {"w": "animal", "t": 136.58}, {"w": "moves", "t": 136.88}, {"w": "away", "t": 137.2}, {"w": "or", "t": 137.6}, {"w": "shows", "t": 138.1}, {"w": "refusal,", "t": 138.44}, {"w": "the", "t": 139.68}, {"w": "team", "t": 139.74}, {"w": "must", "t": 140.0}, {"w": "stop.", "t": 140.42}]}, {"start": 141.8, "end": 147.8, "en": "Persisting can mean disqualification, so the animal holds the off switch.", "cn": "继续坚持可能意味着被取消资格，所以开关握在动物手里。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Persisting", "t": 141.8}, {"w": "can", "t": 142.26}, {"w": "mean", "t": 142.76}, {"w": "disqualification,", "t": 142.96}, {"w": "so", "t": 144.54}, {"w": "the", "t": 144.68}, {"w": "animal", "t": 145.06}, {"w": "holds", "t": 145.38}, {"w": "the", "t": 145.74}, {"w": "off", "t": 145.92}, {"w": "switch.", "t": 146.3}]}, {"start": 147.8, "end": 150.68, "en": "That is not disturbance with a smile.", "cn": "这不是带着微笑的打扰。", "title": "第一回合：听懂能保护吗", "words": [{"w": "That", "t": 147.8}, {"w": "is", "t": 147.92}, {"w": "not", "t": 148.06}, {"w": "disturbance", "t": 148.52}, {"w": "with", "t": 149.1}, {"w": "a", "t": 149.5}, {"w": "smile.", "t": 149.6}]}, {"start": 150.68, "end": 156.25, "en": "That is a careful knock on the door, and no answer means we walk away.", "cn": "这是一次小心的敲门，而没有回应就意味着我们转身离开。", "title": "第一回合：听懂能保护吗", "words": [{"w": "That", "t": 150.68}, {"w": "is", "t": 150.74}, {"w": "a", "t": 150.86}, {"w": "careful", "t": 151.0}, {"w": "knock", "t": 151.52}, {"w": "on", "t": 152.04}, {"w": "the", "t": 152.32}, {"w": "door,", "t": 152.46}, {"w": "and", "t": 153.14}, {"w": "no", "t": 153.4}, {"w": "answer", "t": 153.72}, {"w": "means", "t": 154.2}, {"w": "we", "t": 154.58}, {"w": "walk", "t": 154.86}, {"w": "away.", "t": 155.22}]}, {"start": 156.25, "end": 162.58, "en": "Teams must also pass ethics gateways before they even attempt an exchange.", "cn": "团队甚至在尝试交流之前，还必须通过伦理关卡。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Teams", "t": 156.25}, {"w": "must", "t": 156.64}, {"w": "also", "t": 157.0}, {"w": "pass", "t": 157.38}, {"w": "ethics", "t": 157.92}, {"w": "gateways", "t": 158.3}, {"w": "before", "t": 158.98}, {"w": "they", "t": 159.44}, {"w": "even", "t": 159.66}, {"w": "attempt", "t": 160.08}, {"w": "an", "t": 160.52}, {"w": "exchange.", "t": 160.94}]}, {"start": 162.58, "end": 166.32, "en": "Now imagine what careful listening could inform.", "cn": "现在想象一下，认真的倾听能告知我们什么。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Now", "t": 162.58}, {"w": "imagine", "t": 162.84}, {"w": "what", "t": 163.36}, {"w": "careful", "t": 163.6}, {"w": "listening", "t": 164.04}, {"w": "could", "t": 164.72}, {"w": "inform.", "t": 165.02}]}, {"start": 166.32, "end": 172.42, "en": "A ship and a whale could warn each other when migration routes cross busy shipping lanes.", "cn": "当迁徙路线穿过繁忙的航道时，船和鲸鱼可以互相警告。", "title": "第一回合：听懂能保护吗", "words": [{"w": "A", "t": 166.32}, {"w": "ship", "t": 166.4}, {"w": "and", "t": 166.76}, {"w": "a", "t": 167.08}, {"w": "whale", "t": 167.2}, {"w": "could", "t": 167.52}, {"w": "warn", "t": 167.86}, {"w": "each", "t": 168.22}, {"w": "other", "t": 168.54}, {"w": "when", "t": 168.8}, {"w": "migration", "t": 169.06}, {"w": "routes", "t": 169.58}, {"w": "cross", "t": 170.24}, {"w": "busy", "t": 170.42}, {"w": "shipping", "t": 170.78}, {"w": "lanes.", "t": 171.28}]}, {"start": 172.42, "end": 178.8, "en": "Farmers and elephants could signal each other and avoid a midnight argument over crops.", "cn": "农民和大象可以互相发信号，避免半夜为庄稼吵架。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Farmers", "t": 172.42}, {"w": "and", "t": 172.76}, {"w": "elephants", "t": 173.18}, {"w": "could", "t": 173.68}, {"w": "signal", "t": 174.06}, {"w": "each", "t": 174.38}, {"w": "other", "t": 174.82}, {"w": "and", "t": 175.1}, {"w": "avoid", "t": 175.34}, {"w": "a", "t": 176.0}, {"w": "midnight", "t": 176.18}, {"w": "argument", "t": 176.54}, {"w": "over", "t": 177.14}, {"w": "crops.", "t": 177.48}]}, {"start": 178.8, "end": 189.98, "en": "Scientists have spent decades listening, and modern artificial intelligence, sensing tools and field biology finally give us better ears.", "cn": "科学家已经花了几十年倾听，而现代人工智能、传感技术和野外生物学终于给了我们更好的耳朵。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Scientists", "t": 178.8}, {"w": "have", "t": 179.4}, {"w": "spent", "t": 179.78}, {"w": "decades", "t": 180.04}, {"w": "listening,", "t": 180.48}, {"w": "and", "t": 181.96}, {"w": "modern", "t": 182.12}, {"w": "artificial", "t": 182.52}, {"w": "intelligence,", "t": 183.04}, {"w": "sensing", "t": 183.86}, {"w": "tools", "t": 184.66}, {"w": "and", "t": 185.38}, {"w": "field", "t": 185.62}, {"w": "biology", "t": 185.94}, {"w": "finally", "t": 186.26}, {"w": "give", "t": 187.64}, {"w": "us", "t": 187.96}, {"w": "better", "t": 188.18}, {"w": "ears.", "t": 188.52}]}, {"start": 189.98, "end": 193.76, "en": "This competition does not demand a weekend miracle.", "cn": "这场竞赛不是要求一个周末的奇迹。", "title": "第一回合：听懂能保护吗", "words": [{"w": "This", "t": 189.98}, {"w": "competition", "t": 190.14}, {"w": "does", "t": 190.54}, {"w": "not", "t": 191.02}, {"w": "demand", "t": 191.44}, {"w": "a", "t": 191.9}, {"w": "weekend", "t": 192.16}, {"w": "miracle.", "t": 192.4}]}, {"start": 193.76, "end": 203.36, "en": "It gives teams three years to observe first, test ideas carefully, and pass ethics reviews before attempting a reply.", "cn": "它给团队三年时间，先观察、再验证想法，只有通过伦理审查才能尝试回应。", "title": "第一回合：听懂能保护吗", "words": [{"w": "It", "t": 193.76}, {"w": "gives", "t": 193.92}, {"w": "teams", "t": 194.1}, {"w": "three", "t": 194.36}, {"w": "years", "t": 195.04}, {"w": "to", "t": 195.58}, {"w": "observe", "t": 195.92}, {"w": "first,", "t": 196.18}, {"w": "test", "t": 197.32}, {"w": "ideas", "t": 197.58}, {"w": "carefully,", "t": 198.06}, {"w": "and", "t": 199.14}, {"w": "pass", "t": 199.4}, {"w": "ethics", "t": 199.68}, {"w": "reviews", "t": 200.12}, {"w": "before", "t": 200.66}, {"w": "attempting", "t": 201.14}, {"w": "a", "t": 201.88}, {"w": "reply.", "t": 202.14}]}, {"start": 203.36, "end": 207.56, "en": "Today we protect animals by guessing what they need.", "cn": "今天我们靠猜测动物需要什么来保护它们。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Today", "t": 203.36}, {"w": "we", "t": 204.02}, {"w": "protect", "t": 204.36}, {"w": "animals", "t": 204.68}, {"w": "by", "t": 205.12}, {"w": "guessing", "t": 205.52}, {"w": "what", "t": 205.98}, {"w": "they", "t": 206.44}, {"w": "need.", "t": 206.62}]}, {"start": 207.56, "end": 218.0, "en": "Tomorrow an eagle, a wolf or a whale might tell us where danger is, what hurts, or when our noise becomes too much.", "cn": "明天，一只鹰、一匹狼或一头鲸鱼也许能告诉我们危险在哪里、哪里疼，或者我们的噪音什么时候变得太大了。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Tomorrow", "t": 207.56}, {"w": "an", "t": 208.2}, {"w": "eagle,", "t": 208.62}, {"w": "a", "t": 209.5}, {"w": "wolf", "t": 209.52}, {"w": "or", "t": 210.18}, {"w": "a", "t": 210.22}, {"w": "whale", "t": 210.34}, {"w": "might", "t": 210.74}, {"w": "tell", "t": 211.4}, {"w": "us", "t": 211.7}, {"w": "where", "t": 211.9}, {"w": "danger", "t": 212.22}, {"w": "is,", "t": 212.54}, {"w": "what", "t": 213.2}, {"w": "hurts,", "t": 213.56}, {"w": "or", "t": 213.98}, {"w": "when", "t": 214.48}, {"w": "our", "t": 215.1}, {"w": "noise", "t": 215.24}, {"w": "becomes", "t": 215.6}, {"w": "too", "t": 216.22}, {"w": "much.", "t": 216.64}]}, {"start": 218.0, "end": 222.23, "en": "Guessing is kind, but understanding is kinder.", "cn": "猜测是善意的，但理解更善意。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Guessing", "t": 218.0}, {"w": "is", "t": 218.34}, {"w": "kind,", "t": 218.6}, {"w": "but", "t": 219.54}, {"w": "understanding", "t": 219.66}, {"w": "is", "t": 220.42}, {"w": "kinder.", "t": 221.22}]}, {"start": 222.58, "end": 226.68, "en": "My opponent makes it sound like a polite knock.", "cn": "我的对手把它说得像一次礼貌的敲门。", "title": "第一回合：听懂能保护吗", "words": [{"w": "My", "t": 222.58}, {"w": "opponent", "t": 222.84}, {"w": "makes", "t": 223.24}, {"w": "it", "t": 223.58}, {"w": "sound", "t": 223.84}, {"w": "like", "t": 224.08}, {"w": "a", "t": 224.54}, {"w": "polite", "t": 224.86}, {"w": "knock.", "t": 225.46}]}, {"start": 226.68, "end": 230.88, "en": "But who decides whether the knock was welcome?", "cn": "但谁来决定这次敲门是否受欢迎呢？", "title": "第一回合：听懂能保护吗", "words": [{"w": "But", "t": 226.68}, {"w": "who", "t": 227.06}, {"w": "decides", "t": 227.58}, {"w": "whether", "t": 227.96}, {"w": "the", "t": 228.58}, {"w": "knock", "t": 228.88}, {"w": "was", "t": 229.26}, {"w": "welcome?", "t": 229.5}]}, {"start": 230.88, "end": 237.92, "en": "Humans write the rules, humans employ the machines, and humans collect the prize.", "cn": "人类制定规则，人类使用机器，人类领取奖金。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Humans", "t": 230.88}, {"w": "write", "t": 231.3}, {"w": "the", "t": 231.68}, {"w": "rules,", "t": 231.88}, {"w": "humans", "t": 232.96}, {"w": "employ", "t": 233.26}, {"w": "the", "t": 233.78}, {"w": "machines,", "t": 234.0}, {"w": "and", "t": 235.08}, {"w": "humans", "t": 235.22}, {"w": "collect", "t": 235.76}, {"w": "the", "t": 236.14}, {"w": "prize.", "t": 236.42}]}, {"start": 237.92, "end": 245.0, "en": "An animal may approach because it is curious, confused or hoping for food.", "cn": "一只动物靠近，可能是因为好奇、困惑，或者希望得到食物。", "title": "第一回合：听懂能保护吗", "words": [{"w": "An", "t": 237.92}, {"w": "animal", "t": 237.96}, {"w": "may", "t": 238.46}, {"w": "approach", "t": 238.94}, {"w": "because", "t": 239.46}, {"w": "it", "t": 240.0}, {"w": "is", "t": 240.38}, {"w": "curious,", "t": 240.5}, {"w": "confused", "t": 241.58}, {"w": "or", "t": 242.72}, {"w": "hoping", "t": 242.82}, {"w": "for", "t": 243.34}, {"w": "food.", "t": 243.68}]}, {"start": 245.0, "end": 251.04, "en": "That is not informed consent, and it is certainly not a signed agreement.", "cn": "那不是知情同意，当然也不是一份签好的协议。", "title": "第一回合：听懂能保护吗", "words": [{"w": "That", "t": 245.0}, {"w": "is", "t": 245.24}, {"w": "not", "t": 245.4}, {"w": "informed", "t": 245.96}, {"w": "consent,", "t": 246.42}, {"w": "and", "t": 247.32}, {"w": "it", "t": 247.76}, {"w": "is", "t": 248.24}, {"w": "certainly", "t": 248.36}, {"w": "not", "t": 248.9}, {"w": "a", "t": 249.52}, {"w": "signed", "t": 249.72}, {"w": "agreement.", "t": 250.0}]}, {"start": 251.04, "end": 256.36, "en": "Calling every approach voluntary does not make it so.", "cn": "把每一次靠近都称为自愿，并不能让它真的变成自愿。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Calling", "t": 251.04}, {"w": "every", "t": 251.48}, {"w": "approach", "t": 252.18}, {"w": "voluntary", "t": 252.78}, {"w": "does", "t": 253.24}, {"w": "not", "t": 254.02}, {"w": "make", "t": 254.58}, {"w": "it", "t": 254.9}, {"w": "so.", "t": 255.08}]}, {"start": 256.36, "end": 261.42, "en": "There is also the needle in this haystack: meaning.", "cn": "这堆干草里还有一根针：意义。", "title": "第一回合：听懂能保护吗", "words": [{"w": "There", "t": 256.36}, {"w": "is", "t": 256.66}, {"w": "also", "t": 257.02}, {"w": "the", "t": 257.4}, {"w": "needle", "t": 257.62}, {"w": "in", "t": 258.12}, {"w": "this", "t": 258.62}, {"w": "haystack:", "t": 258.78}, {"w": "meaning.", "t": 259.92}]}, {"start": 261.42, "end": 269.48, "en": "A signal may warn of danger, call a friend, or simply say that lunch was excellent.", "cn": "一个信号可能是在警告危险、呼唤朋友，或者只是说午餐很棒。", "title": "第一回合：听懂能保护吗", "words": [{"w": "A", "t": 261.42}, {"w": "signal", "t": 261.52}, {"w": "may", "t": 261.92}, {"w": "warn", "t": 262.36}, {"w": "of", "t": 262.86}, {"w": "danger,", "t": 263.06}, {"w": "call", "t": 264.18}, {"w": "a", "t": 264.34}, {"w": "friend,", "t": 264.52}, {"w": "or", "t": 265.0}, {"w": "simply", "t": 265.58}, {"w": "say", "t": 266.28}, {"w": "that", "t": 267.06}, {"w": "lunch", "t": 267.3}, {"w": "was", "t": 267.64}, {"w": "excellent.", "t": 267.96}]}, {"start": 269.48, "end": 277.8, "en": "If we answer wrongly, we may teach wild animals that humans are part of their social world.", "cn": "如果我们答错了，就可能教会野生动物，人类是它们社交世界的一部分。", "title": "第一回合：听懂能保护吗", "words": [{"w": "If", "t": 269.48}, {"w": "we", "t": 269.74}, {"w": "answer", "t": 269.9}, {"w": "wrongly,", "t": 270.4}, {"w": "we", "t": 271.62}, {"w": "may", "t": 271.8}, {"w": "teach", "t": 272.46}, {"w": "wild", "t": 272.84}, {"w": "animals", "t": 273.16}, {"w": "that", "t": 273.72}, {"w": "humans", "t": 274.22}, {"w": "are", "t": 274.78}, {"w": "part", "t": 275.16}, {"w": "of", "t": 275.62}, {"w": "their", "t": 275.86}, {"w": "social", "t": 276.04}, {"w": "world.", "t": 276.46}]}, {"start": 277.8, "end": 281.6, "en": "And there is a quieter danger too.", "cn": "还有一种更安静的危险。", "title": "第一回合：听懂能保护吗", "words": [{"w": "And", "t": 277.8}, {"w": "there", "t": 278.32}, {"w": "is", "t": 278.92}, {"w": "a", "t": 279.22}, {"w": "quieter", "t": 279.42}, {"w": "danger", "t": 279.88}, {"w": "too.", "t": 280.36}]}, {"start": 281.6, "end": 292.88, "en": "Every hour spent performing for our machines is an hour not spent feeding, resting, mating or teaching the young.", "cn": "为我们的机器表演的每一个小时，都是没有花在进食、休息、交配或教导幼崽上的一个小时。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Every", "t": 281.6}, {"w": "hour", "t": 281.88}, {"w": "spent", "t": 282.46}, {"w": "performing", "t": 283.04}, {"w": "for", "t": 283.88}, {"w": "our", "t": 284.22}, {"w": "machines", "t": 284.34}, {"w": "is", "t": 284.78}, {"w": "an", "t": 285.44}, {"w": "hour", "t": 286.12}, {"w": "not", "t": 286.46}, {"w": "spent", "t": 287.0}, {"w": "feeding,", "t": 287.58}, {"w": "resting,", "t": 288.2}, {"w": "mating", "t": 290.08}, {"w": "or", "t": 290.48}, {"w": "teaching", "t": 291.04}, {"w": "the", "t": 291.56}, {"w": "young.", "t": 291.88}]}, {"start": 292.88, "end": 303.58, "en": "Even a friendly interruption is still an interruption, and wild lives run on tight budgets of time and energy.", "cn": "即使是友好的打断也仍然是打断，而野外生活的时间和能量预算都很紧张。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Even", "t": 292.88}, {"w": "a", "t": 293.32}, {"w": "friendly", "t": 293.46}, {"w": "interruption", "t": 294.14}, {"w": "is", "t": 294.82}, {"w": "still", "t": 295.36}, {"w": "an", "t": 296.1}, {"w": "interruption,", "t": 296.34}, {"w": "and", "t": 297.78}, {"w": "wild", "t": 298.02}, {"w": "lives", "t": 298.5}, {"w": "run", "t": 299.1}, {"w": "on", "t": 299.48}, {"w": "tight", "t": 299.68}, {"w": "budgets", "t": 300.26}, {"w": "of", "t": 300.76}, {"w": "time", "t": 301.24}, {"w": "and", "t": 301.84}, {"w": "energy.", "t": 302.36}]}, {"start": 303.58, "end": 306.68, "en": "That lesson can be dangerous.", "cn": "这一课可能很危险。", "title": "第一回合：听懂能保护吗", "words": [{"w": "That", "t": 303.58}, {"w": "lesson", "t": 303.88}, {"w": "can", "t": 304.5}, {"w": "be", "t": 305.0}, {"w": "dangerous.", "t": 305.18}]}, {"start": 306.68, "end": 317.1, "en": "An athletic young elephant that trusts our signals may walk toward roads, farms or people who mean it harm.", "cn": "一头健壮的年轻大象如果信任我们的信号，可能会走向公路、农田，或者心怀恶意的人。", "title": "第一回合：听懂能保护吗", "words": [{"w": "An", "t": 306.68}, {"w": "athletic", "t": 306.7}, {"w": "young", "t": 307.46}, {"w": "elephant", "t": 307.92}, {"w": "that", "t": 308.58}, {"w": "trusts", "t": 308.92}, {"w": "our", "t": 309.46}, {"w": "signals", "t": 309.86}, {"w": "may", "t": 310.26}, {"w": "walk", "t": 311.16}, {"w": "toward", "t": 311.66}, {"w": "roads,", "t": 312.0}, {"w": "farms", "t": 312.5}, {"w": "or", "t": 313.78}, {"w": "people", "t": 313.8}, {"w": "who", "t": 314.34}, {"w": "mean", "t": 314.76}, {"w": "it", "t": 315.16}, {"w": "harm.", "t": 315.36}]}, {"start": 317.1, "end": 328.94, "en": "Curiosity is lovely in a classroom, but in the wild it can violate the one rule that keeps animals safe: keep your distance.", "cn": "好奇心在教室里很可爱，但在野外，它可能违反那条让动物安全的唯一规则：保持距离。", "title": "第一回合：听懂能保护吗", "words": [{"w": "Curiosity", "t": 317.1}, {"w": "is", "t": 317.15}, {"w": "lovely", "t": 317.7}, {"w": "in", "t": 318.24}, {"w": "a", "t": 319.0}, {"w": "classroom,", "t": 319.08}, {"w": "but", "t": 320.1}, {"w": "in", "t": 320.26}, {"w": "the", "t": 320.9}, {"w": "wild", "t": 321.04}, {"w": "it", "t": 321.52}, {"w": "can", "t": 322.08}, {"w": "violate", "t": 322.32}, {"w": "the", "t": 322.72}, {"w": "one", "t": 323.22}, {"w": "rule", "t": 323.74}, {"w": "that", "t": 324.3}, {"w": "keeps", "t": 324.72}, {"w": "animals", "t": 325.12}, {"w": "safe:", "t": 325.64}, {"w": "keep", "t": 326.92}, {"w": "your", "t": 327.14}, {"w": "distance.", "t": 327.54}]}, {"start": 334.92, "end": 337.98, "en": "So what does respect look like?", "cn": "那么，尊重是什么样子呢？", "title": "第二回合：谁来决定停", "words": [{"w": "So", "t": 334.92}, {"w": "what", "t": 335.66}, {"w": "does", "t": 335.92}, {"w": "respect", "t": 336.12}, {"w": "look", "t": 336.48}, {"w": "like?", "t": 336.96}]}, {"start": 337.98, "end": 345.28, "en": "It looks like watching quietly, protecting homes, and fixing our own behaviour first.", "cn": "它看起来是安静地观察、保护家园，并先改正我们自己的行为。", "title": "第二回合：谁来决定停", "words": [{"w": "It", "t": 337.98}, {"w": "looks", "t": 338.12}, {"w": "like", "t": 338.34}, {"w": "watching", "t": 338.58}, {"w": "quietly,", "t": 339.1}, {"w": "protecting", "t": 340.44}, {"w": "homes,", "t": 340.88}, {"w": "and", "t": 342.1}, {"w": "fixing", "t": 342.2}, {"w": "our", "t": 342.8}, {"w": "own", "t": 343.08}, {"w": "behaviour", "t": 343.6}, {"w": "first.", "t": 343.76}]}, {"start": 345.28, "end": 355.72, "en": "We already know ships are loud, farms need fences, and forests should not become laundry rooms for human rubbish.", "cn": "我们已经知道船很吵、农田需要围栏，森林不该变成人类垃圾的洗衣房。", "title": "第二回合：谁来决定停", "words": [{"w": "We", "t": 345.28}, {"w": "already", "t": 345.5}, {"w": "know", "t": 345.8}, {"w": "ships", "t": 346.4}, {"w": "are", "t": 346.9}, {"w": "loud,", "t": 347.22}, {"w": "farms", "t": 348.18}, {"w": "need", "t": 348.42}, {"w": "fences,", "t": 348.92}, {"w": "and", "t": 350.32}, {"w": "forests", "t": 350.5}, {"w": "should", "t": 350.92}, {"w": "not", "t": 351.52}, {"w": "become", "t": 352.06}, {"w": "laundry", "t": 352.56}, {"w": "rooms", "t": 353.12}, {"w": "for", "t": 353.7}, {"w": "human", "t": 354.02}, {"w": "rubbish.", "t": 354.32}]}, {"start": 355.72, "end": 361.69, "en": "We do not need a whale to register a complaint before we slow a ship down.", "cn": "我们不需要等鲸鱼登记投诉，才把船慢下来。", "title": "第二回合：谁来决定停", "words": [{"w": "We", "t": 355.72}, {"w": "do", "t": 355.96}, {"w": "not", "t": 356.12}, {"w": "need", "t": 356.54}, {"w": "a", "t": 356.8}, {"w": "whale", "t": 356.9}, {"w": "to", "t": 357.36}, {"w": "register", "t": 357.82}, {"w": "a", "t": 358.18}, {"w": "complaint", "t": 358.48}, {"w": "before", "t": 358.86}, {"w": "we", "t": 359.56}, {"w": "slow", "t": 359.84}, {"w": "a", "t": 360.28}, {"w": "ship", "t": 360.6}, {"w": "down.", "t": 360.86}]}, {"start": 361.69, "end": 368.96, "en": "We do not need an elephant to send a message before we leave a safe path between farms.", "cn": "我们不需要等大象发来消息，才在农田之间留出一条安全的路。", "title": "第二回合：谁来决定停", "words": [{"w": "We", "t": 361.69}, {"w": "do", "t": 362.12}, {"w": "not", "t": 362.3}, {"w": "need", "t": 362.68}, {"w": "an", "t": 362.94}, {"w": "elephant", "t": 363.1}, {"w": "to", "t": 363.6}, {"w": "send", "t": 364.24}, {"w": "a", "t": 364.42}, {"w": "message", "t": 364.58}, {"w": "before", "t": 365.12}, {"w": "we", "t": 365.66}, {"w": "leave", "t": 365.88}, {"w": "a", "t": 366.12}, {"w": "safe", "t": 366.3}, {"w": "path", "t": 366.66}, {"w": "between", "t": 367.22}, {"w": "farms.", "t": 367.64}]}, {"start": 368.96, "end": 376.26, "en": "Waiting for animals to explain the obvious is not respect; it is delay.", "cn": "等动物来解释显而易见的事不是尊重，那是拖延。", "title": "第二回合：谁来决定停", "words": [{"w": "Waiting", "t": 368.96}, {"w": "for", "t": 369.36}, {"w": "animals", "t": 369.78}, {"w": "to", "t": 370.3}, {"w": "explain", "t": 370.7}, {"w": "the", "t": 371.32}, {"w": "obvious", "t": 371.7}, {"w": "is", "t": 372.28}, {"w": "not", "t": 372.68}, {"w": "respect;", "t": 373.3}, {"w": "it", "t": 374.24}, {"w": "is", "t": 374.46}, {"w": "delay.", "t": 374.64}]}, {"start": 376.26, "end": 380.56, "en": "And once a tool exists, who controls it?", "cn": "而且，一旦工具存在，谁来控制它呢？", "title": "第二回合：谁来决定停", "words": [{"w": "And", "t": 376.26}, {"w": "once", "t": 376.54}, {"w": "a", "t": 377.06}, {"w": "tool", "t": 377.3}, {"w": "exists,", "t": 377.58}, {"w": "who", "t": 378.82}, {"w": "controls", "t": 379.06}, {"w": "it?", "t": 379.44}]}, {"start": 380.56, "end": 387.99, "en": "The competition bans weaponising animals or using them for military purposes, which is good.", "cn": "竞赛禁止把动物武器化或用于军事目的，这很好。", "title": "第二回合：谁来决定停", "words": [{"w": "The", "t": 380.56}, {"w": "competition", "t": 380.7}, {"w": "bans", "t": 381.14}, {"w": "weaponising", "t": 382.35}, {"w": "animals", "t": 382.84}, {"w": "or", "t": 383.44}, {"w": "using", "t": 383.96}, {"w": "them", "t": 384.6}, {"w": "for", "t": 384.92}, {"w": "military", "t": 385.16}, {"w": "purposes,", "t": 385.54}, {"w": "which", "t": 386.34}, {"w": "is", "t": 386.84}, {"w": "good.", "t": 387.0}]}, {"start": 387.99, "end": 395.58, "en": "But a ban inside one prize cannot govern every copycat outside it.", "cn": "但一个奖项内部的禁令，管不住外面每一个模仿者。", "title": "第二回合：谁来决定停", "words": [{"w": "But", "t": 387.99}, {"w": "a", "t": 388.46}, {"w": "ban", "t": 388.82}, {"w": "inside", "t": 389.24}, {"w": "one", "t": 389.76}, {"w": "prize", "t": 390.26}, {"w": "cannot", "t": 390.82}, {"w": "govern", "t": 391.46}, {"w": "every", "t": 392.3}, {"w": "copycat", "t": 392.98}, {"w": "outside", "t": 393.92}, {"w": "it.", "t": 394.38}]}, {"start": 395.58, "end": 405.96, "en": "My opponent promises that animals can refuse, but refusal must be noticed by the very people hoping for a breakthrough.", "cn": "我的对手保证动物可以拒绝，但拒绝必须被那些正盼着突破的人注意到。", "title": "第二回合：谁来决定停", "words": [{"w": "My", "t": 395.58}, {"w": "opponent", "t": 395.9}, {"w": "promises", "t": 396.46}, {"w": "that", "t": 397.28}, {"w": "animals", "t": 397.82}, {"w": "can", "t": 398.3}, {"w": "refuse,", "t": 398.64}, {"w": "but", "t": 399.66}, {"w": "refusal", "t": 399.8}, {"w": "must", "t": 400.62}, {"w": "be", "t": 401.32}, {"w": "noticed", "t": 401.7}, {"w": "by", "t": 402.18}, {"w": "the", "t": 402.64}, {"w": "very", "t": 402.8}, {"w": "people", "t": 403.22}, {"w": "hoping", "t": 403.88}, {"w": "for", "t": 404.16}, {"w": "a", "t": 404.6}, {"w": "breakthrough.", "t": 404.7}]}, {"start": 405.96, "end": 415.18, "en": "A tired researcher, a ticking clock and a huge prize are not a recipe for perfect patience.", "cn": "疲惫的研究者、滴答作响的时钟和巨额奖金，并不是完美耐心的配方。", "title": "第二回合：谁来决定停", "words": [{"w": "A", "t": 405.96}, {"w": "tired", "t": 406.12}, {"w": "researcher,", "t": 406.46}, {"w": "a", "t": 408.06}, {"w": "ticking", "t": 408.11}, {"w": "clock", "t": 408.8}, {"w": "and", "t": 409.52}, {"w": "a", "t": 409.7}, {"w": "huge", "t": 410.14}, {"w": "prize", "t": 410.64}, {"w": "are", "t": 411.06}, {"w": "not", "t": 411.64}, {"w": "a", "t": 412.32}, {"w": "recipe", "t": 412.62}, {"w": "for", "t": 413.02}, {"w": "perfect", "t": 413.4}, {"w": "patience.", "t": 413.84}]}, {"start": 415.18, "end": 421.44, "en": "Good rules matter, yet incentives whisper loudly too.", "cn": "好规则很重要，但激励的低语也很响亮。", "title": "第二回合：谁来决定停", "words": [{"w": "Good", "t": 415.18}, {"w": "rules", "t": 415.6}, {"w": "matter,", "t": 415.96}, {"w": "yet", "t": 417.1}, {"w": "incentives", "t": 417.38}, {"w": "whisper", "t": 418.08}, {"w": "loudly", "t": 418.84}, {"w": "too.", "t": 419.58}]}, {"start": 421.44, "end": 426.92, "en": "An old acquaintance of mine says every new door needs a lock.", "cn": "我的一位老熟人说，每扇新门都需要一把锁。", "title": "第二回合：谁来决定停", "words": [{"w": "An", "t": 421.44}, {"w": "old", "t": 421.49}, {"w": "acquaintance", "t": 421.86}, {"w": "of", "t": 422.28}, {"w": "mine", "t": 422.68}, {"w": "says", "t": 422.86}, {"w": "every", "t": 423.92}, {"w": "new", "t": 424.2}, {"w": "door", "t": 424.62}, {"w": "needs", "t": 425.14}, {"w": "a", "t": 425.66}, {"w": "lock.", "t": 425.92}]}, {"start": 426.92, "end": 435.8, "en": "This door opens into another species' private life, and we have not yet proved we can guard the key.", "cn": "这扇门通向另一个物种的私人生活，而我们还没有证明自己能守好这把钥匙。", "title": "第二回合：谁来决定停", "words": [{"w": "This", "t": 426.92}, {"w": "door", "t": 427.26}, {"w": "opens", "t": 427.6}, {"w": "into", "t": 428.14}, {"w": "another", "t": 428.64}, {"w": "species'", "t": 429.24}, {"w": "private", "t": 430.38}, {"w": "life,", "t": 430.62}, {"w": "and", "t": 431.52}, {"w": "we", "t": 431.54}, {"w": "have", "t": 432.22}, {"w": "not", "t": 432.38}, {"w": "yet", "t": 432.96}, {"w": "proved", "t": 433.3}, {"w": "we", "t": 433.72}, {"w": "can", "t": 434.06}, {"w": "guard", "t": 434.28}, {"w": "the", "t": 434.72}, {"w": "key.", "t": 435.06}]}, {"start": 436.15, "end": 439.95, "en": "My opponent is right that we should fix our behaviour now.", "cn": "我的对手说得对，我们现在就应该改正自己的行为。", "title": "第二回合：谁来决定停", "words": [{"w": "My", "t": 436.15}, {"w": "opponent", "t": 436.37}, {"w": "is", "t": 436.71}, {"w": "right", "t": 436.99}, {"w": "that", "t": 437.27}, {"w": "we", "t": 437.65}, {"w": "should", "t": 437.97}, {"w": "fix", "t": 438.15}, {"w": "our", "t": 438.41}, {"w": "behaviour", "t": 438.76}, {"w": "now.", "t": 438.91}]}, {"start": 439.95, "end": 445.11, "en": "But that is an argument for listening sooner, not for covering our ears.", "cn": "但那是更早倾听的理由，而不是捂住耳朵的理由。", "title": "第二回合：谁来决定停", "words": [{"w": "But", "t": 439.95}, {"w": "that", "t": 440.33}, {"w": "is", "t": 440.73}, {"w": "an", "t": 440.87}, {"w": "argument", "t": 441.01}, {"w": "for", "t": 441.31}, {"w": "listening", "t": 441.57}, {"w": "sooner,", "t": 441.79}, {"w": "not", "t": 442.95}, {"w": "for", "t": 443.07}, {"w": "covering", "t": 443.33}, {"w": "our", "t": 443.83}, {"w": "ears.", "t": 444.09}]}, {"start": 445.11, "end": 451.69, "en": "A fence helps, yet an elephant may know a better path that no human map has noticed.", "cn": "围栏有帮助，但大象可能知道一条人类地图没有注意到的更好的路。", "title": "第二回合：谁来决定停", "words": [{"w": "A", "t": 445.11}, {"w": "fence", "t": 445.27}, {"w": "helps,", "t": 445.49}, {"w": "yet", "t": 446.17}, {"w": "an", "t": 446.47}, {"w": "elephant", "t": 446.81}, {"w": "may", "t": 447.15}, {"w": "know", "t": 447.55}, {"w": "a", "t": 447.81}, {"w": "better", "t": 447.95}, {"w": "path", "t": 448.29}, {"w": "that", "t": 448.77}, {"w": "no", "t": 449.11}, {"w": "human", "t": 449.51}, {"w": "map", "t": 449.85}, {"w": "has", "t": 450.19}, {"w": "noticed.", "t": 450.47}]}, {"start": 451.69, "end": 455.73, "en": "She warns that tools can be misused, and I agree.", "cn": "她警告说工具可能被滥用，我同意。", "title": "第二回合：谁来决定停", "words": [{"w": "She", "t": 451.69}, {"w": "warns", "t": 452.03}, {"w": "that", "t": 452.35}, {"w": "tools", "t": 452.65}, {"w": "can", "t": 453.01}, {"w": "be", "t": 453.37}, {"w": "misused,", "t": 453.53}, {"w": "and", "t": 454.17}, {"w": "I", "t": 454.55}, {"w": "agree.", "t": 454.89}]}, {"start": 455.73, "end": 463.83, "en": "That is exactly why the rules demand ethics reviews, welfare checks and a total ban on military use.", "cn": "这正是规则要求伦理审查、福利检查，并完全禁止军事用途的原因。", "title": "第二回合：谁来决定停", "words": [{"w": "That", "t": 455.73}, {"w": "is", "t": 456.01}, {"w": "exactly", "t": 456.13}, {"w": "why", "t": 456.61}, {"w": "the", "t": 457.09}, {"w": "rules", "t": 457.23}, {"w": "demand", "t": 457.51}, {"w": "ethics", "t": 457.95}, {"w": "reviews,", "t": 458.57}, {"w": "welfare", "t": 459.63}, {"w": "checks", "t": 459.91}, {"w": "and", "t": 460.67}, {"w": "a", "t": 460.87}, {"w": "total", "t": 461.27}, {"w": "ban", "t": 461.65}, {"w": "on", "t": 462.11}, {"w": "military", "t": 462.39}, {"w": "use.", "t": 462.65}]}, {"start": 463.83, "end": 471.33, "en": "A careful adjustment to the rules is better than pretending the science will politely disappear.", "cn": "对规则做一次认真的调整，比假装这门科学会礼貌地消失要好。", "title": "第二回合：谁来决定停", "words": [{"w": "A", "t": 463.83}, {"w": "careful", "t": 464.27}, {"w": "adjustment", "t": 464.77}, {"w": "to", "t": 465.39}, {"w": "the", "t": 465.73}, {"w": "rules", "t": 465.83}, {"w": "is", "t": 466.11}, {"w": "better", "t": 466.49}, {"w": "than", "t": 467.19}, {"w": "pretending", "t": 467.53}, {"w": "the", "t": 467.93}, {"w": "science", "t": 468.37}, {"w": "will", "t": 468.73}, {"w": "politely", "t": 469.03}, {"w": "disappear.", "t": 469.53}]}, {"start": 471.33, "end": 476.25, "en": "She also worries that an answer may be in vain if we misunderstand.", "cn": "她还担心，如果我们误解了，回应可能是徒劳的。", "title": "第二回合：谁来决定停", "words": [{"w": "She", "t": 471.33}, {"w": "also", "t": 471.47}, {"w": "worries", "t": 471.61}, {"w": "that", "t": 472.09}, {"w": "an", "t": 472.41}, {"w": "answer", "t": 472.69}, {"w": "may", "t": 473.07}, {"w": "be", "t": 473.33}, {"w": "in", "t": 473.47}, {"w": "vain", "t": 473.63}, {"w": "if", "t": 473.99}, {"w": "we", "t": 474.39}, {"w": "misunderstand.", "t": 474.53}]}, {"start": 476.25, "end": 486.97, "en": "But the winning test is strict: both sides must interpret signals, respond, and shape what happens next, again and again.", "cn": "但获胜的考验很严格：双方都必须理解信号、作出回应，并一次次影响接下来发生的事。", "title": "第二回合：谁来决定停", "words": [{"w": "But", "t": 476.25}, {"w": "the", "t": 476.47}, {"w": "winning", "t": 476.77}, {"w": "test", "t": 477.09}, {"w": "is", "t": 477.43}, {"w": "strict:", "t": 477.77}, {"w": "both", "t": 479.01}, {"w": "sides", "t": 479.19}, {"w": "must", "t": 479.71}, {"w": "interpret", "t": 480.07}, {"w": "signals,", "t": 480.55}, {"w": "respond,", "t": 481.89}, {"w": "and", "t": 482.85}, {"w": "shape", "t": 482.9}, {"w": "what", "t": 483.49}, {"w": "happens", "t": 483.75}, {"w": "next,", "t": 484.05}, {"w": "again", "t": 484.89}, {"w": "and", "t": 485.25}, {"w": "again.", "t": 485.69}]}, {"start": 486.97, "end": 491.0, "en": "A lucky guess does not win ten million dollars.", "cn": "一次幸运的猜测赢不了一千万美元。", "title": "第二回合：谁来决定停", "words": [{"w": "A", "t": 486.97}, {"w": "lucky", "t": 487.03}, {"w": "guess", "t": 487.27}, {"w": "does", "t": 487.75}, {"w": "not", "t": 488.03}, {"w": "win", "t": 488.62}, {"w": "ten", "t": 489.22}, {"w": "million", "t": 489.81}, {"w": "dollars.", "t": 490.4}]}, {"start": 491.0, "end": 496.93, "en": "Nor does listening replace fences, quiet oceans or protected forests.", "cn": "倾听也不能取代围栏、安静的海洋或受保护的森林。", "title": "第二回合：谁来决定停", "words": [{"w": "Nor", "t": 491.0}, {"w": "does", "t": 491.59}, {"w": "listening", "t": 492.18}, {"w": "replace", "t": 492.78}, {"w": "fences,", "t": 493.37}, {"w": "quiet", "t": 493.96}, {"w": "oceans", "t": 494.56}, {"w": "or", "t": 495.15}, {"w": "protected", "t": 495.74}, {"w": "forests.", "t": 496.34}]}, {"start": 496.93, "end": 502.35, "en": "It sits beside them, the way a good map sits beside strong boots.", "cn": "它与它们并肩而立，就像一张好地图放在结实的靴子旁边。", "title": "第二回合：谁来决定停", "words": [{"w": "It", "t": 496.93}, {"w": "sits", "t": 497.15}, {"w": "beside", "t": 497.31}, {"w": "them,", "t": 497.89}, {"w": "the", "t": 498.81}, {"w": "way", "t": 498.89}, {"w": "a", "t": 499.05}, {"w": "good", "t": 499.23}, {"w": "map", "t": 499.55}, {"w": "sits", "t": 499.83}, {"w": "beside", "t": 500.19}, {"w": "strong", "t": 500.65}, {"w": "boots.", "t": 501.09}]}, {"start": 502.35, "end": 509.15, "en": "The map does not walk the path for you, but it stops you marching cheerfully into the river.", "cn": "地图不会替你走路，但它能阻止你兴高采烈地走进河里。", "title": "第二回合：谁来决定停", "words": [{"w": "The", "t": 502.35}, {"w": "map", "t": 502.51}, {"w": "does", "t": 502.67}, {"w": "not", "t": 502.95}, {"w": "walk", "t": 503.39}, {"w": "the", "t": 503.75}, {"w": "path", "t": 503.97}, {"w": "for", "t": 504.21}, {"w": "you,", "t": 504.55}, {"w": "but", "t": 505.19}, {"w": "it", "t": 505.41}, {"w": "stops", "t": 505.53}, {"w": "you", "t": 505.99}, {"w": "marching", "t": 506.27}, {"w": "cheerfully", "t": 506.67}, {"w": "into", "t": 507.55}, {"w": "the", "t": 507.89}, {"w": "river.", "t": 508.03}]}, {"start": 509.15, "end": 512.11, "en": "Think of it as learning a neighbour's language.", "cn": "把它想成学习邻居的语言。", "title": "第二回合：谁来决定停", "words": [{"w": "Think", "t": 509.15}, {"w": "of", "t": 509.43}, {"w": "it", "t": 509.61}, {"w": "as", "t": 509.73}, {"w": "learning", "t": 509.93}, {"w": "a", "t": 510.35}, {"w": "neighbour's", "t": 510.8}, {"w": "language.", "t": 511.05}]}, {"start": 512.11, "end": 518.57, "en": "You do not learn it to control the neighbour; you learn it so you stop shouting through the wall.", "cn": "你学它不是为了控制邻居，而是为了不再隔着墙大喊大叫。", "title": "第二回合：谁来决定停", "words": [{"w": "You", "t": 512.11}, {"w": "do", "t": 512.27}, {"w": "not", "t": 512.37}, {"w": "learn", "t": 512.53}, {"w": "it", "t": 512.89}, {"w": "to", "t": 513.13}, {"w": "control", "t": 513.33}, {"w": "the", "t": 513.71}, {"w": "neighbour;", "t": 514.58}, {"w": "you", "t": 515.05}, {"w": "learn", "t": 515.19}, {"w": "it", "t": 515.39}, {"w": "so", "t": 515.65}, {"w": "you", "t": 515.85}, {"w": "stop", "t": 516.21}, {"w": "shouting", "t": 516.49}, {"w": "through", "t": 516.87}, {"w": "the", "t": 517.31}, {"w": "wall.", "t": 517.45}]}, {"start": 518.57, "end": 523.33, "en": "For animals, that exercise in humility could save lives.", "cn": "对动物来说，这种谦逊的练习可能挽救生命。", "title": "第二回合：谁来决定停", "words": [{"w": "For", "t": 518.57}, {"w": "animals,", "t": 518.71}, {"w": "that", "t": 519.67}, {"w": "exercise", "t": 519.91}, {"w": "in", "t": 520.43}, {"w": "humility", "t": 520.81}, {"w": "could", "t": 521.25}, {"w": "save", "t": 521.75}, {"w": "lives.", "t": 522.21}]}, {"start": 534.67, "end": 538.95, "en": "Today's idiom is \"let sleeping dogs lie.\"", "cn": "今天的俚语是 “let sleeping dogs lie”（让睡着的狗躺着）。", "title": "今日俚语", "words": [{"w": "Today's", "t": 534.67}, {"w": "idiom", "t": 535.13}, {"w": "is", "t": 535.57}, {"w": "\"let", "t": 535.97}, {"w": "sleeping", "t": 536.63}, {"w": "dogs", "t": 537.11}, {"w": "lie.\"", "t": 537.61}]}, {"start": 538.95, "end": 545.67, "en": "It means do not disturb a quiet situation, because waking it may create trouble.", "cn": "它的意思是不要打扰一个安静的局面，因为唤醒它可能制造麻烦。", "title": "今日俚语", "words": [{"w": "It", "t": 538.95}, {"w": "means", "t": 538.97}, {"w": "do", "t": 539.21}, {"w": "not", "t": 539.81}, {"w": "disturb", "t": 540.11}, {"w": "a", "t": 540.53}, {"w": "quiet", "t": 540.73}, {"w": "situation,", "t": 540.99}, {"w": "because", "t": 541.93}, {"w": "waking", "t": 542.51}, {"w": "it", "t": 543.21}, {"w": "may", "t": 543.67}, {"w": "create", "t": 544.09}, {"w": "trouble.", "t": 544.43}]}, {"start": 545.67, "end": 550.81, "en": "If the dog is asleep and peaceful, walk past softly.", "cn": "如果狗睡着了、很平静，就轻轻走过去。", "title": "今日俚语", "words": [{"w": "If", "t": 545.67}, {"w": "the", "t": 545.81}, {"w": "dog", "t": 546.01}, {"w": "is", "t": 546.29}, {"w": "asleep", "t": 546.61}, {"w": "and", "t": 546.95}, {"w": "peaceful,", "t": 547.33}, {"w": "walk", "t": 548.39}, {"w": "past", "t": 548.65}, {"w": "softly.", "t": 549.13}]}, {"start": 550.81, "end": 556.39, "en": "Notice, the idiom does not say the dog has nothing to tell us.", "cn": "注意，这个俚语并没有说狗无话可说。", "title": "今日俚语", "words": [{"w": "Notice,", "t": 550.81}, {"w": "the", "t": 551.17}, {"w": "idiom", "t": 551.65}, {"w": "does", "t": 552.15}, {"w": "not", "t": 552.43}, {"w": "say", "t": 552.95}, {"w": "the", "t": 553.49}, {"w": "dog", "t": 553.77}, {"w": "has", "t": 554.09}, {"w": "nothing", "t": 554.39}, {"w": "to", "t": 554.81}, {"w": "tell", "t": 555.29}, {"w": "us.", "t": 555.57}]}, {"start": 556.39, "end": 561.65, "en": "It says our curiosity is not always a good enough reason to wake it.", "cn": "它说的是，我们的好奇心并不总是唤醒它的足够理由。", "title": "今日俚语", "words": [{"w": "It", "t": 556.39}, {"w": "says", "t": 556.59}, {"w": "our", "t": 556.85}, {"w": "curiosity", "t": 557.15}, {"w": "is", "t": 557.71}, {"w": "not", "t": 558.57}, {"w": "always", "t": 559.03}, {"w": "a", "t": 559.55}, {"w": "good", "t": 559.77}, {"w": "enough", "t": 560.03}, {"w": "reason", "t": 560.25}, {"w": "to", "t": 560.71}, {"w": "wake", "t": 561.05}, {"w": "it.", "t": 561.33}]}, {"start": 561.65, "end": 566.34, "en": "Sometimes the kindest sentence is silence.", "cn": "有时候，最善意的一句话是沉默。", "title": "今日俚语", "words": [{"w": "Sometimes", "t": 561.65}, {"w": "the", "t": 562.61}, {"w": "kindest", "t": 563.03}, {"w": "sentence", "t": 563.83}, {"w": "is", "t": 564.31}, {"w": "silence.", "t": 564.99}]}, {"start": 566.69, "end": 572.07, "en": "For example: \"The old argument is over, so let sleeping dogs lie.\"", "cn": "比如：“The old argument is over, so let sleeping dogs lie.”（旧争论已经结束了，所以让睡着的狗躺着吧。", "title": "今日俚语", "words": [{"w": "For", "t": 566.69}, {"w": "example:", "t": 566.87}, {"w": "\"The", "t": 567.79}, {"w": "old", "t": 567.97}, {"w": "argument", "t": 568.17}, {"w": "is", "t": 568.61}, {"w": "over,", "t": 568.91}, {"w": "so", "t": 569.59}, {"w": "let", "t": 569.77}, {"w": "sleeping", "t": 570.11}, {"w": "dogs", "t": 570.53}, {"w": "lie.\"", "t": 570.91}]}, {"start": 572.07, "end": 577.95, "en": "Or: \"Let sleeping dogs lie, unless the dog is trying to warn you about a fire.\"", "cn": "）或者：“Let sleeping dogs lie, unless the dog is trying to warn you about a fire.”（让睡着的狗躺着，除非它正想警告你着火了。）", "title": "今日俚语", "words": [{"w": "Or:", "t": 572.07}, {"w": "\"Let", "t": 572.31}, {"w": "sleeping", "t": 572.99}, {"w": "dogs", "t": 573.31}, {"w": "lie,", "t": 573.67}, {"w": "unless", "t": 574.17}, {"w": "the", "t": 574.53}, {"w": "dog", "t": 575.11}, {"w": "is", "t": 575.39}, {"w": "trying", "t": 575.61}, {"w": "to", "t": 575.85}, {"w": "warn", "t": 576.01}, {"w": "you", "t": 576.29}, {"w": "about", "t": 576.49}, {"w": "a", "t": 576.71}, {"w": "fire.\"", "t": 576.83}]}, {"start": 577.95, "end": 579.01, "en": "See?", "cn": "看到了吗？", "title": "今日俚语", "words": [{"w": "See?", "t": 577.95}]}, {"start": 579.01, "end": 581.27, "en": "Even the idiom needs judgement.", "cn": "连这个俚语也需要判断。", "title": "今日俚语", "words": [{"w": "Even", "t": 579.01}, {"w": "the", "t": 579.06}, {"w": "idiom", "t": 579.15}, {"w": "needs", "t": 579.65}, {"w": "judgement.", "t": 580.61}]}, {"start": 581.27, "end": 590.65, "en": "We should never poke a sleeping animal for fun, but if it wakes and speaks, politely listening is not the same as disturbing it.", "cn": "我们绝不该为了好玩去戳一只睡着的动物，但如果它醒来并开口，礼貌地倾听和打扰它不是一回事。", "title": "今日俚语", "words": [{"w": "We", "t": 581.27}, {"w": "should", "t": 581.33}, {"w": "never", "t": 581.47}, {"w": "poke", "t": 581.93}, {"w": "a", "t": 582.35}, {"w": "sleeping", "t": 582.55}, {"w": "animal", "t": 582.81}, {"w": "for", "t": 583.31}, {"w": "fun,", "t": 583.61}, {"w": "but", "t": 584.25}, {"w": "if", "t": 584.67}, {"w": "it", "t": 584.99}, {"w": "wakes", "t": 585.09}, {"w": "and", "t": 585.31}, {"w": "speaks,", "t": 585.65}, {"w": "politely", "t": 587.13}, {"w": "listening", "t": 587.18}, {"w": "is", "t": 587.81}, {"w": "not", "t": 588.25}, {"w": "the", "t": 588.67}, {"w": "same", "t": 588.91}, {"w": "as", "t": 589.21}, {"w": "disturbing", "t": 589.41}, {"w": "it.", "t": 589.89}]}, {"start": 597.27, "end": 599.59, "en": "Here is my closing case.", "cn": "这是我的结辩陈词。", "title": "结辩", "words": [{"w": "Here", "t": 597.27}, {"w": "is", "t": 597.59}, {"w": "my", "t": 597.77}, {"w": "closing", "t": 597.95}, {"w": "case.", "t": 598.25}]}, {"start": 599.59, "end": 606.71, "en": "This is not about teaching animals to talk like us, and it is not a religion of clever machines.", "cn": "这不是教动物像我们一样说话，也不是对聪明机器的崇拜。", "title": "结辩", "words": [{"w": "This", "t": 599.59}, {"w": "is", "t": 599.69}, {"w": "not", "t": 599.83}, {"w": "about", "t": 600.21}, {"w": "teaching", "t": 600.61}, {"w": "animals", "t": 600.99}, {"w": "to", "t": 601.53}, {"w": "talk", "t": 601.79}, {"w": "like", "t": 602.09}, {"w": "us,", "t": 602.37}, {"w": "and", "t": 602.89}, {"w": "it", "t": 603.11}, {"w": "is", "t": 603.35}, {"w": "not", "t": 603.45}, {"w": "a", "t": 603.83}, {"w": "religion", "t": 604.09}, {"w": "of", "t": 604.43}, {"w": "clever", "t": 604.83}, {"w": "machines.", "t": 605.17}]}, {"start": 606.71, "end": 614.53, "en": "It is about meeting wild neighbours in their own signals, on their terms, with the right to refuse.", "cn": "这是用它们自己的信号、按它们的条件，与野生邻居相遇，并尊重它们拒绝的权利。", "title": "结辩", "words": [{"w": "It", "t": 606.71}, {"w": "is", "t": 607.01}, {"w": "about", "t": 607.09}, {"w": "meeting", "t": 607.33}, {"w": "wild", "t": 607.75}, {"w": "neighbours", "t": 608.46}, {"w": "in", "t": 608.71}, {"w": "their", "t": 609.17}, {"w": "own", "t": 609.37}, {"w": "signals,", "t": 609.75}, {"w": "on", "t": 610.79}, {"w": "their", "t": 610.83}, {"w": "terms,", "t": 611.15}, {"w": "with", "t": 612.17}, {"w": "the", "t": 612.31}, {"w": "right", "t": 612.45}, {"w": "to", "t": 612.69}, {"w": "refuse.", "t": 612.93}]}, {"start": 614.53, "end": 623.51, "en": "If a whale can warn a ship, or an elephant can choose a safer path with a farmer, silence stops looking respectful.", "cn": "如果鲸鱼能警告船只，或者大象能和农民一起选择一条更安全的路，沉默就不再显得尊重了。", "title": "结辩", "words": [{"w": "If", "t": 614.53}, {"w": "a", "t": 614.65}, {"w": "whale", "t": 614.75}, {"w": "can", "t": 615.07}, {"w": "warn", "t": 615.39}, {"w": "a", "t": 615.67}, {"w": "ship,", "t": 615.83}, {"w": "or", "t": 616.69}, {"w": "an", "t": 616.81}, {"w": "elephant", "t": 616.93}, {"w": "can", "t": 617.31}, {"w": "choose", "t": 617.71}, {"w": "a", "t": 618.07}, {"w": "safer", "t": 618.35}, {"w": "path", "t": 618.73}, {"w": "with", "t": 619.11}, {"w": "a", "t": 619.39}, {"w": "farmer,", "t": 619.49}, {"w": "silence", "t": 620.95}, {"w": "stops", "t": 621.0}, {"w": "looking", "t": 621.53}, {"w": "respectful.", "t": 621.97}]}, {"start": 623.51, "end": 626.39, "en": "Silence becomes the expensive mistake.", "cn": "沉默会变成代价高昂的错误。", "title": "结辩", "words": [{"w": "Silence", "t": 623.51}, {"w": "becomes", "t": 623.81}, {"w": "the", "t": 624.15}, {"w": "expensive", "t": 624.55}, {"w": "mistake.", "t": 625.03}]}, {"start": 626.39, "end": 633.66, "en": "Team Talk says: knock softly, listen carefully, and accept no for an answer.", "cn": "聊天派说：轻轻敲门，认真倾听，并接受「不」这个答案。", "title": "结辩", "words": [{"w": "Team", "t": 626.39}, {"w": "Talk", "t": 626.87}, {"w": "says:", "t": 627.35}, {"w": "knock", "t": 627.79}, {"w": "softly,", "t": 628.53}, {"w": "listen", "t": 629.61}, {"w": "carefully,", "t": 630.03}, {"w": "and", "t": 631.25}, {"w": "accept", "t": 631.31}, {"w": "no", "t": 631.63}, {"w": "for", "t": 632.23}, {"w": "an", "t": 632.73}, {"w": "answer.", "t": 632.87}]}, {"start": 634.01, "end": 635.61, "en": "And here is mine.", "cn": "这是我的。", "title": "结辩", "words": [{"w": "And", "t": 634.01}, {"w": "here", "t": 634.48}, {"w": "is", "t": 634.64}, {"w": "mine.", "t": 634.79}]}, {"start": 635.61, "end": 645.19, "en": "Wild animals are not puzzles placed here for our entertainment, and a prize can turn wonder into a race.", "cn": "野生动物不是放在这里供我们娱乐的谜题，而奖金可能把惊奇变成一场比赛。", "title": "结辩", "words": [{"w": "Wild", "t": 635.61}, {"w": "animals", "t": 636.07}, {"w": "are", "t": 636.65}, {"w": "not", "t": 637.17}, {"w": "puzzles", "t": 637.55}, {"w": "placed", "t": 638.09}, {"w": "here", "t": 638.73}, {"w": "for", "t": 639.23}, {"w": "our", "t": 639.51}, {"w": "entertainment,", "t": 639.69}, {"w": "and", "t": 641.25}, {"w": "a", "t": 641.37}, {"w": "prize", "t": 641.61}, {"w": "can", "t": 642.05}, {"w": "turn", "t": 642.61}, {"w": "wonder", "t": 642.87}, {"w": "into", "t": 643.25}, {"w": "a", "t": 643.93}, {"w": "race.", "t": 644.11}]}, {"start": 645.19, "end": 649.67, "en": "The fastest team may not be the gentlest listener.", "cn": "最快的团队未必是最温柔的倾听者。", "title": "结辩", "words": [{"w": "The", "t": 645.19}, {"w": "fastest", "t": 645.39}, {"w": "team", "t": 645.97}, {"w": "may", "t": 646.51}, {"w": "not", "t": 647.03}, {"w": "be", "t": 647.35}, {"w": "the", "t": 647.59}, {"w": "gentlest", "t": 647.77}, {"w": "listener.", "t": 648.31}]}, {"start": 649.67, "end": 656.01, "en": "Protect the forest, quiet the ocean, and leave safe paths first.", "cn": "先保护森林、让海洋安静下来，并留出安全的路。", "title": "结辩", "words": [{"w": "Protect", "t": 649.67}, {"w": "the", "t": 650.09}, {"w": "forest,", "t": 650.49}, {"w": "quiet", "t": 651.45}, {"w": "the", "t": 651.65}, {"w": "ocean,", "t": 652.09}, {"w": "and", "t": 653.17}, {"w": "leave", "t": 653.37}, {"w": "safe", "t": 653.79}, {"w": "paths", "t": 654.23}, {"w": "first.", "t": 654.63}]}, {"start": 656.01, "end": 660.59, "en": "If animals choose to come closer, we can watch with respect.", "cn": "如果动物选择靠近，我们可以带着尊重观察。", "title": "结辩", "words": [{"w": "If", "t": 656.01}, {"w": "animals", "t": 656.31}, {"w": "choose", "t": 656.83}, {"w": "to", "t": 657.39}, {"w": "come", "t": 657.83}, {"w": "closer,", "t": 658.01}, {"w": "we", "t": 659.21}, {"w": "can", "t": 659.37}, {"w": "watch", "t": 659.51}, {"w": "with", "t": 659.81}, {"w": "respect.", "t": 660.17}]}, {"start": 660.59, "end": 669.49, "en": "Until then, Team Space says the most loving answer may be to let sleeping dogs lie.", "cn": "在那之前，安静派说，最有爱的答案也许是让睡着的狗躺着。", "title": "结辩", "words": [{"w": "Until", "t": 660.59}, {"w": "then,", "t": 661.55}, {"w": "Team", "t": 662.59}, {"w": "Space", "t": 662.93}, {"w": "says", "t": 663.27}, {"w": "the", "t": 663.85}, {"w": "most", "t": 664.37}, {"w": "loving", "t": 664.77}, {"w": "answer", "t": 665.57}, {"w": "may", "t": 666.23}, {"w": "be", "t": 666.83}, {"w": "to", "t": 667.11}, {"w": "let", "t": 667.35}, {"w": "sleeping", "t": 667.69}, {"w": "dogs", "t": 668.13}, {"w": "lie.", "t": 668.65}]}, {"start": 675.79, "end": 677.89, "en": "Now it is your turn.", "cn": "现在轮到你了。", "title": "结束语与互动问题", "words": [{"w": "Now", "t": 675.79}, {"w": "it", "t": 676.13}, {"w": "is", "t": 676.43}, {"w": "your", "t": 676.55}, {"w": "turn.", "t": 676.81}]}, {"start": 677.89, "end": 680.49, "en": "Team Talk or Team Space?", "cn": "聊天派还是安静派？", "title": "结束语与互动问题", "words": [{"w": "Team", "t": 677.89}, {"w": "Talk", "t": 677.94}, {"w": "or", "t": 678.17}, {"w": "Team", "t": 678.77}, {"w": "Space?", "t": 679.15}]}, {"start": 680.49, "end": 689.67, "en": "If a wild animal could answer one question, what would you ask, and would asking it help the animal or only satisfy you?", "cn": "如果一只野生动物能回答一个问题，你会问什么，而问这个问题是帮助动物，还是只满足你自己？", "title": "结束语与互动问题", "words": [{"w": "If", "t": 680.49}, {"w": "a", "t": 680.57}, {"w": "wild", "t": 680.67}, {"w": "animal", "t": 680.99}, {"w": "could", "t": 681.39}, {"w": "answer", "t": 681.67}, {"w": "one", "t": 681.97}, {"w": "question,", "t": 682.37}, {"w": "what", "t": 683.43}, {"w": "would", "t": 683.59}, {"w": "you", "t": 683.75}, {"w": "ask,", "t": 683.87}, {"w": "and", "t": 684.29}, {"w": "would", "t": 684.73}, {"w": "asking", "t": 685.17}, {"w": "it", "t": 685.63}, {"w": "help", "t": 685.91}, {"w": "the", "t": 686.17}, {"w": "animal", "t": 686.39}, {"w": "or", "t": 686.79}, {"w": "only", "t": 687.29}, {"w": "satisfy", "t": 687.81}, {"w": "you?", "t": 688.29}]}, {"start": 689.67, "end": 693.29, "en": "Say your answer aloud, and defend it like a debater.", "cn": "大声说出你的答案，像辩手一样捍卫它。", "title": "结束语与互动问题", "words": [{"w": "Say", "t": 689.67}, {"w": "your", "t": 689.77}, {"w": "answer", "t": 689.95}, {"w": "aloud,", "t": 690.23}, {"w": "and", "t": 690.65}, {"w": "defend", "t": 691.09}, {"w": "it", "t": 691.71}, {"w": "like", "t": 692.09}, {"w": "a", "t": 692.31}, {"w": "debater.", "t": 692.43}]}, {"start": 693.64, "end": 702.18, "en": "Tell us your verdict — and be honest, especially if your first question is whether the animal likes you.", "cn": "告诉我们你的裁决——要诚实，尤其是如果你的第一个问题是动物喜不喜欢你。", "title": "结束语与互动问题", "words": [{"w": "Tell", "t": 693.64}, {"w": "us", "t": 693.9}, {"w": "your", "t": 694.1}, {"w": "verdict", "t": 694.24}, {"w": "—", "t": 694.58}, {"w": "and", "t": 694.63}, {"w": "be", "t": 695.24}, {"w": "honest,", "t": 695.64}, {"w": "especially", "t": 696.2}, {"w": "if", "t": 697.18}, {"w": "your", "t": 697.76}, {"w": "first", "t": 697.86}, {"w": "question", "t": 698.18}, {"w": "is", "t": 698.84}, {"w": "whether", "t": 699.54}, {"w": "the", "t": 699.78}, {"w": "animal", "t": 700.12}, {"w": "likes", "t": 700.52}, {"w": "you.", "t": 701.08}]}, {"start": 702.18, "end": 705.5, "en": "That is all for our weekend special.", "cn": "这就是我们周末特别节目的全部内容。", "title": "结束语与互动问题", "words": [{"w": "That", "t": 702.18}, {"w": "is", "t": 702.6}, {"w": "all", "t": 702.86}, {"w": "for", "t": 703.22}, {"w": "our", "t": 703.58}, {"w": "weekend", "t": 703.74}, {"w": "special.", "t": 704.06}]}, {"start": 705.5, "end": 709.6, "en": "Thank you for listening, and thank you for thinking with us.", "cn": "谢谢你的收听，也谢谢你和我们一起思考。", "title": "结束语与互动问题", "words": [{"w": "Thank", "t": 705.5}, {"w": "you", "t": 705.52}, {"w": "for", "t": 705.78}, {"w": "listening,", "t": 705.92}, {"w": "and", "t": 706.36}, {"w": "thank", "t": 707.2}, {"w": "you", "t": 707.62}, {"w": "for", "t": 707.86}, {"w": "thinking", "t": 708.02}, {"w": "with", "t": 708.42}, {"w": "us.", "t": 708.8}]}, {"start": 709.6, "end": 714.84, "en": "Keep asking big questions, and we will see you in the next episode.", "cn": "继续提出大问题，我们下期节目再见。", "title": "结束语与互动问题", "words": [{"w": "Keep", "t": 709.6}, {"w": "asking", "t": 709.9}, {"w": "big", "t": 710.46}, {"w": "questions,", "t": 710.92}, {"w": "and", "t": 711.36}, {"w": "we", "t": 712.24}, {"w": "will", "t": 712.58}, {"w": "see", "t": 712.76}, {"w": "you", "t": 712.98}, {"w": "in", "t": 713.16}, {"w": "the", "t": 713.32}, {"w": "next", "t": 713.44}, {"w": "episode.", "t": 713.62}]}, {"start": 714.84, "end": 715.62, "en": "Goodbye!", "cn": "再见！", "title": "结束语与互动问题", "words": [{"w": "Goodbye!", "t": 714.84}]}];
+const CURSOR_LEAD = 0;  // 0 with real aligned word times; 0.9 only for even-division fallback
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+// Playback intent: last medium the USER started wins. A pending seek
+// autoplay must never resurrect audio after the user paused it or
+// started the video (Dot QC 2026-12-19: seek+pause auto-resumed via
+// the 800ms fallback; video start was killed by audio restarting).
+let playbackIntent = null;   // 'audio' | 'video'
+let seekToken = 0;           // invalidates pending seek autoplay
+let pendingSeekAutoplay = false;
+function cancelPendingSeek() { seekToken++; pendingSeekAutoplay = false; }
+if (epVideo) {
+  epVideo.addEventListener('play', () => {
+    playbackIntent = 'video';
+    cancelPendingSeek();
+    if (!audio.paused) audio.pause();
+  });
+  audio.addEventListener('play', () => {
+    if (playbackIntent === 'video' && !epVideo.paused) { audio.pause(); return; }
+    if (!epVideo.paused) epVideo.pause();
+  });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+
+// Load audio as blob for reliable seeking on Chromium
+fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol72/audio_v1.mp3').then(r => r.blob()).then(blob => {
+  audio.src = URL.createObjectURL(blob);
+  blobReady = true;
+});
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+      else { cancelPendingSeek(); audio.pause(); }
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) return;
+  if (autoplay) playbackIntent = 'audio';
+  const token = ++seekToken;
+  pendingSeekAutoplay = !!autoplay;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const finish = () => {
+    if (token === seekToken) pendingSeekAutoplay = false;
+    seeking = false;
+    // Only resume if this seek is still the latest user intent:
+    // a pause or video start after the seek cancels the autoplay.
+    if (autoplay && token === seekToken && playbackIntent === 'audio' && audio.paused) audio.play();
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    finish();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); finish(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (audio.paused && pendingSeekAutoplay) { cancelPendingSeek(); }
+  else if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+  else { cancelPendingSeek(); audio.pause(); }
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; if (playbackIntent !== 'video') cancelPendingSeek(); });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
