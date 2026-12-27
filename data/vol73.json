@@ -1,0 +1,3965 @@
+{
+ "id": "vol73",
+ "title": "手语魔法与全白熊猫",
+ "words": 595,
+ "duration": "6分06秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/audio_v1.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/Vol73_晚读讲义_手语魔法与全白熊猫_v1.pdf",
+ "pdfName": "Vol73_晚读讲义_手语魔法与全白熊猫_v1.pdf",
+ "blocks": [
+  {
+   "start": 29.55,
+   "end": 33.13,
+   "en": "Hello, and welcome to Michael's Morning Listening!",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 29.55
+    },
+    {
+     "w": "and",
+     "t": 29.87
+    },
+    {
+     "w": "welcome",
+     "t": 30.21
+    },
+    {
+     "w": "to",
+     "t": 30.69
+    },
+    {
+     "w": "Michael's",
+     "t": 30.95
+    },
+    {
+     "w": "Morning",
+     "t": 31.59
+    },
+    {
+     "w": "Listening!",
+     "t": 31.85
+    }
+   ]
+  },
+  {
+   "start": 33.13,
+   "end": 39.41,
+   "en": "Today, a famous young wizard returns, with sign language on screen from episode one.",
+   "cn": "今天，一位著名的小巫师回来了，手语从第一集起就出现在画面里。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Today,",
+     "t": 33.13
+    },
+    {
+     "w": "a",
+     "t": 33.67
+    },
+    {
+     "w": "famous",
+     "t": 33.75
+    },
+    {
+     "w": "young",
+     "t": 34.23
+    },
+    {
+     "w": "wizard",
+     "t": 34.55
+    },
+    {
+     "w": "returns,",
+     "t": 34.87
+    },
+    {
+     "w": "with",
+     "t": 35.87
+    },
+    {
+     "w": "sign",
+     "t": 35.95
+    },
+    {
+     "w": "language",
+     "t": 36.53
+    },
+    {
+     "w": "on",
+     "t": 37.05
+    },
+    {
+     "w": "screen",
+     "t": 37.27
+    },
+    {
+     "w": "from",
+     "t": 37.61
+    },
+    {
+     "w": "episode",
+     "t": 37.97
+    },
+    {
+     "w": "one.",
+     "t": 38.21
+    }
+   ]
+  },
+  {
+   "start": 39.41,
+   "end": 45.1,
+   "en": "Then we meet a giant panda in Sichuan with no black patches at all.",
+   "cn": "接下来，我们在四川遇见一只一点黑色斑纹都没有的大熊猫。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Then",
+     "t": 39.41
+    },
+    {
+     "w": "we",
+     "t": 39.69
+    },
+    {
+     "w": "meet",
+     "t": 39.99
+    },
+    {
+     "w": "a",
+     "t": 40.15
+    },
+    {
+     "w": "giant",
+     "t": 40.29
+    },
+    {
+     "w": "panda",
+     "t": 40.79
+    },
+    {
+     "w": "in",
+     "t": 41.33
+    },
+    {
+     "w": "Sichuan",
+     "t": 41.89
+    },
+    {
+     "w": "with",
+     "t": 42.21
+    },
+    {
+     "w": "no",
+     "t": 42.39
+    },
+    {
+     "w": "black",
+     "t": 42.81
+    },
+    {
+     "w": "patches",
+     "t": 43.19
+    },
+    {
+     "w": "at",
+     "t": 43.53
+    },
+    {
+     "w": "all.",
+     "t": 43.93
+    }
+   ]
+  },
+  {
+   "start": 45.1,
+   "end": 50.33,
+   "en": "One story is about being seen; the other is about hiding in plain sight.",
+   "cn": "一个故事讲被看见，另一个讲藏在明处。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "One",
+     "t": 45.1
+    },
+    {
+     "w": "story",
+     "t": 45.15
+    },
+    {
+     "w": "is",
+     "t": 45.43
+    },
+    {
+     "w": "about",
+     "t": 45.71
+    },
+    {
+     "w": "being",
+     "t": 45.91
+    },
+    {
+     "w": "seen;",
+     "t": 46.19
+    },
+    {
+     "w": "the",
+     "t": 47.29
+    },
+    {
+     "w": "other",
+     "t": 47.41
+    },
+    {
+     "w": "is",
+     "t": 47.59
+    },
+    {
+     "w": "about",
+     "t": 47.79
+    },
+    {
+     "w": "hiding",
+     "t": 47.99
+    },
+    {
+     "w": "in",
+     "t": 48.41
+    },
+    {
+     "w": "plain",
+     "t": 48.69
+    },
+    {
+     "w": "sight.",
+     "t": 48.93
+    }
+   ]
+  },
+  {
+   "start": 50.33,
+   "end": 51.29,
+   "en": "Ready?",
+   "cn": "准备好了吗？",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Ready?",
+     "t": 50.33
+    }
+   ]
+  },
+  {
+   "start": 51.29,
+   "end": 52.01,
+   "en": "Let's begin!",
+   "cn": "让我们开始！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 51.29
+    },
+    {
+     "w": "begin!",
+     "t": 51.39
+    }
+   ]
+  },
+  {
+   "start": 73.35,
+   "end": 77.83,
+   "en": "The new series is called Harry Potter and the Philosopher's Stone.",
+   "cn": "这部新剧叫《哈利·波特与魔法石》。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "The",
+     "t": 73.35
+    },
+    {
+     "w": "new",
+     "t": 73.51
+    },
+    {
+     "w": "series",
+     "t": 73.63
+    },
+    {
+     "w": "is",
+     "t": 74.03
+    },
+    {
+     "w": "called",
+     "t": 74.23
+    },
+    {
+     "w": "Harry",
+     "t": 74.47
+    },
+    {
+     "w": "Potter",
+     "t": 74.97
+    },
+    {
+     "w": "and",
+     "t": 75.39
+    },
+    {
+     "w": "the",
+     "t": 75.85
+    },
+    {
+     "w": "Philosopher's",
+     "t": 75.97
+    },
+    {
+     "w": "Stone.",
+     "t": 76.87
+    }
+   ]
+  },
+  {
+   "start": 77.83,
+   "end": 85.73,
+   "en": "It has just premiered, with sign-language versions ready at once, not arriving later like a parcel after the party.",
+   "cn": "它刚刚首播，手语版同步就绪，不像派对结束后才到的包裹。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "It",
+     "t": 77.83
+    },
+    {
+     "w": "has",
+     "t": 77.99
+    },
+    {
+     "w": "just",
+     "t": 78.05
+    },
+    {
+     "w": "premiered,",
+     "t": 78.27
+    },
+    {
+     "w": "with",
+     "t": 78.95
+    },
+    {
+     "w": "sign-language",
+     "t": 79.17
+    },
+    {
+     "w": "versions",
+     "t": 79.99
+    },
+    {
+     "w": "ready",
+     "t": 80.31
+    },
+    {
+     "w": "at",
+     "t": 80.81
+    },
+    {
+     "w": "once,",
+     "t": 81.05
+    },
+    {
+     "w": "not",
+     "t": 81.95
+    },
+    {
+     "w": "arriving",
+     "t": 82.25
+    },
+    {
+     "w": "later",
+     "t": 82.55
+    },
+    {
+     "w": "like",
+     "t": 83.11
+    },
+    {
+     "w": "a",
+     "t": 83.53
+    },
+    {
+     "w": "parcel",
+     "t": 83.65
+    },
+    {
+     "w": "after",
+     "t": 84.07
+    },
+    {
+     "w": "the",
+     "t": 84.55
+    },
+    {
+     "w": "party.",
+     "t": 84.71
+    }
+   ]
+  },
+  {
+   "start": 85.73,
+   "end": 99.43,
+   "en": "British Sign Language is available in the United Kingdom and Ireland from launch, while American Sign Language is available in the United States and other markets in Europe, the Middle East and Africa.",
+   "cn": "英式手语从上线起就在英国和爱尔兰提供，美式手语则在美国以及欧洲、中东和非洲的其他市场提供。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "British",
+     "t": 85.73
+    },
+    {
+     "w": "Sign",
+     "t": 86.23
+    },
+    {
+     "w": "Language",
+     "t": 86.59
+    },
+    {
+     "w": "is",
+     "t": 87.05
+    },
+    {
+     "w": "available",
+     "t": 87.27
+    },
+    {
+     "w": "in",
+     "t": 87.53
+    },
+    {
+     "w": "the",
+     "t": 87.97
+    },
+    {
+     "w": "United",
+     "t": 88.11
+    },
+    {
+     "w": "Kingdom",
+     "t": 88.41
+    },
+    {
+     "w": "and",
+     "t": 88.85
+    },
+    {
+     "w": "Ireland",
+     "t": 89.27
+    },
+    {
+     "w": "from",
+     "t": 89.69
+    },
+    {
+     "w": "launch,",
+     "t": 90.09
+    },
+    {
+     "w": "while",
+     "t": 90.99
+    },
+    {
+     "w": "American",
+     "t": 91.35
+    },
+    {
+     "w": "Sign",
+     "t": 91.85
+    },
+    {
+     "w": "Language",
+     "t": 92.33
+    },
+    {
+     "w": "is",
+     "t": 92.77
+    },
+    {
+     "w": "available",
+     "t": 92.99
+    },
+    {
+     "w": "in",
+     "t": 93.31
+    },
+    {
+     "w": "the",
+     "t": 93.69
+    },
+    {
+     "w": "United",
+     "t": 93.79
+    },
+    {
+     "w": "States",
+     "t": 94.09
+    },
+    {
+     "w": "and",
+     "t": 94.53
+    },
+    {
+     "w": "other",
+     "t": 94.93
+    },
+    {
+     "w": "markets",
+     "t": 95.47
+    },
+    {
+     "w": "in",
+     "t": 95.91
+    },
+    {
+     "w": "Europe,",
+     "t": 96.21
+    },
+    {
+     "w": "the",
+     "t": 97.09
+    },
+    {
+     "w": "Middle",
+     "t": 97.15
+    },
+    {
+     "w": "East",
+     "t": 97.33
+    },
+    {
+     "w": "and",
+     "t": 97.65
+    },
+    {
+     "w": "Africa.",
+     "t": 97.97
+    }
+   ]
+  },
+  {
+   "start": 99.43,
+   "end": 108.61,
+   "en": "Deaf audiences can follow the characters, emotion and magic in their first or preferred language from episode one.",
+   "cn": "聋人观众从第一集起就能用自己的第一语言或偏好语言跟上人物、情感和魔法。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "Deaf",
+     "t": 99.43
+    },
+    {
+     "w": "audiences",
+     "t": 99.87
+    },
+    {
+     "w": "can",
+     "t": 100.33
+    },
+    {
+     "w": "follow",
+     "t": 100.69
+    },
+    {
+     "w": "the",
+     "t": 101.13
+    },
+    {
+     "w": "characters,",
+     "t": 101.33
+    },
+    {
+     "w": "emotion",
+     "t": 102.43
+    },
+    {
+     "w": "and",
+     "t": 103.17
+    },
+    {
+     "w": "magic",
+     "t": 103.19
+    },
+    {
+     "w": "in",
+     "t": 104.29
+    },
+    {
+     "w": "their",
+     "t": 104.35
+    },
+    {
+     "w": "first",
+     "t": 104.51
+    },
+    {
+     "w": "or",
+     "t": 105.05
+    },
+    {
+     "w": "preferred",
+     "t": 105.25
+    },
+    {
+     "w": "language",
+     "t": 105.75
+    },
+    {
+     "w": "from",
+     "t": 106.41
+    },
+    {
+     "w": "episode",
+     "t": 106.77
+    },
+    {
+     "w": "one.",
+     "t": 107.19
+    }
+   ]
+  },
+  {
+   "start": 108.61,
+   "end": 115.83,
+   "en": "Accessibility is not an extra spell added later; the story is accessible from the start.",
+   "cn": "无障碍不是后来补上的额外咒语；这个故事从一开始就是可及的。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "Accessibility",
+     "t": 108.61
+    },
+    {
+     "w": "is",
+     "t": 109.33
+    },
+    {
+     "w": "not",
+     "t": 109.59
+    },
+    {
+     "w": "an",
+     "t": 109.95
+    },
+    {
+     "w": "extra",
+     "t": 110.17
+    },
+    {
+     "w": "spell",
+     "t": 110.55
+    },
+    {
+     "w": "added",
+     "t": 111.21
+    },
+    {
+     "w": "later;",
+     "t": 111.65
+    },
+    {
+     "w": "the",
+     "t": 112.71
+    },
+    {
+     "w": "story",
+     "t": 112.83
+    },
+    {
+     "w": "is",
+     "t": 113.05
+    },
+    {
+     "w": "accessible",
+     "t": 113.37
+    },
+    {
+     "w": "from",
+     "t": 113.77
+    },
+    {
+     "w": "the",
+     "t": 114.37
+    },
+    {
+     "w": "start.",
+     "t": 114.67
+    }
+   ]
+  },
+  {
+   "start": 115.83,
+   "end": 124.09,
+   "en": "The British Sign Language version is performed on screen by Elissa Rubane-Vace, who is only fifteen years old.",
+   "cn": "英式手语版由十五岁的 Elissa Rubane-Vace 在画面中表演。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "The",
+     "t": 115.83
+    },
+    {
+     "w": "British",
+     "t": 116.13
+    },
+    {
+     "w": "Sign",
+     "t": 116.47
+    },
+    {
+     "w": "Language",
+     "t": 116.83
+    },
+    {
+     "w": "version",
+     "t": 117.23
+    },
+    {
+     "w": "is",
+     "t": 117.57
+    },
+    {
+     "w": "performed",
+     "t": 117.99
+    },
+    {
+     "w": "on",
+     "t": 118.37
+    },
+    {
+     "w": "screen",
+     "t": 118.75
+    },
+    {
+     "w": "by",
+     "t": 119.11
+    },
+    {
+     "w": "Elissa",
+     "t": 120.08
+    },
+    {
+     "w": "Rubane-Vace,",
+     "t": 120.64
+    },
+    {
+     "w": "who",
+     "t": 121.75
+    },
+    {
+     "w": "is",
+     "t": 121.85
+    },
+    {
+     "w": "only",
+     "t": 121.97
+    },
+    {
+     "w": "fifteen",
+     "t": 122.39
+    },
+    {
+     "w": "years",
+     "t": 122.75
+    },
+    {
+     "w": "old.",
+     "t": 123.23
+    }
+   ]
+  },
+  {
+   "start": 124.09,
+   "end": 135.67,
+   "en": "She works with Gavin Lilley, the director of BSL dubbing, while Idy Fass performs the American Sign Language version, directed by Jonaz McMillan.",
+   "cn": "她与英式手语配音导演 Gavin Lilley 合作，美式手语版则由 Idy Fass 表演、Jonaz McMillan 导演。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "She",
+     "t": 124.09
+    },
+    {
+     "w": "works",
+     "t": 124.51
+    },
+    {
+     "w": "with",
+     "t": 124.73
+    },
+    {
+     "w": "Gavin",
+     "t": 124.97
+    },
+    {
+     "w": "Lilley,",
+     "t": 125.7
+    },
+    {
+     "w": "the",
+     "t": 126.15
+    },
+    {
+     "w": "director",
+     "t": 126.23
+    },
+    {
+     "w": "of",
+     "t": 126.77
+    },
+    {
+     "w": "BSL",
+     "t": 127.05
+    },
+    {
+     "w": "dubbing,",
+     "t": 127.55
+    },
+    {
+     "w": "while",
+     "t": 128.39
+    },
+    {
+     "w": "Idy",
+     "t": 129.09
+    },
+    {
+     "w": "Fass",
+     "t": 129.37
+    },
+    {
+     "w": "performs",
+     "t": 129.65
+    },
+    {
+     "w": "the",
+     "t": 130.45
+    },
+    {
+     "w": "American",
+     "t": 130.75
+    },
+    {
+     "w": "Sign",
+     "t": 131.37
+    },
+    {
+     "w": "Language",
+     "t": 131.79
+    },
+    {
+     "w": "version,",
+     "t": 132.23
+    },
+    {
+     "w": "directed",
+     "t": 133.15
+    },
+    {
+     "w": "by",
+     "t": 133.49
+    },
+    {
+     "w": "Jonaz",
+     "t": 134.26
+    },
+    {
+     "w": "McMillan.",
+     "t": 134.61
+    }
+   ]
+  },
+  {
+   "start": 135.67,
+   "end": 139.35,
+   "en": "This is not a casual wave in a corner.",
+   "cn": "这不是角落里随便挥挥手。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "This",
+     "t": 135.67
+    },
+    {
+     "w": "is",
+     "t": 136.11
+    },
+    {
+     "w": "not",
+     "t": 136.23
+    },
+    {
+     "w": "a",
+     "t": 136.49
+    },
+    {
+     "w": "casual",
+     "t": 136.67
+    },
+    {
+     "w": "wave",
+     "t": 137.33
+    },
+    {
+     "w": "in",
+     "t": 137.93
+    },
+    {
+     "w": "a",
+     "t": 138.19
+    },
+    {
+     "w": "corner.",
+     "t": 138.27
+    }
+   ]
+  },
+  {
+   "start": 139.35,
+   "end": 150.17,
+   "en": "Signing a whole story does require timing, expression and a fierce belief that every viewer deserves the joke and the wonder at the same moment.",
+   "cn": "把整个故事打成手语，确实需要时机、表情，以及一种强烈的信念：每位观众都应在同一时刻享受到笑点和惊奇。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "Signing",
+     "t": 139.35
+    },
+    {
+     "w": "a",
+     "t": 139.85
+    },
+    {
+     "w": "whole",
+     "t": 139.97
+    },
+    {
+     "w": "story",
+     "t": 140.19
+    },
+    {
+     "w": "does",
+     "t": 140.71
+    },
+    {
+     "w": "require",
+     "t": 141.11
+    },
+    {
+     "w": "timing,",
+     "t": 141.55
+    },
+    {
+     "w": "expression",
+     "t": 142.49
+    },
+    {
+     "w": "and",
+     "t": 143.4
+    },
+    {
+     "w": "a",
+     "t": 143.45
+    },
+    {
+     "w": "fierce",
+     "t": 143.91
+    },
+    {
+     "w": "belief",
+     "t": 144.29
+    },
+    {
+     "w": "that",
+     "t": 144.79
+    },
+    {
+     "w": "every",
+     "t": 145.07
+    },
+    {
+     "w": "viewer",
+     "t": 145.65
+    },
+    {
+     "w": "deserves",
+     "t": 146.09
+    },
+    {
+     "w": "the",
+     "t": 146.51
+    },
+    {
+     "w": "joke",
+     "t": 146.87
+    },
+    {
+     "w": "and",
+     "t": 147.17
+    },
+    {
+     "w": "the",
+     "t": 147.51
+    },
+    {
+     "w": "wonder",
+     "t": 147.63
+    },
+    {
+     "w": "at",
+     "t": 147.97
+    },
+    {
+     "w": "the",
+     "t": 148.37
+    },
+    {
+     "w": "same",
+     "t": 148.53
+    },
+    {
+     "w": "moment.",
+     "t": 148.89
+    }
+   ]
+  },
+  {
+   "start": 150.17,
+   "end": 156.4,
+   "en": "Even a punctual wizard would approve: nobody should wait outside the castle gates.",
+   "cn": "就连守时的巫师也会赞成：没人应该在城堡门外等候。",
+   "title": "手语魔法",
+   "words": [
+    {
+     "w": "Even",
+     "t": 150.17
+    },
+    {
+     "w": "a",
+     "t": 150.59
+    },
+    {
+     "w": "punctual",
+     "t": 150.71
+    },
+    {
+     "w": "wizard",
+     "t": 151.35
+    },
+    {
+     "w": "would",
+     "t": 151.73
+    },
+    {
+     "w": "approve:",
+     "t": 152.15
+    },
+    {
+     "w": "nobody",
+     "t": 152.55
+    },
+    {
+     "w": "should",
+     "t": 153.79
+    },
+    {
+     "w": "wait",
+     "t": 154.15
+    },
+    {
+     "w": "outside",
+     "t": 154.37
+    },
+    {
+     "w": "the",
+     "t": 154.79
+    },
+    {
+     "w": "castle",
+     "t": 155.15
+    },
+    {
+     "w": "gates.",
+     "t": 155.43
+    }
+   ]
+  },
+  {
+   "start": 182.62,
+   "end": 188.24,
+   "en": "Now leave the castle for a bamboo forest in Wolong, in Sichuan.",
+   "cn": "现在离开城堡，前往四川卧龙的一片竹林。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Now",
+     "t": 182.62
+    },
+    {
+     "w": "leave",
+     "t": 182.94
+    },
+    {
+     "w": "the",
+     "t": 183.36
+    },
+    {
+     "w": "castle",
+     "t": 183.58
+    },
+    {
+     "w": "for",
+     "t": 183.86
+    },
+    {
+     "w": "a",
+     "t": 184.36
+    },
+    {
+     "w": "bamboo",
+     "t": 184.56
+    },
+    {
+     "w": "forest",
+     "t": 184.94
+    },
+    {
+     "w": "in",
+     "t": 185.72
+    },
+    {
+     "w": "Wolong,",
+     "t": 186.5
+    },
+    {
+     "w": "in",
+     "t": 186.96
+    },
+    {
+     "w": "Sichuan.",
+     "t": 187.63
+    }
+   ]
+  },
+  {
+   "start": 188.24,
+   "end": 197.96,
+   "en": "The initial camera images showed a young panda that looked as if it had forgotten its black ink, or rolled in flour at a bakery.",
+   "cn": "最初的相机影像显示，一只年轻大熊猫像是忘了自己的黑墨水，或者在面包店里滚了一身面粉。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "The",
+     "t": 188.24
+    },
+    {
+     "w": "initial",
+     "t": 188.68
+    },
+    {
+     "w": "camera",
+     "t": 189.02
+    },
+    {
+     "w": "images",
+     "t": 189.42
+    },
+    {
+     "w": "showed",
+     "t": 189.98
+    },
+    {
+     "w": "a",
+     "t": 190.36
+    },
+    {
+     "w": "young",
+     "t": 190.54
+    },
+    {
+     "w": "panda",
+     "t": 190.9
+    },
+    {
+     "w": "that",
+     "t": 191.44
+    },
+    {
+     "w": "looked",
+     "t": 191.76
+    },
+    {
+     "w": "as",
+     "t": 192.08
+    },
+    {
+     "w": "if",
+     "t": 192.34
+    },
+    {
+     "w": "it",
+     "t": 192.5
+    },
+    {
+     "w": "had",
+     "t": 192.62
+    },
+    {
+     "w": "forgotten",
+     "t": 192.7
+    },
+    {
+     "w": "its",
+     "t": 193.34
+    },
+    {
+     "w": "black",
+     "t": 193.66
+    },
+    {
+     "w": "ink,",
+     "t": 193.98
+    },
+    {
+     "w": "or",
+     "t": 194.38
+    },
+    {
+     "w": "rolled",
+     "t": 194.8
+    },
+    {
+     "w": "in",
+     "t": 195.46
+    },
+    {
+     "w": "flour",
+     "t": 195.8
+    },
+    {
+     "w": "at",
+     "t": 196.14
+    },
+    {
+     "w": "a",
+     "t": 196.58
+    },
+    {
+     "w": "bakery.",
+     "t": 196.64
+    }
+   ]
+  },
+  {
+   "start": 197.96,
+   "end": 205.38,
+   "en": "Its fur was white to pale yellow, with no dark eye markings, and its eyes and nose were pink.",
+   "cn": "它的毛是白色到淡黄色，没有深色眼斑，眼睛和鼻子是粉红色的。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Its",
+     "t": 197.96
+    },
+    {
+     "w": "fur",
+     "t": 198.04
+    },
+    {
+     "w": "was",
+     "t": 198.28
+    },
+    {
+     "w": "white",
+     "t": 198.54
+    },
+    {
+     "w": "to",
+     "t": 198.94
+    },
+    {
+     "w": "pale",
+     "t": 199.32
+    },
+    {
+     "w": "yellow,",
+     "t": 199.58
+    },
+    {
+     "w": "with",
+     "t": 200.08
+    },
+    {
+     "w": "no",
+     "t": 200.44
+    },
+    {
+     "w": "dark",
+     "t": 200.86
+    },
+    {
+     "w": "eye",
+     "t": 201.26
+    },
+    {
+     "w": "markings,",
+     "t": 201.54
+    },
+    {
+     "w": "and",
+     "t": 202.72
+    },
+    {
+     "w": "its",
+     "t": 202.78
+    },
+    {
+     "w": "eyes",
+     "t": 202.94
+    },
+    {
+     "w": "and",
+     "t": 203.24
+    },
+    {
+     "w": "nose",
+     "t": 203.5
+    },
+    {
+     "w": "were",
+     "t": 203.78
+    },
+    {
+     "w": "pink.",
+     "t": 204.06
+    }
+   ]
+  },
+  {
+   "start": 205.38,
+   "end": 209.92,
+   "en": "People worried predators might spot such a bright coat easily.",
+   "cn": "人们担心，捕食者可能会轻易发现这样明亮的毛色。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "People",
+     "t": 205.38
+    },
+    {
+     "w": "worried",
+     "t": 205.58
+    },
+    {
+     "w": "predators",
+     "t": 206.04
+    },
+    {
+     "w": "might",
+     "t": 206.44
+    },
+    {
+     "w": "spot",
+     "t": 206.98
+    },
+    {
+     "w": "such",
+     "t": 207.4
+    },
+    {
+     "w": "a",
+     "t": 207.72
+    },
+    {
+     "w": "bright",
+     "t": 207.88
+    },
+    {
+     "w": "coat",
+     "t": 208.24
+    },
+    {
+     "w": "easily.",
+     "t": 208.58
+    }
+   ]
+  },
+  {
+   "start": 209.92,
+   "end": 221.04,
+   "en": "Scientists set up one hundred and thirty-five infrared cameras across about sixteen square kilometres, along trails and near bamboo and scent-marking trees.",
+   "cn": "科学家在约十六平方公里内布设了一百三十五台红外相机，沿着兽道、竹林和气味标记树附近放置。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Scientists",
+     "t": 209.92
+    },
+    {
+     "w": "set",
+     "t": 210.38
+    },
+    {
+     "w": "up",
+     "t": 210.74
+    },
+    {
+     "w": "one",
+     "t": 210.99
+    },
+    {
+     "w": "hundred",
+     "t": 211.11
+    },
+    {
+     "w": "and",
+     "t": 211.24
+    },
+    {
+     "w": "thirty-five",
+     "t": 211.37
+    },
+    {
+     "w": "infrared",
+     "t": 211.62
+    },
+    {
+     "w": "cameras",
+     "t": 212.76
+    },
+    {
+     "w": "across",
+     "t": 213.64
+    },
+    {
+     "w": "about",
+     "t": 214.02
+    },
+    {
+     "w": "sixteen",
+     "t": 214.38
+    },
+    {
+     "w": "square",
+     "t": 214.94
+    },
+    {
+     "w": "kilometres,",
+     "t": 216.15
+    },
+    {
+     "w": "along",
+     "t": 216.8
+    },
+    {
+     "w": "trails",
+     "t": 217.06
+    },
+    {
+     "w": "and",
+     "t": 217.48
+    },
+    {
+     "w": "near",
+     "t": 218.04
+    },
+    {
+     "w": "bamboo",
+     "t": 218.34
+    },
+    {
+     "w": "and",
+     "t": 218.84
+    },
+    {
+     "w": "scent-marking",
+     "t": 219.24
+    },
+    {
+     "w": "trees.",
+     "t": 219.98
+    }
+   ]
+  },
+  {
+   "start": 221.04,
+   "end": 232.06,
+   "en": "Over seven years, the cameras captured more than four hundred photos and videos, and a clear daylight photograph confirmed the grown panda is male.",
+   "cn": "七年间，这些相机拍到了四百多张照片和视频，一张清晰的日间照片确认这只长大的大熊猫是雄性。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Over",
+     "t": 221.04
+    },
+    {
+     "w": "seven",
+     "t": 221.4
+    },
+    {
+     "w": "years,",
+     "t": 221.96
+    },
+    {
+     "w": "the",
+     "t": 222.38
+    },
+    {
+     "w": "cameras",
+     "t": 222.74
+    },
+    {
+     "w": "captured",
+     "t": 223.08
+    },
+    {
+     "w": "more",
+     "t": 223.42
+    },
+    {
+     "w": "than",
+     "t": 223.82
+    },
+    {
+     "w": "four",
+     "t": 224.16
+    },
+    {
+     "w": "hundred",
+     "t": 224.34
+    },
+    {
+     "w": "photos",
+     "t": 224.52
+    },
+    {
+     "w": "and",
+     "t": 225.62
+    },
+    {
+     "w": "videos,",
+     "t": 225.82
+    },
+    {
+     "w": "and",
+     "t": 226.66
+    },
+    {
+     "w": "a",
+     "t": 227.06
+    },
+    {
+     "w": "clear",
+     "t": 227.16
+    },
+    {
+     "w": "daylight",
+     "t": 227.56
+    },
+    {
+     "w": "photograph",
+     "t": 227.96
+    },
+    {
+     "w": "confirmed",
+     "t": 228.76
+    },
+    {
+     "w": "the",
+     "t": 229.18
+    },
+    {
+     "w": "grown",
+     "t": 229.66
+    },
+    {
+     "w": "panda",
+     "t": 230.04
+    },
+    {
+     "w": "is",
+     "t": 230.58
+    },
+    {
+     "w": "male.",
+     "t": 230.88
+    }
+   ]
+  },
+  {
+   "start": 232.06,
+   "end": 239.44,
+   "en": "His ears, shoulders and limbs darkened to light tan, but his eyes and nose stayed pink.",
+   "cn": "它的耳朵、肩部和四肢变深为浅棕色，但眼睛和鼻子仍是粉红色的。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "His",
+     "t": 232.06
+    },
+    {
+     "w": "ears,",
+     "t": 232.32
+    },
+    {
+     "w": "shoulders",
+     "t": 232.66
+    },
+    {
+     "w": "and",
+     "t": 233.56
+    },
+    {
+     "w": "limbs",
+     "t": 233.76
+    },
+    {
+     "w": "darkened",
+     "t": 234.02
+    },
+    {
+     "w": "to",
+     "t": 234.66
+    },
+    {
+     "w": "light",
+     "t": 235.2
+    },
+    {
+     "w": "tan,",
+     "t": 235.42
+    },
+    {
+     "w": "but",
+     "t": 236.34
+    },
+    {
+     "w": "his",
+     "t": 236.74
+    },
+    {
+     "w": "eyes",
+     "t": 236.88
+    },
+    {
+     "w": "and",
+     "t": 237.22
+    },
+    {
+     "w": "nose",
+     "t": 237.46
+    },
+    {
+     "w": "stayed",
+     "t": 237.76
+    },
+    {
+     "w": "pink.",
+     "t": 238.18
+    }
+   ]
+  },
+  {
+   "start": 239.44,
+   "end": 245.54,
+   "en": "Researchers suspect albinism, although only genetic analysis could confirm it.",
+   "cn": "研究人员怀疑这是白化，尽管只有基因分析才能确认。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Researchers",
+     "t": 239.44
+    },
+    {
+     "w": "suspect",
+     "t": 239.9
+    },
+    {
+     "w": "albinism,",
+     "t": 240.54
+    },
+    {
+     "w": "although",
+     "t": 241.46
+    },
+    {
+     "w": "only",
+     "t": 242.1
+    },
+    {
+     "w": "genetic",
+     "t": 242.62
+    },
+    {
+     "w": "analysis",
+     "t": 243.06
+    },
+    {
+     "w": "could",
+     "t": 243.8
+    },
+    {
+     "w": "confirm",
+     "t": 244.14
+    },
+    {
+     "w": "it.",
+     "t": 244.54
+    }
+   ]
+  },
+  {
+   "start": 245.54,
+   "end": 254.14,
+   "en": "The chief surprise came later: a second young white panda was photographed following its black-and-white mother nearby.",
+   "cn": "最大的惊喜后来出现：第二只白色幼年大熊猫被拍到在附近跟随它黑白毛色的母亲。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "The",
+     "t": 245.54
+    },
+    {
+     "w": "chief",
+     "t": 245.66
+    },
+    {
+     "w": "surprise",
+     "t": 245.92
+    },
+    {
+     "w": "came",
+     "t": 246.36
+    },
+    {
+     "w": "later:",
+     "t": 246.7
+    },
+    {
+     "w": "a",
+     "t": 247.78
+    },
+    {
+     "w": "second",
+     "t": 247.88
+    },
+    {
+     "w": "young",
+     "t": 248.44
+    },
+    {
+     "w": "white",
+     "t": 248.84
+    },
+    {
+     "w": "panda",
+     "t": 249.28
+    },
+    {
+     "w": "was",
+     "t": 249.78
+    },
+    {
+     "w": "photographed",
+     "t": 250.06
+    },
+    {
+     "w": "following",
+     "t": 250.5
+    },
+    {
+     "w": "its",
+     "t": 251.3
+    },
+    {
+     "w": "black-and-white",
+     "t": 251.54
+    },
+    {
+     "w": "mother",
+     "t": 252.42
+    },
+    {
+     "w": "nearby.",
+     "t": 252.86
+    }
+   ]
+  },
+  {
+   "start": 254.14,
+   "end": 257.28,
+   "en": "Nobody knows yet whether they are related.",
+   "cn": "没人知道它们是否相关。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 254.14
+    },
+    {
+     "w": "knows",
+     "t": 254.4
+    },
+    {
+     "w": "yet",
+     "t": 254.72
+    },
+    {
+     "w": "whether",
+     "t": 255.1
+    },
+    {
+     "w": "they",
+     "t": 255.38
+    },
+    {
+     "w": "are",
+     "t": 255.66
+    },
+    {
+     "w": "related.",
+     "t": 255.84
+    }
+   ]
+  },
+  {
+   "start": 257.28,
+   "end": 266.06,
+   "en": "Dense forest, low light, seasonal snow, a solitary life and reliance on scent may have helped him survive.",
+   "cn": "茂密的森林、低光照、季节性积雪、独居生活和对气味的依赖，可能都帮助它活了下来。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Dense",
+     "t": 257.28
+    },
+    {
+     "w": "forest,",
+     "t": 257.58
+    },
+    {
+     "w": "low",
+     "t": 258.58
+    },
+    {
+     "w": "light,",
+     "t": 258.66
+    },
+    {
+     "w": "seasonal",
+     "t": 259.56
+    },
+    {
+     "w": "snow,",
+     "t": 259.68
+    },
+    {
+     "w": "a",
+     "t": 261.02
+    },
+    {
+     "w": "solitary",
+     "t": 261.04
+    },
+    {
+     "w": "life",
+     "t": 261.48
+    },
+    {
+     "w": "and",
+     "t": 262.34
+    },
+    {
+     "w": "reliance",
+     "t": 262.44
+    },
+    {
+     "w": "on",
+     "t": 262.82
+    },
+    {
+     "w": "scent",
+     "t": 263.26
+    },
+    {
+     "w": "may",
+     "t": 263.62
+    },
+    {
+     "w": "have",
+     "t": 264.1
+    },
+    {
+     "w": "helped",
+     "t": 264.34
+    },
+    {
+     "w": "him",
+     "t": 264.54
+    },
+    {
+     "w": "survive.",
+     "t": 264.72
+    }
+   ]
+  },
+  {
+   "start": 266.06,
+   "end": 273.36,
+   "en": "Nobody could calculate his chances at the start; survival is not an abstract idea in the wild.",
+   "cn": "起初没人能算出它的生存机会；对野外动物来说，生存不是抽象概念。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 266.06
+    },
+    {
+     "w": "could",
+     "t": 266.4
+    },
+    {
+     "w": "calculate",
+     "t": 266.8
+    },
+    {
+     "w": "his",
+     "t": 267.26
+    },
+    {
+     "w": "chances",
+     "t": 267.62
+    },
+    {
+     "w": "at",
+     "t": 267.92
+    },
+    {
+     "w": "the",
+     "t": 268.34
+    },
+    {
+     "w": "start;",
+     "t": 268.44
+    },
+    {
+     "w": "survival",
+     "t": 269.36
+    },
+    {
+     "w": "is",
+     "t": 269.76
+    },
+    {
+     "w": "not",
+     "t": 270.12
+    },
+    {
+     "w": "an",
+     "t": 270.58
+    },
+    {
+     "w": "abstract",
+     "t": 270.74
+    },
+    {
+     "w": "idea",
+     "t": 271.08
+    },
+    {
+     "w": "in",
+     "t": 271.92
+    },
+    {
+     "w": "the",
+     "t": 272.18
+    },
+    {
+     "w": "wild.",
+     "t": 272.28
+    }
+   ]
+  },
+  {
+   "start": 273.36,
+   "end": 281.86,
+   "en": "He is not an antique or a fantasy creature, but a real panda who would stare back at cameras and keep growing.",
+   "cn": "它不是古董，也不是幻想生物，而是一只会回望相机、继续长大的真实大熊猫。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "He",
+     "t": 273.36
+    },
+    {
+     "w": "is",
+     "t": 273.5
+    },
+    {
+     "w": "not",
+     "t": 273.58
+    },
+    {
+     "w": "an",
+     "t": 273.8
+    },
+    {
+     "w": "antique",
+     "t": 273.92
+    },
+    {
+     "w": "or",
+     "t": 274.36
+    },
+    {
+     "w": "a",
+     "t": 274.82
+    },
+    {
+     "w": "fantasy",
+     "t": 275.0
+    },
+    {
+     "w": "creature,",
+     "t": 275.44
+    },
+    {
+     "w": "but",
+     "t": 276.58
+    },
+    {
+     "w": "a",
+     "t": 276.78
+    },
+    {
+     "w": "real",
+     "t": 276.88
+    },
+    {
+     "w": "panda",
+     "t": 277.34
+    },
+    {
+     "w": "who",
+     "t": 277.98
+    },
+    {
+     "w": "would",
+     "t": 278.3
+    },
+    {
+     "w": "stare",
+     "t": 278.46
+    },
+    {
+     "w": "back",
+     "t": 278.9
+    },
+    {
+     "w": "at",
+     "t": 279.26
+    },
+    {
+     "w": "cameras",
+     "t": 279.48
+    },
+    {
+     "w": "and",
+     "t": 279.88
+    },
+    {
+     "w": "keep",
+     "t": 280.22
+    },
+    {
+     "w": "growing.",
+     "t": 280.58
+    }
+   ]
+  },
+  {
+   "start": 281.86,
+   "end": 287.06,
+   "en": "Their most surprising acquisition was proof that he had beaten the odds.",
+   "cn": "它们最令人惊讶的收获，是它战胜了不利条件的证据。",
+   "title": "全白熊猫",
+   "words": [
+    {
+     "w": "Their",
+     "t": 281.86
+    },
+    {
+     "w": "most",
+     "t": 282.0
+    },
+    {
+     "w": "surprising",
+     "t": 282.34
+    },
+    {
+     "w": "acquisition",
+     "t": 282.98
+    },
+    {
+     "w": "was",
+     "t": 283.38
+    },
+    {
+     "w": "proof",
+     "t": 284.1
+    },
+    {
+     "w": "that",
+     "t": 284.62
+    },
+    {
+     "w": "he",
+     "t": 285.04
+    },
+    {
+     "w": "had",
+     "t": 285.2
+    },
+    {
+     "w": "beaten",
+     "t": 285.36
+    },
+    {
+     "w": "the",
+     "t": 285.88
+    },
+    {
+     "w": "odds.",
+     "t": 286.1
+    }
+   ]
+  },
+  {
+   "start": 294.8,
+   "end": 297.98,
+   "en": "Today's idiom is \"in plain sight.\"",
+   "cn": "今天的俚语是「in plain sight」。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 294.8
+    },
+    {
+     "w": "idiom",
+     "t": 295.24
+    },
+    {
+     "w": "is",
+     "t": 295.6
+    },
+    {
+     "w": "\"in",
+     "t": 295.94
+    },
+    {
+     "w": "plain",
+     "t": 296.38
+    },
+    {
+     "w": "sight.\"",
+     "t": 296.76
+    }
+   ]
+  },
+  {
+   "start": 297.98,
+   "end": 302.07,
+   "en": "It means clearly visible and not hidden at all.",
+   "cn": "它的意思是清晰可见、一点也不隐藏。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "It",
+     "t": 297.98
+    },
+    {
+     "w": "means",
+     "t": 298.02
+    },
+    {
+     "w": "clearly",
+     "t": 298.24
+    },
+    {
+     "w": "visible",
+     "t": 298.9
+    },
+    {
+     "w": "and",
+     "t": 299.46
+    },
+    {
+     "w": "not",
+     "t": 299.9
+    },
+    {
+     "w": "hidden",
+     "t": 300.36
+    },
+    {
+     "w": "at",
+     "t": 300.7
+    },
+    {
+     "w": "all.",
+     "t": 300.96
+    }
+   ]
+  },
+  {
+   "start": 302.07,
+   "end": 309.2,
+   "en": "People say \"hidden in plain sight\" when something is easy to see but nobody notices it.",
+   "cn": "人们说「hidden in plain sight」，是指某样东西很容易看见，却没人注意到它。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "People",
+     "t": 302.07
+    },
+    {
+     "w": "say",
+     "t": 302.12
+    },
+    {
+     "w": "\"hidden",
+     "t": 302.46
+    },
+    {
+     "w": "in",
+     "t": 303.18
+    },
+    {
+     "w": "plain",
+     "t": 303.5
+    },
+    {
+     "w": "sight\"",
+     "t": 303.76
+    },
+    {
+     "w": "when",
+     "t": 304.28
+    },
+    {
+     "w": "something",
+     "t": 304.64
+    },
+    {
+     "w": "is",
+     "t": 305.3
+    },
+    {
+     "w": "easy",
+     "t": 305.48
+    },
+    {
+     "w": "to",
+     "t": 305.82
+    },
+    {
+     "w": "see",
+     "t": 306.16
+    },
+    {
+     "w": "but",
+     "t": 306.44
+    },
+    {
+     "w": "nobody",
+     "t": 306.82
+    },
+    {
+     "w": "notices",
+     "t": 307.42
+    },
+    {
+     "w": "it.",
+     "t": 308.02
+    }
+   ]
+  },
+  {
+   "start": 309.2,
+   "end": 315.74,
+   "en": "The performers are in plain sight on screen, while the panda stayed safe in the forest.",
+   "cn": "表演者就在画面中明明白白地出现，而熊猫在森林里安然无恙。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "The",
+     "t": 309.2
+    },
+    {
+     "w": "performers",
+     "t": 309.3
+    },
+    {
+     "w": "are",
+     "t": 309.72
+    },
+    {
+     "w": "in",
+     "t": 310.22
+    },
+    {
+     "w": "plain",
+     "t": 310.4
+    },
+    {
+     "w": "sight",
+     "t": 310.72
+    },
+    {
+     "w": "on",
+     "t": 311.18
+    },
+    {
+     "w": "screen,",
+     "t": 311.4
+    },
+    {
+     "w": "while",
+     "t": 311.76
+    },
+    {
+     "w": "the",
+     "t": 312.6
+    },
+    {
+     "w": "panda",
+     "t": 312.78
+    },
+    {
+     "w": "stayed",
+     "t": 313.12
+    },
+    {
+     "w": "safe",
+     "t": 313.64
+    },
+    {
+     "w": "in",
+     "t": 314.1
+    },
+    {
+     "w": "the",
+     "t": 314.42
+    },
+    {
+     "w": "forest.",
+     "t": 314.52
+    }
+   ]
+  },
+  {
+   "start": 315.74,
+   "end": 322.27,
+   "en": "For example: \"I searched everywhere for my keys, but they were in plain sight on the table.\"",
+   "cn": "比如：「I searched everywhere for my keys, but they were in plain sight on the table」（我到处找钥匙，但它们就明明白白地放在桌子上）。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "For",
+     "t": 315.74
+    },
+    {
+     "w": "example:",
+     "t": 315.86
+    },
+    {
+     "w": "\"I",
+     "t": 316.82
+    },
+    {
+     "w": "searched",
+     "t": 317.18
+    },
+    {
+     "w": "everywhere",
+     "t": 317.46
+    },
+    {
+     "w": "for",
+     "t": 318.16
+    },
+    {
+     "w": "my",
+     "t": 318.58
+    },
+    {
+     "w": "keys,",
+     "t": 318.72
+    },
+    {
+     "w": "but",
+     "t": 318.98
+    },
+    {
+     "w": "they",
+     "t": 319.48
+    },
+    {
+     "w": "were",
+     "t": 319.96
+    },
+    {
+     "w": "in",
+     "t": 320.12
+    },
+    {
+     "w": "plain",
+     "t": 320.26
+    },
+    {
+     "w": "sight",
+     "t": 320.64
+    },
+    {
+     "w": "on",
+     "t": 321.2
+    },
+    {
+     "w": "the",
+     "t": 321.42
+    },
+    {
+     "w": "table.\"",
+     "t": 321.54
+    }
+   ]
+  },
+  {
+   "start": 325.61,
+   "end": 335.91,
+   "en": "Which story would you choose: watching a new wizard series with sign language on screen, or following a white panda through forest cameras?",
+   "cn": "你会选哪个故事：看一部画面里有手语的新巫师剧，还是通过森林相机追踪一只白熊猫？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Which",
+     "t": 325.61
+    },
+    {
+     "w": "story",
+     "t": 325.91
+    },
+    {
+     "w": "would",
+     "t": 326.23
+    },
+    {
+     "w": "you",
+     "t": 326.53
+    },
+    {
+     "w": "choose:",
+     "t": 326.69
+    },
+    {
+     "w": "watching",
+     "t": 327.45
+    },
+    {
+     "w": "a",
+     "t": 327.89
+    },
+    {
+     "w": "new",
+     "t": 328.13
+    },
+    {
+     "w": "wizard",
+     "t": 328.43
+    },
+    {
+     "w": "series",
+     "t": 328.75
+    },
+    {
+     "w": "with",
+     "t": 329.37
+    },
+    {
+     "w": "sign",
+     "t": 329.71
+    },
+    {
+     "w": "language",
+     "t": 329.99
+    },
+    {
+     "w": "on",
+     "t": 330.47
+    },
+    {
+     "w": "screen,",
+     "t": 330.71
+    },
+    {
+     "w": "or",
+     "t": 331.65
+    },
+    {
+     "w": "following",
+     "t": 332.07
+    },
+    {
+     "w": "a",
+     "t": 332.71
+    },
+    {
+     "w": "white",
+     "t": 332.91
+    },
+    {
+     "w": "panda",
+     "t": 333.13
+    },
+    {
+     "w": "through",
+     "t": 333.75
+    },
+    {
+     "w": "forest",
+     "t": 334.05
+    },
+    {
+     "w": "cameras?",
+     "t": 334.37
+    }
+   ]
+  },
+  {
+   "start": 335.91,
+   "end": 341.91,
+   "en": "Would you rather learn some sign language, or check camera traps in a bamboo forest?",
+   "cn": "你更愿意学一点手语，还是去竹林里检查红外相机？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Would",
+     "t": 335.91
+    },
+    {
+     "w": "you",
+     "t": 335.99
+    },
+    {
+     "w": "rather",
+     "t": 336.11
+    },
+    {
+     "w": "learn",
+     "t": 336.33
+    },
+    {
+     "w": "some",
+     "t": 336.87
+    },
+    {
+     "w": "sign",
+     "t": 337.09
+    },
+    {
+     "w": "language,",
+     "t": 337.37
+    },
+    {
+     "w": "or",
+     "t": 337.87
+    },
+    {
+     "w": "check",
+     "t": 338.35
+    },
+    {
+     "w": "camera",
+     "t": 338.83
+    },
+    {
+     "w": "traps",
+     "t": 339.29
+    },
+    {
+     "w": "in",
+     "t": 339.61
+    },
+    {
+     "w": "a",
+     "t": 339.95
+    },
+    {
+     "w": "bamboo",
+     "t": 340.03
+    },
+    {
+     "w": "forest?",
+     "t": 340.21
+    }
+   ]
+  },
+  {
+   "start": 341.91,
+   "end": 343.55,
+   "en": "Share your answer with a friend.",
+   "cn": "把你的答案分享给一位朋友。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Share",
+     "t": 341.91
+    },
+    {
+     "w": "your",
+     "t": 342.03
+    },
+    {
+     "w": "answer",
+     "t": 342.23
+    },
+    {
+     "w": "with",
+     "t": 342.53
+    },
+    {
+     "w": "a",
+     "t": 342.71
+    },
+    {
+     "w": "friend.",
+     "t": 342.81
+    }
+   ]
+  },
+  {
+   "start": 348.73,
+   "end": 350.29,
+   "en": "That's all for today.",
+   "cn": "今天的节目就到这里。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "That's",
+     "t": 348.73
+    },
+    {
+     "w": "all",
+     "t": 349.11
+    },
+    {
+     "w": "for",
+     "t": 349.25
+    },
+    {
+     "w": "today.",
+     "t": 349.45
+    }
+   ]
+  },
+  {
+   "start": 350.29,
+   "end": 352.35,
+   "en": "Thank you for listening with us.",
+   "cn": "谢谢你的收听。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Thank",
+     "t": 350.29
+    },
+    {
+     "w": "you",
+     "t": 350.43
+    },
+    {
+     "w": "for",
+     "t": 350.67
+    },
+    {
+     "w": "listening",
+     "t": 350.83
+    },
+    {
+     "w": "with",
+     "t": 351.11
+    },
+    {
+     "w": "us.",
+     "t": 351.47
+    }
+   ]
+  },
+  {
+   "start": 352.35,
+   "end": 355.99,
+   "en": "Keep asking questions — see you in the next episode.",
+   "cn": "继续提问——下期节目再见。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Keep",
+     "t": 352.35
+    },
+    {
+     "w": "asking",
+     "t": 352.53
+    },
+    {
+     "w": "questions",
+     "t": 352.93
+    },
+    {
+     "w": "—",
+     "t": 353.45
+    },
+    {
+     "w": "see",
+     "t": 354.17
+    },
+    {
+     "w": "you",
+     "t": 354.33
+    },
+    {
+     "w": "in",
+     "t": 354.47
+    },
+    {
+     "w": "the",
+     "t": 354.59
+    },
+    {
+     "w": "next",
+     "t": 354.69
+    },
+    {
+     "w": "episode.",
+     "t": 354.85
+    }
+   ]
+  },
+  {
+   "start": 355.99,
+   "end": 356.78,
+   "en": "Goodbye!",
+   "cn": "再见！",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Goodbye!",
+     "t": 355.99
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "in plain sight",
+    "phon": "/ɪn pleɪn saɪt/",
+    "meaning": "(习语) 明明白白地在眼前；毫不隐藏",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: The performers are in plain sight on screen."
+   },
+   {
+    "word": "accessible",
+    "phon": "/əkˈsesəbl/",
+    "meaning": "(adj.) 可及的；无障碍的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: The story is accessible from the start."
+   },
+   {
+    "word": "parcel",
+    "phon": "/ˈpɑːrsl/",
+    "meaning": "(n.) 包裹",
+    "tags": [],
+    "example": "Example: Not arriving later like a parcel after the party."
+   },
+   {
+    "word": "require",
+    "phon": "/rɪˈkwaɪər/",
+    "meaning": "(v.) 需要；要求",
+    "tags": [],
+    "example": "Example: Signing a whole story does require timing and expression."
+   },
+   {
+    "word": "belief",
+    "phon": "/bɪˈliːf/",
+    "meaning": "(n.) 信念；相信",
+    "tags": [],
+    "example": "Example: A fierce belief that every viewer deserves the wonder."
+   },
+   {
+    "word": "punctual",
+    "phon": "/ˈpʌŋktʃuəl/",
+    "meaning": "(adj.) 守时的；准时的",
+    "tags": [],
+    "example": "Example: Even a punctual wizard would approve."
+   },
+   {
+    "word": "initial",
+    "phon": "/ɪˈnɪʃl/",
+    "meaning": "(adj.) 最初的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: The initial camera images showed a young panda."
+   },
+   {
+    "word": "predator",
+    "phon": "/ˈpredətər/",
+    "meaning": "(n.) 捕食者",
+    "tags": [
+     "趣味词汇"
+    ],
+    "example": "Example: People worried predators might spot such a bright coat."
+   },
+   {
+    "word": "infrared",
+    "phon": "/ˌɪnfrəˈred/",
+    "meaning": "(adj.) 红外线的",
+    "tags": [
+     "趣味词汇"
+    ],
+    "example": "Example: Scientists set up one hundred and thirty-five infrared cameras."
+   },
+   {
+    "word": "albinism",
+    "phon": "/ˈælbɪnɪzəm/",
+    "meaning": "(n.) 白化（症）",
+    "tags": [
+     "趣味词汇"
+    ],
+    "example": "Example: Researchers suspect albinism."
+   },
+   {
+    "word": "solitary",
+    "phon": "/ˈsɑːləteri/",
+    "meaning": "(adj.) 独居的；单独的",
+    "tags": [
+     "趣味词汇"
+    ],
+    "example": "Example: A solitary life may have helped him survive."
+   },
+   {
+    "word": "calculate",
+    "phon": "/ˈkælkjuleɪt/",
+    "meaning": "(v.) 计算；推算",
+    "tags": [],
+    "example": "Example: Nobody could calculate his chances at the start."
+   },
+   {
+    "word": "abstract",
+    "phon": "/ˈæbstrækt/",
+    "meaning": "(adj.) 抽象的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Survival is not an abstract idea in the wild."
+   },
+   {
+    "word": "antique",
+    "phon": "/ænˈtiːk/",
+    "meaning": "(n.) 古董",
+    "tags": [],
+    "example": "Example: He is not an antique in a museum."
+   },
+   {
+    "word": "fantasy",
+    "phon": "/ˈfæntəsi/",
+    "meaning": "(n.) 幻想",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: He is not a fantasy creature."
+   },
+   {
+    "word": "acquisition",
+    "phon": "/ˌækwɪˈzɪʃn/",
+    "meaning": "(n.) 获得物；收获",
+    "tags": [],
+    "example": "Example: Their most surprising acquisition was proof that he had beaten the odds."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "What is special about the sign-language versions of the new series?\nA. They will appear long after the series ends\nB. British and American Sign Language versions are ready from launch\nC. Only a trailer has sign language\nD. Sign language is hidden in a corner of the screen",
+     "Who performs the British Sign Language version on screen?\nA. Elissa Rubane-Vace, who is fifteen years old\nB. Idy Fass, who performs the American Sign Language version\nC. Gavin Lilley, the director of BSL dubbing\nD. Jonaz McMillan, who directs the American Sign Language version",
+     "How did scientists follow the white panda?\nA. With a GPS collar on the panda\nB. By keeping it in a zoo and watching it every day\nC. With one hundred and thirty-five infrared cameras over seven years\nD. With a satellite that followed it through the forest",
+     "What do we know about the second young white panda?\nA. It is confirmed to be the first panda's brother\nB. It was photographed following its black-and-white mother nearby, and their relationship is unknown\nC. It is an adult male with pink eyes\nD. It lives in a museum as an antique"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Deaf audiences can follow the characters, emotion and magic in their first or preferred language from episode one."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "can follow"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是「情态动词 can + 动词原形」：can 后面直接跟 follow，不加 to，也不加 -s。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "the characters, emotion and magic"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是三个并列宾语：人物、情感和魔法都能「跟上」，并列时最后一项前用 and。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "in their first or preferred language"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 说明用什么语言：in + 语言；first or preferred 是「第一语言或偏好语言」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "from episode one"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 说明从什么时候开始：from + 时间点，强调不是后来补上的，而是从第一集就有。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Nobody knows yet whether they are related."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Nobody knows yet"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：nobody 是「没有人」，作主语时动词用第三人称单数 knows；yet 放在这里表示「到现在还不知道」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "whether they are related"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是 whether 引导的宾语从句，意思是「是否……」，整个从句作 knows 的宾语。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "从句里用陈述语序 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "they are related"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "，不能写成疑问语序 are they；related 是形容词「有亲缘关系的」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的态度很科学：拍到了第二只白色幼崽，但亲缘关系还没确认，所以只能说 nobody knows yet。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BELIEF"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（信念；相信）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "FANTASY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（幻想；空想）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PARCEL"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（包裹）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "FOREST"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（森林）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BAMBOO"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（竹子）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "WIZARD"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（巫师）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PANDA"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（大熊猫）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PUNCTUAL"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（守时的；准时的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ANTIQUE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（古董；古老的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ACCESSIBLE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（可及的；无障碍的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says British Sign Language is available "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"from launch\""
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ", and American Sign Language is available in the United States and other markets."
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The British Sign Language version is performed on screen by Elissa Rubane-Vace, who is only fifteen years old.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". Scientists set up "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"one hundred and thirty-five infrared cameras\""
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ", and over seven years they captured more than four hundred photos and videos."
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". A second young white panda was photographed following its black-and-white mother nearby, and "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Nobody knows yet whether they are related.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. follow  2. language  3. one"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. whether  2. knows  3. related"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. visible  2. notices  3. sight"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "B",
+    "A",
+    "C",
+    "B"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. can follow 与 from：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Deaf audiences can ____ the characters, emotion and magic.",
+       "options": [
+        "follow",
+        "follows",
+        "following"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "They can follow the story in their first or preferred ____.",
+       "options": [
+        "sign",
+        "language",
+        "languages"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "They can follow it from episode ____.",
+       "options": [
+        "one",
+        "first",
+        "launch"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. whether 宾语从句：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Nobody knows yet ____ they are related.",
+       "options": [
+        "weather",
+        "what",
+        "whether"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "Nobody ____ yet whether they are related.",
+       "options": [
+        "know",
+        "knew",
+        "knows"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "Nobody knows yet whether they are ____.",
+       "options": [
+        "relating",
+        "related",
+        "relate"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "C. 俚语 in plain sight：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "It means clearly ____ and not hidden at all.",
+       "options": [
+        "hidden",
+        "visible",
+        "invisible"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Hidden in plain sight means easy to see, but nobody ____ it.",
+       "options": [
+        "notice",
+        "noticed",
+        "notices"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "My keys were in plain ____ on the table.",
+       "options": [
+        "sight",
+        "site",
+        "see"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "Deaf audiences can follow the characters, emotion and magic in their first or preferred language from episode one.",
+    "Nobody knows yet whether they are related."
+   ]
+  },
+  "crossword": {
+   "nrows": 10,
+   "ncols": 14,
+   "words": [
+    {
+     "word": "BELIEF",
+     "row": 0,
+     "col": 0,
+     "dir": "A",
+     "num": 1,
+     "cn": "信念；相信",
+     "clue": "A strong feeling that something is true or right. Example: A fierce ______ that every viewer deserves the wonder."
+    },
+    {
+     "word": "FANTASY",
+     "row": 0,
+     "col": 5,
+     "dir": "D",
+     "num": 2,
+     "cn": "幻想；空想",
+     "clue": "Something imagined, not real. Example: He is not a ______ creature."
+    },
+    {
+     "word": "PARCEL",
+     "row": 0,
+     "col": 9,
+     "dir": "D",
+     "num": 3,
+     "cn": "包裹",
+     "clue": "A package sent by post or delivery. Example: Not arriving later like a ______ after the party."
+    },
+    {
+     "word": "FOREST",
+     "row": 0,
+     "col": 12,
+     "dir": "D",
+     "num": 4,
+     "cn": "森林",
+     "clue": "A large area full of trees. Example: The panda stayed safe in the ______."
+    },
+    {
+     "word": "BAMBOO",
+     "row": 1,
+     "col": 8,
+     "dir": "A",
+     "num": 5,
+     "cn": "竹子",
+     "clue": "A tall plant with hard hollow stems that pandas eat. Example: A ______ forest in Wolong, in Sichuan."
+    },
+    {
+     "word": "WIZARD",
+     "row": 2,
+     "col": 1,
+     "dir": "D",
+     "num": 6,
+     "cn": "巫师",
+     "clue": "A man in stories who can do magic. Example: A famous young ______ returns."
+    },
+    {
+     "word": "PANDA",
+     "row": 2,
+     "col": 3,
+     "dir": "A",
+     "num": 7,
+     "cn": "大熊猫",
+     "clue": "A black-and-white bear from China that eats bamboo. Example: A giant ______ with no black patches at all."
+    },
+    {
+     "word": "PUNCTUAL",
+     "row": 2,
+     "col": 3,
+     "dir": "D",
+     "num": 8,
+     "cn": "守时的；准时的",
+     "clue": "Arriving or happening at exactly the right time. Example: Even a ______ wizard would approve."
+    },
+    {
+     "word": "ANTIQUE",
+     "row": 2,
+     "col": 7,
+     "dir": "D",
+     "num": 9,
+     "cn": "古董；古老的",
+     "clue": "An old object that is valuable because of its age. Example: He is not an ______ in a museum."
+    },
+    {
+     "word": "ACCESSIBLE",
+     "row": 5,
+     "col": 1,
+     "dir": "A",
+     "num": 10,
+     "cn": "可及的；无障碍的",
+     "clue": "Easy to reach, use or understand for everyone. Example: The story is ______ from the start."
+    }
+   ]
+  }
+ }
+}
