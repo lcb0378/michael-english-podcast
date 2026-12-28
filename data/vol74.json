@@ -1,0 +1,3927 @@
+{
+ "id": "vol74",
+ "title": "超级冷月与槲寄生",
+ "words": 585,
+ "duration": "5分51秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol74/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol74/audio_v1.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol74/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol74/Vol74_晚读讲义_超级冷月与槲寄生_v1.pdf",
+ "pdfName": "Vol74_晚读讲义_超级冷月与槲寄生_v1.pdf",
+ "blocks": [
+  {
+   "start": 23.63,
+   "end": 27.49,
+   "en": "Hello, and welcome to Michael's Morning Listening!",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 23.63
+    },
+    {
+     "w": "and",
+     "t": 24.13
+    },
+    {
+     "w": "welcome",
+     "t": 24.45
+    },
+    {
+     "w": "to",
+     "t": 24.91
+    },
+    {
+     "w": "Michael's",
+     "t": 25.21
+    },
+    {
+     "w": "Morning",
+     "t": 25.97
+    },
+    {
+     "w": "Listening!",
+     "t": 26.25
+    }
+   ]
+  },
+  {
+   "start": 27.49,
+   "end": 36.73,
+   "en": "Today, a supermoon hangs like a giant round lamp, while mistletoe hides an enormous instruction book in every cell.",
+   "cn": "今天，一轮超级月亮像一盏巨大的圆灯挂在天上，槲寄生则在每个细胞里藏着一本巨大的说明书。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Today,",
+     "t": 27.49
+    },
+    {
+     "w": "a",
+     "t": 28.01
+    },
+    {
+     "w": "supermoon",
+     "t": 28.11
+    },
+    {
+     "w": "hangs",
+     "t": 28.73
+    },
+    {
+     "w": "like",
+     "t": 29.13
+    },
+    {
+     "w": "a",
+     "t": 29.39
+    },
+    {
+     "w": "giant",
+     "t": 29.51
+    },
+    {
+     "w": "round",
+     "t": 30.05
+    },
+    {
+     "w": "lamp,",
+     "t": 30.45
+    },
+    {
+     "w": "while",
+     "t": 31.49
+    },
+    {
+     "w": "mistletoe",
+     "t": 31.77
+    },
+    {
+     "w": "hides",
+     "t": 32.39
+    },
+    {
+     "w": "an",
+     "t": 32.83
+    },
+    {
+     "w": "enormous",
+     "t": 33.03
+    },
+    {
+     "w": "instruction",
+     "t": 33.63
+    },
+    {
+     "w": "book",
+     "t": 34.33
+    },
+    {
+     "w": "in",
+     "t": 34.81
+    },
+    {
+     "w": "every",
+     "t": 35.03
+    },
+    {
+     "w": "cell.",
+     "t": 35.59
+    }
+   ]
+  },
+  {
+   "start": 36.73,
+   "end": 41.23,
+   "en": "One giant is in the sky; the other is too small to see.",
+   "cn": "一个巨人在天上，另一个小得看不见。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "One",
+     "t": 36.73
+    },
+    {
+     "w": "giant",
+     "t": 36.93
+    },
+    {
+     "w": "is",
+     "t": 37.25
+    },
+    {
+     "w": "in",
+     "t": 37.59
+    },
+    {
+     "w": "the",
+     "t": 37.73
+    },
+    {
+     "w": "sky;",
+     "t": 37.85
+    },
+    {
+     "w": "the",
+     "t": 38.85
+    },
+    {
+     "w": "other",
+     "t": 38.97
+    },
+    {
+     "w": "is",
+     "t": 39.13
+    },
+    {
+     "w": "too",
+     "t": 39.31
+    },
+    {
+     "w": "small",
+     "t": 39.61
+    },
+    {
+     "w": "to",
+     "t": 40.07
+    },
+    {
+     "w": "see.",
+     "t": 40.29
+    }
+   ]
+  },
+  {
+   "start": 41.23,
+   "end": 42.01,
+   "en": "Ready?",
+   "cn": "准备好了吗？",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Ready?",
+     "t": 41.23
+    }
+   ]
+  },
+  {
+   "start": 42.01,
+   "end": 42.91,
+   "en": "Let's begin!",
+   "cn": "让我们开始！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 42.01
+    },
+    {
+     "w": "begin!",
+     "t": 42.29
+    }
+   ]
+  },
+  {
+   "start": 61.93,
+   "end": 65.99,
+   "en": "The full Moon has just put on its biggest show of the year.",
+   "cn": "满月刚刚上演了它今年最大的一场演出。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "The",
+     "t": 61.93
+    },
+    {
+     "w": "full",
+     "t": 62.09
+    },
+    {
+     "w": "Moon",
+     "t": 62.29
+    },
+    {
+     "w": "has",
+     "t": 62.49
+    },
+    {
+     "w": "just",
+     "t": 62.81
+    },
+    {
+     "w": "put",
+     "t": 63.21
+    },
+    {
+     "w": "on",
+     "t": 63.45
+    },
+    {
+     "w": "its",
+     "t": 63.63
+    },
+    {
+     "w": "biggest",
+     "t": 63.79
+    },
+    {
+     "w": "show",
+     "t": 64.19
+    },
+    {
+     "w": "of",
+     "t": 64.71
+    },
+    {
+     "w": "the",
+     "t": 64.87
+    },
+    {
+     "w": "year.",
+     "t": 64.99
+    }
+   ]
+  },
+  {
+   "start": 65.99,
+   "end": 73.63,
+   "en": "It is traditionally called the Cold Moon, or the Long Night Moon, for winter's long, dark nights.",
+   "cn": "它传统上叫「冷月」，也叫「长夜月」，因为它伴随着冬天的漫漫长夜。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "It",
+     "t": 65.99
+    },
+    {
+     "w": "is",
+     "t": 66.13
+    },
+    {
+     "w": "traditionally",
+     "t": 66.29
+    },
+    {
+     "w": "called",
+     "t": 67.01
+    },
+    {
+     "w": "the",
+     "t": 67.51
+    },
+    {
+     "w": "Cold",
+     "t": 67.71
+    },
+    {
+     "w": "Moon,",
+     "t": 68.03
+    },
+    {
+     "w": "or",
+     "t": 68.93
+    },
+    {
+     "w": "the",
+     "t": 69.05
+    },
+    {
+     "w": "Long",
+     "t": 69.33
+    },
+    {
+     "w": "Night",
+     "t": 69.61
+    },
+    {
+     "w": "Moon,",
+     "t": 69.99
+    },
+    {
+     "w": "for",
+     "t": 70.79
+    },
+    {
+     "w": "winter's",
+     "t": 71.05
+    },
+    {
+     "w": "long,",
+     "t": 71.53
+    },
+    {
+     "w": "dark",
+     "t": 71.81
+    },
+    {
+     "w": "nights.",
+     "t": 72.53
+    }
+   ]
+  },
+  {
+   "start": 73.63,
+   "end": 82.83,
+   "en": "It came about three hundred and fifty-seven thousand kilometres from Earth, nearly thirty thousand kilometres closer than average.",
+   "cn": "它来到距地球约三十五万七千公里处，比平均距离近了将近三万公里。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "It",
+     "t": 73.63
+    },
+    {
+     "w": "came",
+     "t": 74.15
+    },
+    {
+     "w": "about",
+     "t": 74.35
+    },
+    {
+     "w": "three",
+     "t": 75.0
+    },
+    {
+     "w": "hundred",
+     "t": 75.36
+    },
+    {
+     "w": "and",
+     "t": 75.71
+    },
+    {
+     "w": "fifty-seven",
+     "t": 76.06
+    },
+    {
+     "w": "thousand",
+     "t": 76.76
+    },
+    {
+     "w": "kilometres",
+     "t": 77.12
+    },
+    {
+     "w": "from",
+     "t": 77.47
+    },
+    {
+     "w": "Earth,",
+     "t": 78.01
+    },
+    {
+     "w": "nearly",
+     "t": 78.81
+    },
+    {
+     "w": "thirty",
+     "t": 79.03
+    },
+    {
+     "w": "thousand",
+     "t": 79.93
+    },
+    {
+     "w": "kilometres",
+     "t": 80.27
+    },
+    {
+     "w": "closer",
+     "t": 80.61
+    },
+    {
+     "w": "than",
+     "t": 81.07
+    },
+    {
+     "w": "average.",
+     "t": 81.59
+    }
+   ]
+  },
+  {
+   "start": 82.83,
+   "end": 89.21,
+   "en": "That small adjustment in distance made it the largest supermoon in almost nine years.",
+   "cn": "距离上这一小小的调整，让它成为近九年来最大的超级月亮。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "That",
+     "t": 82.83
+    },
+    {
+     "w": "small",
+     "t": 83.01
+    },
+    {
+     "w": "adjustment",
+     "t": 83.35
+    },
+    {
+     "w": "in",
+     "t": 83.99
+    },
+    {
+     "w": "distance",
+     "t": 84.33
+    },
+    {
+     "w": "made",
+     "t": 84.65
+    },
+    {
+     "w": "it",
+     "t": 85.13
+    },
+    {
+     "w": "the",
+     "t": 85.27
+    },
+    {
+     "w": "largest",
+     "t": 85.41
+    },
+    {
+     "w": "supermoon",
+     "t": 86.4
+    },
+    {
+     "w": "in",
+     "t": 86.79
+    },
+    {
+     "w": "almost",
+     "t": 87.01
+    },
+    {
+     "w": "nine",
+     "t": 87.33
+    },
+    {
+     "w": "years.",
+     "t": 87.77
+    }
+   ]
+  },
+  {
+   "start": 89.21,
+   "end": 98.55,
+   "en": "Astronomers inform us that a supermoon can look fourteen percent larger and thirty percent brighter than the faintest full Moon.",
+   "cn": "天文学家告诉我们，超级月亮看起来可以比最暗淡的满月大百分之十四、亮百分之三十。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "Astronomers",
+     "t": 89.21
+    },
+    {
+     "w": "inform",
+     "t": 89.97
+    },
+    {
+     "w": "us",
+     "t": 90.21
+    },
+    {
+     "w": "that",
+     "t": 90.75
+    },
+    {
+     "w": "a",
+     "t": 90.95
+    },
+    {
+     "w": "supermoon",
+     "t": 91.47
+    },
+    {
+     "w": "can",
+     "t": 91.75
+    },
+    {
+     "w": "look",
+     "t": 92.01
+    },
+    {
+     "w": "fourteen",
+     "t": 92.25
+    },
+    {
+     "w": "percent",
+     "t": 92.73
+    },
+    {
+     "w": "larger",
+     "t": 93.47
+    },
+    {
+     "w": "and",
+     "t": 94.25
+    },
+    {
+     "w": "thirty",
+     "t": 94.63
+    },
+    {
+     "w": "percent",
+     "t": 95.05
+    },
+    {
+     "w": "brighter",
+     "t": 95.69
+    },
+    {
+     "w": "than",
+     "t": 96.07
+    },
+    {
+     "w": "the",
+     "t": 96.47
+    },
+    {
+     "w": "faintest",
+     "t": 96.57
+    },
+    {
+     "w": "full",
+     "t": 97.25
+    },
+    {
+     "w": "Moon.",
+     "t": 97.51
+    }
+   ]
+  },
+  {
+   "start": 98.55,
+   "end": 103.49,
+   "en": "No wonder it looked as white and fresh as laundry on a line.",
+   "cn": "难怪它看起来像晾衣绳上刚洗好的衣物一样洁白清新。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "No",
+     "t": 98.55
+    },
+    {
+     "w": "wonder",
+     "t": 98.93
+    },
+    {
+     "w": "it",
+     "t": 99.23
+    },
+    {
+     "w": "looked",
+     "t": 99.45
+    },
+    {
+     "w": "as",
+     "t": 99.63
+    },
+    {
+     "w": "white",
+     "t": 99.97
+    },
+    {
+     "w": "and",
+     "t": 100.41
+    },
+    {
+     "w": "fresh",
+     "t": 100.77
+    },
+    {
+     "w": "as",
+     "t": 101.17
+    },
+    {
+     "w": "laundry",
+     "t": 101.47
+    },
+    {
+     "w": "on",
+     "t": 101.85
+    },
+    {
+     "w": "a",
+     "t": 102.23
+    },
+    {
+     "w": "line.",
+     "t": 102.33
+    }
+   ]
+  },
+  {
+   "start": 103.49,
+   "end": 115.71,
+   "en": "Photographers rushed outside, and the Moon posed over towers, statues, snowy mountains and Christmas trees, like a celebrity needing no immigration papers.",
+   "cn": "摄影师们冲出门外，月亮在高塔、雕像、雪山和圣诞树上空摆起姿势，像一位不需要移民证件的名人。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "Photographers",
+     "t": 103.49
+    },
+    {
+     "w": "rushed",
+     "t": 104.13
+    },
+    {
+     "w": "outside,",
+     "t": 104.65
+    },
+    {
+     "w": "and",
+     "t": 105.37
+    },
+    {
+     "w": "the",
+     "t": 106.03
+    },
+    {
+     "w": "Moon",
+     "t": 106.13
+    },
+    {
+     "w": "posed",
+     "t": 106.33
+    },
+    {
+     "w": "over",
+     "t": 106.77
+    },
+    {
+     "w": "towers,",
+     "t": 107.19
+    },
+    {
+     "w": "statues,",
+     "t": 108.73
+    },
+    {
+     "w": "snowy",
+     "t": 109.43
+    },
+    {
+     "w": "mountains",
+     "t": 109.44
+    },
+    {
+     "w": "and",
+     "t": 110.11
+    },
+    {
+     "w": "Christmas",
+     "t": 110.29
+    },
+    {
+     "w": "trees,",
+     "t": 110.59
+    },
+    {
+     "w": "like",
+     "t": 111.69
+    },
+    {
+     "w": "a",
+     "t": 111.87
+    },
+    {
+     "w": "celebrity",
+     "t": 112.03
+    },
+    {
+     "w": "needing",
+     "t": 112.77
+    },
+    {
+     "w": "no",
+     "t": 113.13
+    },
+    {
+     "w": "immigration",
+     "t": 113.73
+    },
+    {
+     "w": "papers.",
+     "t": 114.05
+    }
+   ]
+  },
+  {
+   "start": 115.71,
+   "end": 127.47,
+   "en": "Some pioneer sky-watchers employed phones, others employed telescopes, and people offshore and in busy cities all shared the same round face.",
+   "cn": "一些先锋观星者用手机，另一些用望远镜，海上和繁忙城市里的人们共享同一张圆脸。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "Some",
+     "t": 115.71
+    },
+    {
+     "w": "pioneer",
+     "t": 116.07
+    },
+    {
+     "w": "sky-watchers",
+     "t": 116.75
+    },
+    {
+     "w": "employed",
+     "t": 117.73
+    },
+    {
+     "w": "phones,",
+     "t": 118.07
+    },
+    {
+     "w": "others",
+     "t": 119.55
+    },
+    {
+     "w": "employed",
+     "t": 119.56
+    },
+    {
+     "w": "telescopes,",
+     "t": 119.97
+    },
+    {
+     "w": "and",
+     "t": 121.45
+    },
+    {
+     "w": "people",
+     "t": 121.49
+    },
+    {
+     "w": "offshore",
+     "t": 121.75
+    },
+    {
+     "w": "and",
+     "t": 122.09
+    },
+    {
+     "w": "in",
+     "t": 122.77
+    },
+    {
+     "w": "busy",
+     "t": 122.87
+    },
+    {
+     "w": "cities",
+     "t": 123.13
+    },
+    {
+     "w": "all",
+     "t": 123.79
+    },
+    {
+     "w": "shared",
+     "t": 124.21
+    },
+    {
+     "w": "the",
+     "t": 124.69
+    },
+    {
+     "w": "same",
+     "t": 124.99
+    },
+    {
+     "w": "round",
+     "t": 125.45
+    },
+    {
+     "w": "face.",
+     "t": 125.91
+    }
+   ]
+  },
+  {
+   "start": 127.47,
+   "end": 130.67,
+   "en": "The Moon did not really grow, of course.",
+   "cn": "当然，月亮并没有真的长大。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "The",
+     "t": 127.47
+    },
+    {
+     "w": "Moon",
+     "t": 127.61
+    },
+    {
+     "w": "did",
+     "t": 127.75
+    },
+    {
+     "w": "not",
+     "t": 128.09
+    },
+    {
+     "w": "really",
+     "t": 128.29
+    },
+    {
+     "w": "grow,",
+     "t": 128.65
+    },
+    {
+     "w": "of",
+     "t": 129.45
+    },
+    {
+     "w": "course.",
+     "t": 129.59
+    }
+   ]
+  },
+  {
+   "start": 130.67,
+   "end": 137.77,
+   "en": "Its orbit is not a perfect circle, so when it swings closer at full Moon, we get a supermoon.",
+   "cn": "它的轨道不是完美的圆形，所以当它在满月时荡得离我们更近，我们就得到一轮超级月亮。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "Its",
+     "t": 130.67
+    },
+    {
+     "w": "orbit",
+     "t": 130.71
+    },
+    {
+     "w": "is",
+     "t": 130.99
+    },
+    {
+     "w": "not",
+     "t": 131.27
+    },
+    {
+     "w": "a",
+     "t": 131.59
+    },
+    {
+     "w": "perfect",
+     "t": 131.71
+    },
+    {
+     "w": "circle,",
+     "t": 132.15
+    },
+    {
+     "w": "so",
+     "t": 132.73
+    },
+    {
+     "w": "when",
+     "t": 133.17
+    },
+    {
+     "w": "it",
+     "t": 133.71
+    },
+    {
+     "w": "swings",
+     "t": 133.81
+    },
+    {
+     "w": "closer",
+     "t": 134.03
+    },
+    {
+     "w": "at",
+     "t": 134.83
+    },
+    {
+     "w": "full",
+     "t": 135.07
+    },
+    {
+     "w": "Moon,",
+     "t": 135.29
+    },
+    {
+     "w": "we",
+     "t": 136.31
+    },
+    {
+     "w": "get",
+     "t": 136.33
+    },
+    {
+     "w": "a",
+     "t": 136.47
+    },
+    {
+     "w": "supermoon.",
+     "t": 137.17
+    }
+   ]
+  },
+  {
+   "start": 137.77,
+   "end": 141.07,
+   "en": "Simple, bright, and very hard to ignore.",
+   "cn": "简单、明亮，而且非常难以忽视。",
+   "title": "超级冷月",
+   "words": [
+    {
+     "w": "Simple,",
+     "t": 137.77
+    },
+    {
+     "w": "bright,",
+     "t": 138.51
+    },
+    {
+     "w": "and",
+     "t": 139.13
+    },
+    {
+     "w": "very",
+     "t": 139.23
+    },
+    {
+     "w": "hard",
+     "t": 139.63
+    },
+    {
+     "w": "to",
+     "t": 140.11
+    },
+    {
+     "w": "ignore.",
+     "t": 140.29
+    }
+   ]
+  },
+  {
+   "start": 161.77,
+   "end": 166.09,
+   "en": "Now come down from the Moon to a plant hanging in a tree.",
+   "cn": "现在从月亮下来，来到一株挂在树上的植物。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "Now",
+     "t": 161.77
+    },
+    {
+     "w": "come",
+     "t": 161.99
+    },
+    {
+     "w": "down",
+     "t": 162.21
+    },
+    {
+     "w": "from",
+     "t": 162.47
+    },
+    {
+     "w": "the",
+     "t": 162.73
+    },
+    {
+     "w": "Moon",
+     "t": 162.89
+    },
+    {
+     "w": "to",
+     "t": 163.13
+    },
+    {
+     "w": "a",
+     "t": 163.67
+    },
+    {
+     "w": "plant",
+     "t": 163.89
+    },
+    {
+     "w": "hanging",
+     "t": 164.27
+    },
+    {
+     "w": "in",
+     "t": 164.71
+    },
+    {
+     "w": "a",
+     "t": 164.95
+    },
+    {
+     "w": "tree.",
+     "t": 165.01
+    }
+   ]
+  },
+  {
+   "start": 166.09,
+   "end": 172.69,
+   "en": "European mistletoe has waxy white berries; people traditionally kiss under it at Christmas.",
+   "cn": "欧洲槲寄生长着蜡质的白色浆果；人们传统上在圣诞节时在它下面亲吻。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "European",
+     "t": 166.09
+    },
+    {
+     "w": "mistletoe",
+     "t": 166.47
+    },
+    {
+     "w": "has",
+     "t": 167.33
+    },
+    {
+     "w": "waxy",
+     "t": 167.65
+    },
+    {
+     "w": "white",
+     "t": 168.29
+    },
+    {
+     "w": "berries;",
+     "t": 168.73
+    },
+    {
+     "w": "people",
+     "t": 169.11
+    },
+    {
+     "w": "traditionally",
+     "t": 169.77
+    },
+    {
+     "w": "kiss",
+     "t": 170.33
+    },
+    {
+     "w": "under",
+     "t": 170.87
+    },
+    {
+     "w": "it",
+     "t": 171.23
+    },
+    {
+     "w": "at",
+     "t": 171.47
+    },
+    {
+     "w": "Christmas.",
+     "t": 171.51
+    }
+   ]
+  },
+  {
+   "start": 172.69,
+   "end": 181.29,
+   "en": "Scientists classify it as parasitic, because it grows into branches and can absorb water and food from its host.",
+   "cn": "科学家把它归类为寄生植物，因为它长进树枝，能从寄主那里吸收水分和食物。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "Scientists",
+     "t": 172.69
+    },
+    {
+     "w": "classify",
+     "t": 173.35
+    },
+    {
+     "w": "it",
+     "t": 173.79
+    },
+    {
+     "w": "as",
+     "t": 174.33
+    },
+    {
+     "w": "parasitic,",
+     "t": 174.53
+    },
+    {
+     "w": "because",
+     "t": 175.23
+    },
+    {
+     "w": "it",
+     "t": 175.87
+    },
+    {
+     "w": "grows",
+     "t": 176.27
+    },
+    {
+     "w": "into",
+     "t": 176.55
+    },
+    {
+     "w": "branches",
+     "t": 176.95
+    },
+    {
+     "w": "and",
+     "t": 177.33
+    },
+    {
+     "w": "can",
+     "t": 177.89
+    },
+    {
+     "w": "absorb",
+     "t": 178.41
+    },
+    {
+     "w": "water",
+     "t": 178.65
+    },
+    {
+     "w": "and",
+     "t": 179.15
+    },
+    {
+     "w": "food",
+     "t": 179.49
+    },
+    {
+     "w": "from",
+     "t": 179.79
+    },
+    {
+     "w": "its",
+     "t": 180.09
+    },
+    {
+     "w": "host.",
+     "t": 180.23
+    }
+   ]
+  },
+  {
+   "start": 181.29,
+   "end": 184.19,
+   "en": "Rude behaviour for a symbol of love!",
+   "cn": "对于爱的象征来说，这行为有点失礼！",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "Rude",
+     "t": 181.29
+    },
+    {
+     "w": "behaviour",
+     "t": 181.82
+    },
+    {
+     "w": "for",
+     "t": 182.05
+    },
+    {
+     "w": "a",
+     "t": 182.53
+    },
+    {
+     "w": "symbol",
+     "t": 182.69
+    },
+    {
+     "w": "of",
+     "t": 182.97
+    },
+    {
+     "w": "love!",
+     "t": 183.23
+    }
+   ]
+  },
+  {
+   "start": 184.19,
+   "end": 187.31,
+   "en": "But wait until you see its instruction book.",
+   "cn": "但等你看到它的说明书再说。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "But",
+     "t": 184.19
+    },
+    {
+     "w": "wait",
+     "t": 184.57
+    },
+    {
+     "w": "until",
+     "t": 184.87
+    },
+    {
+     "w": "you",
+     "t": 185.11
+    },
+    {
+     "w": "see",
+     "t": 185.43
+    },
+    {
+     "w": "its",
+     "t": 185.63
+    },
+    {
+     "w": "instruction",
+     "t": 185.77
+    },
+    {
+     "w": "book.",
+     "t": 186.29
+    }
+   ]
+  },
+  {
+   "start": 187.31,
+   "end": 198.99,
+   "en": "Its genome, all its DNA letters together, has just won a Guinness World Records title: the largest ever sequenced and assembled at chromosome scale.",
+   "cn": "它的基因组，也就是它全部的 DNA 字母加在一起，刚刚赢得一项吉尼斯世界纪录称号：有史以来已测序并在染色体尺度上拼出的最大基因组。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "Its",
+     "t": 187.31
+    },
+    {
+     "w": "genome,",
+     "t": 187.77
+    },
+    {
+     "w": "all",
+     "t": 188.67
+    },
+    {
+     "w": "its",
+     "t": 188.91
+    },
+    {
+     "w": "DNA",
+     "t": 189.15
+    },
+    {
+     "w": "letters",
+     "t": 189.43
+    },
+    {
+     "w": "together,",
+     "t": 189.91
+    },
+    {
+     "w": "has",
+     "t": 190.39
+    },
+    {
+     "w": "just",
+     "t": 191.21
+    },
+    {
+     "w": "won",
+     "t": 191.63
+    },
+    {
+     "w": "a",
+     "t": 191.95
+    },
+    {
+     "w": "Guinness",
+     "t": 192.07
+    },
+    {
+     "w": "World",
+     "t": 192.45
+    },
+    {
+     "w": "Records",
+     "t": 192.83
+    },
+    {
+     "w": "title:",
+     "t": 193.21
+    },
+    {
+     "w": "the",
+     "t": 194.19
+    },
+    {
+     "w": "largest",
+     "t": 194.29
+    },
+    {
+     "w": "ever",
+     "t": 194.87
+    },
+    {
+     "w": "sequenced",
+     "t": 195.25
+    },
+    {
+     "w": "and",
+     "t": 196.05
+    },
+    {
+     "w": "assembled",
+     "t": 196.29
+    },
+    {
+     "w": "at",
+     "t": 196.83
+    },
+    {
+     "w": "chromosome",
+     "t": 197.07
+    },
+    {
+     "w": "scale.",
+     "t": 197.45
+    }
+   ]
+  },
+  {
+   "start": 198.99,
+   "end": 206.55,
+   "en": "It holds about ninety-four billion DNA letters, more than thirty times as much as a human genome.",
+   "cn": "它含有约九百四十亿个 DNA 字母，是人类基因组的三十多倍。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "It",
+     "t": 198.99
+    },
+    {
+     "w": "holds",
+     "t": 199.17
+    },
+    {
+     "w": "about",
+     "t": 199.33
+    },
+    {
+     "w": "ninety-four",
+     "t": 199.79
+    },
+    {
+     "w": "billion",
+     "t": 200.23
+    },
+    {
+     "w": "DNA",
+     "t": 201.29
+    },
+    {
+     "w": "letters,",
+     "t": 201.77
+    },
+    {
+     "w": "more",
+     "t": 202.87
+    },
+    {
+     "w": "than",
+     "t": 203.11
+    },
+    {
+     "w": "thirty",
+     "t": 203.29
+    },
+    {
+     "w": "times",
+     "t": 203.77
+    },
+    {
+     "w": "as",
+     "t": 204.27
+    },
+    {
+     "w": "much",
+     "t": 204.51
+    },
+    {
+     "w": "as",
+     "t": 204.69
+    },
+    {
+     "w": "a",
+     "t": 204.89
+    },
+    {
+     "w": "human",
+     "t": 204.99
+    },
+    {
+     "w": "genome.",
+     "t": 205.29
+    }
+   ]
+  },
+  {
+   "start": 206.55,
+   "end": 215.35,
+   "en": "Stretch the DNA from one mistletoe cell, and it would reach about sixty metres; yours would reach only about two.",
+   "cn": "把一个槲寄生细胞里的 DNA 拉直，它能达到约六十米；你的只有约两米。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "Stretch",
+     "t": 206.55
+    },
+    {
+     "w": "the",
+     "t": 207.09
+    },
+    {
+     "w": "DNA",
+     "t": 207.47
+    },
+    {
+     "w": "from",
+     "t": 207.79
+    },
+    {
+     "w": "one",
+     "t": 208.17
+    },
+    {
+     "w": "mistletoe",
+     "t": 208.61
+    },
+    {
+     "w": "cell,",
+     "t": 209.23
+    },
+    {
+     "w": "and",
+     "t": 209.55
+    },
+    {
+     "w": "it",
+     "t": 210.29
+    },
+    {
+     "w": "would",
+     "t": 210.39
+    },
+    {
+     "w": "reach",
+     "t": 210.47
+    },
+    {
+     "w": "about",
+     "t": 210.67
+    },
+    {
+     "w": "sixty",
+     "t": 210.95
+    },
+    {
+     "w": "metres;",
+     "t": 212.1
+    },
+    {
+     "w": "yours",
+     "t": 212.77
+    },
+    {
+     "w": "would",
+     "t": 213.29
+    },
+    {
+     "w": "reach",
+     "t": 213.41
+    },
+    {
+     "w": "only",
+     "t": 213.61
+    },
+    {
+     "w": "about",
+     "t": 213.91
+    },
+    {
+     "w": "two.",
+     "t": 214.15
+    }
+   ]
+  },
+  {
+   "start": 215.35,
+   "end": 234.21,
+   "en": "To accomplish this, teams from the Wellcome Sanger Institute, the University of Edinburgh, the Royal Botanic Gardens, Kew, and other universities had to acquire and piece together millions of DNA fragments, like rebuilding a library after an earthquake.",
+   "cn": "为了完成这件事，来自 Wellcome Sanger 研究所、爱丁堡大学、邱园皇家植物园和其他大学的团队，不得不获取并拼凑数以百万计的 DNA 碎片，就像在地震后重建一座图书馆。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "To",
+     "t": 215.35
+    },
+    {
+     "w": "accomplish",
+     "t": 215.81
+    },
+    {
+     "w": "this,",
+     "t": 216.15
+    },
+    {
+     "w": "teams",
+     "t": 216.91
+    },
+    {
+     "w": "from",
+     "t": 217.13
+    },
+    {
+     "w": "the",
+     "t": 217.49
+    },
+    {
+     "w": "Wellcome",
+     "t": 217.91
+    },
+    {
+     "w": "Sanger",
+     "t": 218.13
+    },
+    {
+     "w": "Institute,",
+     "t": 218.69
+    },
+    {
+     "w": "the",
+     "t": 219.31
+    },
+    {
+     "w": "University",
+     "t": 220.05
+    },
+    {
+     "w": "of",
+     "t": 220.43
+    },
+    {
+     "w": "Edinburgh,",
+     "t": 220.71
+    },
+    {
+     "w": "the",
+     "t": 221.69
+    },
+    {
+     "w": "Royal",
+     "t": 221.77
+    },
+    {
+     "w": "Botanic",
+     "t": 222.17
+    },
+    {
+     "w": "Gardens,",
+     "t": 222.69
+    },
+    {
+     "w": "Kew,",
+     "t": 223.46
+    },
+    {
+     "w": "and",
+     "t": 223.85
+    },
+    {
+     "w": "other",
+     "t": 223.95
+    },
+    {
+     "w": "universities",
+     "t": 224.57
+    },
+    {
+     "w": "had",
+     "t": 225.25
+    },
+    {
+     "w": "to",
+     "t": 225.97
+    },
+    {
+     "w": "acquire",
+     "t": 226.13
+    },
+    {
+     "w": "and",
+     "t": 226.61
+    },
+    {
+     "w": "piece",
+     "t": 227.09
+    },
+    {
+     "w": "together",
+     "t": 227.43
+    },
+    {
+     "w": "millions",
+     "t": 227.89
+    },
+    {
+     "w": "of",
+     "t": 228.57
+    },
+    {
+     "w": "DNA",
+     "t": 229.13
+    },
+    {
+     "w": "fragments,",
+     "t": 229.33
+    },
+    {
+     "w": "like",
+     "t": 230.61
+    },
+    {
+     "w": "rebuilding",
+     "t": 230.83
+    },
+    {
+     "w": "a",
+     "t": 231.35
+    },
+    {
+     "w": "library",
+     "t": 231.75
+    },
+    {
+     "w": "after",
+     "t": 232.21
+    },
+    {
+     "w": "an",
+     "t": 232.77
+    },
+    {
+     "w": "earthquake.",
+     "t": 232.93
+    }
+   ]
+  },
+  {
+   "start": 234.21,
+   "end": 246.95,
+   "en": "On the basis of size, you might expect thirty times as many genes as us, but facts contradict that: it has only about one and a half times as many protein-coding genes.",
+   "cn": "单从大小来看，你可能以为它的基因是我们的三十倍，但事实与此矛盾：它的蛋白质编码基因只有我们的大约一点五倍。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "On",
+     "t": 234.21
+    },
+    {
+     "w": "the",
+     "t": 234.73
+    },
+    {
+     "w": "basis",
+     "t": 234.83
+    },
+    {
+     "w": "of",
+     "t": 235.07
+    },
+    {
+     "w": "size,",
+     "t": 235.33
+    },
+    {
+     "w": "you",
+     "t": 236.37
+    },
+    {
+     "w": "might",
+     "t": 236.65
+    },
+    {
+     "w": "expect",
+     "t": 236.81
+    },
+    {
+     "w": "thirty",
+     "t": 237.15
+    },
+    {
+     "w": "times",
+     "t": 237.71
+    },
+    {
+     "w": "as",
+     "t": 238.23
+    },
+    {
+     "w": "many",
+     "t": 238.45
+    },
+    {
+     "w": "genes",
+     "t": 238.67
+    },
+    {
+     "w": "as",
+     "t": 238.95
+    },
+    {
+     "w": "us,",
+     "t": 239.35
+    },
+    {
+     "w": "but",
+     "t": 239.83
+    },
+    {
+     "w": "facts",
+     "t": 240.01
+    },
+    {
+     "w": "contradict",
+     "t": 240.69
+    },
+    {
+     "w": "that:",
+     "t": 241.29
+    },
+    {
+     "w": "it",
+     "t": 242.41
+    },
+    {
+     "w": "has",
+     "t": 242.63
+    },
+    {
+     "w": "only",
+     "t": 242.75
+    },
+    {
+     "w": "about",
+     "t": 243.09
+    },
+    {
+     "w": "one",
+     "t": 243.31
+    },
+    {
+     "w": "and",
+     "t": 243.97
+    },
+    {
+     "w": "a",
+     "t": 244.23
+    },
+    {
+     "w": "half",
+     "t": 244.33
+    },
+    {
+     "w": "times",
+     "t": 244.69
+    },
+    {
+     "w": "as",
+     "t": 245.13
+    },
+    {
+     "w": "many",
+     "t": 245.35
+    },
+    {
+     "w": "protein-coding",
+     "t": 245.53
+    },
+    {
+     "w": "genes.",
+     "t": 246.61
+    }
+   ]
+  },
+  {
+   "start": 246.95,
+   "end": 255.37,
+   "en": "So why carry such a huge library, bigger than a whole corporation of librarians could read?",
+   "cn": "那么，为什么要带着这么大一座图书馆，大到一整个公司的图书管理员都读不完？",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "So",
+     "t": 246.95
+    },
+    {
+     "w": "why",
+     "t": 248.07
+    },
+    {
+     "w": "carry",
+     "t": 248.69
+    },
+    {
+     "w": "such",
+     "t": 249.13
+    },
+    {
+     "w": "a",
+     "t": 249.41
+    },
+    {
+     "w": "huge",
+     "t": 249.55
+    },
+    {
+     "w": "library,",
+     "t": 250.03
+    },
+    {
+     "w": "bigger",
+     "t": 251.35
+    },
+    {
+     "w": "than",
+     "t": 251.55
+    },
+    {
+     "w": "a",
+     "t": 251.79
+    },
+    {
+     "w": "whole",
+     "t": 251.89
+    },
+    {
+     "w": "corporation",
+     "t": 252.17
+    },
+    {
+     "w": "of",
+     "t": 252.87
+    },
+    {
+     "w": "librarians",
+     "t": 253.35
+    },
+    {
+     "w": "could",
+     "t": 254.09
+    },
+    {
+     "w": "read?",
+     "t": 254.33
+    }
+   ]
+  },
+  {
+   "start": 255.37,
+   "end": 262.33,
+   "en": "Nobody can sniff out the answer yet, and it is certainly not hidden like a needle in the leaves.",
+   "cn": "还没有人能嗅出答案，它也肯定不像藏在叶子里的针。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 255.37
+    },
+    {
+     "w": "can",
+     "t": 255.87
+    },
+    {
+     "w": "sniff",
+     "t": 256.19
+    },
+    {
+     "w": "out",
+     "t": 256.47
+    },
+    {
+     "w": "the",
+     "t": 256.79
+    },
+    {
+     "w": "answer",
+     "t": 256.97
+    },
+    {
+     "w": "yet,",
+     "t": 257.35
+    },
+    {
+     "w": "and",
+     "t": 257.67
+    },
+    {
+     "w": "it",
+     "t": 257.95
+    },
+    {
+     "w": "is",
+     "t": 258.57
+    },
+    {
+     "w": "certainly",
+     "t": 258.67
+    },
+    {
+     "w": "not",
+     "t": 259.17
+    },
+    {
+     "w": "hidden",
+     "t": 259.45
+    },
+    {
+     "w": "like",
+     "t": 259.81
+    },
+    {
+     "w": "a",
+     "t": 260.19
+    },
+    {
+     "w": "needle",
+     "t": 260.31
+    },
+    {
+     "w": "in",
+     "t": 260.63
+    },
+    {
+     "w": "the",
+     "t": 260.95
+    },
+    {
+     "w": "leaves.",
+     "t": 261.07
+    }
+   ]
+  },
+  {
+   "start": 262.33,
+   "end": 268.29,
+   "en": "One fern is known to carry even more DNA, but nobody has assembled it.",
+   "cn": "已知有一种蕨类携带的 DNA 还要更多，但还没有人把它拼出来。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "One",
+     "t": 262.33
+    },
+    {
+     "w": "fern",
+     "t": 262.59
+    },
+    {
+     "w": "is",
+     "t": 262.97
+    },
+    {
+     "w": "known",
+     "t": 263.17
+    },
+    {
+     "w": "to",
+     "t": 263.39
+    },
+    {
+     "w": "carry",
+     "t": 263.59
+    },
+    {
+     "w": "even",
+     "t": 263.85
+    },
+    {
+     "w": "more",
+     "t": 264.41
+    },
+    {
+     "w": "DNA,",
+     "t": 264.85
+    },
+    {
+     "w": "but",
+     "t": 265.57
+    },
+    {
+     "w": "nobody",
+     "t": 265.71
+    },
+    {
+     "w": "has",
+     "t": 266.43
+    },
+    {
+     "w": "assembled",
+     "t": 266.67
+    },
+    {
+     "w": "it.",
+     "t": 267.19
+    }
+   ]
+  },
+  {
+   "start": 268.29,
+   "end": 274.21,
+   "en": "For now, mistletoe keeps its secret, and scientists keep asking why.",
+   "cn": "目前，槲寄生守着它的秘密，科学家们继续追问为什么。",
+   "title": "槲寄生",
+   "words": [
+    {
+     "w": "For",
+     "t": 268.29
+    },
+    {
+     "w": "now,",
+     "t": 268.45
+    },
+    {
+     "w": "mistletoe",
+     "t": 269.23
+    },
+    {
+     "w": "keeps",
+     "t": 269.59
+    },
+    {
+     "w": "its",
+     "t": 270.03
+    },
+    {
+     "w": "secret,",
+     "t": 270.31
+    },
+    {
+     "w": "and",
+     "t": 270.75
+    },
+    {
+     "w": "scientists",
+     "t": 271.49
+    },
+    {
+     "w": "keep",
+     "t": 272.07
+    },
+    {
+     "w": "asking",
+     "t": 272.59
+    },
+    {
+     "w": "why.",
+     "t": 273.07
+    }
+   ]
+  },
+  {
+   "start": 281.07,
+   "end": 283.85,
+   "en": "Today's idiom is \"over the moon.\"",
+   "cn": "今天的俚语是「over the moon」。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 281.07
+    },
+    {
+     "w": "idiom",
+     "t": 281.51
+    },
+    {
+     "w": "is",
+     "t": 281.83
+    },
+    {
+     "w": "\"over",
+     "t": 282.11
+    },
+    {
+     "w": "the",
+     "t": 282.63
+    },
+    {
+     "w": "moon.\"",
+     "t": 282.93
+    }
+   ]
+  },
+  {
+   "start": 283.85,
+   "end": 287.15,
+   "en": "It means extremely happy and delighted.",
+   "cn": "它的意思是极其开心、非常高兴。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "It",
+     "t": 283.85
+    },
+    {
+     "w": "means",
+     "t": 283.87
+    },
+    {
+     "w": "extremely",
+     "t": 284.09
+    },
+    {
+     "w": "happy",
+     "t": 284.95
+    },
+    {
+     "w": "and",
+     "t": 285.67
+    },
+    {
+     "w": "delighted.",
+     "t": 285.87
+    }
+   ]
+  },
+  {
+   "start": 287.15,
+   "end": 293.11,
+   "en": "You have not really flown into space, although you may feel ready to bounce there.",
+   "cn": "你并没有真的飞进太空，尽管你可能觉得自己准备好蹦到那里去了。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "You",
+     "t": 287.15
+    },
+    {
+     "w": "have",
+     "t": 287.17
+    },
+    {
+     "w": "not",
+     "t": 287.27
+    },
+    {
+     "w": "really",
+     "t": 287.41
+    },
+    {
+     "w": "flown",
+     "t": 287.89
+    },
+    {
+     "w": "into",
+     "t": 288.51
+    },
+    {
+     "w": "space,",
+     "t": 288.81
+    },
+    {
+     "w": "although",
+     "t": 289.77
+    },
+    {
+     "w": "you",
+     "t": 290.05
+    },
+    {
+     "w": "may",
+     "t": 290.47
+    },
+    {
+     "w": "feel",
+     "t": 290.75
+    },
+    {
+     "w": "ready",
+     "t": 291.05
+    },
+    {
+     "w": "to",
+     "t": 291.35
+    },
+    {
+     "w": "bounce",
+     "t": 291.55
+    },
+    {
+     "w": "there.",
+     "t": 291.89
+    }
+   ]
+  },
+  {
+   "start": 293.11,
+   "end": 300.57,
+   "en": "Sky-watchers were over the moon about the Cold Moon, and scientists were over the moon about mistletoe.",
+   "cn": "观星者们为冷月高兴得不得了，科学家们也为槲寄生高兴得不得了。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Sky-watchers",
+     "t": 293.11
+    },
+    {
+     "w": "were",
+     "t": 293.93
+    },
+    {
+     "w": "over",
+     "t": 294.17
+    },
+    {
+     "w": "the",
+     "t": 294.51
+    },
+    {
+     "w": "moon",
+     "t": 294.79
+    },
+    {
+     "w": "about",
+     "t": 294.99
+    },
+    {
+     "w": "the",
+     "t": 295.37
+    },
+    {
+     "w": "Cold",
+     "t": 295.57
+    },
+    {
+     "w": "Moon,",
+     "t": 295.87
+    },
+    {
+     "w": "and",
+     "t": 296.67
+    },
+    {
+     "w": "scientists",
+     "t": 296.68
+    },
+    {
+     "w": "were",
+     "t": 297.55
+    },
+    {
+     "w": "over",
+     "t": 298.01
+    },
+    {
+     "w": "the",
+     "t": 298.37
+    },
+    {
+     "w": "moon",
+     "t": 298.61
+    },
+    {
+     "w": "about",
+     "t": 298.81
+    },
+    {
+     "w": "mistletoe.",
+     "t": 299.17
+    }
+   ]
+  },
+  {
+   "start": 300.57,
+   "end": 306.24,
+   "en": "For example: \"She was over the moon when she saw the giant Moon over the city.\"",
+   "cn": "比如：「She was over the moon when she saw the giant Moon over the city」（她看到城市上空的巨月时高兴极了）。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "For",
+     "t": 300.57
+    },
+    {
+     "w": "example:",
+     "t": 300.75
+    },
+    {
+     "w": "\"She",
+     "t": 301.73
+    },
+    {
+     "w": "was",
+     "t": 302.01
+    },
+    {
+     "w": "over",
+     "t": 302.13
+    },
+    {
+     "w": "the",
+     "t": 302.57
+    },
+    {
+     "w": "moon",
+     "t": 302.85
+    },
+    {
+     "w": "when",
+     "t": 303.07
+    },
+    {
+     "w": "she",
+     "t": 303.45
+    },
+    {
+     "w": "saw",
+     "t": 303.65
+    },
+    {
+     "w": "the",
+     "t": 303.89
+    },
+    {
+     "w": "giant",
+     "t": 304.03
+    },
+    {
+     "w": "Moon",
+     "t": 304.43
+    },
+    {
+     "w": "over",
+     "t": 304.95
+    },
+    {
+     "w": "the",
+     "t": 305.37
+    },
+    {
+     "w": "city.\"",
+     "t": 305.53
+    }
+   ]
+  },
+  {
+   "start": 310.22,
+   "end": 321.02,
+   "en": "Which giant amazes you more: a supermoon over towers and Christmas trees, or sixty metres of DNA in one mistletoe cell?",
+   "cn": "哪个巨人更让你惊叹：高塔和圣诞树上空的超级月亮，还是一个槲寄生细胞里的六十米 DNA？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Which",
+     "t": 310.22
+    },
+    {
+     "w": "giant",
+     "t": 310.5
+    },
+    {
+     "w": "amazes",
+     "t": 311.06
+    },
+    {
+     "w": "you",
+     "t": 311.72
+    },
+    {
+     "w": "more:",
+     "t": 312.06
+    },
+    {
+     "w": "a",
+     "t": 312.96
+    },
+    {
+     "w": "supermoon",
+     "t": 312.98
+    },
+    {
+     "w": "over",
+     "t": 313.6
+    },
+    {
+     "w": "towers",
+     "t": 314.04
+    },
+    {
+     "w": "and",
+     "t": 314.44
+    },
+    {
+     "w": "Christmas",
+     "t": 314.98
+    },
+    {
+     "w": "trees,",
+     "t": 315.28
+    },
+    {
+     "w": "or",
+     "t": 315.74
+    },
+    {
+     "w": "sixty",
+     "t": 316.16
+    },
+    {
+     "w": "metres",
+     "t": 317.38
+    },
+    {
+     "w": "of",
+     "t": 317.64
+    },
+    {
+     "w": "DNA",
+     "t": 318.0
+    },
+    {
+     "w": "in",
+     "t": 318.36
+    },
+    {
+     "w": "one",
+     "t": 318.72
+    },
+    {
+     "w": "mistletoe",
+     "t": 319.06
+    },
+    {
+     "w": "cell?",
+     "t": 319.74
+    }
+   ]
+  },
+  {
+   "start": 321.02,
+   "end": 326.84,
+   "en": "Would you rather photograph the Moon, or help scientists read that huge library?",
+   "cn": "你更愿意拍月亮，还是帮科学家读那座巨大的图书馆？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Would",
+     "t": 321.02
+    },
+    {
+     "w": "you",
+     "t": 321.12
+    },
+    {
+     "w": "rather",
+     "t": 321.24
+    },
+    {
+     "w": "photograph",
+     "t": 321.5
+    },
+    {
+     "w": "the",
+     "t": 322.06
+    },
+    {
+     "w": "Moon,",
+     "t": 322.38
+    },
+    {
+     "w": "or",
+     "t": 322.58
+    },
+    {
+     "w": "help",
+     "t": 323.08
+    },
+    {
+     "w": "scientists",
+     "t": 323.68
+    },
+    {
+     "w": "read",
+     "t": 324.2
+    },
+    {
+     "w": "that",
+     "t": 324.66
+    },
+    {
+     "w": "huge",
+     "t": 324.9
+    },
+    {
+     "w": "library?",
+     "t": 325.26
+    }
+   ]
+  },
+  {
+   "start": 326.84,
+   "end": 328.44,
+   "en": "Share your answer with a friend.",
+   "cn": "把你的答案分享给一位朋友。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Share",
+     "t": 326.84
+    },
+    {
+     "w": "your",
+     "t": 326.9
+    },
+    {
+     "w": "answer",
+     "t": 327.08
+    },
+    {
+     "w": "with",
+     "t": 327.38
+    },
+    {
+     "w": "a",
+     "t": 327.6
+    },
+    {
+     "w": "friend.",
+     "t": 327.7
+    }
+   ]
+  },
+  {
+   "start": 333.94,
+   "end": 335.5,
+   "en": "That's all for today.",
+   "cn": "今天的节目就到这里。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "That's",
+     "t": 333.94
+    },
+    {
+     "w": "all",
+     "t": 334.32
+    },
+    {
+     "w": "for",
+     "t": 334.44
+    },
+    {
+     "w": "today.",
+     "t": 334.62
+    }
+   ]
+  },
+  {
+   "start": 335.5,
+   "end": 337.52,
+   "en": "Thank you for listening with us.",
+   "cn": "谢谢你的收听。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Thank",
+     "t": 335.5
+    },
+    {
+     "w": "you",
+     "t": 335.52
+    },
+    {
+     "w": "for",
+     "t": 335.76
+    },
+    {
+     "w": "listening",
+     "t": 335.92
+    },
+    {
+     "w": "with",
+     "t": 336.26
+    },
+    {
+     "w": "us.",
+     "t": 336.56
+    }
+   ]
+  },
+  {
+   "start": 337.52,
+   "end": 341.38,
+   "en": "Keep asking questions — see you in the next episode.",
+   "cn": "继续提问——下期节目再见。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Keep",
+     "t": 337.52
+    },
+    {
+     "w": "asking",
+     "t": 337.62
+    },
+    {
+     "w": "questions",
+     "t": 338.2
+    },
+    {
+     "w": "—",
+     "t": 338.78
+    },
+    {
+     "w": "see",
+     "t": 339.48
+    },
+    {
+     "w": "you",
+     "t": 339.54
+    },
+    {
+     "w": "in",
+     "t": 339.7
+    },
+    {
+     "w": "the",
+     "t": 339.82
+    },
+    {
+     "w": "next",
+     "t": 339.92
+    },
+    {
+     "w": "episode.",
+     "t": 340.16
+    }
+   ]
+  },
+  {
+   "start": 341.38,
+   "end": 341.99,
+   "en": "Goodbye!",
+   "cn": "再见！",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Goodbye!",
+     "t": 341.38
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "over the moon",
+    "phon": "/ˈoʊvər ðə muːn/",
+    "meaning": "(习语) 高兴极了；开心极了",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: Sky-watchers were over the moon about the Cold Moon."
+   },
+   {
+    "word": "adjustment",
+    "phon": "/əˈdʒʌstmənt/",
+    "meaning": "(n.) 调整；调节",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: That small adjustment in distance made it the largest supermoon."
+   },
+   {
+    "word": "laundry",
+    "phon": "/ˈlɔːndri/",
+    "meaning": "(n.) 洗好的衣物；洗衣",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: As white and fresh as laundry on a line."
+   },
+   {
+    "word": "immigration",
+    "phon": "/ˌɪmɪˈɡreɪʃn/",
+    "meaning": "(n.) 移民；移居",
+    "tags": [],
+    "example": "Example: A celebrity needing no immigration papers."
+   },
+   {
+    "word": "pioneer",
+    "phon": "/ˌpaɪəˈnɪr/",
+    "meaning": "(n.) 先锋；开拓者",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Some pioneer sky-watchers employed phones."
+   },
+   {
+    "word": "employ",
+    "phon": "/ɪmˈplɔɪ/",
+    "meaning": "(v.) 使用；雇用",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Others employed telescopes."
+   },
+   {
+    "word": "offshore",
+    "phon": "/ˌɔːfˈʃɔːr/",
+    "meaning": "(adv.) 在海上；离岸",
+    "tags": [],
+    "example": "Example: People offshore and in busy cities shared the same round face."
+   },
+   {
+    "word": "classify",
+    "phon": "/ˈklæsɪfaɪ/",
+    "meaning": "(v.) 分类；归类",
+    "tags": [],
+    "example": "Example: Scientists classify it as parasitic."
+   },
+   {
+    "word": "absorb",
+    "phon": "/əbˈzɔːrb/",
+    "meaning": "(v.) 吸收",
+    "tags": [],
+    "example": "Example: It can absorb water and food from its host."
+   },
+   {
+    "word": "genome",
+    "phon": "/ˈdʒiːnoʊm/",
+    "meaning": "(n.) 基因组",
+    "tags": [
+     "趣味词汇"
+    ],
+    "example": "Example: The largest genome ever sequenced and assembled."
+   },
+   {
+    "word": "accomplish",
+    "phon": "/əˈkɑːmplɪʃ/",
+    "meaning": "(v.) 完成；实现",
+    "tags": [],
+    "example": "Example: To accomplish this, teams pieced together millions of fragments."
+   },
+   {
+    "word": "acquire",
+    "phon": "/əˈkwaɪər/",
+    "meaning": "(v.) 获得；取得",
+    "tags": [],
+    "example": "Example: They had to acquire millions of DNA fragments."
+   },
+   {
+    "word": "basis",
+    "phon": "/ˈbeɪsɪs/",
+    "meaning": "(n.) 基础；依据",
+    "tags": [],
+    "example": "Example: On the basis of size, you might expect more genes."
+   },
+   {
+    "word": "contradict",
+    "phon": "/ˌkɑːntrəˈdɪkt/",
+    "meaning": "(v.) 与……矛盾；反驳",
+    "tags": [],
+    "example": "Example: Facts contradict that idea."
+   },
+   {
+    "word": "corporation",
+    "phon": "/ˌkɔːrpəˈreɪʃn/",
+    "meaning": "(n.) 公司；法人团体",
+    "tags": [],
+    "example": "Example: A whole corporation of librarians could not read it."
+   },
+   {
+    "word": "needle",
+    "phon": "/ˈniːdl/",
+    "meaning": "(n.) 针",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Not hidden like a needle in the leaves."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "Why was this Cold Moon a supermoon?\nA. The Moon really grew bigger for one night\nB. It swung closer to Earth at full Moon, about three hundred and fifty-seven thousand kilometres away\nC. Photographers used bigger telescopes than usual\nD. It stayed full for a whole month",
+     "What record has European mistletoe just won?\nA. The largest genome known in any living thing\nB. The tallest plant ever measured in a tree\nC. The largest genome ever sequenced and assembled at chromosome scale\nD. The most white berries on one branch",
+     "How much DNA does mistletoe carry?\nA. About ninety-four billion letters, more than thirty times a human genome\nB. About nine billion letters, about three times a human genome\nC. About ninety-four million letters, less than a human genome\nD. Exactly the same amount as a human genome",
+     "Why are scientists puzzled by mistletoe?\nA. Nobody knows where it grows\nB. It has thirty times as many protein-coding genes as humans\nC. Its DNA cannot be stretched out of a cell\nD. Its library is thirty times bigger, but it has only about one and a half times as many protein-coding genes"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "It holds about ninety-four billion DNA letters, more than thirty times as much as a human genome."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "It holds"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：it 指槲寄生的基因组，holds 是「含有、装着」，主语是第三人称单数，所以动词加 -s。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "about ninety-four billion DNA letters"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是宾语：about 表示「大约」，billion 是「十亿」，九百四十亿就是 ninety-four billion。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "more than thirty times as much as"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是倍数比较：「是……的三十多倍」，结构是 数字 + times as much as + 比较对象。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "a human genome"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是比较对象：整句先给数字、再给倍数，读的时候先抓 holds 的宾语，再看后面的倍数补充。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Stretch the DNA from one mistletoe cell, and it would reach about sixty metres."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Stretch the DNA from one mistletoe cell"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是祈使句：动词原形 Stretch 开头，意思是「把……拉直」，from 说明 DNA 来自一个细胞。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "and it would reach"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：祈使句 + and + 陈述句是常见搭配，相当于「只要……就会……」；would 表示假设的结果。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "about sixty metres"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 说明长度：reach 在这里是「达到（某长度）」，about 仍然表示「大约」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句把抽象的基因组大小变成看得见的画面：一个细胞里的 DNA 拉直有六十米。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "PIONEER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（先锋）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "NEEDLE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（针）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "DELIGHTED"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（高兴的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "GENOME"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（基因组）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "MISTLETOE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（槲寄生）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ABSORB"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（吸收）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "FERN"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（蕨类植物）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "LAUNDRY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（洗好的衣物）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "SUPERMOON"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（超级月亮）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ORBIT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（轨道）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It came about three hundred and fifty-seven thousand kilometres from Earth\""
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ", and "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"when it swings closer at full Moon, we get a supermoon.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". It is "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"the largest ever sequenced and assembled at chromosome scale\""
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": " — one fern is known to carry even more DNA, but nobody has assembled it."
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It holds about ninety-four billion DNA letters, more than thirty times as much as a human genome.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "D"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It has only about one and a half times as many protein-coding genes.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. letters  2. times  3. much"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. Stretch  2. would  3. reach"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. delighted  2. moon  3. giant"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "B",
+    "C",
+    "A",
+    "D"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. 倍数比较 times as much as：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "It holds about ninety-four billion DNA ____.",
+       "options": [
+        "letter",
+        "letters",
+        "words"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "That is more than thirty ____ as much as a human genome.",
+       "options": [
+        "times",
+        "much",
+        "time"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "It is more than thirty times as ____ as a human genome.",
+       "options": [
+        "many",
+        "more",
+        "much"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. 祈使句 + and + would：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "____ the DNA from one mistletoe cell, and it would reach about sixty metres.",
+       "options": [
+        "Stretches",
+        "Stretch",
+        "Stretching"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Stretch the DNA, and it ____ reach about sixty metres.",
+       "options": [
+        "would to",
+        "will to",
+        "would"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "Stretch the DNA, and it would ____ about sixty metres.",
+       "options": [
+        "reach",
+        "reaches",
+        "reaching"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "C. 俚语 over the moon：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "It means extremely happy and ____.",
+       "options": [
+        "delight",
+        "delighting",
+        "delighted"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "Sky-watchers were over the ____ about the Cold Moon.",
+       "options": [
+        "moon",
+        "sun",
+        "star"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "She was over the moon when she saw the ____ Moon.",
+       "options": [
+        "tiny",
+        "giant",
+        "faint"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "It holds about ninety-four billion DNA letters, more than thirty times as much as a human genome.",
+    "Stretch the DNA from one mistletoe cell, and it would reach about sixty metres."
+   ]
+  },
+  "crossword": {
+   "nrows": 17,
+   "ncols": 9,
+   "words": [
+    {
+     "word": "PIONEER",
+     "row": 0,
+     "col": 3,
+     "dir": "D",
+     "num": 1,
+     "cn": "先锋",
+     "clue": "A person who is among the first to do something. Example: Some ______ sky-watchers employed phones."
+    },
+    {
+     "word": "NEEDLE",
+     "row": 0,
+     "col": 7,
+     "dir": "D",
+     "num": 2,
+     "cn": "针",
+     "clue": "A thin, sharp tool used for sewing. Example: Not hidden like a ______ in the leaves."
+    },
+    {
+     "word": "DELIGHTED",
+     "row": 1,
+     "col": 0,
+     "dir": "A",
+     "num": 3,
+     "cn": "高兴的",
+     "clue": "Extremely happy and pleased. Example: It means extremely happy and ______."
+    },
+    {
+     "word": "GENOME",
+     "row": 5,
+     "col": 2,
+     "dir": "A",
+     "num": 4,
+     "cn": "基因组",
+     "clue": "All the DNA letters of a living thing together. Example: The largest ______ ever sequenced and assembled."
+    },
+    {
+     "word": "MISTLETOE",
+     "row": 5,
+     "col": 6,
+     "dir": "D",
+     "num": 5,
+     "cn": "槲寄生",
+     "clue": "A parasitic plant with white berries that grows in trees. Example: ______ hides an enormous instruction book in every cell."
+    },
+    {
+     "word": "ABSORB",
+     "row": 8,
+     "col": 4,
+     "dir": "D",
+     "num": 6,
+     "cn": "吸收",
+     "clue": "To take in water, food or energy. Example: It can ______ water and food from its host."
+    },
+    {
+     "word": "FERN",
+     "row": 9,
+     "col": 8,
+     "dir": "D",
+     "num": 7,
+     "cn": "蕨类植物",
+     "clue": "A green plant with feathery leaves and no flowers. Example: One ______ is known to carry even more DNA."
+    },
+    {
+     "word": "LAUNDRY",
+     "row": 10,
+     "col": 1,
+     "dir": "D",
+     "num": 8,
+     "cn": "洗好的衣物",
+     "clue": "Clothes that have been washed. Example: As white and fresh as ______ on a line."
+    },
+    {
+     "word": "SUPERMOON",
+     "row": 12,
+     "col": 0,
+     "dir": "A",
+     "num": 9,
+     "cn": "超级月亮",
+     "clue": "A full Moon that looks extra large because it is close to Earth. Example: Today, a ______ hangs like a giant round lamp."
+    },
+    {
+     "word": "ORBIT",
+     "row": 15,
+     "col": 0,
+     "dir": "A",
+     "num": 10,
+     "cn": "轨道",
+     "clue": "The curved path of one object around another in space. Example: Its ______ is not a perfect circle."
+    }
+   ]
+  }
+ }
+}
