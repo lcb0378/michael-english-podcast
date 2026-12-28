@@ -2,10 +2,10 @@
  "id": "vol73",
  "title": "手语魔法与全白熊猫",
  "words": 596,
- "duration": "6分06秒",
+ "duration": "6分05秒",
  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/cover.png",
- "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/audio_v2.mp3",
- "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/video_v2.mp4",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/audio_v3.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/video_v3.mp4",
  "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol73/Vol73_晚读讲义_手语魔法与全白熊猫_v2.pdf",
  "pdfName": "Vol73_晚读讲义_手语魔法与全白熊猫_v2.pdf",
  "blocks": [
@@ -113,7 +113,7 @@
   },
   {
    "start": 39.41,
-   "end": 45.15,
+   "end": 44.95,
    "en": "Then we meet a giant panda in Sichuan with no black patches at all.",
    "cn": "接下来，我们在四川遇见一只一点黑色斑纹都没有的大熊猫。",
    "title": "开场白",
@@ -177,7 +177,7 @@
    ]
   },
   {
-   "start": 45.15,
+   "start": 44.95,
    "end": 50.33,
    "en": "One story is about being seen; the other is about hiding in plain sight.",
    "cn": "一个故事讲被看见，另一个讲藏在明处。",
@@ -185,11 +185,11 @@
    "words": [
     {
      "w": "One",
-     "t": 45.15
+     "t": 44.95
     },
     {
      "w": "story",
-     "t": 45.29
+     "t": 45.15
     },
     {
      "w": "is",
@@ -968,11 +968,11 @@
     },
     {
      "w": "and",
-     "t": 143.45
+     "t": 143.25
     },
     {
      "w": "a",
-     "t": 143.68
+     "t": 143.45
     },
     {
      "w": "fierce",
@@ -1098,1676 +1098,1676 @@
    ]
   },
   {
-   "start": 182.62,
-   "end": 188.46,
+   "start": 181.42,
+   "end": 187.26,
    "en": "Now leave the castle for a bamboo forest in Wolong, in Sichuan.",
    "cn": "现在离开城堡，前往四川卧龙的一片竹林。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Now",
-     "t": 182.62
+     "t": 181.42
     },
     {
      "w": "leave",
-     "t": 182.92
+     "t": 181.72
     },
     {
      "w": "the",
-     "t": 183.32
+     "t": 182.12
     },
     {
      "w": "castle",
-     "t": 183.56
+     "t": 182.36
     },
     {
      "w": "for",
-     "t": 183.86
+     "t": 182.66
     },
     {
      "w": "a",
-     "t": 184.32
+     "t": 183.12
     },
     {
      "w": "bamboo",
-     "t": 184.46
+     "t": 183.26
     },
     {
      "w": "forest",
-     "t": 184.84
+     "t": 183.64
     },
     {
      "w": "in",
-     "t": 185.58
+     "t": 184.38
     },
     {
      "w": "Wolong,",
-     "t": 186.42
+     "t": 185.22
     },
     {
      "w": "in",
-     "t": 186.92
+     "t": 185.72
     },
     {
      "w": "Sichuan.",
-     "t": 187.0
+     "t": 185.8
     }
    ]
   },
   {
-   "start": 188.46,
-   "end": 197.58,
+   "start": 187.26,
+   "end": 196.38,
    "en": "The initial camera images showed a young panda that looked as if it had forgotten its black ink, or rolled in flour at a bakery.",
    "cn": "最初的相机影像显示，一只年轻大熊猫像是忘了自己的黑墨水，或者在面包店里滚了一身面粉。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "The",
-     "t": 188.46
+     "t": 187.26
     },
     {
      "w": "initial",
-     "t": 188.76
+     "t": 187.56
     },
     {
      "w": "camera",
-     "t": 189.08
+     "t": 187.88
     },
     {
      "w": "images",
-     "t": 189.44
+     "t": 188.24
     },
     {
      "w": "showed",
-     "t": 189.98
+     "t": 188.78
     },
     {
      "w": "a",
-     "t": 190.32
+     "t": 189.12
     },
     {
      "w": "young",
-     "t": 190.48
+     "t": 189.28
     },
     {
      "w": "panda",
-     "t": 190.74
+     "t": 189.54
     },
     {
      "w": "that",
-     "t": 191.26
+     "t": 190.06
     },
     {
      "w": "looked",
-     "t": 191.56
+     "t": 190.36
     },
     {
      "w": "as",
-     "t": 191.76
+     "t": 190.56
     },
     {
      "w": "if",
-     "t": 191.98
+     "t": 190.78
     },
     {
      "w": "it",
-     "t": 192.14
+     "t": 190.94
     },
     {
      "w": "had",
-     "t": 192.24
+     "t": 191.04
     },
     {
      "w": "forgotten",
-     "t": 192.32
+     "t": 191.12
     },
     {
      "w": "its",
-     "t": 193.02
+     "t": 191.82
     },
     {
      "w": "black",
-     "t": 193.36
+     "t": 192.16
     },
     {
      "w": "ink,",
-     "t": 193.68
+     "t": 192.48
     },
     {
      "w": "or",
-     "t": 194.1
+     "t": 192.9
     },
     {
      "w": "rolled",
-     "t": 194.5
+     "t": 193.3
     },
     {
      "w": "in",
-     "t": 195.08
+     "t": 193.88
     },
     {
      "w": "flour",
-     "t": 195.57
+     "t": 194.37
     },
     {
      "w": "at",
-     "t": 195.72
+     "t": 194.52
     },
     {
      "w": "a",
-     "t": 196.16
+     "t": 194.96
     },
     {
      "w": "bakery.",
-     "t": 196.22
+     "t": 195.02
     }
    ]
   },
   {
-   "start": 197.58,
-   "end": 204.9,
+   "start": 196.38,
+   "end": 203.7,
    "en": "Its fur was white to pale yellow, with no dark eye markings, and its eyes and nose were pink.",
    "cn": "它的毛是白色到淡黄色，没有深色眼斑，眼睛和鼻子是粉红色的。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Its",
-     "t": 197.58
+     "t": 196.38
     },
     {
      "w": "fur",
-     "t": 197.7
+     "t": 196.5
     },
     {
      "w": "was",
-     "t": 197.9
+     "t": 196.7
     },
     {
      "w": "white",
-     "t": 198.12
+     "t": 196.92
     },
     {
      "w": "to",
-     "t": 198.52
+     "t": 197.32
     },
     {
      "w": "pale",
-     "t": 198.94
+     "t": 197.74
     },
     {
      "w": "yellow,",
-     "t": 199.2
+     "t": 198.0
     },
     {
      "w": "with",
-     "t": 199.68
+     "t": 198.48
     },
     {
      "w": "no",
-     "t": 200.02
+     "t": 198.82
     },
     {
      "w": "dark",
-     "t": 200.42
+     "t": 199.22
     },
     {
      "w": "eye",
-     "t": 200.82
+     "t": 199.62
     },
     {
      "w": "markings,",
-     "t": 201.1
+     "t": 199.9
     },
     {
      "w": "and",
-     "t": 202.2
+     "t": 201.0
     },
     {
      "w": "its",
-     "t": 202.36
+     "t": 201.16
     },
     {
      "w": "eyes",
-     "t": 202.5
+     "t": 201.3
     },
     {
      "w": "and",
-     "t": 202.82
+     "t": 201.62
     },
     {
      "w": "nose",
-     "t": 203.08
+     "t": 201.88
     },
     {
      "w": "were",
-     "t": 203.38
+     "t": 202.18
     },
     {
      "w": "pink.",
-     "t": 203.68
+     "t": 202.48
     }
    ]
   },
   {
-   "start": 204.9,
-   "end": 209.6,
+   "start": 203.7,
+   "end": 208.4,
    "en": "People worried predators might spot such a bright coat easily.",
    "cn": "人们担心，捕食者可能会轻易发现这样明亮的毛色。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "People",
-     "t": 204.9
+     "t": 203.7
     },
     {
      "w": "worried",
-     "t": 205.2
+     "t": 204.0
     },
     {
      "w": "predators",
-     "t": 205.6
+     "t": 204.4
     },
     {
      "w": "might",
-     "t": 206.02
+     "t": 204.82
     },
     {
      "w": "spot",
-     "t": 206.54
+     "t": 205.34
     },
     {
      "w": "such",
-     "t": 206.98
+     "t": 205.78
     },
     {
      "w": "a",
-     "t": 207.34
+     "t": 206.14
     },
     {
      "w": "bright",
-     "t": 207.5
+     "t": 206.3
     },
     {
      "w": "coat",
-     "t": 207.82
+     "t": 206.62
     },
     {
      "w": "easily.",
-     "t": 208.14
+     "t": 206.94
     }
    ]
   },
   {
-   "start": 209.6,
-   "end": 220.88,
+   "start": 208.4,
+   "end": 219.68,
    "en": "Scientists set up one hundred and thirty-five infrared cameras across about sixteen square kilometres, along trails and near bamboo and scent-marking trees.",
    "cn": "科学家在约十六平方公里内布设了一百三十五台红外相机，沿着兽道、竹林和气味标记树附近放置。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Scientists",
-     "t": 209.6
+     "t": 208.4
     },
     {
      "w": "set",
-     "t": 210.06
+     "t": 208.86
     },
     {
      "w": "up",
-     "t": 210.42
+     "t": 209.22
     },
     {
      "w": "one",
-     "t": 210.68
+     "t": 209.48
     },
     {
      "w": "hundred",
-     "t": 210.81
+     "t": 209.61
     },
     {
      "w": "and",
-     "t": 210.95
+     "t": 209.75
     },
     {
      "w": "thirty-five",
-     "t": 211.09
+     "t": 209.89
     },
     {
      "w": "infrared",
-     "t": 211.36
+     "t": 210.16
     },
     {
      "w": "cameras",
-     "t": 212.58
+     "t": 211.38
     },
     {
      "w": "across",
-     "t": 213.42
+     "t": 212.22
     },
     {
      "w": "about",
-     "t": 213.8
+     "t": 212.6
     },
     {
      "w": "sixteen",
-     "t": 214.14
+     "t": 212.94
     },
     {
      "w": "square",
-     "t": 214.76
+     "t": 213.56
     },
     {
      "w": "kilometres,",
-     "t": 216.0
+     "t": 214.8
     },
     {
      "w": "along",
-     "t": 216.66
+     "t": 215.46
     },
     {
      "w": "trails",
-     "t": 216.9
+     "t": 215.7
     },
     {
      "w": "and",
-     "t": 217.34
+     "t": 216.14
     },
     {
      "w": "near",
-     "t": 217.84
+     "t": 216.64
     },
     {
      "w": "bamboo",
-     "t": 218.02
+     "t": 216.82
     },
     {
      "w": "and",
-     "t": 218.5
+     "t": 217.3
     },
     {
      "w": "scent-marking",
-     "t": 218.94
+     "t": 217.74
     },
     {
      "w": "trees.",
-     "t": 219.66
+     "t": 218.46
     }
    ]
   },
   {
-   "start": 220.88,
-   "end": 231.24,
+   "start": 219.68,
+   "end": 230.04,
    "en": "Over seven years, the cameras captured more than four hundred photos and videos, and a clear daylight photograph confirmed the grown panda is male.",
    "cn": "七年间，这些相机拍到了四百多张照片和视频，一张清晰的日间照片确认这只长大的大熊猫是雄性。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Over",
-     "t": 220.88
+     "t": 219.68
     },
     {
      "w": "seven",
-     "t": 221.22
+     "t": 220.02
     },
     {
      "w": "years,",
-     "t": 221.88
+     "t": 220.68
     },
     {
      "w": "the",
-     "t": 222.44
+     "t": 221.24
     },
     {
      "w": "cameras",
-     "t": 222.72
+     "t": 221.52
     },
     {
      "w": "captured",
-     "t": 223.04
+     "t": 221.84
     },
     {
      "w": "more",
-     "t": 223.38
+     "t": 222.18
     },
     {
      "w": "than",
-     "t": 223.78
+     "t": 222.58
     },
     {
      "w": "four",
-     "t": 224.12
+     "t": 222.92
     },
     {
      "w": "hundred",
-     "t": 224.3
+     "t": 223.1
     },
     {
      "w": "photos",
-     "t": 224.48
+     "t": 223.28
     },
     {
      "w": "and",
-     "t": 225.58
+     "t": 224.38
     },
     {
      "w": "videos,",
-     "t": 225.82
+     "t": 224.62
     },
     {
      "w": "and",
-     "t": 226.56
+     "t": 225.36
     },
     {
      "w": "a",
-     "t": 227.02
+     "t": 225.82
     },
     {
      "w": "clear",
-     "t": 227.1
+     "t": 225.9
     },
     {
      "w": "daylight",
-     "t": 227.5
+     "t": 226.3
     },
     {
      "w": "photograph",
-     "t": 227.92
+     "t": 226.72
     },
     {
      "w": "confirmed",
-     "t": 228.74
+     "t": 227.54
     },
     {
      "w": "the",
-     "t": 229.08
+     "t": 227.88
     },
     {
      "w": "grown",
-     "t": 229.6
+     "t": 228.4
     },
     {
      "w": "panda",
-     "t": 230.06
+     "t": 228.86
     },
     {
      "w": "is",
-     "t": 230.6
+     "t": 229.4
     },
     {
      "w": "male.",
-     "t": 230.88
+     "t": 229.68
     }
    ]
   },
   {
-   "start": 231.24,
-   "end": 239.42,
+   "start": 230.04,
+   "end": 238.22,
    "en": "His ears, shoulders and limbs darkened to light tan, but his eyes and nose stayed pink.",
    "cn": "它的耳朵、肩部和四肢变深为浅棕色，但眼睛和鼻子仍是粉红色的。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "His",
-     "t": 231.24
+     "t": 230.04
     },
     {
      "w": "ears,",
-     "t": 232.24
+     "t": 231.04
     },
     {
      "w": "shoulders",
-     "t": 233.0
+     "t": 231.8
     },
     {
      "w": "and",
-     "t": 233.66
+     "t": 232.46
     },
     {
      "w": "limbs",
-     "t": 233.76
+     "t": 232.56
     },
     {
      "w": "darkened",
-     "t": 234.0
+     "t": 232.8
     },
     {
      "w": "to",
-     "t": 234.62
+     "t": 233.42
     },
     {
      "w": "light",
-     "t": 235.16
+     "t": 233.96
     },
     {
      "w": "tan,",
-     "t": 235.46
+     "t": 234.26
     },
     {
      "w": "but",
-     "t": 236.42
+     "t": 235.22
     },
     {
      "w": "his",
-     "t": 236.62
+     "t": 235.42
     },
     {
      "w": "eyes",
-     "t": 236.74
+     "t": 235.54
     },
     {
      "w": "and",
-     "t": 237.18
+     "t": 235.98
     },
     {
      "w": "nose",
-     "t": 237.44
+     "t": 236.24
     },
     {
      "w": "stayed",
-     "t": 237.74
+     "t": 236.54
     },
     {
      "w": "pink.",
-     "t": 238.18
+     "t": 236.98
     }
    ]
   },
   {
-   "start": 239.42,
-   "end": 245.44,
+   "start": 238.22,
+   "end": 244.24,
    "en": "Researchers suspect albinism, although only genetic analysis could confirm it.",
    "cn": "研究人员怀疑这是白化，尽管只有基因分析才能确认。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Researchers",
-     "t": 239.42
+     "t": 238.22
     },
     {
      "w": "suspect",
-     "t": 239.9
+     "t": 238.7
     },
     {
      "w": "albinism,",
-     "t": 240.54
+     "t": 239.34
     },
     {
      "w": "although",
-     "t": 241.62
+     "t": 240.42
     },
     {
      "w": "only",
-     "t": 241.9
+     "t": 240.7
     },
     {
      "w": "genetic",
-     "t": 242.42
+     "t": 241.22
     },
     {
      "w": "analysis",
-     "t": 242.84
+     "t": 241.64
     },
     {
      "w": "could",
-     "t": 243.6
+     "t": 242.4
     },
     {
      "w": "confirm",
-     "t": 243.9
+     "t": 242.7
     },
     {
      "w": "it.",
-     "t": 244.32
+     "t": 243.12
     }
    ]
   },
   {
-   "start": 245.44,
-   "end": 253.82,
+   "start": 244.24,
+   "end": 252.62,
    "en": "The chief surprise came later: a second young white panda was photographed following its black-and-white mother nearby.",
    "cn": "最大的惊喜后来出现：第二只白色幼年大熊猫被拍到在附近跟随它黑白毛色的母亲。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "The",
-     "t": 245.44
+     "t": 244.24
     },
     {
      "w": "chief",
-     "t": 245.56
+     "t": 244.36
     },
     {
      "w": "surprise",
-     "t": 245.82
+     "t": 244.62
     },
     {
      "w": "came",
-     "t": 246.26
+     "t": 245.06
     },
     {
      "w": "later:",
-     "t": 246.62
+     "t": 245.42
     },
     {
      "w": "a",
-     "t": 247.62
+     "t": 246.42
     },
     {
      "w": "second",
-     "t": 247.72
+     "t": 246.52
     },
     {
      "w": "young",
-     "t": 248.28
+     "t": 247.08
     },
     {
      "w": "white",
-     "t": 248.66
+     "t": 247.46
     },
     {
      "w": "panda",
-     "t": 249.1
+     "t": 247.9
     },
     {
      "w": "was",
-     "t": 249.58
+     "t": 248.38
     },
     {
      "w": "photographed",
-     "t": 249.8
+     "t": 248.6
     },
     {
      "w": "following",
-     "t": 250.14
+     "t": 248.94
     },
     {
      "w": "its",
-     "t": 250.98
+     "t": 249.78
     },
     {
      "w": "black-and-white",
-     "t": 251.26
+     "t": 250.06
     },
     {
      "w": "mother",
-     "t": 252.1
+     "t": 250.9
     },
     {
      "w": "nearby.",
-     "t": 252.56
+     "t": 251.36
     }
    ]
   },
   {
-   "start": 253.82,
-   "end": 257.0,
+   "start": 252.62,
+   "end": 255.8,
    "en": "Nobody knows yet whether they are related.",
    "cn": "尚不清楚这两只白色大熊猫是否有亲缘关系。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Nobody",
-     "t": 253.82
+     "t": 252.62
     },
     {
      "w": "knows",
-     "t": 254.3
+     "t": 253.1
     },
     {
      "w": "yet",
-     "t": 254.64
+     "t": 253.44
     },
     {
      "w": "whether",
-     "t": 255.0
+     "t": 253.8
     },
     {
      "w": "they",
-     "t": 255.26
+     "t": 254.06
     },
     {
      "w": "are",
-     "t": 255.52
+     "t": 254.32
     },
     {
      "w": "related.",
-     "t": 255.64
+     "t": 254.44
     }
    ]
   },
   {
-   "start": 257.0,
-   "end": 266.18,
+   "start": 255.8,
+   "end": 264.98,
    "en": "Dense forest, low light, seasonal snow, a solitary life and reliance on scent may have helped him survive.",
    "cn": "茂密的森林、低光照、季节性积雪、独居生活和对气味的依赖，可能都帮助它活了下来。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Dense",
-     "t": 257.0
+     "t": 255.8
     },
     {
      "w": "forest,",
-     "t": 257.42
+     "t": 256.22
     },
     {
      "w": "low",
-     "t": 258.3
+     "t": 257.1
     },
     {
      "w": "light,",
-     "t": 258.5
+     "t": 257.3
     },
     {
      "w": "seasonal",
-     "t": 259.3
+     "t": 258.1
     },
     {
      "w": "snow,",
-     "t": 259.7
+     "t": 258.5
     },
     {
      "w": "a",
-     "t": 260.92
+     "t": 259.72
     },
     {
      "w": "solitary",
-     "t": 261.02
+     "t": 259.82
     },
     {
      "w": "life",
-     "t": 261.44
+     "t": 260.24
     },
     {
      "w": "and",
-     "t": 262.28
+     "t": 261.08
     },
     {
      "w": "reliance",
-     "t": 262.3
+     "t": 261.1
     },
     {
      "w": "on",
-     "t": 262.6
+     "t": 261.4
     },
     {
      "w": "scent",
-     "t": 263.0
+     "t": 261.8
     },
     {
      "w": "may",
-     "t": 263.4
+     "t": 262.2
     },
     {
      "w": "have",
-     "t": 264.16
+     "t": 262.96
     },
     {
      "w": "helped",
-     "t": 264.4
+     "t": 263.2
     },
     {
      "w": "him",
-     "t": 264.64
+     "t": 263.44
     },
     {
      "w": "survive.",
-     "t": 264.82
+     "t": 263.62
     }
    ]
   },
   {
-   "start": 266.18,
-   "end": 273.6,
+   "start": 264.98,
+   "end": 272.4,
    "en": "Nobody could calculate his chances at the start; survival is not an abstract idea in the wild.",
    "cn": "起初没人能算出它的生存机会；对野外动物来说，生存不是抽象概念。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "Nobody",
-     "t": 266.18
+     "t": 264.98
     },
     {
      "w": "could",
-     "t": 266.7
+     "t": 265.5
     },
     {
      "w": "calculate",
-     "t": 267.0
+     "t": 265.8
     },
     {
      "w": "his",
-     "t": 267.48
+     "t": 266.28
     },
     {
      "w": "chances",
-     "t": 267.82
+     "t": 266.62
     },
     {
      "w": "at",
-     "t": 268.18
+     "t": 266.98
     },
     {
      "w": "the",
-     "t": 268.54
+     "t": 267.34
     },
     {
      "w": "start;",
-     "t": 268.66
+     "t": 267.46
     },
     {
      "w": "survival",
-     "t": 269.56
+     "t": 268.36
     },
     {
      "w": "is",
-     "t": 269.88
+     "t": 268.68
     },
     {
      "w": "not",
-     "t": 270.26
+     "t": 269.06
     },
     {
      "w": "an",
-     "t": 270.74
+     "t": 269.54
     },
     {
      "w": "abstract",
-     "t": 270.96
+     "t": 269.76
     },
     {
      "w": "idea",
-     "t": 271.38
+     "t": 270.18
     },
     {
      "w": "in",
-     "t": 272.14
+     "t": 270.94
     },
     {
      "w": "the",
-     "t": 272.42
+     "t": 271.22
     },
     {
      "w": "wild.",
-     "t": 272.52
+     "t": 271.32
     }
    ]
   },
   {
-   "start": 273.6,
-   "end": 281.36,
+   "start": 272.4,
+   "end": 280.16,
    "en": "He is not an antique or a fantasy creature, but a real panda who would stare back at cameras and keep growing.",
    "cn": "它不是古董，也不是幻想生物，而是一只会回望相机、继续长大的真实大熊猫。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "He",
-     "t": 273.6
+     "t": 272.4
     },
     {
      "w": "is",
-     "t": 273.84
+     "t": 272.64
     },
     {
      "w": "not",
-     "t": 273.96
+     "t": 272.76
     },
     {
      "w": "an",
-     "t": 274.38
+     "t": 273.18
     },
     {
      "w": "antique",
-     "t": 274.56
+     "t": 273.36
     },
     {
      "w": "or",
-     "t": 275.06
+     "t": 273.86
     },
     {
      "w": "a",
-     "t": 275.46
+     "t": 274.26
     },
     {
      "w": "fantasy",
-     "t": 275.6
+     "t": 274.4
     },
     {
      "w": "creature,",
-     "t": 276.02
+     "t": 274.82
     },
     {
      "w": "but",
-     "t": 277.22
+     "t": 276.02
     },
     {
      "w": "a",
-     "t": 277.34
+     "t": 276.14
     },
     {
      "w": "real",
-     "t": 277.46
+     "t": 276.26
     },
     {
      "w": "panda",
-     "t": 277.82
+     "t": 276.62
     },
     {
      "w": "who",
-     "t": 278.38
+     "t": 277.18
     },
     {
      "w": "would",
-     "t": 278.66
+     "t": 277.46
     },
     {
      "w": "stare",
-     "t": 278.78
+     "t": 277.58
     },
     {
      "w": "back",
-     "t": 279.2
+     "t": 278.0
     },
     {
      "w": "at",
-     "t": 279.64
+     "t": 278.44
     },
     {
      "w": "cameras",
-     "t": 279.84
+     "t": 278.64
     },
     {
      "w": "and",
-     "t": 280.24
+     "t": 279.04
     },
     {
      "w": "keep",
-     "t": 280.56
+     "t": 279.36
     },
     {
      "w": "growing.",
-     "t": 280.88
+     "t": 279.68
     }
    ]
   },
   {
-   "start": 281.36,
-   "end": 287.35,
+   "start": 280.16,
+   "end": 286.15,
    "en": "The researchers' most surprising discovery was that he had beaten the odds.",
    "cn": "研究人员最惊讶的发现是：它战胜了不利条件，活了下来。",
    "title": "全白熊猫",
    "words": [
     {
      "w": "The",
-     "t": 281.36
+     "t": 280.16
     },
     {
      "w": "researchers'",
-     "t": 282.69
+     "t": 281.49
     },
     {
      "w": "most",
-     "t": 283.0
+     "t": 281.8
     },
     {
      "w": "surprising",
-     "t": 283.16
+     "t": 281.96
     },
     {
      "w": "discovery",
-     "t": 283.86
+     "t": 282.66
     },
     {
      "w": "was",
-     "t": 284.36
+     "t": 283.16
     },
     {
      "w": "that",
-     "t": 285.24
+     "t": 284.04
     },
     {
      "w": "he",
-     "t": 285.42
+     "t": 284.22
     },
     {
      "w": "had",
-     "t": 285.58
+     "t": 284.38
     },
     {
      "w": "beaten",
-     "t": 285.7
+     "t": 284.5
     },
     {
      "w": "the",
-     "t": 286.12
+     "t": 284.92
     },
     {
      "w": "odds.",
-     "t": 286.44
+     "t": 285.24
     }
    ]
   },
   {
-   "start": 295.09,
-   "end": 298.27,
+   "start": 293.89,
+   "end": 297.07,
    "en": "Today's idiom is \"in plain sight.\"",
    "cn": "今天的俚语是「in plain sight」。",
    "title": "今日俚语",
    "words": [
     {
      "w": "Today's",
-     "t": 295.09
+     "t": 293.89
     },
     {
      "w": "idiom",
-     "t": 295.53
+     "t": 294.33
     },
     {
      "w": "is",
-     "t": 295.89
+     "t": 294.69
     },
     {
      "w": "\"in",
-     "t": 296.23
+     "t": 295.03
     },
     {
      "w": "plain",
-     "t": 296.67
+     "t": 295.47
     },
     {
      "w": "sight.\"",
-     "t": 297.05
+     "t": 295.85
     }
    ]
   },
   {
-   "start": 298.27,
-   "end": 302.41,
+   "start": 297.07,
+   "end": 301.01,
    "en": "It means clearly visible and not hidden at all.",
    "cn": "它的意思是清晰可见、一点也不隐藏。",
    "title": "今日俚语",
    "words": [
     {
      "w": "It",
-     "t": 298.27
+     "t": 297.07
     },
     {
      "w": "means",
-     "t": 298.31
+     "t": 297.11
     },
     {
      "w": "clearly",
-     "t": 298.53
+     "t": 297.33
     },
     {
      "w": "visible",
-     "t": 299.19
+     "t": 297.99
     },
     {
      "w": "and",
-     "t": 299.75
+     "t": 298.55
     },
     {
      "w": "not",
-     "t": 300.19
+     "t": 298.99
     },
     {
      "w": "hidden",
-     "t": 300.65
+     "t": 299.45
     },
     {
      "w": "at",
-     "t": 300.99
+     "t": 299.79
     },
     {
      "w": "all.",
-     "t": 301.25
+     "t": 300.05
     }
    ]
   },
   {
-   "start": 302.41,
-   "end": 309.49,
+   "start": 301.01,
+   "end": 308.29,
    "en": "People say \"hidden in plain sight\" when something is easy to see but nobody notices it.",
    "cn": "人们说「hidden in plain sight」，是指某样东西很容易看见，却没人注意到它。",
    "title": "今日俚语",
    "words": [
     {
      "w": "People",
-     "t": 302.41
+     "t": 301.01
     },
     {
      "w": "say",
-     "t": 302.58
+     "t": 301.21
     },
     {
      "w": "\"hidden",
-     "t": 302.75
+     "t": 301.55
     },
     {
      "w": "in",
-     "t": 303.47
+     "t": 302.27
     },
     {
      "w": "plain",
-     "t": 303.79
+     "t": 302.59
     },
     {
      "w": "sight\"",
-     "t": 304.05
+     "t": 302.85
     },
     {
      "w": "when",
-     "t": 304.57
+     "t": 303.37
     },
     {
      "w": "something",
-     "t": 304.93
+     "t": 303.73
     },
     {
      "w": "is",
-     "t": 305.59
+     "t": 304.39
     },
     {
      "w": "easy",
-     "t": 305.77
+     "t": 304.57
     },
     {
      "w": "to",
-     "t": 306.11
+     "t": 304.91
     },
     {
      "w": "see",
-     "t": 306.45
+     "t": 305.25
     },
     {
      "w": "but",
-     "t": 306.73
+     "t": 305.53
     },
     {
      "w": "nobody",
-     "t": 307.11
+     "t": 305.91
     },
     {
      "w": "notices",
-     "t": 307.71
+     "t": 306.51
     },
     {
      "w": "it.",
-     "t": 308.31
+     "t": 307.11
     }
    ]
   },
   {
-   "start": 309.49,
-   "end": 316.03,
+   "start": 308.29,
+   "end": 314.83,
    "en": "The performers are in plain sight on screen, while the panda stayed safe in the forest.",
    "cn": "表演者就在画面中明明白白地出现，而熊猫在森林里安然无恙。",
    "title": "今日俚语",
    "words": [
     {
      "w": "The",
-     "t": 309.49
+     "t": 308.29
     },
     {
      "w": "performers",
-     "t": 309.59
+     "t": 308.39
     },
     {
      "w": "are",
-     "t": 310.01
+     "t": 308.81
     },
     {
      "w": "in",
-     "t": 310.51
+     "t": 309.31
     },
     {
      "w": "plain",
-     "t": 310.69
+     "t": 309.49
     },
     {
      "w": "sight",
-     "t": 311.01
+     "t": 309.81
     },
     {
      "w": "on",
-     "t": 311.47
+     "t": 310.27
     },
     {
      "w": "screen,",
-     "t": 311.69
+     "t": 310.49
     },
     {
      "w": "while",
-     "t": 312.05
+     "t": 310.85
     },
     {
      "w": "the",
-     "t": 312.89
+     "t": 311.69
     },
     {
      "w": "panda",
-     "t": 313.07
+     "t": 311.87
     },
     {
      "w": "stayed",
-     "t": 313.41
+     "t": 312.21
     },
     {
      "w": "safe",
-     "t": 313.93
+     "t": 312.73
     },
     {
      "w": "in",
-     "t": 314.39
+     "t": 313.19
     },
     {
      "w": "the",
-     "t": 314.71
+     "t": 313.51
     },
     {
      "w": "forest.",
-     "t": 314.81
+     "t": 313.61
     }
    ]
   },
   {
-   "start": 316.03,
-   "end": 322.56,
+   "start": 314.83,
+   "end": 321.36,
    "en": "For example: \"I searched everywhere for my keys, but they were in plain sight on the table.\"",
    "cn": "比如：「I searched everywhere for my keys, but they were in plain sight on the table」（我到处找钥匙，但它们就明明白白地放在桌子上）。",
    "title": "今日俚语",
    "words": [
     {
      "w": "For",
-     "t": 316.03
+     "t": 314.83
     },
     {
      "w": "example:",
-     "t": 316.15
+     "t": 314.95
     },
     {
      "w": "\"I",
-     "t": 317.11
+     "t": 315.91
     },
     {
      "w": "searched",
-     "t": 317.47
+     "t": 316.27
     },
     {
      "w": "everywhere",
-     "t": 317.75
+     "t": 316.55
     },
     {
      "w": "for",
-     "t": 318.45
+     "t": 317.25
     },
     {
      "w": "my",
-     "t": 318.87
+     "t": 317.67
     },
     {
      "w": "keys,",
-     "t": 319.01
+     "t": 317.81
     },
     {
      "w": "but",
-     "t": 319.27
+     "t": 318.07
     },
     {
      "w": "they",
-     "t": 319.77
+     "t": 318.57
     },
     {
      "w": "were",
-     "t": 320.25
+     "t": 319.05
     },
     {
      "w": "in",
-     "t": 320.41
+     "t": 319.21
     },
     {
      "w": "plain",
-     "t": 320.55
+     "t": 319.35
     },
     {
      "w": "sight",
-     "t": 320.93
+     "t": 319.73
     },
     {
      "w": "on",
-     "t": 321.49
+     "t": 320.29
     },
     {
      "w": "the",
-     "t": 321.71
+     "t": 320.51
     },
     {
      "w": "table.\"",
-     "t": 321.83
+     "t": 320.63
     }
    ]
   },
   {
-   "start": 325.9,
-   "end": 336.2,
+   "start": 324.7,
+   "end": 335.0,
    "en": "Which story would you choose: watching a new wizard series with sign language on screen, or following a white panda through forest cameras?",
    "cn": "你会选哪个故事：看一部画面里有手语的新巫师剧，还是通过森林相机追踪一只白熊猫？",
    "title": "结束语与互动问题",
    "words": [
     {
      "w": "Which",
-     "t": 325.9
+     "t": 324.7
     },
     {
      "w": "story",
-     "t": 326.2
+     "t": 325.0
     },
     {
      "w": "would",
-     "t": 326.52
+     "t": 325.32
     },
     {
      "w": "you",
-     "t": 326.82
+     "t": 325.62
     },
     {
      "w": "choose:",
-     "t": 326.98
+     "t": 325.78
     },
     {
      "w": "watching",
-     "t": 327.74
+     "t": 326.54
     },
     {
      "w": "a",
-     "t": 328.18
+     "t": 326.98
     },
     {
      "w": "new",
-     "t": 328.42
+     "t": 327.22
     },
     {
      "w": "wizard",
-     "t": 328.72
+     "t": 327.52
     },
     {
      "w": "series",
-     "t": 329.04
+     "t": 327.84
     },
     {
      "w": "with",
-     "t": 329.66
+     "t": 328.46
     },
     {
      "w": "sign",
-     "t": 330.0
+     "t": 328.8
     },
     {
      "w": "language",
-     "t": 330.28
+     "t": 329.08
     },
     {
      "w": "on",
-     "t": 330.76
+     "t": 329.56
     },
     {
      "w": "screen,",
-     "t": 331.0
+     "t": 329.8
     },
     {
      "w": "or",
-     "t": 331.94
+     "t": 330.74
     },
     {
      "w": "following",
-     "t": 332.36
+     "t": 331.16
     },
     {
      "w": "a",
-     "t": 333.0
+     "t": 331.8
     },
     {
      "w": "white",
-     "t": 333.2
+     "t": 332.0
     },
     {
      "w": "panda",
-     "t": 333.42
+     "t": 332.22
     },
     {
      "w": "through",
-     "t": 334.04
+     "t": 332.84
     },
     {
      "w": "forest",
-     "t": 334.34
+     "t": 333.14
     },
     {
      "w": "cameras?",
-     "t": 334.66
+     "t": 333.46
     }
    ]
   },
   {
-   "start": 336.2,
-   "end": 342.2,
+   "start": 335.0,
+   "end": 341.0,
    "en": "Would you rather learn some sign language, or check camera traps in a bamboo forest?",
    "cn": "你更愿意学一点手语，还是去竹林里检查红外相机？",
    "title": "结束语与互动问题",
    "words": [
     {
      "w": "Would",
-     "t": 336.2
+     "t": 335.0
     },
     {
      "w": "you",
-     "t": 336.28
+     "t": 335.08
     },
     {
      "w": "rather",
-     "t": 336.4
+     "t": 335.2
     },
     {
      "w": "learn",
-     "t": 336.62
+     "t": 335.42
     },
     {
      "w": "some",
-     "t": 337.16
+     "t": 335.96
     },
     {
      "w": "sign",
-     "t": 337.38
+     "t": 336.18
     },
     {
      "w": "language,",
-     "t": 337.66
+     "t": 336.46
     },
     {
      "w": "or",
-     "t": 338.16
+     "t": 336.96
     },
     {
      "w": "check",
-     "t": 338.64
+     "t": 337.44
     },
     {
      "w": "camera",
-     "t": 339.12
+     "t": 337.92
     },
     {
      "w": "traps",
-     "t": 339.58
+     "t": 338.38
     },
     {
      "w": "in",
-     "t": 339.9
+     "t": 338.7
     },
     {
      "w": "a",
-     "t": 340.24
+     "t": 339.04
     },
     {
      "w": "bamboo",
-     "t": 340.32
+     "t": 339.12
     },
     {
      "w": "forest?",
-     "t": 340.5
+     "t": 339.3
     }
    ]
   },
   {
-   "start": 342.2,
-   "end": 343.84,
+   "start": 341.0,
+   "end": 342.64,
    "en": "Share your answer with a friend.",
    "cn": "把你的答案分享给一位朋友。",
    "title": "结束语与互动问题",
    "words": [
     {
      "w": "Share",
-     "t": 342.2
+     "t": 341.0
     },
     {
      "w": "your",
-     "t": 342.32
+     "t": 341.12
     },
     {
      "w": "answer",
-     "t": 342.52
+     "t": 341.32
     },
     {
      "w": "with",
-     "t": 342.82
+     "t": 341.62
     },
     {
      "w": "a",
-     "t": 343.0
+     "t": 341.8
     },
     {
      "w": "friend.",
-     "t": 343.1
+     "t": 341.9
     }
    ]
   },
   {
-   "start": 349.02,
-   "end": 350.58,
+   "start": 347.82,
+   "end": 349.38,
    "en": "That's all for today.",
    "cn": "今天的节目就到这里。",
    "title": "告别",
    "words": [
     {
      "w": "That's",
-     "t": 349.02
+     "t": 347.82
     },
     {
      "w": "all",
-     "t": 349.4
+     "t": 348.2
     },
     {
      "w": "for",
-     "t": 349.54
+     "t": 348.34
     },
     {
      "w": "today.",
-     "t": 349.74
+     "t": 348.54
     }
    ]
   },
   {
-   "start": 350.58,
-   "end": 352.64,
+   "start": 349.38,
+   "end": 351.44,
    "en": "Thank you for listening with us.",
    "cn": "谢谢你的收听。",
    "title": "告别",
    "words": [
     {
      "w": "Thank",
-     "t": 350.58
+     "t": 349.38
     },
     {
      "w": "you",
-     "t": 350.72
+     "t": 349.52
     },
     {
      "w": "for",
-     "t": 350.96
+     "t": 349.76
     },
     {
      "w": "listening",
-     "t": 351.12
+     "t": 349.92
     },
     {
      "w": "with",
-     "t": 351.4
+     "t": 350.2
     },
     {
      "w": "us.",
-     "t": 351.76
+     "t": 350.56
     }
    ]
   },
   {
-   "start": 352.64,
-   "end": 356.28,
+   "start": 351.44,
+   "end": 355.08,
    "en": "Keep asking questions — see you in the next episode.",
    "cn": "继续提问——下期节目再见。",
    "title": "告别",
    "words": [
     {
      "w": "Keep",
-     "t": 352.64
+     "t": 351.44
     },
     {
      "w": "asking",
-     "t": 352.82
+     "t": 351.62
     },
     {
      "w": "questions",
-     "t": 353.22
+     "t": 352.02
     },
     {
      "w": "—",
-     "t": 353.74
+     "t": 352.54
     },
     {
      "w": "see",
-     "t": 354.46
+     "t": 353.26
     },
     {
      "w": "you",
-     "t": 354.62
+     "t": 353.42
     },
     {
      "w": "in",
-     "t": 354.76
+     "t": 353.56
     },
     {
      "w": "the",
-     "t": 354.88
+     "t": 353.68
     },
     {
      "w": "next",
-     "t": 354.98
+     "t": 353.78
     },
     {
      "w": "episode.",
-     "t": 355.14
+     "t": 353.94
     }
    ]
   },
   {
-   "start": 356.28,
-   "end": 357.07,
+   "start": 355.08,
+   "end": 355.87,
    "en": "Goodbye!",
    "cn": "再见！",
    "title": "告别",
    "words": [
     {
      "w": "Goodbye!",
-     "t": 356.28
+     "t": 355.08
     }
    ]
   }
