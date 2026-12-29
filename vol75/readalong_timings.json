@@ -1,0 +1,263 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 22.35,
+    "end": 25.99,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 25.99,
+    "end": 34.93,
+    "en": "Today, a giant rocket takes a very slow walk, while a tiny insect fires its sticky waste away like a catapult."
+   },
+   {
+    "start": 34.93,
+    "end": 35.93,
+    "en": "Ready?"
+   },
+   {
+    "start": 35.93,
+    "end": 36.81,
+    "en": "Let's begin!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "慢行火箭",
+  "blocks": [
+   {
+    "start": 60.63,
+    "end": 65.95,
+    "en": "A giant rocket has just taken one of the slowest walks in Florida."
+   },
+   {
+    "start": 65.95,
+    "end": 76.85,
+    "en": "NASA's Artemis III rocket, in its short stack form, travelled from the Vehicle Assembly Building to Launch Pad 39B at Kennedy Space Center."
+   },
+   {
+    "start": 76.85,
+    "end": 83.43,
+    "en": "Short stack means the core stage and its two solid rocket boosters on a mobile launcher."
+   },
+   {
+    "start": 83.43,
+    "end": 91.25,
+    "en": "The core stage alone is two hundred and twelve feet tall, about as tall as a small skyscraper."
+   },
+   {
+    "start": 91.25,
+    "end": 94.09,
+    "en": "Yet this giant did not rush."
+   },
+   {
+    "start": 94.09,
+    "end": 103.73,
+    "en": "It rode on a crawler-transporter, a huge vehicle built to carry rockets, at a top speed of less than one mile per hour."
+   },
+   {
+    "start": 103.73,
+    "end": 108.86,
+    "en": "A casual walker could win that race, probably while eating a sandwich."
+   },
+   {
+    "start": 108.86,
+    "end": 114.11,
+    "en": "The trip was only about four miles, but it took ten hours."
+   },
+   {
+    "start": 114.11,
+    "end": 116.13,
+    "en": "Why move so slowly?"
+   },
+   {
+    "start": 116.13,
+    "end": 122.03,
+    "en": "Because nobody wants a rocket to wobble or arrive with anything shaken loose."
+   },
+   {
+    "start": 122.03,
+    "end": 133.57,
+    "en": "At the pad, teams will prepare a tanking test, practise loading propellant into the core stage, and check redesigned connections on the liquid hydrogen line."
+   },
+   {
+    "start": 133.57,
+    "end": 142.47,
+    "en": "Earlier Artemis rockets had leaks there during tanking, so engineers redesigned those quick-disconnect parts themselves."
+   },
+   {
+    "start": 142.47,
+    "end": 151.57,
+    "en": "Think of fastening a very serious garden hose, then sniffing carefully for trouble before turning the tap fully on."
+   },
+   {
+    "start": 151.57,
+    "end": 158.09,
+    "en": "Slow, steady, and extremely careful: that is how you walk a rocket."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "弹射小虫",
+  "blocks": [
+   {
+    "start": 177.91,
+    "end": 182.51,
+    "en": "Now shrink down to an insect about as long as a paper clip."
+   },
+   {
+    "start": 182.51,
+    "end": 190.11,
+    "en": "The spotted lanternfly has black spots on its wings, and it feeds by piercing plants to absorb their sap."
+   },
+   {
+    "start": 190.11,
+    "end": 199.97,
+    "en": "That sounds quiet, until you ask an awkward question: how does it get rid of its sticky, sugary waste, called honeydew?"
+   },
+   {
+    "start": 199.97,
+    "end": 203.63,
+    "en": "For a big animal, gravity does most of the work."
+   },
+   {
+    "start": 203.63,
+    "end": 215.91,
+    "en": "For this insect, surface tension is stronger, so droplets cling to its body instead of falling away, like water holding wet strands of hair together."
+   },
+   {
+    "start": 215.91,
+    "end": 223.67,
+    "en": "Simply letting go does not work, so nature has attached a surprising tool to its rear end."
+   },
+   {
+    "start": 223.67,
+    "end": 231.53,
+    "en": "Young lanternflies squeeze droplets away with a small stick-like part that moves like a door hinge."
+   },
+   {
+    "start": 231.53,
+    "end": 234.79,
+    "en": "Adults do something far more dramatic."
+   },
+   {
+    "start": 234.79,
+    "end": 239.15,
+    "en": "Their longer stick has a flexible, elastic base."
+   },
+   {
+    "start": 239.15,
+    "end": 250.57,
+    "en": "As a droplet grows and begins to swell, the stick bends back, stores energy, then snaps forward and launches the droplet like a catapult."
+   },
+   {
+    "start": 250.57,
+    "end": 259.75,
+    "en": "Scientists calculate that its acceleration is roughly one thousand times that of a fierce cheetah bursting into a sprint."
+   },
+   {
+    "start": 259.75,
+    "end": 262.79,
+    "en": "Not bad for an insect's bottom!"
+   },
+   {
+    "start": 262.79,
+    "end": 269.59,
+    "en": "Researchers filmed the trick with high-speed cameras and looked inside with a special scan."
+   },
+   {
+    "start": 269.59,
+    "end": 279.69,
+    "en": "They hope it may help control this invasive pest, and inspire engineers who need machines to eject tiny droplets precisely."
+   },
+   {
+    "start": 279.69,
+    "end": 284.93,
+    "en": "A rocket crawls for ten hours; a lanternfly fires in a flash."
+   },
+   {
+    "start": 284.93,
+    "end": 289.58,
+    "en": "Nature clearly enjoys a joke about speed."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 297.56,
+    "end": 302.08,
+    "en": "Today's idiom is \"slow and steady wins the race.\""
+   },
+   {
+    "start": 302.08,
+    "end": 306.92,
+    "en": "It means careful, patient progress often beats rushing."
+   },
+   {
+    "start": 306.92,
+    "end": 314.28,
+    "en": "The rocket team was not racing the lanternfly, but slow and steady was exactly the right plan."
+   },
+   {
+    "start": 314.28,
+    "end": 321.08,
+    "en": "For example: \"She practised a little every day, and slow and steady won the race.\""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 324.98,
+    "end": 336.06,
+    "en": "Which amazes you more: a giant rocket crawling four miles in ten hours, or a paper-clip-sized insect with a catapult on its bottom?"
+   },
+   {
+    "start": 336.06,
+    "end": 341.98,
+    "en": "Would you rather ride with the rocket, or watch the lanternfly in slow motion?"
+   },
+   {
+    "start": 341.98,
+    "end": 343.59,
+    "en": "Share your answer with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 348.53,
+    "end": 349.86,
+    "en": "That's all for today."
+   },
+   {
+    "start": 349.86,
+    "end": 352.13,
+    "en": "Thank you for listening with us."
+   },
+   {
+    "start": 352.13,
+    "end": 355.95,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 355.95,
+    "end": 356.73,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]

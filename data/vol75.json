@@ -1,0 +1,3956 @@
+{
+ "id": "vol75",
+ "title": "慢行火箭与弹射小虫",
+ "words": 592,
+ "duration": "6分06秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol75/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol75/audio_v1.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol75/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol75/Vol75_晚读讲义_慢行火箭与弹射小虫_v1.pdf",
+ "pdfName": "Vol75_晚读讲义_慢行火箭与弹射小虫_v1.pdf",
+ "blocks": [
+  {
+   "start": 22.35,
+   "end": 25.99,
+   "en": "Hello, and welcome to Michael's Morning Listening!",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 22.35
+    },
+    {
+     "w": "and",
+     "t": 22.87
+    },
+    {
+     "w": "welcome",
+     "t": 23.07
+    },
+    {
+     "w": "to",
+     "t": 23.53
+    },
+    {
+     "w": "Michael's",
+     "t": 23.77
+    },
+    {
+     "w": "Morning",
+     "t": 24.47
+    },
+    {
+     "w": "Listening!",
+     "t": 24.73
+    }
+   ]
+  },
+  {
+   "start": 25.99,
+   "end": 34.93,
+   "en": "Today, a giant rocket takes a very slow walk, while a tiny insect fires its sticky waste away like a catapult.",
+   "cn": "今天，一枚巨型火箭慢慢地散步，而一只小虫把它的黏性废液像投石机一样弹走。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Today,",
+     "t": 25.99
+    },
+    {
+     "w": "a",
+     "t": 26.51
+    },
+    {
+     "w": "giant",
+     "t": 26.59
+    },
+    {
+     "w": "rocket",
+     "t": 27.11
+    },
+    {
+     "w": "takes",
+     "t": 27.47
+    },
+    {
+     "w": "a",
+     "t": 27.93
+    },
+    {
+     "w": "very",
+     "t": 28.11
+    },
+    {
+     "w": "slow",
+     "t": 28.55
+    },
+    {
+     "w": "walk,",
+     "t": 28.93
+    },
+    {
+     "w": "while",
+     "t": 29.79
+    },
+    {
+     "w": "a",
+     "t": 30.01
+    },
+    {
+     "w": "tiny",
+     "t": 30.13
+    },
+    {
+     "w": "insect",
+     "t": 30.51
+    },
+    {
+     "w": "fires",
+     "t": 31.19
+    },
+    {
+     "w": "its",
+     "t": 31.65
+    },
+    {
+     "w": "sticky",
+     "t": 31.93
+    },
+    {
+     "w": "waste",
+     "t": 32.41
+    },
+    {
+     "w": "away",
+     "t": 32.85
+    },
+    {
+     "w": "like",
+     "t": 33.25
+    },
+    {
+     "w": "a",
+     "t": 33.51
+    },
+    {
+     "w": "catapult.",
+     "t": 33.63
+    }
+   ]
+  },
+  {
+   "start": 34.93,
+   "end": 35.93,
+   "en": "Ready?",
+   "cn": "准备好了吗？",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Ready?",
+     "t": 34.93
+    }
+   ]
+  },
+  {
+   "start": 35.93,
+   "end": 36.81,
+   "en": "Let's begin!",
+   "cn": "让我们开始！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 35.93
+    },
+    {
+     "w": "begin!",
+     "t": 36.23
+    }
+   ]
+  },
+  {
+   "start": 60.63,
+   "end": 65.95,
+   "en": "A giant rocket has just taken one of the slowest walks in Florida.",
+   "cn": "一枚巨型火箭刚刚在佛罗里达走完了最慢的散步之一。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "A",
+     "t": 60.63
+    },
+    {
+     "w": "giant",
+     "t": 60.79
+    },
+    {
+     "w": "rocket",
+     "t": 61.21
+    },
+    {
+     "w": "has",
+     "t": 61.73
+    },
+    {
+     "w": "just",
+     "t": 62.19
+    },
+    {
+     "w": "taken",
+     "t": 62.43
+    },
+    {
+     "w": "one",
+     "t": 62.73
+    },
+    {
+     "w": "of",
+     "t": 62.97
+    },
+    {
+     "w": "the",
+     "t": 63.09
+    },
+    {
+     "w": "slowest",
+     "t": 63.23
+    },
+    {
+     "w": "walks",
+     "t": 64.07
+    },
+    {
+     "w": "in",
+     "t": 64.33
+    },
+    {
+     "w": "Florida.",
+     "t": 64.67
+    }
+   ]
+  },
+  {
+   "start": 65.95,
+   "end": 76.85,
+   "en": "NASA's Artemis III rocket, in its short stack form, travelled from the Vehicle Assembly Building to Launch Pad 39B at Kennedy Space Center.",
+   "cn": "NASA 的 Artemis III 火箭以「短叠」形态，从装配大楼前往肯尼迪航天中心的 39B 发射台。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "NASA's",
+     "t": 65.95
+    },
+    {
+     "w": "Artemis",
+     "t": 66.47
+    },
+    {
+     "w": "III",
+     "t": 66.83
+    },
+    {
+     "w": "rocket,",
+     "t": 67.31
+    },
+    {
+     "w": "in",
+     "t": 68.09
+    },
+    {
+     "w": "its",
+     "t": 68.19
+    },
+    {
+     "w": "short",
+     "t": 68.37
+    },
+    {
+     "w": "stack",
+     "t": 68.73
+    },
+    {
+     "w": "form,",
+     "t": 69.13
+    },
+    {
+     "w": "travelled",
+     "t": 70.01
+    },
+    {
+     "w": "from",
+     "t": 70.41
+    },
+    {
+     "w": "the",
+     "t": 70.81
+    },
+    {
+     "w": "Vehicle",
+     "t": 70.99
+    },
+    {
+     "w": "Assembly",
+     "t": 71.43
+    },
+    {
+     "w": "Building",
+     "t": 71.85
+    },
+    {
+     "w": "to",
+     "t": 72.47
+    },
+    {
+     "w": "Launch",
+     "t": 73.09
+    },
+    {
+     "w": "Pad",
+     "t": 73.31
+    },
+    {
+     "w": "39B",
+     "t": 73.53
+    },
+    {
+     "w": "at",
+     "t": 74.65
+    },
+    {
+     "w": "Kennedy",
+     "t": 74.99
+    },
+    {
+     "w": "Space",
+     "t": 75.25
+    },
+    {
+     "w": "Center.",
+     "t": 75.65
+    }
+   ]
+  },
+  {
+   "start": 76.85,
+   "end": 83.43,
+   "en": "Short stack means the core stage and its two solid rocket boosters on a mobile launcher.",
+   "cn": "短叠指的是移动发射台上的核心级加上它的两枚固体火箭助推器。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "Short",
+     "t": 76.85
+    },
+    {
+     "w": "stack",
+     "t": 77.11
+    },
+    {
+     "w": "means",
+     "t": 77.51
+    },
+    {
+     "w": "the",
+     "t": 77.91
+    },
+    {
+     "w": "core",
+     "t": 78.31
+    },
+    {
+     "w": "stage",
+     "t": 78.69
+    },
+    {
+     "w": "and",
+     "t": 79.27
+    },
+    {
+     "w": "its",
+     "t": 79.57
+    },
+    {
+     "w": "two",
+     "t": 79.73
+    },
+    {
+     "w": "solid",
+     "t": 80.29
+    },
+    {
+     "w": "rocket",
+     "t": 80.79
+    },
+    {
+     "w": "boosters",
+     "t": 81.11
+    },
+    {
+     "w": "on",
+     "t": 81.59
+    },
+    {
+     "w": "a",
+     "t": 81.99
+    },
+    {
+     "w": "mobile",
+     "t": 82.09
+    },
+    {
+     "w": "launcher.",
+     "t": 82.35
+    }
+   ]
+  },
+  {
+   "start": 83.43,
+   "end": 91.25,
+   "en": "The core stage alone is two hundred and twelve feet tall, about as tall as a small skyscraper.",
+   "cn": "光核心级就有二百一十二英尺高，差不多和一座小摩天楼一样高。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "The",
+     "t": 83.43
+    },
+    {
+     "w": "core",
+     "t": 83.79
+    },
+    {
+     "w": "stage",
+     "t": 84.09
+    },
+    {
+     "w": "alone",
+     "t": 84.43
+    },
+    {
+     "w": "is",
+     "t": 84.89
+    },
+    {
+     "w": "two",
+     "t": 85.49
+    },
+    {
+     "w": "hundred",
+     "t": 85.61
+    },
+    {
+     "w": "and",
+     "t": 85.73
+    },
+    {
+     "w": "twelve",
+     "t": 85.85
+    },
+    {
+     "w": "feet",
+     "t": 85.97
+    },
+    {
+     "w": "tall,",
+     "t": 87.17
+    },
+    {
+     "w": "about",
+     "t": 88.07
+    },
+    {
+     "w": "as",
+     "t": 88.35
+    },
+    {
+     "w": "tall",
+     "t": 88.55
+    },
+    {
+     "w": "as",
+     "t": 88.89
+    },
+    {
+     "w": "a",
+     "t": 89.17
+    },
+    {
+     "w": "small",
+     "t": 89.27
+    },
+    {
+     "w": "skyscraper.",
+     "t": 89.65
+    }
+   ]
+  },
+  {
+   "start": 91.25,
+   "end": 94.09,
+   "en": "Yet this giant did not rush.",
+   "cn": "然而这个巨人并不着急。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "Yet",
+     "t": 91.25
+    },
+    {
+     "w": "this",
+     "t": 91.47
+    },
+    {
+     "w": "giant",
+     "t": 91.69
+    },
+    {
+     "w": "did",
+     "t": 92.19
+    },
+    {
+     "w": "not",
+     "t": 92.55
+    },
+    {
+     "w": "rush.",
+     "t": 93.01
+    }
+   ]
+  },
+  {
+   "start": 94.09,
+   "end": 103.73,
+   "en": "It rode on a crawler-transporter, a huge vehicle built to carry rockets, at a top speed of less than one mile per hour.",
+   "cn": "它坐在一辆履带运输车上——一种为运载火箭而造的巨型车辆——最高速度还不到每小时一英里。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "It",
+     "t": 94.09
+    },
+    {
+     "w": "rode",
+     "t": 94.41
+    },
+    {
+     "w": "on",
+     "t": 94.63
+    },
+    {
+     "w": "a",
+     "t": 94.85
+    },
+    {
+     "w": "crawler-transporter,",
+     "t": 95.01
+    },
+    {
+     "w": "a",
+     "t": 96.89
+    },
+    {
+     "w": "huge",
+     "t": 96.99
+    },
+    {
+     "w": "vehicle",
+     "t": 97.41
+    },
+    {
+     "w": "built",
+     "t": 97.89
+    },
+    {
+     "w": "to",
+     "t": 98.33
+    },
+    {
+     "w": "carry",
+     "t": 98.61
+    },
+    {
+     "w": "rockets,",
+     "t": 98.85
+    },
+    {
+     "w": "at",
+     "t": 99.99
+    },
+    {
+     "w": "a",
+     "t": 100.13
+    },
+    {
+     "w": "top",
+     "t": 100.19
+    },
+    {
+     "w": "speed",
+     "t": 100.45
+    },
+    {
+     "w": "of",
+     "t": 100.79
+    },
+    {
+     "w": "less",
+     "t": 100.99
+    },
+    {
+     "w": "than",
+     "t": 101.29
+    },
+    {
+     "w": "one",
+     "t": 101.53
+    },
+    {
+     "w": "mile",
+     "t": 101.99
+    },
+    {
+     "w": "per",
+     "t": 102.39
+    },
+    {
+     "w": "hour.",
+     "t": 102.69
+    }
+   ]
+  },
+  {
+   "start": 103.73,
+   "end": 108.86,
+   "en": "A casual walker could win that race, probably while eating a sandwich.",
+   "cn": "一位悠闲的散步者都能赢下这场比赛，大概还能边走边吃三明治。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "A",
+     "t": 103.73
+    },
+    {
+     "w": "casual",
+     "t": 103.93
+    },
+    {
+     "w": "walker",
+     "t": 104.37
+    },
+    {
+     "w": "could",
+     "t": 105.09
+    },
+    {
+     "w": "win",
+     "t": 105.31
+    },
+    {
+     "w": "that",
+     "t": 105.51
+    },
+    {
+     "w": "race,",
+     "t": 105.77
+    },
+    {
+     "w": "probably",
+     "t": 106.53
+    },
+    {
+     "w": "while",
+     "t": 107.01
+    },
+    {
+     "w": "eating",
+     "t": 107.37
+    },
+    {
+     "w": "a",
+     "t": 107.81
+    },
+    {
+     "w": "sandwich.",
+     "t": 108.03
+    }
+   ]
+  },
+  {
+   "start": 108.86,
+   "end": 114.11,
+   "en": "The trip was only about four miles, but it took ten hours.",
+   "cn": "这趟路只有约四英里，却花了十个小时。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "The",
+     "t": 108.86
+    },
+    {
+     "w": "trip",
+     "t": 109.23
+    },
+    {
+     "w": "was",
+     "t": 109.57
+    },
+    {
+     "w": "only",
+     "t": 109.77
+    },
+    {
+     "w": "about",
+     "t": 110.03
+    },
+    {
+     "w": "four",
+     "t": 110.23
+    },
+    {
+     "w": "miles,",
+     "t": 110.75
+    },
+    {
+     "w": "but",
+     "t": 111.63
+    },
+    {
+     "w": "it",
+     "t": 111.73
+    },
+    {
+     "w": "took",
+     "t": 112.07
+    },
+    {
+     "w": "ten",
+     "t": 112.27
+    },
+    {
+     "w": "hours.",
+     "t": 112.85
+    }
+   ]
+  },
+  {
+   "start": 114.11,
+   "end": 116.13,
+   "en": "Why move so slowly?",
+   "cn": "为什么走得这么慢？",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "Why",
+     "t": 114.11
+    },
+    {
+     "w": "move",
+     "t": 114.49
+    },
+    {
+     "w": "so",
+     "t": 114.73
+    },
+    {
+     "w": "slowly?",
+     "t": 114.99
+    }
+   ]
+  },
+  {
+   "start": 116.13,
+   "end": 122.03,
+   "en": "Because nobody wants a rocket to wobble or arrive with anything shaken loose.",
+   "cn": "因为没人希望火箭摇晃，或是到达时有什么东西被震松了。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "Because",
+     "t": 116.13
+    },
+    {
+     "w": "nobody",
+     "t": 116.35
+    },
+    {
+     "w": "wants",
+     "t": 116.81
+    },
+    {
+     "w": "a",
+     "t": 117.35
+    },
+    {
+     "w": "rocket",
+     "t": 117.53
+    },
+    {
+     "w": "to",
+     "t": 117.81
+    },
+    {
+     "w": "wobble",
+     "t": 118.13
+    },
+    {
+     "w": "or",
+     "t": 118.77
+    },
+    {
+     "w": "arrive",
+     "t": 119.09
+    },
+    {
+     "w": "with",
+     "t": 119.55
+    },
+    {
+     "w": "anything",
+     "t": 119.77
+    },
+    {
+     "w": "shaken",
+     "t": 120.59
+    },
+    {
+     "w": "loose.",
+     "t": 120.95
+    }
+   ]
+  },
+  {
+   "start": 122.03,
+   "end": 133.57,
+   "en": "At the pad, teams will prepare a tanking test, practise loading propellant into the core stage, and check redesigned connections on the liquid hydrogen line.",
+   "cn": "在发射台上，团队将准备一次加注测试，练习向核心级加注推进剂，并检查液氢管线上重新设计的连接件。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "At",
+     "t": 122.03
+    },
+    {
+     "w": "the",
+     "t": 122.23
+    },
+    {
+     "w": "pad,",
+     "t": 122.33
+    },
+    {
+     "w": "teams",
+     "t": 123.13
+    },
+    {
+     "w": "will",
+     "t": 123.37
+    },
+    {
+     "w": "prepare",
+     "t": 123.69
+    },
+    {
+     "w": "a",
+     "t": 124.11
+    },
+    {
+     "w": "tanking",
+     "t": 124.31
+    },
+    {
+     "w": "test,",
+     "t": 124.83
+    },
+    {
+     "w": "practise",
+     "t": 125.67
+    },
+    {
+     "w": "loading",
+     "t": 126.17
+    },
+    {
+     "w": "propellant",
+     "t": 126.47
+    },
+    {
+     "w": "into",
+     "t": 127.39
+    },
+    {
+     "w": "the",
+     "t": 127.55
+    },
+    {
+     "w": "core",
+     "t": 127.77
+    },
+    {
+     "w": "stage,",
+     "t": 128.01
+    },
+    {
+     "w": "and",
+     "t": 128.99
+    },
+    {
+     "w": "check",
+     "t": 129.29
+    },
+    {
+     "w": "redesigned",
+     "t": 129.67
+    },
+    {
+     "w": "connections",
+     "t": 130.21
+    },
+    {
+     "w": "on",
+     "t": 130.83
+    },
+    {
+     "w": "the",
+     "t": 131.47
+    },
+    {
+     "w": "liquid",
+     "t": 131.65
+    },
+    {
+     "w": "hydrogen",
+     "t": 131.95
+    },
+    {
+     "w": "line.",
+     "t": 132.45
+    }
+   ]
+  },
+  {
+   "start": 133.57,
+   "end": 142.47,
+   "en": "Earlier Artemis rockets had leaks there during tanking, so engineers redesigned those quick-disconnect parts themselves.",
+   "cn": "早先的 Artemis 火箭在加注时那里曾发生泄漏，所以工程师们亲自重新设计了那些快速断开部件。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "Earlier",
+     "t": 133.57
+    },
+    {
+     "w": "Artemis",
+     "t": 134.23
+    },
+    {
+     "w": "rockets",
+     "t": 134.65
+    },
+    {
+     "w": "had",
+     "t": 135.13
+    },
+    {
+     "w": "leaks",
+     "t": 135.47
+    },
+    {
+     "w": "there",
+     "t": 135.79
+    },
+    {
+     "w": "during",
+     "t": 136.31
+    },
+    {
+     "w": "tanking,",
+     "t": 136.67
+    },
+    {
+     "w": "so",
+     "t": 137.29
+    },
+    {
+     "w": "engineers",
+     "t": 137.61
+    },
+    {
+     "w": "redesigned",
+     "t": 138.45
+    },
+    {
+     "w": "those",
+     "t": 139.07
+    },
+    {
+     "w": "quick-disconnect",
+     "t": 139.73
+    },
+    {
+     "w": "parts",
+     "t": 140.39
+    },
+    {
+     "w": "themselves.",
+     "t": 140.99
+    }
+   ]
+  },
+  {
+   "start": 142.47,
+   "end": 151.57,
+   "en": "Think of fastening a very serious garden hose, then sniffing carefully for trouble before turning the tap fully on.",
+   "cn": "想象一下系紧一根非常严肃的花园水管，然后在完全打开水龙头之前仔细嗅一嗅有没有麻烦。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "Think",
+     "t": 142.47
+    },
+    {
+     "w": "of",
+     "t": 142.67
+    },
+    {
+     "w": "fastening",
+     "t": 142.81
+    },
+    {
+     "w": "a",
+     "t": 143.45
+    },
+    {
+     "w": "very",
+     "t": 143.65
+    },
+    {
+     "w": "serious",
+     "t": 144.21
+    },
+    {
+     "w": "garden",
+     "t": 144.93
+    },
+    {
+     "w": "hose,",
+     "t": 145.33
+    },
+    {
+     "w": "then",
+     "t": 146.51
+    },
+    {
+     "w": "sniffing",
+     "t": 146.55
+    },
+    {
+     "w": "carefully",
+     "t": 147.29
+    },
+    {
+     "w": "for",
+     "t": 147.75
+    },
+    {
+     "w": "trouble",
+     "t": 148.23
+    },
+    {
+     "w": "before",
+     "t": 148.59
+    },
+    {
+     "w": "turning",
+     "t": 148.99
+    },
+    {
+     "w": "the",
+     "t": 149.57
+    },
+    {
+     "w": "tap",
+     "t": 149.71
+    },
+    {
+     "w": "fully",
+     "t": 149.95
+    },
+    {
+     "w": "on.",
+     "t": 150.43
+    }
+   ]
+  },
+  {
+   "start": 151.57,
+   "end": 158.09,
+   "en": "Slow, steady, and extremely careful: that is how you walk a rocket.",
+   "cn": "缓慢、平稳、极其小心：这就是遛火箭的方法。",
+   "title": "慢行火箭",
+   "words": [
+    {
+     "w": "Slow,",
+     "t": 151.57
+    },
+    {
+     "w": "steady,",
+     "t": 152.61
+    },
+    {
+     "w": "and",
+     "t": 153.23
+    },
+    {
+     "w": "extremely",
+     "t": 153.29
+    },
+    {
+     "w": "careful:",
+     "t": 153.97
+    },
+    {
+     "w": "that",
+     "t": 155.99
+    },
+    {
+     "w": "is",
+     "t": 156.07
+    },
+    {
+     "w": "how",
+     "t": 156.37
+    },
+    {
+     "w": "you",
+     "t": 156.55
+    },
+    {
+     "w": "walk",
+     "t": 156.71
+    },
+    {
+     "w": "a",
+     "t": 156.99
+    },
+    {
+     "w": "rocket.",
+     "t": 157.21
+    }
+   ]
+  },
+  {
+   "start": 177.91,
+   "end": 182.51,
+   "en": "Now shrink down to an insect about as long as a paper clip.",
+   "cn": "现在缩小到一只大约和回形针一样长的虫子。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Now",
+     "t": 177.91
+    },
+    {
+     "w": "shrink",
+     "t": 178.23
+    },
+    {
+     "w": "down",
+     "t": 178.63
+    },
+    {
+     "w": "to",
+     "t": 178.97
+    },
+    {
+     "w": "an",
+     "t": 179.17
+    },
+    {
+     "w": "insect",
+     "t": 179.29
+    },
+    {
+     "w": "about",
+     "t": 179.73
+    },
+    {
+     "w": "as",
+     "t": 180.15
+    },
+    {
+     "w": "long",
+     "t": 180.35
+    },
+    {
+     "w": "as",
+     "t": 180.73
+    },
+    {
+     "w": "a",
+     "t": 181.01
+    },
+    {
+     "w": "paper",
+     "t": 181.56
+    },
+    {
+     "w": "clip.",
+     "t": 182.04
+    }
+   ]
+  },
+  {
+   "start": 182.51,
+   "end": 190.11,
+   "en": "The spotted lanternfly has black spots on its wings, and it feeds by piercing plants to absorb their sap.",
+   "cn": "斑衣蜡蝉的翅膀上有黑斑，它靠刺穿植物、吸收汁液为食。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "The",
+     "t": 182.51
+    },
+    {
+     "w": "spotted",
+     "t": 182.53
+    },
+    {
+     "w": "lanternfly",
+     "t": 182.81
+    },
+    {
+     "w": "has",
+     "t": 183.69
+    },
+    {
+     "w": "black",
+     "t": 184.01
+    },
+    {
+     "w": "spots",
+     "t": 184.39
+    },
+    {
+     "w": "on",
+     "t": 184.79
+    },
+    {
+     "w": "its",
+     "t": 185.19
+    },
+    {
+     "w": "wings,",
+     "t": 185.31
+    },
+    {
+     "w": "and",
+     "t": 186.29
+    },
+    {
+     "w": "it",
+     "t": 186.47
+    },
+    {
+     "w": "feeds",
+     "t": 186.59
+    },
+    {
+     "w": "by",
+     "t": 186.85
+    },
+    {
+     "w": "piercing",
+     "t": 187.23
+    },
+    {
+     "w": "plants",
+     "t": 187.69
+    },
+    {
+     "w": "to",
+     "t": 188.19
+    },
+    {
+     "w": "absorb",
+     "t": 188.59
+    },
+    {
+     "w": "their",
+     "t": 188.71
+    },
+    {
+     "w": "sap.",
+     "t": 189.13
+    }
+   ]
+  },
+  {
+   "start": 190.11,
+   "end": 199.97,
+   "en": "That sounds quiet, until you ask an awkward question: how does it get rid of its sticky, sugary waste, called honeydew?",
+   "cn": "这听起来很安静，直到你问一个尴尬的问题：它怎么处理自己黏糊糊的含糖废液，也就是蜜露？",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "That",
+     "t": 190.11
+    },
+    {
+     "w": "sounds",
+     "t": 190.55
+    },
+    {
+     "w": "quiet,",
+     "t": 190.93
+    },
+    {
+     "w": "until",
+     "t": 191.57
+    },
+    {
+     "w": "you",
+     "t": 192.21
+    },
+    {
+     "w": "ask",
+     "t": 192.67
+    },
+    {
+     "w": "an",
+     "t": 192.93
+    },
+    {
+     "w": "awkward",
+     "t": 193.05
+    },
+    {
+     "w": "question:",
+     "t": 193.43
+    },
+    {
+     "w": "how",
+     "t": 194.99
+    },
+    {
+     "w": "does",
+     "t": 195.17
+    },
+    {
+     "w": "it",
+     "t": 195.31
+    },
+    {
+     "w": "get",
+     "t": 195.45
+    },
+    {
+     "w": "rid",
+     "t": 195.65
+    },
+    {
+     "w": "of",
+     "t": 195.91
+    },
+    {
+     "w": "its",
+     "t": 196.09
+    },
+    {
+     "w": "sticky,",
+     "t": 196.19
+    },
+    {
+     "w": "sugary",
+     "t": 197.09
+    },
+    {
+     "w": "waste,",
+     "t": 197.63
+    },
+    {
+     "w": "called",
+     "t": 198.13
+    },
+    {
+     "w": "honeydew?",
+     "t": 198.79
+    }
+   ]
+  },
+  {
+   "start": 199.97,
+   "end": 203.63,
+   "en": "For a big animal, gravity does most of the work.",
+   "cn": "对大动物来说，重力就能完成大部分工作。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "For",
+     "t": 199.97
+    },
+    {
+     "w": "a",
+     "t": 200.65
+    },
+    {
+     "w": "big",
+     "t": 200.75
+    },
+    {
+     "w": "animal,",
+     "t": 201.03
+    },
+    {
+     "w": "gravity",
+     "t": 201.88
+    },
+    {
+     "w": "does",
+     "t": 202.33
+    },
+    {
+     "w": "most",
+     "t": 202.81
+    },
+    {
+     "w": "of",
+     "t": 203.05
+    },
+    {
+     "w": "the",
+     "t": 203.31
+    },
+    {
+     "w": "work.",
+     "t": 203.41
+    }
+   ]
+  },
+  {
+   "start": 203.63,
+   "end": 215.91,
+   "en": "For this insect, surface tension is stronger, so droplets cling to its body instead of falling away, like water holding wet strands of hair together.",
+   "cn": "对这只虫子来说，表面张力更强，所以液滴黏在它身上掉不下来，就像水把湿头发黏在一起一样。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "For",
+     "t": 203.63
+    },
+    {
+     "w": "this",
+     "t": 204.11
+    },
+    {
+     "w": "insect,",
+     "t": 204.73
+    },
+    {
+     "w": "surface",
+     "t": 205.67
+    },
+    {
+     "w": "tension",
+     "t": 206.01
+    },
+    {
+     "w": "is",
+     "t": 206.57
+    },
+    {
+     "w": "stronger,",
+     "t": 206.87
+    },
+    {
+     "w": "so",
+     "t": 207.79
+    },
+    {
+     "w": "droplets",
+     "t": 207.95
+    },
+    {
+     "w": "cling",
+     "t": 208.83
+    },
+    {
+     "w": "to",
+     "t": 209.23
+    },
+    {
+     "w": "its",
+     "t": 209.59
+    },
+    {
+     "w": "body",
+     "t": 209.75
+    },
+    {
+     "w": "instead",
+     "t": 209.99
+    },
+    {
+     "w": "of",
+     "t": 210.43
+    },
+    {
+     "w": "falling",
+     "t": 210.73
+    },
+    {
+     "w": "away,",
+     "t": 211.11
+    },
+    {
+     "w": "like",
+     "t": 212.07
+    },
+    {
+     "w": "water",
+     "t": 212.25
+    },
+    {
+     "w": "holding",
+     "t": 212.79
+    },
+    {
+     "w": "wet",
+     "t": 213.27
+    },
+    {
+     "w": "strands",
+     "t": 213.69
+    },
+    {
+     "w": "of",
+     "t": 214.07
+    },
+    {
+     "w": "hair",
+     "t": 214.41
+    },
+    {
+     "w": "together.",
+     "t": 214.67
+    }
+   ]
+  },
+  {
+   "start": 215.91,
+   "end": 223.67,
+   "en": "Simply letting go does not work, so nature has attached a surprising tool to its rear end.",
+   "cn": "光靠松手是不行的，所以大自然在它的屁股上装了一个出人意料的工具。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Simply",
+     "t": 215.91
+    },
+    {
+     "w": "letting",
+     "t": 216.37
+    },
+    {
+     "w": "go",
+     "t": 216.79
+    },
+    {
+     "w": "does",
+     "t": 217.17
+    },
+    {
+     "w": "not",
+     "t": 217.45
+    },
+    {
+     "w": "work,",
+     "t": 217.95
+    },
+    {
+     "w": "so",
+     "t": 218.53
+    },
+    {
+     "w": "nature",
+     "t": 218.75
+    },
+    {
+     "w": "has",
+     "t": 219.43
+    },
+    {
+     "w": "attached",
+     "t": 219.73
+    },
+    {
+     "w": "a",
+     "t": 219.99
+    },
+    {
+     "w": "surprising",
+     "t": 220.35
+    },
+    {
+     "w": "tool",
+     "t": 221.05
+    },
+    {
+     "w": "to",
+     "t": 221.59
+    },
+    {
+     "w": "its",
+     "t": 221.97
+    },
+    {
+     "w": "rear",
+     "t": 222.13
+    },
+    {
+     "w": "end.",
+     "t": 222.39
+    }
+   ]
+  },
+  {
+   "start": 223.67,
+   "end": 231.53,
+   "en": "Young lanternflies squeeze droplets away with a small stick-like part that moves like a door hinge.",
+   "cn": "幼年斑衣蜡蝉用一个像小棍一样的部分把液滴挤走，它的动作像门铰链一样。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Young",
+     "t": 223.67
+    },
+    {
+     "w": "lanternflies",
+     "t": 224.07
+    },
+    {
+     "w": "squeeze",
+     "t": 224.93
+    },
+    {
+     "w": "droplets",
+     "t": 225.47
+    },
+    {
+     "w": "away",
+     "t": 226.25
+    },
+    {
+     "w": "with",
+     "t": 226.63
+    },
+    {
+     "w": "a",
+     "t": 226.91
+    },
+    {
+     "w": "small",
+     "t": 227.07
+    },
+    {
+     "w": "stick-like",
+     "t": 227.55
+    },
+    {
+     "w": "part",
+     "t": 228.47
+    },
+    {
+     "w": "that",
+     "t": 228.79
+    },
+    {
+     "w": "moves",
+     "t": 229.11
+    },
+    {
+     "w": "like",
+     "t": 229.65
+    },
+    {
+     "w": "a",
+     "t": 229.93
+    },
+    {
+     "w": "door",
+     "t": 230.05
+    },
+    {
+     "w": "hinge.",
+     "t": 230.35
+    }
+   ]
+  },
+  {
+   "start": 231.53,
+   "end": 234.79,
+   "en": "Adults do something far more dramatic.",
+   "cn": "成虫的做法要夸张得多。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Adults",
+     "t": 231.53
+    },
+    {
+     "w": "do",
+     "t": 231.97
+    },
+    {
+     "w": "something",
+     "t": 232.39
+    },
+    {
+     "w": "far",
+     "t": 232.69
+    },
+    {
+     "w": "more",
+     "t": 233.27
+    },
+    {
+     "w": "dramatic.",
+     "t": 233.51
+    }
+   ]
+  },
+  {
+   "start": 234.79,
+   "end": 239.15,
+   "en": "Their longer stick has a flexible, elastic base.",
+   "cn": "它们更长的小棍有一个柔韧的弹性底座。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Their",
+     "t": 234.79
+    },
+    {
+     "w": "longer",
+     "t": 234.95
+    },
+    {
+     "w": "stick",
+     "t": 235.37
+    },
+    {
+     "w": "has",
+     "t": 235.95
+    },
+    {
+     "w": "a",
+     "t": 236.23
+    },
+    {
+     "w": "flexible,",
+     "t": 236.37
+    },
+    {
+     "w": "elastic",
+     "t": 236.87
+    },
+    {
+     "w": "base.",
+     "t": 237.81
+    }
+   ]
+  },
+  {
+   "start": 239.15,
+   "end": 250.57,
+   "en": "As a droplet grows and begins to swell, the stick bends back, stores energy, then snaps forward and launches the droplet like a catapult.",
+   "cn": "当液滴长大并开始膨胀时，小棍向后弯曲、储存能量，然后猛地弹向前方，像投石机一样把液滴发射出去。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "As",
+     "t": 239.15
+    },
+    {
+     "w": "a",
+     "t": 239.49
+    },
+    {
+     "w": "droplet",
+     "t": 239.59
+    },
+    {
+     "w": "grows",
+     "t": 240.07
+    },
+    {
+     "w": "and",
+     "t": 240.37
+    },
+    {
+     "w": "begins",
+     "t": 240.87
+    },
+    {
+     "w": "to",
+     "t": 241.21
+    },
+    {
+     "w": "swell,",
+     "t": 241.49
+    },
+    {
+     "w": "the",
+     "t": 242.57
+    },
+    {
+     "w": "stick",
+     "t": 242.65
+    },
+    {
+     "w": "bends",
+     "t": 242.93
+    },
+    {
+     "w": "back,",
+     "t": 243.41
+    },
+    {
+     "w": "stores",
+     "t": 244.21
+    },
+    {
+     "w": "energy,",
+     "t": 244.57
+    },
+    {
+     "w": "then",
+     "t": 245.83
+    },
+    {
+     "w": "snaps",
+     "t": 245.89
+    },
+    {
+     "w": "forward",
+     "t": 246.27
+    },
+    {
+     "w": "and",
+     "t": 247.01
+    },
+    {
+     "w": "launches",
+     "t": 247.39
+    },
+    {
+     "w": "the",
+     "t": 247.95
+    },
+    {
+     "w": "droplet",
+     "t": 248.33
+    },
+    {
+     "w": "like",
+     "t": 248.79
+    },
+    {
+     "w": "a",
+     "t": 249.01
+    },
+    {
+     "w": "catapult.",
+     "t": 249.13
+    }
+   ]
+  },
+  {
+   "start": 250.57,
+   "end": 259.75,
+   "en": "Scientists calculate that its acceleration is roughly one thousand times that of a fierce cheetah bursting into a sprint.",
+   "cn": "科学家计算出，它的加速度大约是凶猛猎豹冲刺起步时的一千倍。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Scientists",
+     "t": 250.57
+    },
+    {
+     "w": "calculate",
+     "t": 251.23
+    },
+    {
+     "w": "that",
+     "t": 251.87
+    },
+    {
+     "w": "its",
+     "t": 252.27
+    },
+    {
+     "w": "acceleration",
+     "t": 252.51
+    },
+    {
+     "w": "is",
+     "t": 253.03
+    },
+    {
+     "w": "roughly",
+     "t": 253.67
+    },
+    {
+     "w": "one",
+     "t": 253.93
+    },
+    {
+     "w": "thousand",
+     "t": 254.98
+    },
+    {
+     "w": "times",
+     "t": 255.39
+    },
+    {
+     "w": "that",
+     "t": 255.81
+    },
+    {
+     "w": "of",
+     "t": 256.47
+    },
+    {
+     "w": "a",
+     "t": 256.61
+    },
+    {
+     "w": "fierce",
+     "t": 256.71
+    },
+    {
+     "w": "cheetah",
+     "t": 257.23
+    },
+    {
+     "w": "bursting",
+     "t": 257.85
+    },
+    {
+     "w": "into",
+     "t": 258.09
+    },
+    {
+     "w": "a",
+     "t": 258.63
+    },
+    {
+     "w": "sprint.",
+     "t": 258.77
+    }
+   ]
+  },
+  {
+   "start": 259.75,
+   "end": 262.79,
+   "en": "Not bad for an insect's bottom!",
+   "cn": "对于一只虫子的屁股来说，这可不赖！",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Not",
+     "t": 259.75
+    },
+    {
+     "w": "bad",
+     "t": 260.17
+    },
+    {
+     "w": "for",
+     "t": 260.57
+    },
+    {
+     "w": "an",
+     "t": 260.87
+    },
+    {
+     "w": "insect's",
+     "t": 260.99
+    },
+    {
+     "w": "bottom!",
+     "t": 261.57
+    }
+   ]
+  },
+  {
+   "start": 262.79,
+   "end": 269.59,
+   "en": "Researchers filmed the trick with high-speed cameras and looked inside with a special scan.",
+   "cn": "研究者用高速摄像机拍下了这个把戏，还用一种特殊的扫描看了它的内部。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Researchers",
+     "t": 262.79
+    },
+    {
+     "w": "filmed",
+     "t": 263.33
+    },
+    {
+     "w": "the",
+     "t": 263.87
+    },
+    {
+     "w": "trick",
+     "t": 264.23
+    },
+    {
+     "w": "with",
+     "t": 264.49
+    },
+    {
+     "w": "high-speed",
+     "t": 264.73
+    },
+    {
+     "w": "cameras",
+     "t": 265.43
+    },
+    {
+     "w": "and",
+     "t": 265.97
+    },
+    {
+     "w": "looked",
+     "t": 266.31
+    },
+    {
+     "w": "inside",
+     "t": 266.87
+    },
+    {
+     "w": "with",
+     "t": 267.19
+    },
+    {
+     "w": "a",
+     "t": 267.69
+    },
+    {
+     "w": "special",
+     "t": 267.81
+    },
+    {
+     "w": "scan.",
+     "t": 268.29
+    }
+   ]
+  },
+  {
+   "start": 269.59,
+   "end": 279.69,
+   "en": "They hope it may help control this invasive pest, and inspire engineers who need machines to eject tiny droplets precisely.",
+   "cn": "他们希望这能帮助控制这种入侵害虫，并启发那些需要精确喷射小液滴的机器的工程师们。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "They",
+     "t": 269.59
+    },
+    {
+     "w": "hope",
+     "t": 269.91
+    },
+    {
+     "w": "it",
+     "t": 270.13
+    },
+    {
+     "w": "may",
+     "t": 270.31
+    },
+    {
+     "w": "help",
+     "t": 270.49
+    },
+    {
+     "w": "control",
+     "t": 270.75
+    },
+    {
+     "w": "this",
+     "t": 271.29
+    },
+    {
+     "w": "invasive",
+     "t": 271.71
+    },
+    {
+     "w": "pest,",
+     "t": 272.15
+    },
+    {
+     "w": "and",
+     "t": 272.81
+    },
+    {
+     "w": "inspire",
+     "t": 273.23
+    },
+    {
+     "w": "engineers",
+     "t": 274.03
+    },
+    {
+     "w": "who",
+     "t": 274.69
+    },
+    {
+     "w": "need",
+     "t": 275.31
+    },
+    {
+     "w": "machines",
+     "t": 275.71
+    },
+    {
+     "w": "to",
+     "t": 276.11
+    },
+    {
+     "w": "eject",
+     "t": 276.59
+    },
+    {
+     "w": "tiny",
+     "t": 276.93
+    },
+    {
+     "w": "droplets",
+     "t": 277.45
+    },
+    {
+     "w": "precisely.",
+     "t": 278.11
+    }
+   ]
+  },
+  {
+   "start": 279.69,
+   "end": 284.93,
+   "en": "A rocket crawls for ten hours; a lanternfly fires in a flash.",
+   "cn": "火箭爬行十小时，斑衣蜡蝉一闪而发。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "A",
+     "t": 279.69
+    },
+    {
+     "w": "rocket",
+     "t": 279.97
+    },
+    {
+     "w": "crawls",
+     "t": 280.43
+    },
+    {
+     "w": "for",
+     "t": 281.13
+    },
+    {
+     "w": "ten",
+     "t": 281.27
+    },
+    {
+     "w": "hours;",
+     "t": 281.67
+    },
+    {
+     "w": "a",
+     "t": 282.83
+    },
+    {
+     "w": "lanternfly",
+     "t": 282.87
+    },
+    {
+     "w": "fires",
+     "t": 283.65
+    },
+    {
+     "w": "in",
+     "t": 284.07
+    },
+    {
+     "w": "a",
+     "t": 284.51
+    },
+    {
+     "w": "flash.",
+     "t": 284.61
+    }
+   ]
+  },
+  {
+   "start": 284.93,
+   "end": 289.58,
+   "en": "Nature clearly enjoys a joke about speed.",
+   "cn": "大自然显然很喜欢拿速度开玩笑。",
+   "title": "弹射小虫",
+   "words": [
+    {
+     "w": "Nature",
+     "t": 284.93
+    },
+    {
+     "w": "clearly",
+     "t": 286.33
+    },
+    {
+     "w": "enjoys",
+     "t": 286.93
+    },
+    {
+     "w": "a",
+     "t": 287.51
+    },
+    {
+     "w": "joke",
+     "t": 287.81
+    },
+    {
+     "w": "about",
+     "t": 288.11
+    },
+    {
+     "w": "speed.",
+     "t": 288.55
+    }
+   ]
+  },
+  {
+   "start": 297.56,
+   "end": 302.08,
+   "en": "Today's idiom is \"slow and steady wins the race.\"",
+   "cn": "今天的俚语是「slow and steady wins the race」。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 297.56
+    },
+    {
+     "w": "idiom",
+     "t": 298.0
+    },
+    {
+     "w": "is",
+     "t": 298.34
+    },
+    {
+     "w": "\"slow",
+     "t": 298.64
+    },
+    {
+     "w": "and",
+     "t": 299.36
+    },
+    {
+     "w": "steady",
+     "t": 299.76
+    },
+    {
+     "w": "wins",
+     "t": 300.18
+    },
+    {
+     "w": "the",
+     "t": 300.6
+    },
+    {
+     "w": "race.\"",
+     "t": 300.92
+    }
+   ]
+  },
+  {
+   "start": 302.08,
+   "end": 306.92,
+   "en": "It means careful, patient progress often beats rushing.",
+   "cn": "它的意思是小心、耐心的进步常常胜过匆忙赶路。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "It",
+     "t": 302.08
+    },
+    {
+     "w": "means",
+     "t": 302.1
+    },
+    {
+     "w": "careful,",
+     "t": 302.3
+    },
+    {
+     "w": "patient",
+     "t": 303.38
+    },
+    {
+     "w": "progress",
+     "t": 303.94
+    },
+    {
+     "w": "often",
+     "t": 304.52
+    },
+    {
+     "w": "beats",
+     "t": 304.98
+    },
+    {
+     "w": "rushing.",
+     "t": 305.46
+    }
+   ]
+  },
+  {
+   "start": 306.92,
+   "end": 314.28,
+   "en": "The rocket team was not racing the lanternfly, but slow and steady was exactly the right plan.",
+   "cn": "火箭团队当然不是在和斑衣蜡蝉赛跑，但缓慢而平稳正是正确的计划。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "The",
+     "t": 306.92
+    },
+    {
+     "w": "rocket",
+     "t": 306.96
+    },
+    {
+     "w": "team",
+     "t": 307.16
+    },
+    {
+     "w": "was",
+     "t": 307.64
+    },
+    {
+     "w": "not",
+     "t": 307.84
+    },
+    {
+     "w": "racing",
+     "t": 308.24
+    },
+    {
+     "w": "the",
+     "t": 308.76
+    },
+    {
+     "w": "lanternfly,",
+     "t": 309.51
+    },
+    {
+     "w": "but",
+     "t": 310.0
+    },
+    {
+     "w": "slow",
+     "t": 310.16
+    },
+    {
+     "w": "and",
+     "t": 310.92
+    },
+    {
+     "w": "steady",
+     "t": 311.3
+    },
+    {
+     "w": "was",
+     "t": 311.62
+    },
+    {
+     "w": "exactly",
+     "t": 311.9
+    },
+    {
+     "w": "the",
+     "t": 312.56
+    },
+    {
+     "w": "right",
+     "t": 312.98
+    },
+    {
+     "w": "plan.",
+     "t": 313.2
+    }
+   ]
+  },
+  {
+   "start": 314.28,
+   "end": 321.08,
+   "en": "For example: \"She practised a little every day, and slow and steady won the race.\"",
+   "cn": "比如：「She practised a little every day, and slow and steady won the race」（她每天练习一点点，缓慢而平稳最终赢得了比赛）。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "For",
+     "t": 314.28
+    },
+    {
+     "w": "example:",
+     "t": 314.5
+    },
+    {
+     "w": "\"She",
+     "t": 315.6
+    },
+    {
+     "w": "practised",
+     "t": 316.04
+    },
+    {
+     "w": "a",
+     "t": 316.24
+    },
+    {
+     "w": "little",
+     "t": 316.56
+    },
+    {
+     "w": "every",
+     "t": 316.9
+    },
+    {
+     "w": "day,",
+     "t": 317.32
+    },
+    {
+     "w": "and",
+     "t": 317.98
+    },
+    {
+     "w": "slow",
+     "t": 318.38
+    },
+    {
+     "w": "and",
+     "t": 318.8
+    },
+    {
+     "w": "steady",
+     "t": 319.08
+    },
+    {
+     "w": "won",
+     "t": 319.5
+    },
+    {
+     "w": "the",
+     "t": 319.9
+    },
+    {
+     "w": "race.\"",
+     "t": 320.2
+    }
+   ]
+  },
+  {
+   "start": 324.98,
+   "end": 336.06,
+   "en": "Which amazes you more: a giant rocket crawling four miles in ten hours, or a paper-clip-sized insect with a catapult on its bottom?",
+   "cn": "哪一个更让你惊叹：一枚爬行四英里花了十小时的巨型火箭，还是一只回形针大小、屁股上装着投石机的虫子？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Which",
+     "t": 324.98
+    },
+    {
+     "w": "amazes",
+     "t": 325.24
+    },
+    {
+     "w": "you",
+     "t": 325.82
+    },
+    {
+     "w": "more:",
+     "t": 326.2
+    },
+    {
+     "w": "a",
+     "t": 326.74
+    },
+    {
+     "w": "giant",
+     "t": 327.04
+    },
+    {
+     "w": "rocket",
+     "t": 327.44
+    },
+    {
+     "w": "crawling",
+     "t": 327.92
+    },
+    {
+     "w": "four",
+     "t": 328.46
+    },
+    {
+     "w": "miles",
+     "t": 329.0
+    },
+    {
+     "w": "in",
+     "t": 329.42
+    },
+    {
+     "w": "ten",
+     "t": 329.7
+    },
+    {
+     "w": "hours,",
+     "t": 329.96
+    },
+    {
+     "w": "or",
+     "t": 330.36
+    },
+    {
+     "w": "a",
+     "t": 330.76
+    },
+    {
+     "w": "paper-clip-sized",
+     "t": 331.4
+    },
+    {
+     "w": "insect",
+     "t": 332.46
+    },
+    {
+     "w": "with",
+     "t": 333.0
+    },
+    {
+     "w": "a",
+     "t": 333.42
+    },
+    {
+     "w": "catapult",
+     "t": 333.54
+    },
+    {
+     "w": "on",
+     "t": 334.02
+    },
+    {
+     "w": "its",
+     "t": 334.52
+    },
+    {
+     "w": "bottom?",
+     "t": 334.66
+    }
+   ]
+  },
+  {
+   "start": 336.06,
+   "end": 341.98,
+   "en": "Would you rather ride with the rocket, or watch the lanternfly in slow motion?",
+   "cn": "你更愿意陪火箭一起走，还是看慢动作里的斑衣蜡蝉？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Would",
+     "t": 336.06
+    },
+    {
+     "w": "you",
+     "t": 336.12
+    },
+    {
+     "w": "rather",
+     "t": 336.22
+    },
+    {
+     "w": "ride",
+     "t": 336.46
+    },
+    {
+     "w": "with",
+     "t": 336.84
+    },
+    {
+     "w": "the",
+     "t": 337.12
+    },
+    {
+     "w": "rocket,",
+     "t": 337.26
+    },
+    {
+     "w": "or",
+     "t": 337.52
+    },
+    {
+     "w": "watch",
+     "t": 338.22
+    },
+    {
+     "w": "the",
+     "t": 338.86
+    },
+    {
+     "w": "lanternfly",
+     "t": 339.5
+    },
+    {
+     "w": "in",
+     "t": 339.88
+    },
+    {
+     "w": "slow",
+     "t": 340.16
+    },
+    {
+     "w": "motion?",
+     "t": 340.46
+    }
+   ]
+  },
+  {
+   "start": 341.98,
+   "end": 343.59,
+   "en": "Share your answer with a friend.",
+   "cn": "把你的答案分享给一位朋友。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Share",
+     "t": 341.98
+    },
+    {
+     "w": "your",
+     "t": 342.04
+    },
+    {
+     "w": "answer",
+     "t": 342.22
+    },
+    {
+     "w": "with",
+     "t": 342.52
+    },
+    {
+     "w": "a",
+     "t": 342.76
+    },
+    {
+     "w": "friend.",
+     "t": 342.86
+    }
+   ]
+  },
+  {
+   "start": 348.53,
+   "end": 349.86,
+   "en": "That's all for today.",
+   "cn": "今天的节目就到这里。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "That's",
+     "t": 348.53
+    },
+    {
+     "w": "all",
+     "t": 348.89
+    },
+    {
+     "w": "for",
+     "t": 349.03
+    },
+    {
+     "w": "today.",
+     "t": 349.21
+    }
+   ]
+  },
+  {
+   "start": 349.86,
+   "end": 352.13,
+   "en": "Thank you for listening with us.",
+   "cn": "谢谢你的收听。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Thank",
+     "t": 349.86
+    },
+    {
+     "w": "you",
+     "t": 350.17
+    },
+    {
+     "w": "for",
+     "t": 350.43
+    },
+    {
+     "w": "listening",
+     "t": 350.59
+    },
+    {
+     "w": "with",
+     "t": 350.95
+    },
+    {
+     "w": "us.",
+     "t": 351.23
+    }
+   ]
+  },
+  {
+   "start": 352.13,
+   "end": 355.95,
+   "en": "Keep asking questions — see you in the next episode.",
+   "cn": "继续提问——下期节目再见。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Keep",
+     "t": 352.13
+    },
+    {
+     "w": "asking",
+     "t": 352.27
+    },
+    {
+     "w": "questions",
+     "t": 352.79
+    },
+    {
+     "w": "—",
+     "t": 353.27
+    },
+    {
+     "w": "see",
+     "t": 354.01
+    },
+    {
+     "w": "you",
+     "t": 354.09
+    },
+    {
+     "w": "in",
+     "t": 354.25
+    },
+    {
+     "w": "the",
+     "t": 354.37
+    },
+    {
+     "w": "next",
+     "t": 354.45
+    },
+    {
+     "w": "episode.",
+     "t": 354.65
+    }
+   ]
+  },
+  {
+   "start": 355.95,
+   "end": 356.73,
+   "en": "Goodbye!",
+   "cn": "再见！",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Goodbye!",
+     "t": 355.95
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "slow and steady wins the race",
+    "phon": "/sloʊ ənd ˈstedi wɪnz ðə reɪs/",
+    "meaning": "(习语) 慢工出细活；稳扎稳打者胜",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: Slow and steady wins the race, so practise a little every day."
+   },
+   {
+    "word": "skyscraper",
+    "phon": "/ˈskaɪskreɪpər/",
+    "meaning": "(n.) 摩天楼",
+    "tags": [],
+    "example": "Example: The core stage is about as tall as a small skyscraper."
+   },
+   {
+    "word": "casual",
+    "phon": "/ˈkæʒuəl/",
+    "meaning": "(adj.) 悠闲的；随意的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: A casual walker could win that race."
+   },
+   {
+    "word": "fasten",
+    "phon": "/ˈfæsn/",
+    "meaning": "(v.) 系紧；固定",
+    "tags": [],
+    "example": "Example: Think of fastening a very serious garden hose."
+   },
+   {
+    "word": "sniff",
+    "phon": "/snɪf/",
+    "meaning": "(v.) 嗅；闻",
+    "tags": [],
+    "example": "Example: Then sniffing carefully for trouble before turning the tap on."
+   },
+   {
+    "word": "absorb",
+    "phon": "/əbˈzɔːrb/",
+    "meaning": "(v.) 吸收",
+    "tags": [],
+    "example": "Example: It feeds by piercing plants to absorb their sap."
+   },
+   {
+    "word": "attach",
+    "phon": "/əˈtætʃ/",
+    "meaning": "(v.) 装上；附上",
+    "tags": [],
+    "example": "Example: Nature has attached a surprising tool to its rear end."
+   },
+   {
+    "word": "swell",
+    "phon": "/swel/",
+    "meaning": "(v.) 膨胀；变大",
+    "tags": [],
+    "example": "Example: As a droplet grows and begins to swell, the stick bends back."
+   },
+   {
+    "word": "calculate",
+    "phon": "/ˈkælkjuleɪt/",
+    "meaning": "(v.) 计算",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Scientists calculate that its acceleration is roughly one thousand times that of a cheetah."
+   },
+   {
+    "word": "fierce",
+    "phon": "/fɪrs/",
+    "meaning": "(adj.) 凶猛的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: A fierce cheetah bursting into a sprint."
+   },
+   {
+    "word": "catapult",
+    "phon": "/ˈkætəpʌlt/",
+    "meaning": "(n.) 投石机；弹射器",
+    "tags": [
+     "趣味词汇"
+    ],
+    "example": "Example: It launches the droplet like a catapult."
+   },
+   {
+    "word": "honeydew",
+    "phon": "/ˈhʌniduː/",
+    "meaning": "(n.) 蜜露",
+    "tags": [
+     "趣味词汇"
+    ],
+    "example": "Example: Its sticky, sugary waste, called honeydew."
+   },
+   {
+    "word": "sleeve",
+    "phon": "/sliːv/",
+    "meaning": "(n.) 袖子；套筒",
+    "tags": [],
+    "example": "Example: She rolled up her sleeve and got to work."
+   },
+   {
+    "word": "automatic",
+    "phon": "/ˌɔːtəˈmætɪk/",
+    "meaning": "(adj.) 自动的",
+    "tags": [],
+    "example": "Example: The doors are automatic, so they open by themselves."
+   },
+   {
+    "word": "enterprise",
+    "phon": "/ˈentərpraɪz/",
+    "meaning": "(n.) 企业；事业",
+    "tags": [],
+    "example": "Example: It was a bold enterprise for such a small team."
+   },
+   {
+    "word": "corporation",
+    "phon": "/ˌkɔːrpəˈreɪʃn/",
+    "meaning": "(n.) 公司；法人团体",
+    "tags": [],
+    "example": "Example: She works for a large corporation."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "How did the Artemis III rocket travel to Launch Pad 39B?\nA. It flew there slowly, just above the ground\nB. It rode on a crawler-transporter at less than one mile per hour, taking ten hours for about four miles\nC. It was carried by boat along the Florida coast\nD. It rolled there by itself on its own wheels",
+     "What does \"short stack\" mean here?\nA. The core stage and its two solid rocket boosters on a mobile launcher\nB. A rocket that has already been to the Moon and back\nC. The shortest rocket NASA has ever built\nD. A stack of pancakes shaped like a rocket",
+     "Why will teams run a tanking test at the pad?\nA. To see how fast the rocket can crawl\nB. To wash the rocket before launch day\nC. To practise loading propellant and check redesigned connections on the liquid hydrogen line, where earlier Artemis rockets had leaks\nD. To fill the rocket with water for a swimming pool",
+     "How does an adult spotted lanternfly get rid of its honeydew?\nA. It waits for gravity to pull the droplet down\nB. It wipes the droplet off on a leaf\nC. It asks a cheetah for help\nD. An elastic-based stick on its rear end snaps forward and launches the droplet like a catapult"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "It rode on a crawler-transporter, a huge vehicle built to carry rockets, at a top speed of less than one mile per hour."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "It rode on a crawler-transporter"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是主干：it 指火箭，rode 是 ride 的过去式，「坐着……行进」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "a huge vehicle built to carry rockets"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是同位语，补充解释 crawler-transporter 是什么；built 是过去分词，相当于 which was built。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "at a top speed of less than one mile per hour"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 说明速度：at a speed of 是固定搭配，less than 表示「不到」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "读长句时先抓主干 It rode on...，再把同位语和速度短语逐个挂回去。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Scientists calculate that its acceleration is roughly one thousand times that of a fierce cheetah bursting into a sprint."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Scientists calculate that..."
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：calculate 后面跟 that 引导的宾语从句，「科学家计算出……」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "its acceleration is roughly one thousand times that of..."
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是倍数比较：数字 + times + that of + 比较对象，that 代替前面的 acceleration，避免重复。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "a fierce cheetah bursting into a sprint"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：bursting 是现在分词短语修饰 cheetah，「正在冲刺起步的猎豹」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "roughly 表示「大约」，让一千倍这个数字留有余地。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CHEETAH"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（猎豹）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "DROPLET"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（小液滴）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BOOSTER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（助推器）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ROCKET"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（火箭）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CATAPULT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（投石机；弹射器）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "STEADY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（平稳的；持续的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CRAWLER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（履带运输车）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "GRAVITY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（重力）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "HONEYDEW"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（蜜露（黏糖废液））"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "LANTERNFLY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（斑衣蜡蝉）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It rode on a crawler-transporter ... at a top speed of less than one mile per hour\""
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ", and the four-mile trip took ten hours."
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Short stack means the core stage and its two solid rocket boosters on a mobile launcher.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". Teams will "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"practise loading propellant into the core stage, and check redesigned connections on the liquid hydrogen line\""
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ", where earlier Artemis rockets had leaks."
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "D"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The stick bends back, stores energy, then snaps forward and launches the droplet like a catapult.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. vehicle  2. built  3. speed"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. times  2. that  3. bursting"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. steady  2. progress  3. day"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "B",
+    "A",
+    "C",
+    "D"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. 同位语 + 过去分词 built：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "It rode on a crawler-transporter, a huge ____ built to carry rockets.",
+       "options": [
+        "vehicles",
+        "machine gun",
+        "vehicle"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "A huge vehicle ____ to carry rockets.",
+       "options": [
+        "building",
+        "build",
+        "built"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "At a top ____ of less than one mile per hour.",
+       "options": [
+        "speeds",
+        "speed",
+        "fast"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. 倍数比较 times that of：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Its acceleration is roughly one thousand ____ that of a cheetah.",
+       "options": [
+        "times",
+        "time",
+        "much"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "One thousand times ____ of a fierce cheetah.",
+       "options": [
+        "those",
+        "that",
+        "this"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "A fierce cheetah ____ into a sprint.",
+       "options": [
+        "burst",
+        "bursts",
+        "bursting"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "C. 俚语 slow and steady wins the race：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Slow and ____ wins the race.",
+       "options": [
+        "steady",
+        "slowly",
+        "steadily"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "It means careful, patient ____ often beats rushing.",
+       "options": [
+        "progress",
+        "processing",
+        "progresses"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "She practised a little every ____, and slow and steady won the race.",
+       "options": [
+        "daily",
+        "day",
+        "days"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "It rode on a crawler-transporter, a huge vehicle built to carry rockets, at a top speed of less than one mile per hour.",
+    "Scientists calculate that its acceleration is roughly one thousand times that of a fierce cheetah bursting into a sprint."
+   ]
+  },
+  "crossword": {
+   "nrows": 10,
+   "ncols": 16,
+   "words": [
+    {
+     "word": "CHEETAH",
+     "row": 0,
+     "col": 4,
+     "dir": "D",
+     "num": 1,
+     "cn": "猎豹",
+     "clue": "A fierce, very fast big cat Example: Roughly one thousand times that of a fierce ______ bursting into a sprint."
+    },
+    {
+     "word": "DROPLET",
+     "row": 1,
+     "col": 0,
+     "dir": "D",
+     "num": 2,
+     "cn": "小液滴",
+     "clue": "A very small drop of liquid Example: As a ______ grows and begins to swell, the stick bends back."
+    },
+    {
+     "word": "BOOSTER",
+     "row": 1,
+     "col": 7,
+     "dir": "D",
+     "num": 3,
+     "cn": "助推器",
+     "clue": "A rocket part that gives extra push at launch Example: Short stack means the core stage and its two solid rocket ______s."
+    },
+    {
+     "word": "ROCKET",
+     "row": 2,
+     "col": 0,
+     "dir": "A",
+     "num": 4,
+     "cn": "火箭",
+     "clue": "A vehicle built to fly into space Example: A giant ______ has just taken one of the slowest walks in Florida."
+    },
+    {
+     "word": "CATAPULT",
+     "row": 2,
+     "col": 2,
+     "dir": "D",
+     "num": 5,
+     "cn": "投石机；弹射器",
+     "clue": "A machine that throws things far away Example: It launches the droplet like a ______."
+    },
+    {
+     "word": "STEADY",
+     "row": 2,
+     "col": 9,
+     "dir": "D",
+     "num": 6,
+     "cn": "平稳的；持续的",
+     "clue": "Careful and not rushing, in the idiom Example: Slow and ______ wins the race."
+    },
+    {
+     "word": "CRAWLER",
+     "row": 3,
+     "col": 11,
+     "dir": "D",
+     "num": 7,
+     "cn": "履带运输车",
+     "clue": "A huge vehicle that carries rockets slowly Example: It rode on a ______-transporter at less than one mile per hour."
+    },
+    {
+     "word": "GRAVITY",
+     "row": 3,
+     "col": 15,
+     "dir": "D",
+     "num": 8,
+     "cn": "重力",
+     "clue": "The force that pulls things down to Earth Example: For a big animal, ______ does most of the work."
+    },
+    {
+     "word": "HONEYDEW",
+     "row": 6,
+     "col": 4,
+     "dir": "A",
+     "num": 9,
+     "cn": "蜜露（黏糖废液）",
+     "clue": "The sticky, sugary waste of the insect Example: How does it get rid of its sticky, sugary waste, called ______?"
+    },
+    {
+     "word": "LANTERNFLY",
+     "row": 9,
+     "col": 6,
+     "dir": "A",
+     "num": 10,
+     "cn": "斑衣蜡蝉",
+     "clue": "An insect with black spots on its wings Example: The spotted ______ feeds by piercing plants to absorb their sap."
+    }
+   ]
+  }
+ }
+}
