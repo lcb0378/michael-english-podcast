@@ -6,8 +6,8 @@
  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/cover.png",
  "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/audio_v2.mp3",
  "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/video_v2.mp4",
- "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v2.pdf",
- "pdfName": "Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v2.pdf",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v3.pdf",
+ "pdfName": "Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v3.pdf",
  "blocks": [
   {
    "start": 24.83,
@@ -3882,7 +3882,7 @@
        "options": [
         "tighten",
         "tightly",
-        "tight"
+        "tightness"
        ],
        "answer": 1
       },
@@ -3960,7 +3960,7 @@
      "dir": "D",
      "num": 6,
      "cn": "真菌",
-     "clue": "A living thing like a mushroom that grows on other things Example: A group of ______ called Ophiocordyceps infect worker ants."
+     "clue": "A living thing like a mushroom that grows on other things Example: A ______ can infect worker ants."
     },
     {
      "word": "BORNEO",
