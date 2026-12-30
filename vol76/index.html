@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vol.76 跟读高亮页 · Michael的早听晚读</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #333; line-height: 1.7; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; }
+header video { width: 100%; max-width: 560px; border-radius: 16px; margin: 0 auto 16px; display: block; background: #000; }
+header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+header .meta { color: #888; font-size: 0.9rem; }
+.player { position: sticky; top: 0; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; z-index: 10; }
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+#playBtn { width: 52px; height: 52px; border-radius: 50%; border: none; background: #ff8c42; color: #fff; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+#playBtn:hover { background: #f07a2e; }
+.progress-wrap { flex: 1; }
+#progress { width: 100%; accent-color: #ff8c42; cursor: pointer; }
+/* 光标语义 (David 2026-10-21): 默认箭头 / 可点处小手 / 可选字处 I 形。进度条滑钮保持原生小圆圈（David 复查后定版，勿改小手） */
+body { cursor: default; }
+.guide { cursor: text; }
+.guide a, .guide button { cursor: pointer; }
+header video { cursor: pointer; }
+.time { font-size: 0.8rem; color: #888; white-space: nowrap; }
+.speeds { display: flex; gap: 8px; }
+.speeds button { border: 1px solid #ddd; background: #fff; border-radius: 20px; padding: 4px 14px; cursor: pointer; font-size: 0.85rem; }
+.speeds button.active { background: #ff8c42; color: #fff; border-color: #ff8c42; }
+.part-head { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 8px 0 16px; }
+.block { background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+.block.active { border-color: #ff8c42; background: #fff8f2; }
+.sec-head { font-size: 1rem; font-weight: bold; color: #1a56db; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+.block .en { font-size: 1.05rem; margin-bottom: 8px; }
+.block .en .w { border-radius: 3px; padding: 1px 0; }
+.block .en .w.hl { background: #ffe082; }
+.block .cn { color: #777; font-size: 0.95rem; }
+.story-strip { display: flex; gap: 12px; justify-content: center; margin: 20px auto; max-width: 560px; }
+.story-strip img { width: 48%; border-radius: 12px; }
+.pdf-dl { text-align: center; margin: 32px 0 8px; padding: 28px 20px; background: #fff; border-radius: 16px; }
+.pdf-dl a { display: inline-block; background: #ff8c42; color: #fff; text-decoration: none; font-size: 1.1rem; padding: 14px 32px; border-radius: 30px; font-weight: bold; }
+.pdf-dl a:hover { background: #f07a2e; }
+.pdf-dl p { color: #999; font-size: 0.9rem; margin-top: 12px; }
+/* Study guide styles */
+.guide { background: #fff; border-radius: 16px; padding: 24px 20px; margin: 24px 0; }
+/* 填字答案格（Part 5 solved grid）— 与 crossword_render.STYLE 同规格；
+   2026-10-22 补：此前模板缺这组样式，答案表无边框渲染成飘字（David 抓到） */
+.cwwrap { overflow-x: auto; }
+.cwt { border-collapse: collapse; margin: 10px auto; }
+.cwt td { width: 26px; height: 26px; border: 1.2px solid #333; padding: 0; position: relative; }
+.cwt td.cwb { background: #333; }
+.cwt td.cwc { background: #fff; text-align: center; }
+.cwn { font-size: 7.5pt; color: #1a56db; font-weight: bold; display: block; text-align: left; line-height: 1; padding-left: 1px; }
+.cwl { font-size: 12pt; font-weight: bold; }
+.guide h2 { font-size: 1.3rem; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 8px; margin: 24px 0 16px; }
+.guide h2:first-child { margin-top: 0; }
+.guide h3 { font-size: 1.1rem; color: #333; margin: 16px 0 8px; }
+.guide .vocab { background: #fffbe8; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .vocab .word { font-size: 1.1rem; font-weight: bold; }
+.guide .vocab .phon { color: #888; }
+.guide .tag { display: inline-block; background: #e11d48; color: #fff; font-size: 0.8rem; border-radius: 4px; padding: 2px 8px; margin-right: 4px; }
+.guide .tag.blue { background: #1a56db; } .guide .tag.green { background: #059669; } .guide .tag.orange { background: #ea580c; }
+.guide .example { font-style: italic; color: #555; margin-top: 6px; }
+.guide .quiz li { margin-bottom: 10px; line-height: 1.6; }
+.guide .breakdown { background: #f0fdf4; border: 1px solid #86c9a2; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .ans { background: #f4f7ff; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.guide .en { background: #f4f7ff; border-left: 4px solid #1a56db; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+.guide .cn { color: #555; padding: 6px 14px 10px 18px; }
+@media (max-width: 480px) { .story-strip { flex-direction: column; } .story-strip img { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<video id="epVideo" src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/video_v1.mp4" poster="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/cover.png" controls playsinline preload="metadata"></video>
+<h1>🦣 Vol.76 · 海滩猛犸牙与僵尸蚂蚁</h1>
+<div class="meta">英文 590 词 ｜ 音频 5分44秒</div>
+</header>
+<div class="player">
+<div class="controls">
+<button id="playBtn" title="播放">▶</button>
+<div id="audioStatus" style="font-size:13px;color:#888;min-width:0;"></div>
+<div class="progress-wrap"><input type="range" id="progress" min="0" max="100" step="0.1" value="0"></div>
+<div class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+</div>
+<div class="speeds">
+<button data-r="0.9">0.9x</button>
+<button data-r="1" class="active">1x</button>
+<button data-r="1.1">1.1x</button>
+<button data-r="1.5">1.5x</button>
+</div>
+</div>
+<div class="story-strip">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/story-mammoth.png" alt="海滩猛犸牙">
+<img src="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/story-ant.png" alt="僵尸蚂蚁">
+</div>
+<h2 class="part-head">📖 Part 1：双语精读对照</h2>
+<div id="blocks"></div>
+<div class="guide">
+<h2>📚 Part 2：核心词汇</h2>
+
+<div class="vocab">
+  <span class="word">hang on for dear life</span> <span class="phon">/hæŋ ɒn fər dɪr laɪf/</span> (习语) 死死抓紧；拼命抓住<br>
+  <span class="tag orange">今日俚语必背</span>
+  <div class="example">Example: The bus turned the corner, and we <b>hung on for dear life</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">sniff</span> <span class="phon">/snɪf/</span> (v.) 嗅；闻<br>
+  
+  <div class="example">Example: Would you keep it, <b>sniff</b> it, or throw it back?</div>
+</div>
+<div class="vocab">
+  <span class="word">corporation</span> <span class="phon">/ˌkɔːrpəˈreɪʃn/</span> (n.) 公司；法人团体<br>
+  
+  <div class="example">Example: No <b>corporation</b> sent her out.</div>
+</div>
+<div class="vocab">
+  <span class="word">enterprise</span> <span class="phon">/ˈentərpraɪz/</span> (n.) 企业；事业<br>
+  
+  <div class="example">Example: This was a one-girl <b>enterprise</b>, powered by sharp eyes.</div>
+</div>
+<div class="vocab">
+  <span class="word">sleeve</span> <span class="phon">/sliːv/</span> (n.) 袖子<br>
+  
+  <div class="example">Example: Garrod rolled up his <b>sleeves</b> and studied the ridges.</div>
+</div>
+<div class="vocab">
+  <span class="word">fasten</span> <span class="phon">/ˈfæsn/</span> (v.) 系紧；固定；咬紧<br>
+  
+  <div class="example">Example: The fungus makes the ant climb up and <b>fasten</b> its jaws onto a leaf.</div>
+</div>
+<div class="vocab">
+  <span class="word">automatic</span> <span class="phon">/ˌɔːtəˈmætɪk/</span> (adj.) 自动的<br>
+  
+  <div class="example">Example: Nothing about the answer is <b>automatic</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">attach</span> <span class="phon">/əˈtætʃ/</span> (v.) 附着；系上<br>
+  
+  <div class="example">Example: The dead ant stays <b>attached</b> long after other small creatures have fallen away.</div>
+</div>
+<div class="vocab">
+  <span class="word">starve</span> <span class="phon">/stɑːrv/</span> (v.) 挨饿；饿死<br>
+  
+  <div class="example">Example: Without food, the animals would <b>starve</b>.</div>
+</div>
+<div class="vocab">
+  <span class="word">mutton</span> <span class="phon">/ˈmʌtn/</span> (n.) 羊肉<br>
+  
+  <div class="example">Example: We had roast <b>mutton</b> for dinner.</div>
+</div>
+<div class="vocab">
+  <span class="word">desperate</span> <span class="phon">/ˈdespərət/</span> (adj.) 绝望的；拼命的<br>
+  
+  <div class="example">Example: That <b>desperate</b> bite kept them fixed in place.</div>
+</div>
+<div class="vocab">
+  <span class="word">accomplish</span> <span class="phon">/əˈkɑːmplɪʃ/</span> (v.) 完成；实现<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: What did Jess <b>accomplish</b>?</div>
+</div>
+<div class="vocab">
+  <span class="word">acquire</span> <span class="phon">/əˈkwaɪər/</span> (v.) 获得；取得<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Jess had <b>acquired</b> a piece of the Ice Age.</div>
+</div>
+<div class="vocab">
+  <span class="word">basis</span> <span class="phon">/ˈbeɪsɪs/</span> (n.) 基础；依据<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: On the <b>basis</b> of those ridges, experts classify it as a tooth from a steppe mammoth.</div>
+</div>
+<div class="vocab">
+  <span class="word">Christmas</span> <span class="phon">/ˈkrɪsməs/</span> (n.) 圣诞节<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Like a <b>Christmas</b> present almost returned unopened.</div>
+</div>
+<div class="vocab">
+  <span class="word">classify</span> <span class="phon">/ˈklæsɪfaɪ/</span> (v.) 分类；归类<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: Experts <b>classify</b> it as a tooth from a steppe mammoth.</div>
+</div>
+<div class="vocab">
+  <span class="word">contradict</span> <span class="phon">/ˌkɑːntrəˈdɪkt/</span> (v.) 反驳；与……矛盾<br>
+  <span class="tag green">复习</span>
+  <div class="example">Example: His actions <b>contradict</b> his words.</div>
+</div>
+
+
+<h2>✏️ Part 3：阅读理解自测</h2>
+<h3>A. 填字游戏（Crossword）</h3>
+
+<div id="cwApp">
+  <p>点一条提示（或点空格）选中要填的词，再点词库里的词填进去——长度对不上会提醒你。填错了点已填的提示可以清空重选。</p>
+  <div id="cwGrid"></div>
+  <div class="cw-sec"><b>词库 Word Bank</b></div>
+  <div id="cwBank"></div>
+  <div class="cw-sec"><b>提示 Clues</b>（按编号顺序）</div>
+  <div id="cwClues"></div>
+  <div class="cw-actions">
+    <button id="cwCheck" type="button">✔ 核对答案</button>
+    <button id="cwReset" type="button">↺ 重新开始</button>
+    <span id="cwScore"></span>
+  </div>
+  <div id="cwMsg"></div>
+</div>
+<style>
+#cwGrid table { border-collapse: collapse; margin: 10px auto; }
+#cwGrid td { width: 30px; height: 30px; border: 1.5px solid #333; text-align: center; font-weight: bold; font-size: 15px; cursor: pointer; position: relative; background:#fff; }
+#cwGrid td.blk { background: #333; cursor: default; }
+#cwGrid td.sel { background: #ffe58a; }
+#cwGrid td.ok { background: #d3f9d8; }
+#cwGrid td.bad { background: #ffd8d8; }
+#cwGrid td .n { position: absolute; top: 0; left: 2px; font-size: 9px; color: #1a56db; }
+.cw-sec { margin: 14px 0 6px; }
+#cwBank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-chip { border: 1.5px solid #1a56db; color: #1a56db; background: #fff; border-radius: 16px; padding: 4px 12px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.cw-chip .cn { color: #b8860b; font-weight: normal; font-size: 13px; }
+.cw-chip.used { opacity: .35; text-decoration: line-through; }
+.cw-clue { display: block; width: 100%; margin: 5px 0; padding: 0; border: none; background: none; font: inherit; color: inherit; text-align: left; line-height: 1.55; cursor: pointer; }
+.cw-clue.sel { background: #fff3bf; }
+.cw-clue:focus-visible { outline: 2px solid #1a56db; outline-offset: 2px; }
+.cw-clue .mk-ok { color: #2b8a3e; font-weight: bold; }
+.cw-clue .mk-no { color: #e03131; font-weight: bold; }
+.cw-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.cw-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#cwReset { background: #868e96; }
+#cwScore { font-weight: bold; color: #1a56db; }
+#cwMsg { color: #e03131; min-height: 20px; font-size: 14px; }
+</style>
+<script>
+const CW = {"nrows": 14, "ncols": 10, "words": [{"word": "SPORES", "row": 0, "col": 2, "dir": "D", "num": 1, "cn": "孢子", "clue": "Tiny cells a fungus uses to spread Example: A stalk bursts from the ant's head and releases ______."}, {"word": "STEPPE", "row": 0, "col": 2, "dir": "A", "num": 2, "cn": "草原（步氏猛犸的 steppe）", "clue": "A large area of flat grassland; also in the name of this mammoth Example: Experts classify it as a tooth from a ______ mammoth."}, {"word": "WOOLLY", "row": 2, "col": 0, "dir": "A", "num": 3, "cn": "多毛的（猛犸象）", "clue": "Covered in thick hair, like this later mammoth Example: An ancestor of the ______ mammoth."}, {"word": "RIDGES", "row": 4, "col": 4, "dir": "D", "num": 4, "cn": "脊纹；条纹凸起", "clue": "Long raised lines on a surface Example: Garrod rolled up his sleeves and studied the ______."}, {"word": "FOSSIL", "row": 5, "col": 0, "dir": "A", "num": 5, "cn": "化石", "clue": "The remains of a living thing from long ago, turned to stone Example: Jess has collected ______s since she was seven."}, {"word": "FUNGUS", "row": 5, "col": 0, "dir": "D", "num": 6, "cn": "真菌", "clue": "A living thing like a mushroom that grows on other things Example: A ______ called Ophiocordyceps unilateralis infects worker ants."}, {"word": "BORNEO", "row": 6, "col": 7, "dir": "D", "num": 7, "cn": "婆罗洲", "clue": "A large island with tropical forests in Malaysia Example: Now travel to Malaysian ______'s tropical forests."}, {"word": "MAMMOTH", "row": 7, "col": 2, "dir": "D", "num": 8, "cn": "猛犸", "clue": "A huge elephant relative from the Ice Age Example: She nearly throws a ______ tooth back into the sea."}, {"word": "GRAVEYARD", "row": 8, "col": 0, "dir": "A", "num": 9, "cn": "墓地", "clue": "A place where dead bodies lie; here, clusters of ant corpses Example: The corpses often appeared in clusters, nicknamed ______s."}, {"word": "TOOTH", "row": 11, "col": 5, "dir": "A", "num": 10, "cn": "牙齿", "clue": "The hard white part in your mouth for biting Example: A clear clue to an elephant relative's ______."}]};
+(function () {
+  const grid = {}, nums = {};
+  CW.words.forEach(w => {
+    { const k = w.row + ',' + w.col; nums[k] = (nums[k] === undefined || nums[k] === w.num) ? w.num : nums[k] + '/' + w.num; }
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i, c = w.dir === 'A' ? w.col + i : w.col;
+      (grid[r + ',' + c] = grid[r + ',' + c] || []).push(CW.words.indexOf(w));
+    }
+  });
+  let filled = {}, filledId = {}, used = {}, marks = {}, sel = -1;
+  const order = CW.words.map((w, i) => i).sort((a, b) => CW.words[a].num - CW.words[b].num);
+  const cellWord = (r, c) => (grid[r + ',' + c] || []);
+  function slotCells(w) {
+    const out = [];
+    for (let i = 0; i < w.word.length; i++) out.push(w.dir === 'A' ? [w.row, w.col + i] : [w.row + i, w.col]);
+    return out;
+  }
+  function cellLetter(r, c) {
+    for (const i of cellWord(r, c)) if (filled[i]) {
+      const w = CW.words[i], idx = w.dir === 'A' ? c - w.col : r - w.row;
+      return filled[i][idx];
+    }
+    return '';
+  }
+  function cellState(r, c) {
+    for (const i of cellWord(r, c)) if (marks[i] !== undefined) return marks[i] ? 'ok' : 'bad';
+    return '';
+  }
+  function render() {
+    // Rebuilding innerHTML destroys the focused clue/chip button; remember
+    // which one had focus so it can be restored on the new node below
+    // (keyboard users must not be dumped back to <body> on every redraw).
+    const ae = document.activeElement;
+    const focusSel = ae && ae.classList && (ae.classList.contains('cw-clue') || ae.classList.contains('cw-chip'))
+      ? '.' + (ae.classList.contains('cw-clue') ? 'cw-clue' : 'cw-chip') + '[data-i="' + ae.dataset.i + '"]' : null;
+    let h = '<table>';
+    for (let r = 0; r < CW.nrows; r++) {
+      h += '<tr>';
+      for (let c = 0; c < CW.ncols; c++) {
+        const k = r + ',' + c;
+        if (!grid[k]) { h += '<td class="blk"></td>'; continue; }
+        const inSel = sel >= 0 && cellWord(r, c).includes(sel);
+        h += `<td class="${inSel ? 'sel' : ''} ${cellState(r, c)}" data-r="${r}" data-c="${c}">${nums[k] ? `<span class="n">${nums[k]}</span>` : ''}${cellLetter(r, c)}</td>`;
+      }
+      h += '</tr>';
+    }
+    document.getElementById('cwGrid').innerHTML = h + '</table>';
+    document.querySelectorAll('#cwGrid td[data-r]').forEach(td => td.onclick = () => {
+      const ws = cellWord(+td.dataset.r, +td.dataset.c);
+      if (ws.length) select(ws.includes(sel) ? ws.find(i => i !== sel) ?? ws[0] : ws[0]);
+    });
+    document.getElementById('cwBank').innerHTML = CW.words.map((w, i) =>
+      `<button type="button" class="cw-chip ${used[i] ? 'used' : ''}" data-i="${i}">${w.word} <span class="cn">${w.cn}</span></button>`).join('');
+    document.querySelectorAll('.cw-chip').forEach(ch => ch.onclick = () => place(+ch.dataset.i));
+    document.getElementById('cwClues').innerHTML = order.map(i => {
+      const w = CW.words[i];
+      return `<button type="button" class="cw-clue ${sel === i ? 'sel' : ''}" data-i="${i}" aria-pressed="${sel === i}"><b>${w.num} ${w.dir === 'A' ? '横' : '竖'}.</b> ${w.clue} ${marks[i] === true ? '<span class="mk-ok">✓</span>' : marks[i] === false ? '<span class="mk-no">✗</span>' : ''}</button>`;
+    }).join('');
+    document.querySelectorAll('.cw-clue').forEach(cl => {
+      cl.onclick = () => select(+cl.dataset.i);
+      // Native <button> already fires click on Enter/Space; handling keydown
+      // explicitly (with preventDefault, so no second native click) makes the
+      // keyboard path identical everywhere, incl. jsdom/headless checks.
+      cl.onkeydown = e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) select(+cl.dataset.i); }
+      };
+    });
+    if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+  }
+  function select(i) {
+    if (filled[i]) { if (filledId[i] !== undefined) delete used[filledId[i]]; delete filled[i]; delete filledId[i]; delete marks[i]; document.getElementById('cwScore').textContent = ''; }
+    sel = i; document.getElementById('cwMsg').textContent = ''; render();
+  }
+  function place(i) {
+    const msg = document.getElementById('cwMsg');
+    if (sel < 0) { msg.textContent = '先点一条提示（或一个空格），选中要填的位置，再点词。'; return; }
+    if (used[i]) { msg.textContent = '这个词已经用过了。'; return; }
+    const w = CW.words[sel], cand = CW.words[i];
+    if (cand.word.length !== w.word.length) {
+      msg.textContent = `长度对不上：${w.num} 号空是 ${w.word.length} 个字母，「${cand.word}」是 ${cand.word.length} 个字母，换一个试试。`;
+      return;
+    }
+    filled[sel] = cand.word; filledId[sel] = i; used[i] = true; delete marks[sel]; document.getElementById('cwScore').textContent = '';
+    msg.textContent = ''; sel = -1; render();
+  }
+  document.getElementById('cwCheck').onclick = () => {
+    let right = 0, total = 0;
+    CW.words.forEach((w, i) => { if (filled[i]) { total++; marks[i] = filled[i] === w.word; if (marks[i]) right++; } });
+    const done = Object.keys(filled).length;
+    document.getElementById('cwScore').textContent = done < CW.words.length
+      ? `已填 ${done} / ${CW.words.length} 个词，先全部填完再核对哦`
+      : (right === CW.words.length ? `🏆 ${right} / ${CW.words.length} 全对！今日 MVP！` : `得分 ${right} / ${CW.words.length}，标 ✗ 的可以点它清空重选`);
+    render();
+  };
+  document.getElementById('cwReset').onclick = () => {
+    filled = {}; filledId = {}; used = {}; marks = {}; sel = -1;
+    document.getElementById('cwScore').textContent = ''; render();
+  };
+  render();
+})();
+</script>
+
+
+<h3 class="p3h">B. 单项选择（Single Choice）</h3>
+<div id="chApp">
+<p class="ch-note">点选项作答（可以改选），全部选完后点「核对答案」。</p>
+<div class="ch-q" data-q="0">
+<p class="ch-stem">1. What did Jess nearly do with the striped object?</p>
+<button type="button" class="ch-opt" data-q="0" data-o="0">A. She nearly threw it back into the sea</button>
+<button type="button" class="ch-opt" data-q="0" data-o="1">B. She nearly buried it under the cliffs</button>
+<button type="button" class="ch-opt" data-q="0" data-o="2">C. She nearly gave it to a museum on the beach</button>
+<button type="button" class="ch-opt" data-q="0" data-o="3">D. She nearly used it as a doorstop</button>
+<p class="ch-ans" data-q="0" hidden>正确答案：A</p>
+</div>
+<div class="ch-q" data-q="1">
+<p class="ch-stem">2. Why did the ridges matter to Ben Garrod?</p>
+<button type="button" class="ch-opt" data-q="1" data-o="0">A. They showed the tooth was made of plastic</button>
+<button type="button" class="ch-opt" data-q="1" data-o="1">B. They looked like a wellie-boot print, a clue to an elephant relative&#x27;s tooth</button>
+<button type="button" class="ch-opt" data-q="1" data-o="2">C. They spelled out the mammoth&#x27;s name</button>
+<button type="button" class="ch-opt" data-q="1" data-o="3">D. They proved the DNA was complete</button>
+<p class="ch-ans" data-q="1" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="2">
+<p class="ch-stem">3. What is the &quot;death grip&quot;?</p>
+<button type="button" class="ch-opt" data-q="2" data-o="0">A. The way Jess held her fossil on the beach</button>
+<button type="button" class="ch-opt" data-q="2" data-o="1">B. A fungus making an ant fasten its jaws onto a leaf before dying</button>
+<button type="button" class="ch-opt" data-q="2" data-o="2">C. A spider holding its web in the wind</button>
+<button type="button" class="ch-opt" data-q="2" data-o="3">D. The glue experts put on old teeth</button>
+<p class="ch-ans" data-q="2" hidden>正确答案：B</p>
+</div>
+<div class="ch-q" data-q="3">
+<p class="ch-stem">4. What did the Borneo survey find?</p>
+<button type="button" class="ch-opt" data-q="3" data-o="0">A. All infected insects vanished within a week</button>
+<button type="button" class="ch-opt" data-q="3" data-o="1">B. Ants were less than ten percent of the specimens</button>
+<button type="button" class="ch-opt" data-q="3" data-o="2">C. Many infected cadavers were still in place after ten months, and ants stayed longest</button>
+<button type="button" class="ch-opt" data-q="3" data-o="3">D. The fungi only lived on the forest floor</button>
+<p class="ch-ans" data-q="3" hidden>正确答案：C</p>
+</div>
+<div class="ch-actions"><button id="chCheck" type="button">✔ 核对答案</button><button id="chReset" type="button">↺ 重新开始</button><span id="chScore"></span></div>
+</div>
+
+<style>
+.ch-note { color: #555; margin: 6px 0 10px; }
+.ch-q { margin: 14px 0; }
+.ch-stem { font-weight: bold; margin-bottom: 6px; line-height: 1.6; }
+.ch-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.ch-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.ch-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.ch-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.ch-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.ch-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.ch-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#chReset { background: #868e96; }
+#chScore { font-weight: bold; color: #1a56db; }
+</style>
+
+
+<script>
+(function () {
+  var KEY = [0, 1, 1, 2];
+  var sel = KEY.map(function () { return -1; });
+  var marks = KEY.map(function () { return null; });
+  function render() {
+    document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[q] === o);
+      btn.classList.toggle('right', marks[q] !== null && o === KEY[q]);
+      btn.classList.toggle('wrong', marks[q] === false && sel[q] === o);
+    });
+    document.querySelectorAll('#chApp .ch-ans').forEach(function (el) {
+      var q = +el.dataset.q;
+      el.hidden = marks[q] !== false;
+    });
+  }
+  document.querySelectorAll('#chApp .ch-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var q = +btn.dataset.q, o = +btn.dataset.o;
+      sel[q] = o;
+      if (marks[q] !== null) { marks[q] = null; document.getElementById('chScore').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('chCheck').onclick = function () {
+    var done = sel.filter(function (s) { return s >= 0; }).length;
+    if (done < KEY.length) {
+      document.getElementById('chScore').textContent = '已选 ' + done + ' / ' + KEY.length + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (s, i) { var ok = s === KEY[i]; if (ok) right++; return ok; });
+    document.getElementById('chScore').textContent = right === KEY.length
+      ? '🏆 ' + right + ' / ' + KEY.length + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + KEY.length + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('chReset').onclick = function () {
+    sel = KEY.map(function () { return -1; });
+    marks = KEY.map(function () { return null; });
+    document.getElementById('chScore').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>🔬 Part 4：长难句深度拆解与练习</h2>
+<div class="breakdown">
+<b>经典原句 1：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">On the basis of those ridges, experts classify it as a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>On the basis of those ridges</i> 是依据状语，「以那些脊纹为依据」；on the basis of 是固定搭配，后面接名词。</li>
+  <li><i>experts classify it as a tooth from a steppe mammoth</i> 是主干：classify A as B 表示「把 A 归类为 B」。</li>
+  <li><i>an ancestor of the woolly mammoth and one of the largest mammoths</i> 是同位语，补充说明 steppe mammoth 是什么；两个名词短语用 and 并列。</li>
+  <li><i>that ever lived</i> 是定语从句修饰 mammoths，「有史以来生活过的」；ever 加强语气。</li>
+  <li>读长句时先抓主干 experts classify it as...，再把依据、同位语和定语从句逐个挂回去。</li>
+</ul>
+</div>
+<div class="breakdown">
+<b>经典原句 2：</b><br>
+<span class="en" style="border:none;background:none;padding:0;">The fungus makes the ant climb up and fasten its jaws onto a leaf, so the dead ant stays attached long after other small creatures have fallen away.</span><br><br>
+<b>保姆级结构拆解：</b>
+<ul>
+  <li><i>The fungus makes the ant climb up and fasten...</i>：make + 宾语 + 动词原形，「让蚂蚁爬上去并咬紧」；climb 和 fasten 两个原形并列，共用 makes。</li>
+  <li><i>fasten its jaws onto a leaf</i>：fasten...onto... 表示「把……固定在……上」。</li>
+  <li><i>so the dead ant stays attached</i>：so 引出结果，「所以死蚂蚁仍然附着着」；stays attached 是「保持附着状态」。</li>
+  <li><i>long after other small creatures have fallen away</i>：long after 表示「在……很久之后」，have fallen 是现在完成时。</li>
+</ul>
+</div>
+<div id="p4App">
+<p class="p4-note"><b>句型练习 · 互动版</b>（练的就是上面拆解的三个知识点；点选项作答，全部选完后点「核对答案」）</p>
+<p class="p4-gname">A. on the basis of + classify A as B + 同位语：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="0" data-i="0">
+<p class="p4-stem">On the ____ of those ridges, experts classify it as a tooth.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="0">basic</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="1">base</button>
+<button type="button" class="p4-opt" data-g="0" data-i="0" data-o="2">basis</button>
+<p class="p4-ans" data-g="0" data-i="0" hidden>正确答案：basis</p>
+</div>
+<div class="p4-q" data-g="0" data-i="1">
+<p class="p4-stem">Experts ____ it as a tooth from a steppe mammoth.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="0">classified</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="1">classify</button>
+<button type="button" class="p4-opt" data-g="0" data-i="1" data-o="2">classifies</button>
+<p class="p4-ans" data-g="0" data-i="1" hidden>正确答案：classify</p>
+</div>
+<div class="p4-q" data-g="0" data-i="2">
+<p class="p4-stem">A steppe mammoth, an ____ of the woolly mammoth.</p>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="0">ancestor</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="1">ancestors</button>
+<button type="button" class="p4-opt" data-g="0" data-i="2" data-o="2">ancient</button>
+<p class="p4-ans" data-g="0" data-i="2" hidden>正确答案：ancestor</p>
+</div>
+<p class="p4-gname">B. make + 宾语 + 动词原形 + so 结果：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="1" data-i="0">
+<p class="p4-stem">The fungus makes the ant ____ up.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="0">climbs</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="1">climbing</button>
+<button type="button" class="p4-opt" data-g="1" data-i="0" data-o="2">climb</button>
+<p class="p4-ans" data-g="1" data-i="0" hidden>正确答案：climb</p>
+</div>
+<div class="p4-q" data-g="1" data-i="1">
+<p class="p4-stem">It makes the ant ____ its jaws onto a leaf.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="0">fastens</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="1">fastened</button>
+<button type="button" class="p4-opt" data-g="1" data-i="1" data-o="2">fasten</button>
+<p class="p4-ans" data-g="1" data-i="1" hidden>正确答案：fasten</p>
+</div>
+<div class="p4-q" data-g="1" data-i="2">
+<p class="p4-stem">The dead ant stays ____.</p>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="0">attaching</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="1">attached</button>
+<button type="button" class="p4-opt" data-g="1" data-i="2" data-o="2">attach</button>
+<p class="p4-ans" data-g="1" data-i="2" hidden>正确答案：attached</p>
+</div>
+<p class="p4-gname">C. 俚语 hang on for dear life：从选项中选出正确形式／答案</p>
+<div class="p4-q" data-g="2" data-i="0">
+<p class="p4-stem">Hang ____ for dear life.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="0">on</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="1">at</button>
+<button type="button" class="p4-opt" data-g="2" data-i="0" data-o="2">in</button>
+<p class="p4-ans" data-g="2" data-i="0" hidden>正确答案：on</p>
+</div>
+<div class="p4-q" data-g="2" data-i="1">
+<p class="p4-stem">Hold something very ____, as if your life depends on it.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="0">tighten</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="1">tightly</button>
+<button type="button" class="p4-opt" data-g="2" data-i="1" data-o="2">tight</button>
+<p class="p4-ans" data-g="2" data-i="1" hidden>正确答案：tightly</p>
+</div>
+<div class="p4-q" data-g="2" data-i="2">
+<p class="p4-stem">We ____ on for dear life.</p>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="0">hung</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="1">hangs</button>
+<button type="button" class="p4-opt" data-g="2" data-i="2" data-o="2">hang</button>
+<p class="p4-ans" data-g="2" data-i="2" hidden>正确答案：hung</p>
+</div>
+<div class="p4-actions"><button id="p4Check" type="button">✔ 核对答案</button><button id="p4Reset" type="button">↺ 重新开始</button><span id="p4Score"></span></div>
+<p class="p4-gname">D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）</p>
+<ol class="p4-open">
+<li>On the basis of those ridges, experts classify it as a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived.</li>
+<li>The fungus makes the ant climb up and fasten its jaws onto a leaf, so the dead ant stays attached long after other small creatures have fallen away.</li>
+</ol>
+<p class="p4-note">开放练习，没有标准答案，自己动手写一写。</p>
+</div>
+
+<style>
+.p4-note { color: #555; margin: 6px 0 10px; }
+.p4-gname { font-weight: bold; margin: 16px 0 6px; }
+.p4-q { margin: 10px 0; }
+.p4-stem { margin-bottom: 4px; line-height: 1.6; }
+.p4-opt { display: block; width: 100%; text-align: left; border: 1.5px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55; cursor: pointer; color: #333; }
+.p4-opt.sel { border-color: #1a56db; background: #eef4ff; }
+.p4-opt.right { border-color: #2b8a3e; background: #d3f9d8; }
+.p4-opt.wrong { border-color: #e03131; background: #ffd8d8; }
+.p4-ans { color: #2b8a3e; font-weight: bold; margin: 4px 0 0; }
+.p4-actions { margin: 14px 0; display: flex; gap: 10px; align-items: center; }
+.p4-actions button { background: #1a56db; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 15px; cursor: pointer; }
+#p4Reset { background: #868e96; }
+#p4Score { font-weight: bold; color: #1a56db; }
+.p4-open li { margin-bottom: 8px; line-height: 1.6; }
+</style>
+
+
+<script>
+(function () {
+  var ANS = [[2, 1, 0], [2, 2, 1], [0, 1, 0]];
+  var sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+  var marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+  var total = 0;
+  ANS.forEach(function (g) { g.forEach(function (a) { if (a !== null) total++; }); });
+  function render() {
+    document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      btn.classList.toggle('sel', sel[g][i] === o);
+      btn.classList.toggle('right', marks[g][i] !== null && o === ANS[g][i]);
+      btn.classList.toggle('wrong', marks[g][i] === false && sel[g][i] === o);
+    });
+    document.querySelectorAll('#p4App .p4-ans').forEach(function (el) {
+      el.hidden = marks[+el.dataset.g][+el.dataset.i] !== false;
+    });
+  }
+  document.querySelectorAll('#p4App .p4-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      var g = +btn.dataset.g, i = +btn.dataset.i, o = +btn.dataset.o;
+      sel[g][i] = o;
+      if (marks[g][i] !== null) { marks[g][i] = null; document.getElementById('p4Score').textContent = ''; }
+      render();
+    };
+  });
+  document.getElementById('p4Check').onclick = function () {
+    var done = 0;
+    sel.forEach(function (g, gi) { g.forEach(function (s, ii) { if (ANS[gi][ii] !== null && s >= 0) done++; }); });
+    if (done < total) {
+      document.getElementById('p4Score').textContent = '已选 ' + done + ' / ' + total + ' 题，先全部选完再核对哦';
+      return;
+    }
+    var right = 0;
+    marks = sel.map(function (g, gi) { return g.map(function (s, ii) {
+      if (ANS[gi][ii] === null) return null;
+      var ok = s === ANS[gi][ii]; if (ok) right++; return ok;
+    }); });
+    document.getElementById('p4Score').textContent = right === total
+      ? '🏆 ' + right + ' / ' + total + ' 全对！今日 MVP！'
+      : '得分 ' + right + ' / ' + total + '，标红的题目可以改选后再核对一次';
+    render();
+  };
+  document.getElementById('p4Reset').onclick = function () {
+    sel = ANS.map(function (g) { return g.map(function () { return -1; }); });
+    marks = ANS.map(function (g) { return g.map(function () { return null; }); });
+    document.getElementById('p4Score').textContent = '';
+    render();
+  };
+  render();
+})();
+</script>
+
+
+
+
+<h2>✅ Part 5：答案与解析</h2>
+<div class="ans">
+<b>A. Crossword 填字答案:</b><br><div class="cwwrap"><table class="cwt"><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">1/2</span><span class="cwl">S</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">P</span></td><td class="cwc"><span class="cwl">P</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">P</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">3</span><span class="cwl">W</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">4</span><span class="cwl">R</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">5/6</span><span class="cwl">F</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">S</span></td><td class="cwc"><span class="cwl">I</span></td><td class="cwc"><span class="cwl">L</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">7</span><span class="cwl">B</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwc"><span class="cwn">8</span><span class="cwl">M</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">G</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwn">9</span><span class="cwl">G</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">V</span></td><td class="cwc"><span class="cwl">E</span></td><td class="cwc"><span class="cwl">Y</span></td><td class="cwc"><span class="cwl">A</span></td><td class="cwc"><span class="cwl">R</span></td><td class="cwc"><span class="cwl">D</span></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">U</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">N</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwc"><span class="cwl">S</span></td><td class="cwb"></td><td class="cwc"><span class="cwl">M</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">E</span></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">O</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwn">10</span><span class="cwl">T</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">O</span></td><td class="cwc"><span class="cwl">T</span></td><td class="cwc"><span class="cwl">H</span></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">T</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr><tr><td class="cwb"></td><td class="cwb"></td><td class="cwc"><span class="cwl">H</span></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td><td class="cwb"></td></tr></table></div>1 竖 → <b>SPORES</b>（孢子）<br>2 横 → <b>STEPPE</b>（草原（步氏猛犸的 steppe））<br>3 横 → <b>WOOLLY</b>（多毛的（猛犸象））<br>4 竖 → <b>RIDGES</b>（脊纹；条纹凸起）<br>5 横 → <b>FOSSIL</b>（化石）<br>6 竖 → <b>FUNGUS</b>（真菌）<br>7 竖 → <b>BORNEO</b>（婆罗洲）<br>8 竖 → <b>MAMMOTH</b>（猛犸）<br>9 横 → <b>GRAVEYARD</b>（墓地）<br>10 横 → <b>TOOTH</b>（牙齿）<br><br><b>B. Single Choice:</b><br>
+1 → <b>A</b>. <i>"It looked like an odd stone, and she nearly threw it back into the sea."</i><br>
+2 → <b>B</b>. <i>"They look a little like the print from the bottom of a wellie boot, a clear clue to an elephant relative's tooth."</i><br>
+3 → <b>B</b>. <i>"The fungus makes the ant climb up and fasten its jaws onto a leaf... Scientists call this the death grip."</i><br>
+4 → <b>C</b>. <i>"Many cadavers were still there after ten months, and ants stayed longer than the others."</i><br><br>
+<b>C. Part 4 Practice:</b><br>
+A. 1. basis  2. classify  3. ancestor<br>
+B. 1. climb  2. fasten  3. attached<br>
+C. 1. on  2. tightly  3. hung<br>
+D. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.
+</div>
+
+<p style="text-align:center; color:#888; margin-top: 6pt;">🌟 All correct means you are today's MVP!<br>See you tomorrow morning in Michael's Morning Listening!</p>
+
+
+
+</div>
+<div class="pdf-dl">
+<a href="https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v1.pdf" target="_blank" rel="noopener">📄 下载本期晚读讲义 PDF</a>
+<p>听完记得做精讲练习，巩固词汇和句型</p>
+</div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const BLOCKS = [{"start": 26.75, "end": 30.27, "en": "Hello, and welcome to Michael's Morning Listening!", "cn": "你好，欢迎收听 Michael 的早听晚读！", "title": "开场白", "words": [{"w": "Hello,", "t": 26.75}, {"w": "and", "t": 27.19}, {"w": "welcome", "t": 27.41}, {"w": "to", "t": 27.87}, {"w": "Michael's", "t": 28.11}, {"w": "Morning", "t": 28.85}, {"w": "Listening!", "t": 29.11}]}, {"start": 30.27, "end": 39.05, "en": "Today, a girl nearly throws a mammoth tooth back into the sea, while zombie ants hang on to leaves for ten months.", "cn": "今天，一位女孩差点把一颗猛犸牙扔回海里，而僵尸蚂蚁却把叶子抓了十个月。", "title": "开场白", "words": [{"w": "Today,", "t": 30.27}, {"w": "a", "t": 30.91}, {"w": "girl", "t": 31.05}, {"w": "nearly", "t": 31.39}, {"w": "throws", "t": 31.81}, {"w": "a", "t": 32.37}, {"w": "mammoth", "t": 32.61}, {"w": "tooth", "t": 32.99}, {"w": "back", "t": 33.47}, {"w": "into", "t": 33.85}, {"w": "the", "t": 34.15}, {"w": "sea,", "t": 34.31}, {"w": "while", "t": 35.0}, {"w": "zombie", "t": 35.33}, {"w": "ants", "t": 35.61}, {"w": "hang", "t": 36.19}, {"w": "on", "t": 36.55}, {"w": "to", "t": 36.71}, {"w": "leaves", "t": 36.85}, {"w": "for", "t": 37.09}, {"w": "ten", "t": 37.49}, {"w": "months.", "t": 37.89}]}, {"start": 39.05, "end": 43.45, "en": "One nearly got away; the others refuse to let go.", "cn": "一个差点溜走，另一些却拒绝松手。", "title": "开场白", "words": [{"w": "One", "t": 39.05}, {"w": "nearly", "t": 39.23}, {"w": "got", "t": 39.69}, {"w": "away;", "t": 40.09}, {"w": "the", "t": 41.05}, {"w": "others", "t": 41.15}, {"w": "refuse", "t": 41.48}, {"w": "to", "t": 41.63}, {"w": "let", "t": 42.33}, {"w": "go.", "t": 42.49}]}, {"start": 43.45, "end": 44.21, "en": "Ready?", "cn": "准备好了吗？", "title": "开场白", "words": [{"w": "Ready?", "t": 43.45}]}, {"start": 44.21, "end": 44.97, "en": "Let's begin!", "cn": "让我们开始！", "title": "开场白", "words": [{"w": "Let's", "t": 44.21}, {"w": "begin!", "t": 44.31}]}, {"start": 67.03, "end": 71.77, "en": "Jess Davey is twelve and has collected fossils since she was seven.", "cn": "Jess Davey 十二岁，从七岁起就开始收集化石。", "title": "海滩猛犸牙", "words": [{"w": "Jess", "t": 67.03}, {"w": "Davey", "t": 67.31}, {"w": "is", "t": 67.83}, {"w": "twelve", "t": 67.97}, {"w": "and", "t": 68.37}, {"w": "has", "t": 68.79}, {"w": "collected", "t": 69.09}, {"w": "fossils", "t": 69.45}, {"w": "since", "t": 69.85}, {"w": "she", "t": 70.35}, {"w": "was", "t": 70.55}, {"w": "seven.", "t": 70.65}]}, {"start": 71.77, "end": 77.81, "en": "No corporation sent her out; this was a one-girl enterprise, powered by sharp eyes.", "cn": "没有哪家公司派她带着藏宝图出发，这是一人小事业，靠的是敏锐的眼睛。", "title": "海滩猛犸牙", "words": [{"w": "No", "t": 71.77}, {"w": "corporation", "t": 71.93}, {"w": "sent", "t": 72.21}, {"w": "her", "t": 72.89}, {"w": "out;", "t": 73.11}, {"w": "this", "t": 73.87}, {"w": "was", "t": 73.95}, {"w": "a", "t": 74.07}, {"w": "one-girl", "t": 74.19}, {"w": "enterprise,", "t": 74.79}, {"w": "powered", "t": 75.39}, {"w": "by", "t": 75.95}, {"w": "sharp", "t": 76.23}, {"w": "eyes.", "t": 76.57}]}, {"start": 77.81, "end": 87.87, "en": "Walking with her mother at Covehithe beach in Suffolk, she spotted a rounded, striped object, about four or five inches across.", "cn": "她和妈妈在萨福克的 Covehithe 海滩散步时，看见一个圆圆的、带条纹的东西，约四到五英寸宽。", "title": "海滩猛犸牙", "words": [{"w": "Walking", "t": 77.81}, {"w": "with", "t": 78.43}, {"w": "her", "t": 78.73}, {"w": "mother", "t": 78.87}, {"w": "at", "t": 79.17}, {"w": "Covehithe", "t": 79.87}, {"w": "beach", "t": 80.29}, {"w": "in", "t": 80.69}, {"w": "Suffolk,", "t": 80.95}, {"w": "she", "t": 82.11}, {"w": "spotted", "t": 82.17}, {"w": "a", "t": 82.43}, {"w": "rounded,", "t": 82.71}, {"w": "striped", "t": 83.19}, {"w": "object,", "t": 83.89}, {"w": "about", "t": 84.51}, {"w": "four", "t": 85.15}, {"w": "or", "t": 85.79}, {"w": "five", "t": 86.01}, {"w": "inches", "t": 86.33}, {"w": "across.", "t": 86.63}]}, {"start": 87.87, "end": 92.73, "en": "It looked like an odd stone, and she nearly threw it back into the sea.", "cn": "它看起来像一块奇怪的石头，她差点把它扔回海里。", "title": "海滩猛犸牙", "words": [{"w": "It", "t": 87.87}, {"w": "looked", "t": 88.11}, {"w": "like", "t": 88.25}, {"w": "an", "t": 88.45}, {"w": "odd", "t": 88.57}, {"w": "stone,", "t": 88.93}, {"w": "and", "t": 89.47}, {"w": "she", "t": 89.81}, {"w": "nearly", "t": 90.39}, {"w": "threw", "t": 90.61}, {"w": "it", "t": 91.01}, {"w": "back", "t": 91.21}, {"w": "into", "t": 91.41}, {"w": "the", "t": 91.63}, {"w": "sea.", "t": 91.81}]}, {"start": 92.73, "end": 99.79, "en": "Luckily, the cool patterns made her keep it, like a Christmas present almost returned unopened.", "cn": "幸好，前面的酷炫图案让她把它留了下来，就像一份差点没拆封就退回去的圣诞礼物。", "title": "海滩猛犸牙", "words": [{"w": "Luckily,", "t": 92.73}, {"w": "the", "t": 93.79}, {"w": "cool", "t": 93.85}, {"w": "patterns", "t": 94.13}, {"w": "made", "t": 94.51}, {"w": "her", "t": 95.03}, {"w": "keep", "t": 95.11}, {"w": "it,", "t": 95.41}, {"w": "like", "t": 95.65}, {"w": "a", "t": 95.95}, {"w": "Christmas", "t": 96.11}, {"w": "present", "t": 96.65}, {"w": "almost", "t": 97.19}, {"w": "returned", "t": 97.49}, {"w": "unopened.", "t": 97.99}]}, {"start": 99.79, "end": 105.99, "en": "Her father then contacted Ben Garrod, a bone expert at the University of East Anglia.", "cn": "随后她的父亲联系了东英吉利大学的骨骼专家 Ben Garrod。", "title": "海滩猛犸牙", "words": [{"w": "Her", "t": 99.79}, {"w": "father", "t": 99.93}, {"w": "then", "t": 100.23}, {"w": "contacted", "t": 100.49}, {"w": "Ben", "t": 100.97}, {"w": "Garrod,", "t": 101.95}, {"w": "a", "t": 102.43}, {"w": "bone", "t": 102.61}, {"w": "expert", "t": 102.89}, {"w": "at", "t": 103.27}, {"w": "the", "t": 103.67}, {"w": "University", "t": 103.79}, {"w": "of", "t": 104.27}, {"w": "East", "t": 104.59}, {"w": "Anglia.", "t": 104.85}]}, {"start": 105.99, "end": 117.53, "en": "Garrod rolled up his sleeves and studied the ridges: they look a little like the print from the bottom of a wellie boot, a clear clue to an elephant relative's tooth.", "cn": "Garrod 挽起袖子研究那些脊纹：它们看起来有点像雨靴底的印子，这是象类亲戚牙齿的明确线索。", "title": "海滩猛犸牙", "words": [{"w": "Garrod", "t": 105.99}, {"w": "rolled", "t": 106.65}, {"w": "up", "t": 107.05}, {"w": "his", "t": 107.33}, {"w": "sleeves", "t": 107.51}, {"w": "and", "t": 107.77}, {"w": "studied", "t": 108.23}, {"w": "the", "t": 108.59}, {"w": "ridges:", "t": 108.85}, {"w": "they", "t": 109.79}, {"w": "look", "t": 110.15}, {"w": "a", "t": 110.33}, {"w": "little", "t": 110.47}, {"w": "like", "t": 110.79}, {"w": "the", "t": 111.05}, {"w": "print", "t": 111.21}, {"w": "from", "t": 111.53}, {"w": "the", "t": 111.85}, {"w": "bottom", "t": 111.99}, {"w": "of", "t": 112.35}, {"w": "a", "t": 112.53}, {"w": "wellie", "t": 112.84}, {"w": "boot,", "t": 113.07}, {"w": "a", "t": 113.65}, {"w": "clear", "t": 113.77}, {"w": "clue", "t": 114.21}, {"w": "to", "t": 114.61}, {"w": "an", "t": 114.95}, {"w": "elephant", "t": 115.13}, {"w": "relative's", "t": 115.59}, {"w": "tooth.", "t": 116.35}]}, {"start": 117.53, "end": 129.87, "en": "On the basis of those ridges, experts classify it as a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived.", "cn": "专家们以这些脊纹为依据，把它归类为步氏猛犸的牙齿，它是猛犸象的祖先，也是有史以来最大的猛犸之一。", "title": "海滩猛犸牙", "words": [{"w": "On", "t": 117.53}, {"w": "the", "t": 117.91}, {"w": "basis", "t": 118.01}, {"w": "of", "t": 118.25}, {"w": "those", "t": 118.51}, {"w": "ridges,", "t": 118.73}, {"w": "experts", "t": 119.69}, {"w": "classify", "t": 120.15}, {"w": "it", "t": 120.77}, {"w": "as", "t": 121.15}, {"w": "a", "t": 121.33}, {"w": "tooth", "t": 121.41}, {"w": "from", "t": 121.75}, {"w": "a", "t": 122.19}, {"w": "steppe", "t": 122.52}, {"w": "mammoth,", "t": 122.73}, {"w": "an", "t": 124.01}, {"w": "ancestor", "t": 124.07}, {"w": "of", "t": 124.65}, {"w": "the", "t": 125.01}, {"w": "woolly", "t": 125.11}, {"w": "mammoth", "t": 125.49}, {"w": "and", "t": 126.19}, {"w": "one", "t": 126.21}, {"w": "of", "t": 126.73}, {"w": "the", "t": 126.83}, {"w": "largest", "t": 126.95}, {"w": "mammoths", "t": 127.51}, {"w": "that", "t": 128.11}, {"w": "ever", "t": 128.31}, {"w": "lived.", "t": 128.65}]}, {"start": 129.87, "end": 134.45, "en": "An adult male stood about four metres tall at the shoulder.", "cn": "成年雄性肩高约四米。", "title": "海滩猛犸牙", "words": [{"w": "An", "t": 129.87}, {"w": "adult", "t": 130.09}, {"w": "male", "t": 130.33}, {"w": "stood", "t": 130.65}, {"w": "about", "t": 131.11}, {"w": "four", "t": 131.37}, {"w": "metres", "t": 132.11}, {"w": "tall", "t": 132.33}, {"w": "at", "t": 132.79}, {"w": "the", "t": 133.05}, {"w": "shoulder.", "t": 133.13}]}, {"start": 134.45, "end": 143.93, "en": "Fossils like this in the region are usually around seven hundred thousand years old, so Jess had acquired a piece of the Ice Age.", "cn": "该地区这类化石通常约有七十万年，所以 Jess 得到了一块冰河时代的碎片。", "title": "海滩猛犸牙", "words": [{"w": "Fossils", "t": 134.45}, {"w": "like", "t": 134.91}, {"w": "this", "t": 135.13}, {"w": "in", "t": 135.37}, {"w": "the", "t": 135.59}, {"w": "region", "t": 135.71}, {"w": "are", "t": 136.03}, {"w": "usually", "t": 136.29}, {"w": "around", "t": 136.83}, {"w": "seven", "t": 137.63}, {"w": "hundred", "t": 138.07}, {"w": "thousand", "t": 138.51}, {"w": "years", "t": 138.95}, {"w": "old,", "t": 139.25}, {"w": "so", "t": 139.81}, {"w": "Jess", "t": 139.97}, {"w": "had", "t": 140.73}, {"w": "acquired", "t": 141.09}, {"w": "a", "t": 141.45}, {"w": "piece", "t": 141.55}, {"w": "of", "t": 141.89}, {"w": "the", "t": 142.07}, {"w": "Ice", "t": 142.21}, {"w": "Age.", "t": 142.51}]}, {"start": 143.93, "end": 153.05, "en": "The team even extracted tiny DNA fragments, but seawater had broken them down, so the results were ambiguous.", "cn": "团队甚至提取出了微小的 DNA 片段，但海水已把它们破坏了，所以结果并不明确。", "title": "海滩猛犸牙", "words": [{"w": "The", "t": 143.93}, {"w": "team", "t": 144.03}, {"w": "even", "t": 144.23}, {"w": "extracted", "t": 144.55}, {"w": "tiny", "t": 145.09}, {"w": "DNA", "t": 145.81}, {"w": "fragments,", "t": 146.29}, {"w": "but", "t": 147.45}, {"w": "seawater", "t": 148.06}, {"w": "had", "t": 148.61}, {"w": "broken", "t": 148.85}, {"w": "them", "t": 149.15}, {"w": "down,", "t": 149.45}, {"w": "so", "t": 150.09}, {"w": "the", "t": 150.21}, {"w": "results", "t": 150.57}, {"w": "were", "t": 150.89}, {"w": "ambiguous.", "t": 151.17}]}, {"start": 153.05, "end": 154.99, "en": "What did Jess accomplish?", "cn": "Jess 完成了什么？", "title": "海滩猛犸牙", "words": [{"w": "What", "t": 153.05}, {"w": "did", "t": 153.19}, {"w": "Jess", "t": 153.33}, {"w": "accomplish?", "t": 153.53}]}, {"start": 154.99, "end": 163.81, "en": "She kept the stone others might have skipped across the waves, and plans to put it on a shelf — the world's oldest souvenir.", "cn": "她留下了别人可能会打水漂扔掉的那块石头，还打算把它放在架子上——这是世界上最古老的纪念品。", "title": "海滩猛犸牙", "words": [{"w": "She", "t": 154.99}, {"w": "kept", "t": 155.13}, {"w": "the", "t": 155.43}, {"w": "stone", "t": 155.69}, {"w": "others", "t": 156.01}, {"w": "might", "t": 156.53}, {"w": "have", "t": 156.85}, {"w": "skipped", "t": 156.99}, {"w": "across", "t": 157.35}, {"w": "the", "t": 157.75}, {"w": "waves,", "t": 158.03}, {"w": "and", "t": 158.29}, {"w": "plans", "t": 159.13}, {"w": "to", "t": 159.35}, {"w": "put", "t": 159.65}, {"w": "it", "t": 160.01}, {"w": "on", "t": 160.11}, {"w": "a", "t": 160.27}, {"w": "shelf", "t": 160.39}, {"w": "—", "t": 160.73}, {"w": "the", "t": 161.39}, {"w": "world's", "t": 161.49}, {"w": "oldest", "t": 162.03}, {"w": "souvenir.", "t": 162.63}]}, {"start": 182.03, "end": 190.23, "en": "Now travel to Malaysian Borneo's tropical forests, where the stars are smaller and considerably creepier.", "cn": "现在前往马来西亚婆罗洲的热带森林，那里的主角更小，也明显更吓人。", "title": "僵尸蚂蚁", "words": [{"w": "Now", "t": 182.03}, {"w": "travel", "t": 182.27}, {"w": "to", "t": 182.65}, {"w": "Malaysian", "t": 183.38}, {"w": "Borneo's", "t": 183.43}, {"w": "tropical", "t": 184.15}, {"w": "forests,", "t": 184.43}, {"w": "where", "t": 185.31}, {"w": "the", "t": 185.67}, {"w": "stars", "t": 185.91}, {"w": "are", "t": 186.19}, {"w": "smaller", "t": 186.55}, {"w": "and", "t": 187.03}, {"w": "considerably", "t": 187.57}, {"w": "creepier.", "t": 188.35}]}, {"start": 190.23, "end": 197.77, "en": "A fungus called Ophiocordyceps unilateralis infects worker ants and takes over their behaviour.", "cn": "一种叫 Ophiocordyceps unilateralis 的真菌感染工蚁，并接管它们的行为。", "title": "僵尸蚂蚁", "words": [{"w": "A", "t": 190.23}, {"w": "fungus", "t": 190.25}, {"w": "called", "t": 190.47}, {"w": "Ophiocordyceps", "t": 191.88}, {"w": "unilateralis", "t": 192.69}, {"w": "infects", "t": 193.81}, {"w": "worker", "t": 194.47}, {"w": "ants", "t": 194.75}, {"w": "and", "t": 195.25}, {"w": "takes", "t": 195.49}, {"w": "over", "t": 195.83}, {"w": "their", "t": 196.17}, {"w": "behaviour.", "t": 197.05}]}, {"start": 197.77, "end": 209.62, "en": "The fungus makes the ant climb up and fasten its jaws onto a leaf, so the dead ant stays attached long after other small creatures have fallen away.", "cn": "这种真菌让蚂蚁爬上去，把下颚紧紧咬在叶子上，所以死去的蚂蚁在其他小生物早已掉下去之后，仍然附着在上面。", "title": "僵尸蚂蚁", "words": [{"w": "The", "t": 197.77}, {"w": "fungus", "t": 197.83}, {"w": "makes", "t": 198.09}, {"w": "the", "t": 198.51}, {"w": "ant", "t": 198.73}, {"w": "climb", "t": 198.97}, {"w": "up", "t": 199.45}, {"w": "and", "t": 199.87}, {"w": "fasten", "t": 200.13}, {"w": "its", "t": 200.85}, {"w": "jaws", "t": 200.99}, {"w": "onto", "t": 201.31}, {"w": "a", "t": 201.75}, {"w": "leaf,", "t": 201.99}, {"w": "so", "t": 202.21}, {"w": "the", "t": 203.11}, {"w": "dead", "t": 203.25}, {"w": "ant", "t": 203.51}, {"w": "stays", "t": 203.89}, {"w": "attached", "t": 204.41}, {"w": "long", "t": 204.95}, {"w": "after", "t": 205.55}, {"w": "other", "t": 206.17}, {"w": "small", "t": 206.51}, {"w": "creatures", "t": 206.83}, {"w": "have", "t": 207.17}, {"w": "fallen", "t": 207.61}, {"w": "away.", "t": 207.95}]}, {"start": 209.62, "end": 212.03, "en": "Scientists call this the death grip.", "cn": "科学家称之为死亡之咬。", "title": "僵尸蚂蚁", "words": [{"w": "Scientists", "t": 209.62}, {"w": "call", "t": 209.67}, {"w": "this", "t": 210.13}, {"w": "the", "t": 210.35}, {"w": "death", "t": 210.67}, {"w": "grip.", "t": 211.05}]}, {"start": 212.03, "end": 224.97, "en": "Then a stalk bursts from the ant's head and releases spores, starting the spooky cycle again — a horror film for us, a clever way to spread for the fungus.", "cn": "然后一根柄从蚂蚁头上冒出来并释放孢子，开启这轮吓人的循环——对我们来说是恐怖片，对真菌来说却是聪明的传播方式。", "title": "僵尸蚂蚁", "words": [{"w": "Then", "t": 212.03}, {"w": "a", "t": 212.57}, {"w": "stalk", "t": 212.81}, {"w": "bursts", "t": 213.31}, {"w": "from", "t": 213.83}, {"w": "the", "t": 214.27}, {"w": "ant's", "t": 214.41}, {"w": "head", "t": 214.79}, {"w": "and", "t": 215.07}, {"w": "releases", "t": 215.29}, {"w": "spores,", "t": 215.67}, {"w": "starting", "t": 216.33}, {"w": "the", "t": 217.31}, {"w": "spooky", "t": 217.53}, {"w": "cycle", "t": 218.01}, {"w": "again", "t": 218.51}, {"w": "—", "t": 218.87}, {"w": "a", "t": 219.75}, {"w": "horror", "t": 219.85}, {"w": "film", "t": 220.13}, {"w": "for", "t": 220.53}, {"w": "us,", "t": 220.83}, {"w": "a", "t": 221.59}, {"w": "clever", "t": 221.79}, {"w": "way", "t": 222.07}, {"w": "to", "t": 222.47}, {"w": "spread", "t": 222.57}, {"w": "for", "t": 222.97}, {"w": "the", "t": 223.29}, {"w": "fungus.", "t": 223.41}]}, {"start": 224.97, "end": 230.45, "en": "Researchers checked three forest patches seven times over ten months.", "cn": "研究者在十个月里检查了三块森林样地七次。", "title": "僵尸蚂蚁", "words": [{"w": "Researchers", "t": 224.97}, {"w": "checked", "t": 225.55}, {"w": "three", "t": 226.05}, {"w": "forest", "t": 226.59}, {"w": "patches", "t": 227.05}, {"w": "seven", "t": 227.45}, {"w": "times", "t": 228.09}, {"w": "over", "t": 228.63}, {"w": "ten", "t": 228.99}, {"w": "months.", "t": 229.37}]}, {"start": 230.45, "end": 238.29, "en": "Over sixty percent of infected specimens were ants; the rest included beetles, flies and spiders.", "cn": "受感染标本中超过百分之六十是蚂蚁，其余包括甲虫、苍蝇和蜘蛛。", "title": "僵尸蚂蚁", "words": [{"w": "Over", "t": 230.45}, {"w": "sixty", "t": 230.61}, {"w": "percent", "t": 231.42}, {"w": "of", "t": 231.75}, {"w": "infected", "t": 232.01}, {"w": "specimens", "t": 232.35}, {"w": "were", "t": 232.91}, {"w": "ants;", "t": 233.35}, {"w": "the", "t": 234.47}, {"w": "rest", "t": 234.53}, {"w": "included", "t": 234.71}, {"w": "beetles,", "t": 235.19}, {"w": "flies", "t": 236.25}, {"w": "and", "t": 237.01}, {"w": "spiders.", "t": 237.03}]}, {"start": 238.29, "end": 249.05, "en": "Many cadavers were still there after ten months, and ants stayed longer than the others, perhaps because that desperate bite kept them fixed in place.", "cn": "许多尸体十个月后还在那里，蚂蚁比其他动物停留得更久，也许是因为那绝望的一咬把它们固定在了原地。", "title": "僵尸蚂蚁", "words": [{"w": "Many", "t": 238.29}, {"w": "cadavers", "t": 238.65}, {"w": "were", "t": 239.43}, {"w": "still", "t": 239.63}, {"w": "there", "t": 240.01}, {"w": "after", "t": 240.35}, {"w": "ten", "t": 240.69}, {"w": "months,", "t": 241.19}, {"w": "and", "t": 241.49}, {"w": "ants", "t": 242.33}, {"w": "stayed", "t": 242.57}, {"w": "longer", "t": 243.03}, {"w": "than", "t": 243.43}, {"w": "the", "t": 243.81}, {"w": "others,", "t": 243.93}, {"w": "perhaps", "t": 244.75}, {"w": "because", "t": 245.05}, {"w": "that", "t": 245.41}, {"w": "desperate", "t": 245.67}, {"w": "bite", "t": 246.27}, {"w": "kept", "t": 246.65}, {"w": "them", "t": 247.09}, {"w": "fixed", "t": 247.33}, {"w": "in", "t": 247.67}, {"w": "place.", "t": 247.97}]}, {"start": 249.05, "end": 252.37, "en": "Higher up, they lasted longer too.", "cn": "位置越高，它们停留得也越久。", "title": "僵尸蚂蚁", "words": [{"w": "Higher", "t": 249.05}, {"w": "up,", "t": 249.59}, {"w": "they", "t": 250.13}, {"w": "lasted", "t": 250.27}, {"w": "longer", "t": 250.57}, {"w": "too.", "t": 251.05}]}, {"start": 252.37, "end": 257.13, "en": "The corpses often appeared in clusters, nicknamed graveyards.", "cn": "尸体常常成簇出现，被昵称为墓地。", "title": "僵尸蚂蚁", "words": [{"w": "The", "t": 252.37}, {"w": "corpses", "t": 252.47}, {"w": "often", "t": 252.75}, {"w": "appeared", "t": 253.47}, {"w": "in", "t": 253.83}, {"w": "clusters,", "t": 254.07}, {"w": "nicknamed", "t": 255.11}, {"w": "graveyards.", "t": 255.27}]}, {"start": 257.13, "end": 265.05, "en": "Nobody knows yet whether the fungi keep producing spores all that time; nothing about the answer is automatic.", "cn": "没人知道真菌是否全程都在产生孢子，这个问题的答案一点也不自动。", "title": "僵尸蚂蚁", "words": [{"w": "Nobody", "t": 257.13}, {"w": "knows", "t": 257.53}, {"w": "yet", "t": 257.85}, {"w": "whether", "t": 258.25}, {"w": "the", "t": 258.57}, {"w": "fungi", "t": 258.77}, {"w": "keep", "t": 259.05}, {"w": "producing", "t": 259.61}, {"w": "spores", "t": 260.03}, {"w": "all", "t": 260.51}, {"w": "that", "t": 261.19}, {"w": "time;", "t": 261.39}, {"w": "nothing", "t": 262.51}, {"w": "about", "t": 262.89}, {"w": "the", "t": 263.27}, {"w": "answer", "t": 263.45}, {"w": "is", "t": 263.77}, {"w": "automatic.", "t": 264.01}]}, {"start": 265.05, "end": 274.86, "en": "Still, a crowd of zombie ants may not mean a huge new outbreak — just old ones that are extremely good at hanging on.", "cn": "不过，一群僵尸蚂蚁未必意味着一次大规模的新暴发——只是旧的那些特别擅长抓紧不放。", "title": "僵尸蚂蚁", "words": [{"w": "Still,", "t": 265.05}, {"w": "a", "t": 266.03}, {"w": "crowd", "t": 266.39}, {"w": "of", "t": 266.69}, {"w": "zombie", "t": 266.89}, {"w": "ants", "t": 267.13}, {"w": "may", "t": 267.69}, {"w": "not", "t": 268.21}, {"w": "mean", "t": 268.45}, {"w": "a", "t": 268.75}, {"w": "huge", "t": 268.89}, {"w": "new", "t": 269.37}, {"w": "outbreak", "t": 269.67}, {"w": "—", "t": 270.03}, {"w": "just", "t": 270.89}, {"w": "old", "t": 271.07}, {"w": "ones", "t": 271.43}, {"w": "that", "t": 271.97}, {"w": "are", "t": 272.11}, {"w": "extremely", "t": 272.25}, {"w": "good", "t": 272.87}, {"w": "at", "t": 273.55}, {"w": "hanging", "t": 273.73}, {"w": "on.", "t": 274.01}]}, {"start": 282.68, "end": 286.22, "en": "Today's idiom is \"hang on for dear life.\"", "cn": "今天的俚语是「hang on for dear life」。", "title": "今日俚语", "words": [{"w": "Today's", "t": 282.68}, {"w": "idiom", "t": 283.14}, {"w": "is", "t": 283.46}, {"w": "\"hang", "t": 283.74}, {"w": "on", "t": 284.3}, {"w": "for", "t": 284.56}, {"w": "dear", "t": 284.8}, {"w": "life.\"", "t": 285.08}]}, {"start": 286.22, "end": 291.34, "en": "It means to hold something very tightly, as if your life depends on it.", "cn": "它的意思是紧紧抓住某样东西，好像生命就靠它一样。", "title": "今日俚语", "words": [{"w": "It", "t": 286.22}, {"w": "means", "t": 286.32}, {"w": "to", "t": 286.5}, {"w": "hold", "t": 286.84}, {"w": "something", "t": 287.1}, {"w": "very", "t": 287.48}, {"w": "tightly,", "t": 287.9}, {"w": "as", "t": 288.38}, {"w": "if", "t": 288.94}, {"w": "your", "t": 289.14}, {"w": "life", "t": 289.38}, {"w": "depends", "t": 289.7}, {"w": "on", "t": 289.98}, {"w": "it.", "t": 290.5}]}, {"start": 291.34, "end": 296.14, "en": "The ant's death grip is this idiom taken to a spooky extreme.", "cn": "蚂蚁的死亡之咬就是这个俚语的吓人极端版。", "title": "今日俚语", "words": [{"w": "The", "t": 291.34}, {"w": "ant's", "t": 291.64}, {"w": "death", "t": 291.86}, {"w": "grip", "t": 292.08}, {"w": "is", "t": 292.42}, {"w": "this", "t": 292.78}, {"w": "idiom", "t": 292.98}, {"w": "taken", "t": 293.48}, {"w": "to", "t": 293.76}, {"w": "a", "t": 294.08}, {"w": "spooky", "t": 294.26}, {"w": "extreme.", "t": 294.82}]}, {"start": 296.14, "end": 301.43, "en": "For example: \"The bus turned the corner, and we hung on for dear life.\"", "cn": "比如：「The bus turned the corner, and we hung on for dear life」（公交车转弯时，我们死死抓紧）。", "title": "今日俚语", "words": [{"w": "For", "t": 296.14}, {"w": "example:", "t": 296.24}, {"w": "\"The", "t": 297.26}, {"w": "bus", "t": 297.38}, {"w": "turned", "t": 297.66}, {"w": "the", "t": 297.96}, {"w": "corner,", "t": 298.18}, {"w": "and", "t": 298.46}, {"w": "we", "t": 299.0}, {"w": "hung", "t": 299.34}, {"w": "on", "t": 299.66}, {"w": "for", "t": 299.88}, {"w": "dear", "t": 300.16}, {"w": "life.\"", "t": 300.5}]}, {"start": 304.85, "end": 314.51, "en": "Which amazes you more: a beach stone that is really a mammoth tooth, or a zombie ant still gripping a leaf after ten months?", "cn": "哪一个更让你惊叹：一块其实是猛犸牙的海滩石头，还是一只十个月后仍抓着叶子的僵尸蚂蚁？", "title": "结束语与互动问题", "words": [{"w": "Which", "t": 304.85}, {"w": "amazes", "t": 305.11}, {"w": "you", "t": 305.57}, {"w": "more:", "t": 305.99}, {"w": "a", "t": 306.83}, {"w": "beach", "t": 306.87}, {"w": "stone", "t": 307.23}, {"w": "that", "t": 307.63}, {"w": "is", "t": 307.97}, {"w": "really", "t": 308.09}, {"w": "a", "t": 308.57}, {"w": "mammoth", "t": 308.73}, {"w": "tooth,", "t": 309.01}, {"w": "or", "t": 309.47}, {"w": "a", "t": 309.99}, {"w": "zombie", "t": 310.33}, {"w": "ant", "t": 310.77}, {"w": "still", "t": 311.11}, {"w": "gripping", "t": 311.57}, {"w": "a", "t": 311.81}, {"w": "leaf", "t": 312.15}, {"w": "after", "t": 312.39}, {"w": "ten", "t": 312.83}, {"w": "months?", "t": 313.19}]}, {"start": 314.51, "end": 319.89, "en": "If you found a striped stone, would you keep it, sniff it, or throw it back?", "cn": "如果你发现一块带条纹的石头，你会留着它、闻闻它，还是把它扔回去？", "title": "结束语与互动问题", "words": [{"w": "If", "t": 314.51}, {"w": "you", "t": 314.61}, {"w": "found", "t": 314.73}, {"w": "a", "t": 314.97}, {"w": "striped", "t": 315.13}, {"w": "stone,", "t": 315.43}, {"w": "would", "t": 316.35}, {"w": "you", "t": 316.47}, {"w": "keep", "t": 316.65}, {"w": "it,", "t": 317.05}, {"w": "sniff", "t": 317.67}, {"w": "it,", "t": 317.77}, {"w": "or", "t": 318.11}, {"w": "throw", "t": 318.33}, {"w": "it", "t": 318.63}, {"w": "back?", "t": 318.83}]}, {"start": 319.89, "end": 321.48, "en": "Share your answer with a friend.", "cn": "把你的答案分享给一位朋友。", "title": "结束语与互动问题", "words": [{"w": "Share", "t": 319.89}, {"w": "your", "t": 320.01}, {"w": "answer", "t": 320.21}, {"w": "with", "t": 320.49}, {"w": "a", "t": 320.73}, {"w": "friend.", "t": 320.81}]}, {"start": 327.22, "end": 328.84, "en": "That's all for today.", "cn": "今天的节目就到这里。", "title": "告别", "words": [{"w": "That's", "t": 327.22}, {"w": "all", "t": 327.56}, {"w": "for", "t": 327.68}, {"w": "today.", "t": 327.86}]}, {"start": 328.84, "end": 330.82, "en": "Thank you for listening with us.", "cn": "谢谢你的收听。", "title": "告别", "words": [{"w": "Thank", "t": 328.84}, {"w": "you", "t": 328.88}, {"w": "for", "t": 329.12}, {"w": "listening", "t": 329.26}, {"w": "with", "t": 329.6}, {"w": "us.", "t": 329.9}]}, {"start": 330.82, "end": 334.6, "en": "Keep asking questions — see you in the next episode.", "cn": "继续提问——下期节目再见。", "title": "告别", "words": [{"w": "Keep", "t": 330.82}, {"w": "asking", "t": 331.0}, {"w": "questions", "t": 331.48}, {"w": "—", "t": 332.18}, {"w": "see", "t": 332.76}, {"w": "you", "t": 332.82}, {"w": "in", "t": 332.98}, {"w": "the", "t": 333.08}, {"w": "next", "t": 333.18}, {"w": "episode.", "t": 333.36}]}, {"start": 334.6, "end": 335.23, "en": "Goodbye!", "cn": "再见！", "title": "告别", "words": [{"w": "Goodbye!", "t": 334.6}]}];
+const CURSOR_LEAD = 0;  // 0 with real aligned word times; 0.9 only for even-division fallback
+const audio = document.getElementById('audio');
+const epVideo = document.getElementById('epVideo');
+// Playback intent: last medium the USER started wins. A pending seek
+// autoplay must never resurrect audio after the user paused it or
+// started the video (Dot QC 2026-12-19: seek+pause auto-resumed via
+// the 800ms fallback; video start was killed by audio restarting).
+let playbackIntent = null;   // 'audio' | 'video'
+let seekToken = 0;           // invalidates pending seek autoplay
+let pendingSeekAutoplay = false;
+function cancelPendingSeek() { seekToken++; pendingSeekAutoplay = false; }
+if (epVideo) {
+  epVideo.addEventListener('play', () => {
+    playbackIntent = 'video';
+    cancelPendingSeek();
+    if (!audio.paused) audio.pause();
+  });
+  audio.addEventListener('play', () => {
+    if (playbackIntent === 'video' && !epVideo.paused) { audio.pause(); return; }
+    if (!epVideo.paused) epVideo.pause();
+  });
+}
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const curEl = document.getElementById('cur');
+const durEl = document.getElementById('dur');
+const blocksEl = document.getElementById('blocks');
+let rafId = null, seeking = false, blobReady = false;
+const audioStatus = document.getElementById('audioStatus');
+let audioLoading = false, audioFailed = false, wantPlay = false, wantSeek = null;
+
+// Load audio as blob for reliable seeking on Chromium.
+// Slow-network first click (Dot QC 2026-12-27): show loading feedback,
+// queue the click, and offer failure-retry instead of a dead button.
+function loadAudio(attempt) {
+  attempt = attempt || 1;
+  audioLoading = true; audioFailed = false;
+  audioStatus.textContent = '音频加载中…';
+  if (!wantPlay) playBtn.textContent = '⏳';
+  fetch('https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/audio_v1.mp3')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(blob => {
+      audio.src = URL.createObjectURL(blob);
+      blobReady = true; audioLoading = false;
+      audioStatus.textContent = '';
+      playBtn.textContent = '▶';
+      if (wantSeek !== null) { const t = wantSeek; wantSeek = null; seekTo(t, wantPlay); }
+      else if (wantPlay) { wantPlay = false; playbackIntent = 'audio'; audio.play(); }
+    })
+    .catch(() => {
+      if (attempt < 3) { setTimeout(() => loadAudio(attempt + 1), 1500 * attempt); return; }
+      audioLoading = false; audioFailed = true;
+      audioStatus.textContent = '音频加载失败，点击播放键重试';
+      playBtn.textContent = '↻';
+    });
+}
+loadAudio();
+
+// Render blocks (Plan B, 2026-10-21: insert a "Section N" divider at each
+// section start so Part 3 heading-matching maps to visible labels in Part 1;
+// per-block section titles removed — they leaked the heading answers)
+let _lastTitle = null, _paraNo = 0;
+BLOCKS.forEach((b, i) => {
+  if (b.title !== _lastTitle) {
+    _paraNo++; _lastTitle = b.title;
+    const ph = document.createElement('div');
+    ph.className = 'sec-head'; ph.textContent = 'Section ' + _paraNo;
+    blocksEl.appendChild(ph);
+  }
+  const div = document.createElement('div');
+  div.className = 'block'; div.dataset.idx = i;
+  const words = b.words.map((w, wi) => `<span class="w" data-wi="${wi}">${escHtml(w.w)}</span>`).join(' ');
+  div.innerHTML = `<div class="en">${words}</div><div class="cn">${escHtml(b.cn)}</div>`;
+  div.addEventListener('click', () => {
+    const t = audio.currentTime;
+    if (t >= b.start && t < b.end) {
+      if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+      else { cancelPendingSeek(); audio.pause(); }
+    } else {
+      seekTo(b.start + 0.03, true);
+    }
+  });
+  blocksEl.appendChild(div);
+});
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + String(t%60).padStart(2, '0'); }
+
+function seekTo(time, autoplay) {
+  if (!blobReady) {
+    wantSeek = time; wantPlay = !!autoplay;
+    audioStatus.textContent = audioFailed ? '音频加载失败，点击播放键重试' : '音频加载中…';
+    if (audioFailed) loadAudio();
+    return;
+  }
+  if (autoplay) playbackIntent = 'audio';
+  const token = ++seekToken;
+  pendingSeekAutoplay = !!autoplay;
+  seeking = true;
+  const doSeek = () => {
+    audio.currentTime = time;
+  };
+  const finish = () => {
+    if (token === seekToken) pendingSeekAutoplay = false;
+    seeking = false;
+    // Only resume if this seek is still the latest user intent:
+    // a pause or video start after the seek cancels the autoplay.
+    if (autoplay && token === seekToken && playbackIntent === 'audio' && audio.paused) audio.play();
+  };
+  const onSeeked = () => {
+    audio.removeEventListener('seeked', onSeeked);
+    finish();
+    updateHighlight();
+  };
+  audio.addEventListener('seeked', onSeeked);
+  doSeek();
+  setTimeout(() => { audio.removeEventListener('seeked', onSeeked); finish(); }, 800);
+}
+
+playBtn.addEventListener('click', () => {
+  if (!blobReady) {
+    if (audioFailed) { wantPlay = true; loadAudio(); }
+    else { wantPlay = !wantPlay; audioStatus.textContent = wantPlay ? '音频加载中，好了自动播放…' : '音频加载中…'; }
+    return;
+  }
+  if (audio.paused && pendingSeekAutoplay) { cancelPendingSeek(); }
+  else if (audio.paused) { playbackIntent = 'audio'; audio.play(); }
+  else { cancelPendingSeek(); audio.pause(); }
+});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸'; startRaf(); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶'; if (playbackIntent !== 'video') cancelPendingSeek(); });
+audio.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(audio.duration); });
+audio.addEventListener('timeupdate', () => {
+  if (!seeking) progress.value = (audio.currentTime / audio.duration) * 100;
+  curEl.textContent = fmt(audio.currentTime);
+});
+progress.addEventListener('input', () => {
+  if (!audio.duration) return;
+  seeking = true;
+  seekTo((progress.value / 100) * audio.duration, !audio.paused);
+});
+progress.addEventListener('change', () => { seeking = false; });
+
+document.querySelectorAll('.speeds button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.r);
+  });
+});
+
+let curBlock = -1;
+function updateHighlight() {
+  const t = audio.currentTime + CURSOR_LEAD;
+  let bi = -1;
+  for (let i = 0; i < BLOCKS.length; i++) {
+    if (t >= BLOCKS[i].start && t < BLOCKS[i].end) { bi = i; break; }
+  }
+  document.querySelectorAll('.block').forEach((el, i) => {
+    el.classList.toggle('active', i === bi);
+  });
+  document.querySelectorAll('.en .w.hl').forEach(el => el.classList.remove('hl'));
+  if (bi >= 0) {
+    const b = BLOCKS[bi];
+    const blockEl = document.querySelectorAll('.block')[bi];
+    let wi = -1;
+    for (let j = 0; j < b.words.length; j++) {
+      if (t >= b.words[j].t) wi = j; else break;
+    }
+    if (wi >= 0) {
+      const wEl = blockEl.querySelectorAll('.w')[wi];
+      if (wEl) wEl.classList.add('hl');
+    }
+    if (bi !== curBlock) {
+      curBlock = bi;
+      blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+function startRaf() {
+  cancelAnimationFrame(rafId);
+  const loop = () => { if (!audio.paused) updateHighlight(); rafId = requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
