@@ -1,2740 +1,2797 @@
 {
  "id": "vol76",
  "title": "海滩猛犸牙与僵尸蚂蚁",
- "words": 590,
- "duration": "5分44秒",
+ "words": 602,
+ "duration": "5分55秒",
  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/cover.png",
- "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/audio_v1.mp3",
- "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/video_v1.mp4",
- "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v1.pdf",
- "pdfName": "Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v1.pdf",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/audio_v2.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/video_v2.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol76/Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v2.pdf",
+ "pdfName": "Vol76_晚读讲义_海滩猛犸牙与僵尸蚂蚁_v2.pdf",
  "blocks": [
   {
-   "start": 26.75,
-   "end": 30.27,
+   "start": 24.83,
+   "end": 28.35,
    "en": "Hello, and welcome to Michael's Morning Listening!",
    "cn": "你好，欢迎收听 Michael 的早听晚读！",
    "title": "开场白",
    "words": [
     {
      "w": "Hello,",
-     "t": 26.75
+     "t": 24.83
     },
     {
      "w": "and",
-     "t": 27.19
+     "t": 25.27
     },
     {
      "w": "welcome",
-     "t": 27.41
+     "t": 25.49
     },
     {
      "w": "to",
-     "t": 27.87
+     "t": 25.95
     },
     {
      "w": "Michael's",
-     "t": 28.11
+     "t": 26.19
     },
     {
      "w": "Morning",
-     "t": 28.85
+     "t": 26.93
     },
     {
      "w": "Listening!",
-     "t": 29.11
+     "t": 27.19
     }
    ]
   },
   {
-   "start": 30.27,
-   "end": 39.05,
+   "start": 28.35,
+   "end": 37.13,
    "en": "Today, a girl nearly throws a mammoth tooth back into the sea, while zombie ants hang on to leaves for ten months.",
    "cn": "今天，一位女孩差点把一颗猛犸牙扔回海里，而僵尸蚂蚁却把叶子抓了十个月。",
    "title": "开场白",
    "words": [
     {
      "w": "Today,",
-     "t": 30.27
+     "t": 28.35
     },
     {
      "w": "a",
-     "t": 30.91
+     "t": 28.99
     },
     {
      "w": "girl",
-     "t": 31.05
+     "t": 29.13
     },
     {
      "w": "nearly",
-     "t": 31.39
+     "t": 29.47
     },
     {
      "w": "throws",
-     "t": 31.81
+     "t": 29.89
     },
     {
      "w": "a",
-     "t": 32.37
+     "t": 30.45
     },
     {
      "w": "mammoth",
-     "t": 32.61
+     "t": 30.69
     },
     {
      "w": "tooth",
-     "t": 32.99
+     "t": 31.07
     },
     {
      "w": "back",
-     "t": 33.47
+     "t": 31.55
     },
     {
      "w": "into",
-     "t": 33.85
+     "t": 31.93
     },
     {
      "w": "the",
-     "t": 34.15
+     "t": 32.23
     },
     {
      "w": "sea,",
-     "t": 34.31
+     "t": 32.39
     },
     {
      "w": "while",
-     "t": 35.0
+     "t": 33.08
     },
     {
      "w": "zombie",
-     "t": 35.33
+     "t": 33.41
     },
     {
      "w": "ants",
-     "t": 35.61
+     "t": 33.69
     },
     {
      "w": "hang",
-     "t": 36.19
+     "t": 34.27
     },
     {
      "w": "on",
-     "t": 36.55
+     "t": 34.63
     },
     {
      "w": "to",
-     "t": 36.71
+     "t": 34.79
     },
     {
      "w": "leaves",
-     "t": 36.85
+     "t": 34.93
     },
     {
      "w": "for",
-     "t": 37.09
+     "t": 35.17
     },
     {
      "w": "ten",
-     "t": 37.49
+     "t": 35.57
     },
     {
      "w": "months.",
-     "t": 37.89
+     "t": 35.97
     }
    ]
   },
   {
-   "start": 39.05,
-   "end": 43.45,
+   "start": 37.13,
+   "end": 41.53,
    "en": "One nearly got away; the others refuse to let go.",
    "cn": "一个差点溜走，另一些却拒绝松手。",
    "title": "开场白",
    "words": [
     {
      "w": "One",
-     "t": 39.05
+     "t": 37.13
     },
     {
      "w": "nearly",
-     "t": 39.23
+     "t": 37.31
     },
     {
      "w": "got",
-     "t": 39.69
+     "t": 37.77
     },
     {
      "w": "away;",
-     "t": 40.09
+     "t": 38.17
     },
     {
      "w": "the",
-     "t": 41.05
+     "t": 39.13
     },
     {
      "w": "others",
-     "t": 41.15
+     "t": 39.23
     },
     {
      "w": "refuse",
-     "t": 41.48
+     "t": 39.56
     },
     {
      "w": "to",
-     "t": 41.63
+     "t": 39.71
     },
     {
      "w": "let",
-     "t": 42.33
+     "t": 40.41
     },
     {
      "w": "go.",
-     "t": 42.49
+     "t": 40.57
     }
    ]
   },
   {
-   "start": 43.45,
-   "end": 44.21,
+   "start": 41.53,
+   "end": 42.29,
    "en": "Ready?",
    "cn": "准备好了吗？",
    "title": "开场白",
    "words": [
     {
      "w": "Ready?",
-     "t": 43.45
+     "t": 41.53
     }
    ]
   },
   {
-   "start": 44.21,
-   "end": 44.97,
+   "start": 42.29,
+   "end": 43.05,
    "en": "Let's begin!",
    "cn": "让我们开始！",
    "title": "开场白",
    "words": [
     {
      "w": "Let's",
-     "t": 44.21
+     "t": 42.29
     },
     {
      "w": "begin!",
-     "t": 44.31
+     "t": 42.39
     }
    ]
   },
   {
-   "start": 67.03,
-   "end": 71.77,
+   "start": 66.55,
+   "end": 71.51,
    "en": "Jess Davey is twelve and has collected fossils since she was seven.",
    "cn": "Jess Davey 十二岁，从七岁起就开始收集化石。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "Jess",
-     "t": 67.03
+     "t": 66.55
     },
     {
      "w": "Davey",
-     "t": 67.31
+     "t": 66.89
     },
     {
      "w": "is",
-     "t": 67.83
+     "t": 67.41
     },
     {
      "w": "twelve",
-     "t": 67.97
+     "t": 67.55
     },
     {
      "w": "and",
-     "t": 68.37
+     "t": 67.93
     },
     {
      "w": "has",
-     "t": 68.79
+     "t": 68.41
     },
     {
      "w": "collected",
-     "t": 69.09
+     "t": 68.55
     },
     {
      "w": "fossils",
-     "t": 69.45
+     "t": 68.99
     },
     {
      "w": "since",
-     "t": 69.85
+     "t": 69.37
     },
     {
      "w": "she",
-     "t": 70.35
+     "t": 69.85
     },
     {
      "w": "was",
-     "t": 70.55
+     "t": 70.05
     },
     {
      "w": "seven.",
-     "t": 70.65
+     "t": 70.17
     }
    ]
   },
   {
-   "start": 71.77,
-   "end": 77.81,
+   "start": 71.51,
+   "end": 77.17,
    "en": "No corporation sent her out; this was a one-girl enterprise, powered by sharp eyes.",
-   "cn": "没有哪家公司派她带着藏宝图出发，这是一人小事业，靠的是敏锐的眼睛。",
+   "cn": "没有哪家公司派她出发；这是一人独自进行的小事业，靠的是敏锐的眼睛。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "No",
-     "t": 71.77
+     "t": 71.51
     },
     {
      "w": "corporation",
-     "t": 71.93
+     "t": 71.56
     },
     {
      "w": "sent",
-     "t": 72.21
+     "t": 71.79
     },
     {
      "w": "her",
-     "t": 72.89
+     "t": 72.51
     },
     {
      "w": "out;",
-     "t": 73.11
+     "t": 72.71
     },
     {
      "w": "this",
-     "t": 73.87
+     "t": 73.29
     },
     {
      "w": "was",
-     "t": 73.95
+     "t": 73.39
     },
     {
      "w": "a",
-     "t": 74.07
+     "t": 73.55
     },
     {
      "w": "one-girl",
-     "t": 74.19
+     "t": 73.71
     },
     {
      "w": "enterprise,",
-     "t": 74.79
+     "t": 74.27
     },
     {
      "w": "powered",
-     "t": 75.39
+     "t": 74.97
     },
     {
      "w": "by",
-     "t": 75.95
+     "t": 75.43
     },
     {
      "w": "sharp",
-     "t": 76.23
+     "t": 75.75
     },
     {
      "w": "eyes.",
-     "t": 76.57
+     "t": 76.07
     }
    ]
   },
   {
-   "start": 77.81,
-   "end": 87.87,
+   "start": 77.17,
+   "end": 86.33,
    "en": "Walking with her mother at Covehithe beach in Suffolk, she spotted a rounded, striped object, about four or five inches across.",
    "cn": "她和妈妈在萨福克的 Covehithe 海滩散步时，看见一个圆圆的、带条纹的东西，约四到五英寸宽。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "Walking",
-     "t": 77.81
+     "t": 77.17
     },
     {
      "w": "with",
-     "t": 78.43
+     "t": 77.73
     },
     {
      "w": "her",
-     "t": 78.73
+     "t": 78.05
     },
     {
      "w": "mother",
-     "t": 78.87
+     "t": 78.19
     },
     {
      "w": "at",
-     "t": 79.17
+     "t": 78.51
     },
     {
      "w": "Covehithe",
-     "t": 79.87
+     "t": 79.07
     },
     {
      "w": "beach",
-     "t": 80.29
+     "t": 79.35
     },
     {
      "w": "in",
-     "t": 80.69
+     "t": 79.65
     },
     {
      "w": "Suffolk,",
-     "t": 80.95
+     "t": 79.93
     },
     {
      "w": "she",
-     "t": 82.11
+     "t": 81.03
     },
     {
      "w": "spotted",
-     "t": 82.17
+     "t": 81.07
     },
     {
      "w": "a",
-     "t": 82.43
+     "t": 81.33
     },
     {
      "w": "rounded,",
-     "t": 82.71
+     "t": 81.59
     },
     {
      "w": "striped",
-     "t": 83.19
+     "t": 82.07
     },
     {
      "w": "object,",
-     "t": 83.89
+     "t": 82.69
     },
     {
      "w": "about",
-     "t": 84.51
+     "t": 83.43
     },
     {
      "w": "four",
-     "t": 85.15
+     "t": 83.81
     },
     {
      "w": "or",
-     "t": 85.79
+     "t": 84.43
     },
     {
      "w": "five",
-     "t": 86.01
+     "t": 84.71
     },
     {
      "w": "inches",
-     "t": 86.33
+     "t": 84.91
     },
     {
      "w": "across.",
-     "t": 86.63
+     "t": 85.19
     }
    ]
   },
   {
-   "start": 87.87,
-   "end": 92.73,
+   "start": 86.33,
+   "end": 91.57,
    "en": "It looked like an odd stone, and she nearly threw it back into the sea.",
    "cn": "它看起来像一块奇怪的石头，她差点把它扔回海里。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "It",
-     "t": 87.87
+     "t": 86.33
     },
     {
      "w": "looked",
-     "t": 88.11
+     "t": 86.79
     },
     {
      "w": "like",
-     "t": 88.25
+     "t": 86.93
     },
     {
      "w": "an",
-     "t": 88.45
+     "t": 87.15
     },
     {
      "w": "odd",
-     "t": 88.57
+     "t": 87.27
     },
     {
      "w": "stone,",
-     "t": 88.93
+     "t": 87.61
     },
     {
      "w": "and",
-     "t": 89.47
+     "t": 88.11
     },
     {
      "w": "she",
-     "t": 89.81
+     "t": 88.51
     },
     {
      "w": "nearly",
-     "t": 90.39
+     "t": 88.93
     },
     {
      "w": "threw",
-     "t": 90.61
+     "t": 89.25
     },
     {
      "w": "it",
-     "t": 91.01
+     "t": 89.61
     },
     {
      "w": "back",
-     "t": 91.21
+     "t": 89.77
     },
     {
      "w": "into",
-     "t": 91.41
+     "t": 89.95
     },
     {
      "w": "the",
-     "t": 91.63
+     "t": 90.17
     },
     {
      "w": "sea.",
-     "t": 91.81
+     "t": 90.35
     }
    ]
   },
   {
-   "start": 92.73,
-   "end": 99.79,
+   "start": 91.57,
+   "end": 98.29,
    "en": "Luckily, the cool patterns made her keep it, like a Christmas present almost returned unopened.",
    "cn": "幸好，前面的酷炫图案让她把它留了下来，就像一份差点没拆封就退回去的圣诞礼物。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "Luckily,",
-     "t": 92.73
+     "t": 91.57
     },
     {
      "w": "the",
-     "t": 93.79
+     "t": 92.25
     },
     {
      "w": "cool",
-     "t": 93.85
+     "t": 92.39
     },
     {
      "w": "patterns",
-     "t": 94.13
+     "t": 92.69
     },
     {
      "w": "made",
-     "t": 94.51
+     "t": 93.09
     },
     {
      "w": "her",
-     "t": 95.03
+     "t": 93.59
     },
     {
      "w": "keep",
-     "t": 95.11
+     "t": 93.75
     },
     {
      "w": "it,",
-     "t": 95.41
+     "t": 94.03
     },
     {
      "w": "like",
-     "t": 95.65
+     "t": 94.27
     },
     {
      "w": "a",
-     "t": 95.95
+     "t": 94.59
     },
     {
      "w": "Christmas",
-     "t": 96.11
+     "t": 94.79
     },
     {
      "w": "present",
-     "t": 96.65
+     "t": 95.31
     },
     {
      "w": "almost",
-     "t": 97.19
+     "t": 95.87
     },
     {
      "w": "returned",
-     "t": 97.49
+     "t": 96.21
     },
     {
      "w": "unopened.",
-     "t": 97.99
+     "t": 96.71
     }
    ]
   },
   {
-   "start": 99.79,
-   "end": 105.99,
+   "start": 98.29,
+   "end": 104.35,
    "en": "Her father then contacted Ben Garrod, a bone expert at the University of East Anglia.",
    "cn": "随后她的父亲联系了东英吉利大学的骨骼专家 Ben Garrod。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "Her",
-     "t": 99.79
+     "t": 98.29
     },
     {
      "w": "father",
-     "t": 99.93
+     "t": 98.41
     },
     {
      "w": "then",
-     "t": 100.23
+     "t": 98.69
     },
     {
      "w": "contacted",
-     "t": 100.49
+     "t": 99.01
     },
     {
      "w": "Ben",
-     "t": 100.97
+     "t": 99.61
     },
     {
      "w": "Garrod,",
-     "t": 101.95
+     "t": 100.5
     },
     {
      "w": "a",
-     "t": 102.43
+     "t": 100.95
     },
     {
      "w": "bone",
-     "t": 102.61
+     "t": 101.11
     },
     {
      "w": "expert",
-     "t": 102.89
+     "t": 101.37
     },
     {
      "w": "at",
-     "t": 103.27
+     "t": 101.75
     },
     {
      "w": "the",
-     "t": 103.67
+     "t": 102.17
     },
     {
      "w": "University",
-     "t": 103.79
+     "t": 102.31
     },
     {
      "w": "of",
-     "t": 104.27
+     "t": 102.85
     },
     {
      "w": "East",
-     "t": 104.59
+     "t": 103.17
     },
     {
      "w": "Anglia.",
-     "t": 104.85
+     "t": 103.33
     }
    ]
   },
   {
-   "start": 105.99,
-   "end": 117.53,
+   "start": 104.35,
+   "end": 115.95,
    "en": "Garrod rolled up his sleeves and studied the ridges: they look a little like the print from the bottom of a wellie boot, a clear clue to an elephant relative's tooth.",
    "cn": "Garrod 挽起袖子研究那些脊纹：它们看起来有点像雨靴底的印子，这是象类亲戚牙齿的明确线索。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "Garrod",
-     "t": 105.99
+     "t": 104.35
     },
     {
      "w": "rolled",
-     "t": 106.65
+     "t": 104.91
     },
     {
      "w": "up",
-     "t": 107.05
+     "t": 105.29
     },
     {
      "w": "his",
-     "t": 107.33
+     "t": 105.61
     },
     {
      "w": "sleeves",
-     "t": 107.51
+     "t": 105.79
     },
     {
      "w": "and",
-     "t": 107.77
+     "t": 106.05
     },
     {
      "w": "studied",
-     "t": 108.23
+     "t": 106.51
     },
     {
      "w": "the",
-     "t": 108.59
+     "t": 106.91
     },
     {
      "w": "ridges:",
-     "t": 108.85
+     "t": 107.19
     },
     {
      "w": "they",
-     "t": 109.79
+     "t": 108.07
     },
     {
      "w": "look",
-     "t": 110.15
+     "t": 108.43
     },
     {
      "w": "a",
-     "t": 110.33
+     "t": 108.59
     },
     {
      "w": "little",
-     "t": 110.47
+     "t": 108.75
     },
     {
      "w": "like",
-     "t": 110.79
+     "t": 109.03
     },
     {
      "w": "the",
-     "t": 111.05
+     "t": 109.33
     },
     {
      "w": "print",
-     "t": 111.21
+     "t": 109.51
     },
     {
      "w": "from",
-     "t": 111.53
+     "t": 109.83
     },
     {
      "w": "the",
-     "t": 111.85
+     "t": 110.17
     },
     {
      "w": "bottom",
-     "t": 111.99
+     "t": 110.31
     },
     {
      "w": "of",
-     "t": 112.35
+     "t": 110.67
     },
     {
      "w": "a",
-     "t": 112.53
+     "t": 110.87
     },
     {
      "w": "wellie",
-     "t": 112.84
+     "t": 110.95
     },
     {
      "w": "boot,",
-     "t": 113.07
+     "t": 111.41
     },
     {
      "w": "a",
-     "t": 113.65
+     "t": 112.15
     },
     {
      "w": "clear",
-     "t": 113.77
+     "t": 112.39
     },
     {
      "w": "clue",
-     "t": 114.21
+     "t": 112.73
     },
     {
      "w": "to",
-     "t": 114.61
+     "t": 113.09
     },
     {
      "w": "an",
-     "t": 114.95
+     "t": 113.43
     },
     {
      "w": "elephant",
-     "t": 115.13
+     "t": 113.59
     },
     {
      "w": "relative's",
-     "t": 115.59
+     "t": 114.05
     },
     {
      "w": "tooth.",
-     "t": 116.35
+     "t": 114.87
     }
    ]
   },
   {
-   "start": 117.53,
-   "end": 129.87,
-   "en": "On the basis of those ridges, experts classify it as a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived.",
-   "cn": "专家们以这些脊纹为依据，把它归类为步氏猛犸的牙齿，它是猛犸象的祖先，也是有史以来最大的猛犸之一。",
+   "start": 115.95,
+   "end": 128.57,
+   "en": "On the basis of those ridges, experts believe it is most likely a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived.",
+   "cn": "专家们以这些脊纹为依据，认为它很可能是步氏猛犸的牙齿；步氏猛犸是猛犸象的祖先，也是有史以来最大的猛犸之一。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "On",
-     "t": 117.53
+     "t": 115.95
     },
     {
      "w": "the",
-     "t": 117.91
+     "t": 116.29
     },
     {
      "w": "basis",
-     "t": 118.01
+     "t": 116.39
     },
     {
      "w": "of",
-     "t": 118.25
+     "t": 116.79
     },
     {
      "w": "those",
-     "t": 118.51
+     "t": 117.05
     },
     {
      "w": "ridges,",
-     "t": 118.73
+     "t": 117.21
     },
     {
      "w": "experts",
-     "t": 119.69
+     "t": 118.03
     },
     {
-     "w": "classify",
-     "t": 120.15
+     "w": "believe",
+     "t": 118.33
     },
     {
      "w": "it",
-     "t": 120.77
+     "t": 118.91
     },
     {
-     "w": "as",
-     "t": 121.15
+     "w": "is",
+     "t": 119.13
+    },
+    {
+     "w": "most",
+     "t": 119.27
+    },
+    {
+     "w": "likely",
+     "t": 119.65
     },
     {
      "w": "a",
-     "t": 121.33
+     "t": 120.29
     },
     {
      "w": "tooth",
-     "t": 121.41
+     "t": 120.49
     },
     {
      "w": "from",
-     "t": 121.75
+     "t": 120.73
     },
     {
      "w": "a",
-     "t": 122.19
+     "t": 121.11
     },
     {
      "w": "steppe",
-     "t": 122.52
+     "t": 121.48
     },
     {
      "w": "mammoth,",
-     "t": 122.73
+     "t": 121.69
     },
     {
      "w": "an",
-     "t": 124.01
+     "t": 122.17
     },
     {
      "w": "ancestor",
-     "t": 124.07
+     "t": 123.15
     },
     {
      "w": "of",
-     "t": 124.65
+     "t": 123.65
     },
     {
      "w": "the",
-     "t": 125.01
+     "t": 124.01
     },
     {
      "w": "woolly",
-     "t": 125.11
+     "t": 124.11
     },
     {
      "w": "mammoth",
-     "t": 125.49
+     "t": 124.49
     },
     {
      "w": "and",
-     "t": 126.19
+     "t": 124.73
     },
     {
      "w": "one",
-     "t": 126.21
+     "t": 125.21
     },
     {
      "w": "of",
-     "t": 126.73
+     "t": 125.55
     },
     {
      "w": "the",
-     "t": 126.83
+     "t": 125.65
     },
     {
      "w": "largest",
-     "t": 126.95
+     "t": 125.77
     },
     {
      "w": "mammoths",
-     "t": 127.51
+     "t": 126.25
     },
     {
      "w": "that",
-     "t": 128.11
+     "t": 126.91
     },
     {
      "w": "ever",
-     "t": 128.31
+     "t": 127.09
     },
     {
      "w": "lived.",
-     "t": 128.65
+     "t": 127.29
     }
    ]
   },
   {
-   "start": 129.87,
-   "end": 134.45,
+   "start": 128.57,
+   "end": 132.67,
    "en": "An adult male stood about four metres tall at the shoulder.",
    "cn": "成年雄性肩高约四米。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "An",
-     "t": 129.87
+     "t": 128.57
     },
     {
      "w": "adult",
-     "t": 130.09
+     "t": 128.69
     },
     {
      "w": "male",
-     "t": 130.33
+     "t": 128.95
     },
     {
      "w": "stood",
-     "t": 130.65
+     "t": 129.27
     },
     {
      "w": "about",
-     "t": 131.11
+     "t": 129.67
     },
     {
      "w": "four",
-     "t": 131.37
+     "t": 129.93
     },
     {
      "w": "metres",
-     "t": 132.11
+     "t": 130.58
     },
     {
      "w": "tall",
-     "t": 132.33
+     "t": 130.77
     },
     {
      "w": "at",
-     "t": 132.79
+     "t": 131.21
     },
     {
      "w": "the",
-     "t": 133.05
+     "t": 131.43
     },
     {
      "w": "shoulder.",
-     "t": 133.13
+     "t": 131.53
     }
    ]
   },
   {
-   "start": 134.45,
-   "end": 143.93,
+   "start": 132.67,
+   "end": 141.91,
    "en": "Fossils like this in the region are usually around seven hundred thousand years old, so Jess had acquired a piece of the Ice Age.",
-   "cn": "该地区这类化石通常约有七十万年，所以 Jess 得到了一块冰河时代的碎片。",
+   "cn": "这一地区同类化石通常约七十万年，所以 Jess 得到了一块冰河时代的碎片。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "Fossils",
-     "t": 134.45
+     "t": 132.67
     },
     {
      "w": "like",
-     "t": 134.91
+     "t": 133.13
     },
     {
      "w": "this",
-     "t": 135.13
+     "t": 133.33
     },
     {
      "w": "in",
-     "t": 135.37
+     "t": 133.59
     },
     {
      "w": "the",
-     "t": 135.59
+     "t": 133.83
     },
     {
      "w": "region",
-     "t": 135.71
+     "t": 133.95
     },
     {
      "w": "are",
-     "t": 136.03
+     "t": 134.31
     },
     {
      "w": "usually",
-     "t": 136.29
+     "t": 134.77
     },
     {
      "w": "around",
-     "t": 136.83
+     "t": 135.37
     },
     {
      "w": "seven",
-     "t": 137.63
+     "t": 136.24
     },
     {
      "w": "hundred",
-     "t": 138.07
+     "t": 136.68
     },
     {
      "w": "thousand",
-     "t": 138.51
+     "t": 137.12
     },
     {
      "w": "years",
-     "t": 138.95
+     "t": 137.57
     },
     {
      "w": "old,",
-     "t": 139.25
+     "t": 137.85
     },
     {
      "w": "so",
-     "t": 139.81
+     "t": 138.43
     },
     {
      "w": "Jess",
-     "t": 139.97
+     "t": 138.57
     },
     {
      "w": "had",
-     "t": 140.73
+     "t": 139.29
     },
     {
      "w": "acquired",
-     "t": 141.09
+     "t": 139.57
     },
     {
      "w": "a",
-     "t": 141.45
+     "t": 139.69
     },
     {
      "w": "piece",
-     "t": 141.55
+     "t": 139.74
     },
     {
      "w": "of",
-     "t": 141.89
+     "t": 140.37
     },
     {
      "w": "the",
-     "t": 142.07
+     "t": 140.55
     },
     {
      "w": "Ice",
-     "t": 142.21
+     "t": 140.65
     },
     {
      "w": "Age.",
-     "t": 142.51
+     "t": 140.89
     }
    ]
   },
   {
-   "start": 143.93,
-   "end": 153.05,
-   "en": "The team even extracted tiny DNA fragments, but seawater had broken them down, so the results were ambiguous.",
-   "cn": "团队甚至提取出了微小的 DNA 片段，但海水已把它们破坏了，所以结果并不明确。",
+   "start": 141.91,
+   "end": 150.01,
+   "en": "The team extracted some genetic material, but ancient DNA is fragile and seawater can speed up its breakdown.",
+   "cn": "团队提取出了一些遗传物质，但古 DNA 很脆弱，海水会加速它的分解。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "The",
-     "t": 143.93
+     "t": 141.91
     },
     {
      "w": "team",
-     "t": 144.03
-    },
-    {
-     "w": "even",
-     "t": 144.23
+     "t": 142.29
     },
     {
      "w": "extracted",
-     "t": 144.55
+     "t": 142.53
     },
     {
-     "w": "tiny",
-     "t": 145.09
+     "w": "some",
+     "t": 142.87
     },
     {
-     "w": "DNA",
-     "t": 145.81
+     "w": "genetic",
+     "t": 143.55
     },
     {
-     "w": "fragments,",
-     "t": 146.29
+     "w": "material,",
+     "t": 143.93
     },
     {
      "w": "but",
-     "t": 147.45
+     "t": 144.93
+    },
+    {
+     "w": "ancient",
+     "t": 144.99
+    },
+    {
+     "w": "DNA",
+     "t": 145.71
+    },
+    {
+     "w": "is",
+     "t": 146.21
+    },
+    {
+     "w": "fragile",
+     "t": 146.67
+    },
+    {
+     "w": "and",
+     "t": 147.71
     },
     {
      "w": "seawater",
-     "t": 148.06
+     "t": 147.77
     },
     {
-     "w": "had",
+     "w": "can",
      "t": 148.61
     },
     {
-     "w": "broken",
-     "t": 148.85
+     "w": "speed",
+     "t": 148.89
     },
     {
-     "w": "them",
-     "t": 149.15
+     "w": "up",
+     "t": 149.29
     },
     {
-     "w": "down,",
-     "t": 149.45
+     "w": "its",
+     "t": 149.55
     },
     {
-     "w": "so",
-     "t": 150.09
-    },
-    {
-     "w": "the",
-     "t": 150.21
-    },
-    {
-     "w": "results",
-     "t": 150.57
-    },
-    {
-     "w": "were",
-     "t": 150.89
-    },
-    {
-     "w": "ambiguous.",
-     "t": 151.17
+     "w": "breakdown.",
+     "t": 149.73
     }
    ]
   },
   {
-   "start": 153.05,
-   "end": 154.99,
+   "start": 150.01,
+   "end": 153.63,
+   "en": "The results were ambiguous.",
+   "cn": "结果并不明确。",
+   "title": "海滩猛犸牙",
+   "words": [
+    {
+     "w": "The",
+     "t": 150.01
+    },
+    {
+     "w": "results",
+     "t": 150.83
+    },
+    {
+     "w": "were",
+     "t": 151.41
+    },
+    {
+     "w": "ambiguous.",
+     "t": 151.79
+    }
+   ]
+  },
+  {
+   "start": 153.63,
+   "end": 155.33,
    "en": "What did Jess accomplish?",
    "cn": "Jess 完成了什么？",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "What",
-     "t": 153.05
+     "t": 153.63
     },
     {
      "w": "did",
-     "t": 153.19
+     "t": 153.77
     },
     {
      "w": "Jess",
-     "t": 153.33
+     "t": 153.85
     },
     {
      "w": "accomplish?",
-     "t": 153.53
+     "t": 154.05
     }
    ]
   },
   {
-   "start": 154.99,
-   "end": 163.81,
-   "en": "She kept the stone others might have skipped across the waves, and plans to put it on a shelf — the world's oldest souvenir.",
-   "cn": "她留下了别人可能会打水漂扔掉的那块石头，还打算把它放在架子上——这是世界上最古老的纪念品。",
+   "start": 155.33,
+   "end": 164.05,
+   "en": "She kept the stone others might have skipped across the waves, and plans to put it on a shelf — a very ancient souvenir.",
+   "cn": "她留下了别人可能会打水漂扔掉的那块石头，还打算把它放在架子上——一件非常古老的纪念品。",
    "title": "海滩猛犸牙",
    "words": [
     {
      "w": "She",
-     "t": 154.99
+     "t": 155.33
     },
     {
      "w": "kept",
-     "t": 155.13
+     "t": 155.49
     },
     {
      "w": "the",
-     "t": 155.43
+     "t": 155.73
     },
     {
      "w": "stone",
-     "t": 155.69
+     "t": 155.99
     },
     {
      "w": "others",
-     "t": 156.01
+     "t": 156.31
     },
     {
      "w": "might",
-     "t": 156.53
-    },
-    {
-     "w": "have",
      "t": 156.85
     },
     {
-     "w": "skipped",
-     "t": 156.99
+     "w": "have",
+     "t": 157.21
     },
     {
-     "w": "across",
+     "w": "skipped",
      "t": 157.35
     },
     {
+     "w": "across",
+     "t": 157.67
+    },
+    {
      "w": "the",
-     "t": 157.75
+     "t": 158.11
     },
     {
      "w": "waves,",
-     "t": 158.03
+     "t": 158.35
     },
     {
      "w": "and",
-     "t": 158.29
+     "t": 158.61
     },
     {
      "w": "plans",
-     "t": 159.13
+     "t": 159.03
     },
     {
      "w": "to",
-     "t": 159.35
+     "t": 159.71
     },
     {
      "w": "put",
-     "t": 159.65
+     "t": 160.09
     },
     {
      "w": "it",
-     "t": 160.01
+     "t": 160.45
     },
     {
      "w": "on",
-     "t": 160.11
+     "t": 160.57
     },
     {
      "w": "a",
-     "t": 160.27
+     "t": 160.69
     },
     {
      "w": "shelf",
-     "t": 160.39
+     "t": 160.79
     },
     {
      "w": "—",
-     "t": 160.73
+     "t": 161.09
     },
     {
-     "w": "the",
-     "t": 161.39
+     "w": "a",
+     "t": 161.73
     },
     {
-     "w": "world's",
-     "t": 161.49
+     "w": "very",
+     "t": 161.77
     },
     {
-     "w": "oldest",
-     "t": 162.03
+     "w": "ancient",
+     "t": 162.29
     },
     {
      "w": "souvenir.",
-     "t": 162.63
+     "t": 162.89
     }
    ]
   },
   {
-   "start": 182.03,
-   "end": 190.23,
+   "start": 188.11,
+   "end": 196.77,
    "en": "Now travel to Malaysian Borneo's tropical forests, where the stars are smaller and considerably creepier.",
    "cn": "现在前往马来西亚婆罗洲的热带森林，那里的主角更小，也明显更吓人。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Now",
-     "t": 182.03
+     "t": 188.11
     },
     {
      "w": "travel",
-     "t": 182.27
+     "t": 188.37
     },
     {
      "w": "to",
-     "t": 182.65
+     "t": 188.81
     },
     {
      "w": "Malaysian",
-     "t": 183.38
+     "t": 189.07
     },
     {
      "w": "Borneo's",
-     "t": 183.43
+     "t": 189.41
     },
     {
      "w": "tropical",
-     "t": 184.15
+     "t": 190.45
     },
     {
      "w": "forests,",
-     "t": 184.43
+     "t": 190.79
     },
     {
      "w": "where",
-     "t": 185.31
+     "t": 191.61
     },
     {
      "w": "the",
-     "t": 185.67
+     "t": 192.15
     },
     {
      "w": "stars",
-     "t": 185.91
+     "t": 192.37
     },
     {
      "w": "are",
-     "t": 186.19
+     "t": 192.79
     },
     {
      "w": "smaller",
-     "t": 186.55
+     "t": 193.07
     },
     {
      "w": "and",
-     "t": 187.03
+     "t": 193.49
     },
     {
      "w": "considerably",
-     "t": 187.57
+     "t": 194.07
     },
     {
      "w": "creepier.",
-     "t": 188.35
+     "t": 195.01
     }
    ]
   },
   {
-   "start": 190.23,
-   "end": 197.77,
-   "en": "A fungus called Ophiocordyceps unilateralis infects worker ants and takes over their behaviour.",
-   "cn": "一种叫 Ophiocordyceps unilateralis 的真菌感染工蚁，并接管它们的行为。",
+   "start": 196.77,
+   "end": 206.35,
+   "en": "A group of fungi called Ophiocordyceps, the zombie-ant fungi, infect worker ants and take over their behaviour.",
+   "cn": "一类叫 Ophiocordyceps 的真菌——僵尸蚂蚁真菌——感染工蚁，并接管它们的行为。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "A",
-     "t": 190.23
+     "t": 196.77
     },
     {
-     "w": "fungus",
-     "t": 190.25
+     "w": "group",
+     "t": 196.85
+    },
+    {
+     "w": "of",
+     "t": 197.03
+    },
+    {
+     "w": "fungi",
+     "t": 197.19
     },
     {
      "w": "called",
-     "t": 190.47
+     "t": 197.49
     },
     {
-     "w": "Ophiocordyceps",
-     "t": 191.88
+     "w": "Ophiocordyceps,",
+     "t": 199.12
     },
     {
-     "w": "unilateralis",
-     "t": 192.69
+     "w": "the",
+     "t": 200.05
     },
     {
-     "w": "infects",
-     "t": 193.81
+     "w": "zombie-ant",
+     "t": 200.21
+    },
+    {
+     "w": "fungi,",
+     "t": 201.31
+    },
+    {
+     "w": "infect",
+     "t": 202.41
     },
     {
      "w": "worker",
-     "t": 194.47
+     "t": 202.85
     },
     {
      "w": "ants",
-     "t": 194.75
+     "t": 203.29
     },
     {
      "w": "and",
-     "t": 195.25
+     "t": 203.79
     },
     {
-     "w": "takes",
-     "t": 195.49
+     "w": "take",
+     "t": 204.05
     },
     {
      "w": "over",
-     "t": 195.83
+     "t": 204.43
     },
     {
      "w": "their",
-     "t": 196.17
+     "t": 204.79
     },
     {
      "w": "behaviour.",
-     "t": 197.05
+     "t": 205.66
     }
    ]
   },
   {
-   "start": 197.77,
-   "end": 209.62,
+   "start": 206.35,
+   "end": 217.57,
    "en": "The fungus makes the ant climb up and fasten its jaws onto a leaf, so the dead ant stays attached long after other small creatures have fallen away.",
    "cn": "这种真菌让蚂蚁爬上去，把下颚紧紧咬在叶子上，所以死去的蚂蚁在其他小生物早已掉下去之后，仍然附着在上面。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "The",
-     "t": 197.77
+     "t": 206.35
     },
     {
      "w": "fungus",
-     "t": 197.83
+     "t": 206.45
     },
     {
      "w": "makes",
-     "t": 198.09
+     "t": 206.75
     },
     {
      "w": "the",
-     "t": 198.51
+     "t": 207.07
     },
     {
      "w": "ant",
-     "t": 198.73
+     "t": 207.31
     },
     {
      "w": "climb",
-     "t": 198.97
+     "t": 207.65
     },
     {
      "w": "up",
-     "t": 199.45
+     "t": 208.07
     },
     {
      "w": "and",
-     "t": 199.87
+     "t": 208.53
     },
     {
      "w": "fasten",
-     "t": 200.13
+     "t": 208.79
     },
     {
      "w": "its",
-     "t": 200.85
+     "t": 209.73
     },
     {
      "w": "jaws",
-     "t": 200.99
+     "t": 209.87
     },
     {
      "w": "onto",
-     "t": 201.31
+     "t": 210.19
     },
     {
      "w": "a",
-     "t": 201.75
+     "t": 210.57
     },
     {
      "w": "leaf,",
-     "t": 201.99
+     "t": 210.79
     },
     {
      "w": "so",
-     "t": 202.21
+     "t": 211.79
     },
     {
      "w": "the",
-     "t": 203.11
+     "t": 211.93
     },
     {
      "w": "dead",
-     "t": 203.25
+     "t": 212.23
     },
     {
      "w": "ant",
-     "t": 203.51
+     "t": 212.49
     },
     {
      "w": "stays",
-     "t": 203.89
+     "t": 212.77
     },
     {
      "w": "attached",
-     "t": 204.41
+     "t": 213.17
     },
     {
      "w": "long",
-     "t": 204.95
+     "t": 213.59
     },
     {
      "w": "after",
-     "t": 205.55
+     "t": 214.11
     },
     {
      "w": "other",
-     "t": 206.17
+     "t": 214.73
     },
     {
      "w": "small",
-     "t": 206.51
+     "t": 215.05
     },
     {
      "w": "creatures",
-     "t": 206.83
+     "t": 215.39
     },
     {
      "w": "have",
-     "t": 207.17
+     "t": 215.75
     },
     {
      "w": "fallen",
-     "t": 207.61
+     "t": 216.15
     },
     {
      "w": "away.",
-     "t": 207.95
+     "t": 216.49
     }
    ]
   },
   {
-   "start": 209.62,
-   "end": 212.03,
+   "start": 217.57,
+   "end": 220.53,
    "en": "Scientists call this the death grip.",
    "cn": "科学家称之为死亡之咬。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Scientists",
-     "t": 209.62
+     "t": 217.57
     },
     {
      "w": "call",
-     "t": 209.67
+     "t": 218.03
     },
     {
      "w": "this",
-     "t": 210.13
+     "t": 218.53
     },
     {
      "w": "the",
-     "t": 210.35
+     "t": 218.73
     },
     {
      "w": "death",
-     "t": 210.67
+     "t": 219.01
     },
     {
      "w": "grip.",
-     "t": 211.05
+     "t": 219.45
     }
    ]
   },
   {
-   "start": 212.03,
-   "end": 224.97,
+   "start": 220.53,
+   "end": 232.87,
    "en": "Then a stalk bursts from the ant's head and releases spores, starting the spooky cycle again — a horror film for us, a clever way to spread for the fungus.",
    "cn": "然后一根柄从蚂蚁头上冒出来并释放孢子，开启这轮吓人的循环——对我们来说是恐怖片，对真菌来说却是聪明的传播方式。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Then",
-     "t": 212.03
-    },
-    {
-     "w": "a",
-     "t": 212.57
-    },
-    {
-     "w": "stalk",
-     "t": 212.81
-    },
-    {
-     "w": "bursts",
-     "t": 213.31
-    },
-    {
-     "w": "from",
-     "t": 213.83
-    },
-    {
-     "w": "the",
-     "t": 214.27
-    },
-    {
-     "w": "ant's",
-     "t": 214.41
-    },
-    {
-     "w": "head",
-     "t": 214.79
-    },
-    {
-     "w": "and",
-     "t": 215.07
-    },
-    {
-     "w": "releases",
-     "t": 215.29
-    },
-    {
-     "w": "spores,",
-     "t": 215.67
-    },
-    {
-     "w": "starting",
-     "t": 216.33
-    },
-    {
-     "w": "the",
-     "t": 217.31
-    },
-    {
-     "w": "spooky",
-     "t": 217.53
-    },
-    {
-     "w": "cycle",
-     "t": 218.01
-    },
-    {
-     "w": "again",
-     "t": 218.51
-    },
-    {
-     "w": "—",
-     "t": 218.87
-    },
-    {
-     "w": "a",
-     "t": 219.75
-    },
-    {
-     "w": "horror",
-     "t": 219.85
-    },
-    {
-     "w": "film",
-     "t": 220.13
-    },
-    {
-     "w": "for",
      "t": 220.53
     },
     {
-     "w": "us,",
-     "t": 220.83
-    },
-    {
      "w": "a",
-     "t": 221.59
+     "t": 220.81
     },
     {
-     "w": "clever",
-     "t": 221.79
+     "w": "stalk",
+     "t": 221.09
     },
     {
-     "w": "way",
-     "t": 222.07
+     "w": "bursts",
+     "t": 221.57
     },
     {
-     "w": "to",
-     "t": 222.47
-    },
-    {
-     "w": "spread",
-     "t": 222.57
-    },
-    {
-     "w": "for",
-     "t": 222.97
+     "w": "from",
+     "t": 222.05
     },
     {
      "w": "the",
-     "t": 223.29
+     "t": 222.47
+    },
+    {
+     "w": "ant's",
+     "t": 222.61
+    },
+    {
+     "w": "head",
+     "t": 223.01
+    },
+    {
+     "w": "and",
+     "t": 223.31
+    },
+    {
+     "w": "releases",
+     "t": 223.51
+    },
+    {
+     "w": "spores,",
+     "t": 223.89
+    },
+    {
+     "w": "starting",
+     "t": 225.11
+    },
+    {
+     "w": "the",
+     "t": 225.45
+    },
+    {
+     "w": "spooky",
+     "t": 225.67
+    },
+    {
+     "w": "cycle",
+     "t": 226.17
+    },
+    {
+     "w": "again",
+     "t": 226.69
+    },
+    {
+     "w": "—",
+     "t": 227.05
+    },
+    {
+     "w": "a",
+     "t": 227.85
+    },
+    {
+     "w": "horror",
+     "t": 227.93
+    },
+    {
+     "w": "film",
+     "t": 228.21
+    },
+    {
+     "w": "for",
+     "t": 228.55
+    },
+    {
+     "w": "us,",
+     "t": 228.87
+    },
+    {
+     "w": "a",
+     "t": 229.65
+    },
+    {
+     "w": "clever",
+     "t": 229.85
+    },
+    {
+     "w": "way",
+     "t": 230.13
+    },
+    {
+     "w": "to",
+     "t": 230.57
+    },
+    {
+     "w": "spread",
+     "t": 230.69
+    },
+    {
+     "w": "for",
+     "t": 231.13
+    },
+    {
+     "w": "the",
+     "t": 231.47
     },
     {
      "w": "fungus.",
-     "t": 223.41
+     "t": 231.59
     }
    ]
   },
   {
-   "start": 224.97,
-   "end": 230.45,
+   "start": 232.87,
+   "end": 238.69,
    "en": "Researchers checked three forest patches seven times over ten months.",
    "cn": "研究者在十个月里检查了三块森林样地七次。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Researchers",
-     "t": 224.97
+     "t": 232.87
     },
     {
      "w": "checked",
-     "t": 225.55
+     "t": 233.43
     },
     {
      "w": "three",
-     "t": 226.05
+     "t": 233.91
     },
     {
      "w": "forest",
-     "t": 226.59
+     "t": 234.53
     },
     {
      "w": "patches",
-     "t": 227.05
+     "t": 235.05
     },
     {
      "w": "seven",
-     "t": 227.45
+     "t": 235.43
     },
     {
      "w": "times",
-     "t": 228.09
+     "t": 236.13
     },
     {
      "w": "over",
-     "t": 228.63
+     "t": 236.75
     },
     {
      "w": "ten",
-     "t": 228.99
+     "t": 237.11
     },
     {
      "w": "months.",
-     "t": 229.37
+     "t": 237.51
     }
    ]
   },
   {
-   "start": 230.45,
-   "end": 238.29,
+   "start": 238.69,
+   "end": 246.67,
    "en": "Over sixty percent of infected specimens were ants; the rest included beetles, flies and spiders.",
    "cn": "受感染标本中超过百分之六十是蚂蚁，其余包括甲虫、苍蝇和蜘蛛。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Over",
-     "t": 230.45
+     "t": 238.69
     },
     {
      "w": "sixty",
-     "t": 230.61
+     "t": 238.89
     },
     {
      "w": "percent",
-     "t": 231.42
+     "t": 239.73
     },
     {
      "w": "of",
-     "t": 231.75
+     "t": 240.05
     },
     {
      "w": "infected",
-     "t": 232.01
+     "t": 240.31
     },
     {
      "w": "specimens",
-     "t": 232.35
+     "t": 240.67
     },
     {
      "w": "were",
-     "t": 232.91
+     "t": 241.19
     },
     {
      "w": "ants;",
-     "t": 233.35
+     "t": 241.63
     },
     {
      "w": "the",
-     "t": 234.47
+     "t": 242.59
     },
     {
      "w": "rest",
-     "t": 234.53
+     "t": 242.73
     },
     {
      "w": "included",
-     "t": 234.71
+     "t": 242.89
     },
     {
      "w": "beetles,",
-     "t": 235.19
+     "t": 243.39
     },
     {
      "w": "flies",
-     "t": 236.25
+     "t": 244.49
     },
     {
      "w": "and",
-     "t": 237.01
+     "t": 245.25
     },
     {
      "w": "spiders.",
-     "t": 237.03
+     "t": 245.27
     }
    ]
   },
   {
-   "start": 238.29,
-   "end": 249.05,
+   "start": 246.67,
+   "end": 258.09,
    "en": "Many cadavers were still there after ten months, and ants stayed longer than the others, perhaps because that desperate bite kept them fixed in place.",
-   "cn": "许多尸体十个月后还在那里，蚂蚁比其他动物停留得更久，也许是因为那绝望的一咬把它们固定在了原地。",
+   "cn": "研究者发现，部分尸体在十个月后还附着在植物上，蚂蚁比其他动物停留得更久，也许是因为那绝望的一咬把它们固定在了原地，但这还没有被证明是唯一原因。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Many",
-     "t": 238.29
+     "t": 246.67
     },
     {
      "w": "cadavers",
-     "t": 238.65
+     "t": 246.99
     },
     {
      "w": "were",
-     "t": 239.43
-    },
-    {
-     "w": "still",
-     "t": 239.63
-    },
-    {
-     "w": "there",
-     "t": 240.01
-    },
-    {
-     "w": "after",
-     "t": 240.35
-    },
-    {
-     "w": "ten",
-     "t": 240.69
-    },
-    {
-     "w": "months,",
-     "t": 241.19
-    },
-    {
-     "w": "and",
-     "t": 241.49
-    },
-    {
-     "w": "ants",
-     "t": 242.33
-    },
-    {
-     "w": "stayed",
-     "t": 242.57
-    },
-    {
-     "w": "longer",
-     "t": 243.03
-    },
-    {
-     "w": "than",
-     "t": 243.43
-    },
-    {
-     "w": "the",
-     "t": 243.81
-    },
-    {
-     "w": "others,",
-     "t": 243.93
-    },
-    {
-     "w": "perhaps",
-     "t": 244.75
-    },
-    {
-     "w": "because",
-     "t": 245.05
-    },
-    {
-     "w": "that",
-     "t": 245.41
-    },
-    {
-     "w": "desperate",
-     "t": 245.67
-    },
-    {
-     "w": "bite",
-     "t": 246.27
-    },
-    {
-     "w": "kept",
-     "t": 246.65
-    },
-    {
-     "w": "them",
-     "t": 247.09
-    },
-    {
-     "w": "fixed",
-     "t": 247.33
-    },
-    {
-     "w": "in",
      "t": 247.67
     },
     {
+     "w": "still",
+     "t": 247.91
+    },
+    {
+     "w": "there",
+     "t": 248.35
+    },
+    {
+     "w": "after",
+     "t": 248.69
+    },
+    {
+     "w": "ten",
+     "t": 249.05
+    },
+    {
+     "w": "months,",
+     "t": 249.57
+    },
+    {
+     "w": "and",
+     "t": 249.87
+    },
+    {
+     "w": "ants",
+     "t": 250.23
+    },
+    {
+     "w": "stayed",
+     "t": 251.07
+    },
+    {
+     "w": "longer",
+     "t": 251.45
+    },
+    {
+     "w": "than",
+     "t": 251.87
+    },
+    {
+     "w": "the",
+     "t": 252.25
+    },
+    {
+     "w": "others,",
+     "t": 252.39
+    },
+    {
+     "w": "perhaps",
+     "t": 253.29
+    },
+    {
+     "w": "because",
+     "t": 253.67
+    },
+    {
+     "w": "that",
+     "t": 254.07
+    },
+    {
+     "w": "desperate",
+     "t": 254.41
+    },
+    {
+     "w": "bite",
+     "t": 255.19
+    },
+    {
+     "w": "kept",
+     "t": 255.57
+    },
+    {
+     "w": "them",
+     "t": 256.01
+    },
+    {
+     "w": "fixed",
+     "t": 256.25
+    },
+    {
+     "w": "in",
+     "t": 256.63
+    },
+    {
      "w": "place.",
-     "t": 247.97
+     "t": 256.95
     }
    ]
   },
   {
-   "start": 249.05,
-   "end": 252.37,
+   "start": 258.09,
+   "end": 260.97,
    "en": "Higher up, they lasted longer too.",
    "cn": "位置越高，它们停留得也越久。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Higher",
-     "t": 249.05
+     "t": 258.09
     },
     {
      "w": "up,",
-     "t": 249.59
+     "t": 258.49
     },
     {
      "w": "they",
-     "t": 250.13
+     "t": 258.95
     },
     {
      "w": "lasted",
-     "t": 250.27
+     "t": 259.09
     },
     {
      "w": "longer",
-     "t": 250.57
+     "t": 259.35
     },
     {
      "w": "too.",
-     "t": 251.05
+     "t": 259.83
     }
    ]
   },
   {
-   "start": 252.37,
-   "end": 257.13,
+   "start": 260.97,
+   "end": 266.05,
    "en": "The corpses often appeared in clusters, nicknamed graveyards.",
    "cn": "尸体常常成簇出现，被昵称为墓地。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "The",
-     "t": 252.37
+     "t": 260.97
     },
     {
      "w": "corpses",
-     "t": 252.47
+     "t": 261.09
     },
     {
      "w": "often",
-     "t": 252.75
+     "t": 261.51
     },
     {
      "w": "appeared",
-     "t": 253.47
+     "t": 262.13
     },
     {
      "w": "in",
-     "t": 253.83
+     "t": 262.49
     },
     {
      "w": "clusters,",
-     "t": 254.07
+     "t": 262.73
     },
     {
      "w": "nicknamed",
-     "t": 255.11
+     "t": 263.85
     },
     {
      "w": "graveyards.",
-     "t": 255.27
+     "t": 264.07
     }
    ]
   },
   {
-   "start": 257.13,
-   "end": 265.05,
-   "en": "Nobody knows yet whether the fungi keep producing spores all that time; nothing about the answer is automatic.",
-   "cn": "没人知道真菌是否全程都在产生孢子，这个问题的答案一点也不自动。",
+   "start": 266.05,
+   "end": 275.59,
+   "en": "Nobody knows yet whether the fungi keep producing spores all that time; we cannot assume that spore production is automatic.",
+   "cn": "没人知道真菌是否全程都在产生孢子；我们不能想当然地认为产孢子是自动发生的。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Nobody",
-     "t": 257.13
+     "t": 266.05
     },
     {
      "w": "knows",
-     "t": 257.53
+     "t": 266.51
     },
     {
      "w": "yet",
-     "t": 257.85
+     "t": 266.85
     },
     {
      "w": "whether",
-     "t": 258.25
+     "t": 267.23
     },
     {
      "w": "the",
-     "t": 258.57
+     "t": 267.51
     },
     {
      "w": "fungi",
-     "t": 258.77
+     "t": 267.75
     },
     {
      "w": "keep",
-     "t": 259.05
+     "t": 267.97
     },
     {
      "w": "producing",
-     "t": 259.61
+     "t": 268.61
     },
     {
      "w": "spores",
-     "t": 260.03
+     "t": 269.01
     },
     {
      "w": "all",
-     "t": 260.51
+     "t": 269.51
     },
     {
      "w": "that",
-     "t": 261.19
+     "t": 270.23
     },
     {
      "w": "time;",
-     "t": 261.39
+     "t": 270.43
     },
     {
-     "w": "nothing",
-     "t": 262.51
+     "w": "we",
+     "t": 271.19
     },
     {
-     "w": "about",
-     "t": 262.89
+     "w": "cannot",
+     "t": 271.63
     },
     {
-     "w": "the",
-     "t": 263.27
+     "w": "assume",
+     "t": 272.01
     },
     {
-     "w": "answer",
-     "t": 263.45
+     "w": "that",
+     "t": 272.55
+    },
+    {
+     "w": "spore",
+     "t": 272.87
+    },
+    {
+     "w": "production",
+     "t": 273.41
     },
     {
      "w": "is",
-     "t": 263.77
+     "t": 273.73
     },
     {
      "w": "automatic.",
-     "t": 264.01
+     "t": 274.13
     }
    ]
   },
   {
-   "start": 265.05,
-   "end": 274.86,
+   "start": 275.59,
+   "end": 285.37,
    "en": "Still, a crowd of zombie ants may not mean a huge new outbreak — just old ones that are extremely good at hanging on.",
    "cn": "不过，一群僵尸蚂蚁未必意味着一次大规模的新暴发——只是旧的那些特别擅长抓紧不放。",
    "title": "僵尸蚂蚁",
    "words": [
     {
      "w": "Still,",
-     "t": 265.05
+     "t": 275.59
     },
     {
      "w": "a",
-     "t": 266.03
+     "t": 276.29
     },
     {
      "w": "crowd",
-     "t": 266.39
+     "t": 276.57
     },
     {
      "w": "of",
-     "t": 266.69
+     "t": 276.91
     },
     {
      "w": "zombie",
-     "t": 266.89
+     "t": 277.17
     },
     {
      "w": "ants",
-     "t": 267.13
+     "t": 277.39
     },
     {
      "w": "may",
-     "t": 267.69
+     "t": 278.01
     },
     {
      "w": "not",
-     "t": 268.21
+     "t": 278.47
     },
     {
      "w": "mean",
-     "t": 268.45
+     "t": 278.69
     },
     {
      "w": "a",
-     "t": 268.75
+     "t": 279.01
     },
     {
      "w": "huge",
-     "t": 268.89
+     "t": 279.17
     },
     {
      "w": "new",
-     "t": 269.37
+     "t": 279.65
     },
     {
      "w": "outbreak",
-     "t": 269.67
+     "t": 279.93
     },
     {
      "w": "—",
-     "t": 270.03
+     "t": 280.27
     },
     {
      "w": "just",
-     "t": 270.89
+     "t": 281.19
     },
     {
      "w": "old",
-     "t": 271.07
+     "t": 281.37
     },
     {
      "w": "ones",
-     "t": 271.43
+     "t": 281.71
     },
     {
      "w": "that",
-     "t": 271.97
+     "t": 282.21
     },
     {
      "w": "are",
-     "t": 272.11
+     "t": 282.37
     },
     {
      "w": "extremely",
-     "t": 272.25
+     "t": 282.53
     },
     {
      "w": "good",
-     "t": 272.87
+     "t": 283.25
     },
     {
      "w": "at",
-     "t": 273.55
+     "t": 284.01
     },
     {
      "w": "hanging",
-     "t": 273.73
+     "t": 284.21
     },
     {
      "w": "on.",
-     "t": 274.01
+     "t": 284.59
     }
    ]
   },
   {
-   "start": 282.68,
-   "end": 286.22,
+   "start": 293.19,
+   "end": 296.73,
    "en": "Today's idiom is \"hang on for dear life.\"",
    "cn": "今天的俚语是「hang on for dear life」。",
    "title": "今日俚语",
    "words": [
     {
      "w": "Today's",
-     "t": 282.68
+     "t": 293.19
     },
     {
      "w": "idiom",
-     "t": 283.14
+     "t": 293.65
     },
     {
      "w": "is",
-     "t": 283.46
+     "t": 293.97
     },
     {
      "w": "\"hang",
-     "t": 283.74
+     "t": 294.25
     },
     {
      "w": "on",
-     "t": 284.3
+     "t": 294.81
     },
     {
      "w": "for",
-     "t": 284.56
+     "t": 295.07
     },
     {
      "w": "dear",
-     "t": 284.8
+     "t": 295.31
     },
     {
      "w": "life.\"",
-     "t": 285.08
+     "t": 295.59
     }
    ]
   },
   {
-   "start": 286.22,
-   "end": 291.34,
+   "start": 296.73,
+   "end": 301.85,
    "en": "It means to hold something very tightly, as if your life depends on it.",
    "cn": "它的意思是紧紧抓住某样东西，好像生命就靠它一样。",
    "title": "今日俚语",
    "words": [
     {
      "w": "It",
-     "t": 286.22
+     "t": 296.73
     },
     {
      "w": "means",
-     "t": 286.32
+     "t": 296.83
     },
     {
      "w": "to",
-     "t": 286.5
+     "t": 297.01
     },
     {
      "w": "hold",
-     "t": 286.84
+     "t": 297.35
     },
     {
      "w": "something",
-     "t": 287.1
+     "t": 297.61
     },
     {
      "w": "very",
-     "t": 287.48
+     "t": 297.99
     },
     {
      "w": "tightly,",
-     "t": 287.9
+     "t": 298.41
     },
     {
      "w": "as",
-     "t": 288.38
+     "t": 298.89
     },
     {
      "w": "if",
-     "t": 288.94
+     "t": 299.45
     },
     {
      "w": "your",
-     "t": 289.14
+     "t": 299.65
     },
     {
      "w": "life",
-     "t": 289.38
+     "t": 299.89
     },
     {
      "w": "depends",
-     "t": 289.7
+     "t": 300.21
     },
     {
      "w": "on",
-     "t": 289.98
+     "t": 300.49
     },
     {
      "w": "it.",
-     "t": 290.5
+     "t": 301.01
     }
    ]
   },
   {
-   "start": 291.34,
-   "end": 296.14,
+   "start": 301.85,
+   "end": 306.65,
    "en": "The ant's death grip is this idiom taken to a spooky extreme.",
    "cn": "蚂蚁的死亡之咬就是这个俚语的吓人极端版。",
    "title": "今日俚语",
    "words": [
     {
      "w": "The",
-     "t": 291.34
+     "t": 301.85
     },
     {
      "w": "ant's",
-     "t": 291.64
+     "t": 302.15
     },
     {
      "w": "death",
-     "t": 291.86
+     "t": 302.37
     },
     {
      "w": "grip",
-     "t": 292.08
+     "t": 302.59
     },
     {
      "w": "is",
-     "t": 292.42
+     "t": 302.93
     },
     {
      "w": "this",
-     "t": 292.78
+     "t": 303.29
     },
     {
      "w": "idiom",
-     "t": 292.98
+     "t": 303.49
     },
     {
      "w": "taken",
-     "t": 293.48
+     "t": 303.99
     },
     {
      "w": "to",
-     "t": 293.76
+     "t": 304.27
     },
     {
      "w": "a",
-     "t": 294.08
+     "t": 304.59
     },
     {
      "w": "spooky",
-     "t": 294.26
+     "t": 304.77
     },
     {
      "w": "extreme.",
-     "t": 294.82
+     "t": 305.33
     }
    ]
   },
   {
-   "start": 296.14,
-   "end": 301.43,
+   "start": 306.65,
+   "end": 311.95,
    "en": "For example: \"The bus turned the corner, and we hung on for dear life.\"",
    "cn": "比如：「The bus turned the corner, and we hung on for dear life」（公交车转弯时，我们死死抓紧）。",
    "title": "今日俚语",
    "words": [
     {
      "w": "For",
-     "t": 296.14
+     "t": 306.65
     },
     {
      "w": "example:",
-     "t": 296.24
+     "t": 306.75
     },
     {
      "w": "\"The",
-     "t": 297.26
+     "t": 307.77
     },
     {
      "w": "bus",
-     "t": 297.38
+     "t": 307.89
     },
     {
      "w": "turned",
-     "t": 297.66
+     "t": 308.17
     },
     {
      "w": "the",
-     "t": 297.96
+     "t": 308.47
     },
     {
      "w": "corner,",
-     "t": 298.18
+     "t": 308.69
     },
     {
      "w": "and",
-     "t": 298.46
+     "t": 308.97
     },
     {
      "w": "we",
-     "t": 299.0
+     "t": 309.51
     },
     {
      "w": "hung",
-     "t": 299.34
+     "t": 309.85
     },
     {
      "w": "on",
-     "t": 299.66
+     "t": 310.17
     },
     {
      "w": "for",
-     "t": 299.88
+     "t": 310.39
     },
     {
      "w": "dear",
-     "t": 300.16
+     "t": 310.67
     },
     {
      "w": "life.\"",
-     "t": 300.5
+     "t": 311.01
     }
    ]
   },
   {
-   "start": 304.85,
-   "end": 314.51,
+   "start": 315.37,
+   "end": 325.03,
    "en": "Which amazes you more: a beach stone that is really a mammoth tooth, or a zombie ant still gripping a leaf after ten months?",
    "cn": "哪一个更让你惊叹：一块其实是猛犸牙的海滩石头，还是一只十个月后仍抓着叶子的僵尸蚂蚁？",
    "title": "结束语与互动问题",
    "words": [
     {
      "w": "Which",
-     "t": 304.85
+     "t": 315.37
     },
     {
      "w": "amazes",
-     "t": 305.11
+     "t": 315.63
     },
     {
      "w": "you",
-     "t": 305.57
+     "t": 316.09
     },
     {
      "w": "more:",
-     "t": 305.99
+     "t": 316.51
     },
     {
      "w": "a",
-     "t": 306.83
+     "t": 317.35
     },
     {
      "w": "beach",
-     "t": 306.87
+     "t": 317.39
     },
     {
      "w": "stone",
-     "t": 307.23
+     "t": 317.75
     },
     {
      "w": "that",
-     "t": 307.63
+     "t": 318.15
     },
     {
      "w": "is",
-     "t": 307.97
+     "t": 318.49
     },
     {
      "w": "really",
-     "t": 308.09
+     "t": 318.61
     },
     {
      "w": "a",
-     "t": 308.57
+     "t": 319.09
     },
     {
      "w": "mammoth",
-     "t": 308.73
+     "t": 319.25
     },
     {
      "w": "tooth,",
-     "t": 309.01
+     "t": 319.53
     },
     {
      "w": "or",
-     "t": 309.47
+     "t": 319.99
     },
     {
      "w": "a",
-     "t": 309.99
+     "t": 320.51
     },
     {
      "w": "zombie",
-     "t": 310.33
+     "t": 320.85
     },
     {
      "w": "ant",
-     "t": 310.77
+     "t": 321.29
     },
     {
      "w": "still",
-     "t": 311.11
+     "t": 321.63
     },
     {
      "w": "gripping",
-     "t": 311.57
+     "t": 322.09
     },
     {
      "w": "a",
-     "t": 311.81
+     "t": 322.33
     },
     {
      "w": "leaf",
-     "t": 312.15
+     "t": 322.67
     },
     {
      "w": "after",
-     "t": 312.39
+     "t": 322.91
     },
     {
      "w": "ten",
-     "t": 312.83
+     "t": 323.35
     },
     {
      "w": "months?",
-     "t": 313.19
+     "t": 323.71
     }
    ]
   },
   {
-   "start": 314.51,
-   "end": 319.89,
+   "start": 325.03,
+   "end": 330.41,
    "en": "If you found a striped stone, would you keep it, sniff it, or throw it back?",
    "cn": "如果你发现一块带条纹的石头，你会留着它、闻闻它，还是把它扔回去？",
    "title": "结束语与互动问题",
    "words": [
     {
      "w": "If",
-     "t": 314.51
+     "t": 325.03
     },
     {
      "w": "you",
-     "t": 314.61
+     "t": 325.13
     },
     {
      "w": "found",
-     "t": 314.73
+     "t": 325.25
     },
     {
      "w": "a",
-     "t": 314.97
+     "t": 325.49
     },
     {
      "w": "striped",
-     "t": 315.13
+     "t": 325.65
     },
     {
      "w": "stone,",
-     "t": 315.43
+     "t": 325.95
     },
     {
      "w": "would",
-     "t": 316.35
+     "t": 326.87
     },
     {
      "w": "you",
-     "t": 316.47
+     "t": 326.99
     },
     {
      "w": "keep",
-     "t": 316.65
+     "t": 327.17
     },
     {
      "w": "it,",
-     "t": 317.05
+     "t": 327.57
     },
     {
      "w": "sniff",
-     "t": 317.67
+     "t": 328.19
     },
     {
      "w": "it,",
-     "t": 317.77
+     "t": 328.29
     },
     {
      "w": "or",
-     "t": 318.11
+     "t": 328.63
     },
     {
      "w": "throw",
-     "t": 318.33
+     "t": 328.85
     },
     {
      "w": "it",
-     "t": 318.63
+     "t": 329.15
     },
     {
      "w": "back?",
-     "t": 318.83
+     "t": 329.35
     }
    ]
   },
   {
-   "start": 319.89,
-   "end": 321.48,
+   "start": 330.41,
+   "end": 332.0,
    "en": "Share your answer with a friend.",
    "cn": "把你的答案分享给一位朋友。",
    "title": "结束语与互动问题",
    "words": [
     {
      "w": "Share",
-     "t": 319.89
+     "t": 330.41
     },
     {
      "w": "your",
-     "t": 320.01
+     "t": 330.53
     },
     {
      "w": "answer",
-     "t": 320.21
+     "t": 330.73
     },
     {
      "w": "with",
-     "t": 320.49
+     "t": 331.01
     },
     {
      "w": "a",
-     "t": 320.73
+     "t": 331.25
     },
     {
      "w": "friend.",
-     "t": 320.81
+     "t": 331.33
     }
    ]
   },
   {
-   "start": 327.22,
-   "end": 328.84,
+   "start": 337.74,
+   "end": 339.36,
    "en": "That's all for today.",
    "cn": "今天的节目就到这里。",
    "title": "告别",
    "words": [
     {
      "w": "That's",
-     "t": 327.22
+     "t": 337.74
     },
     {
      "w": "all",
-     "t": 327.56
+     "t": 338.08
     },
     {
      "w": "for",
-     "t": 327.68
+     "t": 338.2
     },
     {
      "w": "today.",
-     "t": 327.86
+     "t": 338.38
     }
    ]
   },
   {
-   "start": 328.84,
-   "end": 330.82,
+   "start": 339.36,
+   "end": 341.34,
    "en": "Thank you for listening with us.",
    "cn": "谢谢你的收听。",
    "title": "告别",
    "words": [
     {
      "w": "Thank",
-     "t": 328.84
+     "t": 339.36
     },
     {
      "w": "you",
-     "t": 328.88
+     "t": 339.4
     },
     {
      "w": "for",
-     "t": 329.12
+     "t": 339.64
     },
     {
      "w": "listening",
-     "t": 329.26
+     "t": 339.78
     },
     {
      "w": "with",
-     "t": 329.6
+     "t": 340.12
     },
     {
      "w": "us.",
-     "t": 329.9
+     "t": 340.42
     }
    ]
   },
   {
-   "start": 330.82,
-   "end": 334.6,
+   "start": 341.34,
+   "end": 345.12,
    "en": "Keep asking questions — see you in the next episode.",
    "cn": "继续提问——下期节目再见。",
    "title": "告别",
    "words": [
     {
      "w": "Keep",
-     "t": 330.82
+     "t": 341.34
     },
     {
      "w": "asking",
-     "t": 331.0
+     "t": 341.52
     },
     {
      "w": "questions",
-     "t": 331.48
+     "t": 342.0
     },
     {
      "w": "—",
-     "t": 332.18
+     "t": 342.7
     },
     {
      "w": "see",
-     "t": 332.76
+     "t": 343.28
     },
     {
      "w": "you",
-     "t": 332.82
+     "t": 343.34
     },
     {
      "w": "in",
-     "t": 332.98
+     "t": 343.5
     },
     {
      "w": "the",
-     "t": 333.08
+     "t": 343.6
     },
     {
      "w": "next",
-     "t": 333.18
+     "t": 343.7
     },
     {
      "w": "episode.",
-     "t": 333.36
+     "t": 343.88
     }
    ]
   },
   {
-   "start": 334.6,
-   "end": 335.23,
+   "start": 345.12,
+   "end": 345.75,
    "en": "Goodbye!",
    "cn": "再见！",
    "title": "告别",
    "words": [
     {
      "w": "Goodbye!",
-     "t": 334.6
+     "t": 345.12
     }
    ]
   }
@@ -2767,7 +2824,7 @@
    {
     "word": "enterprise",
     "phon": "/ˈentərpraɪz/",
-    "meaning": "(n.) 企业；事业",
+    "meaning": "(n.) 一人独自进行的探索／小事业；企业",
     "tags": [],
     "example": "Example: This was a one-girl enterprise, powered by sharp eyes."
    },
@@ -2790,7 +2847,7 @@
     "phon": "/ˌɔːtəˈmætɪk/",
     "meaning": "(adj.) 自动的",
     "tags": [],
-    "example": "Example: Nothing about the answer is automatic."
+    "example": "Example: We cannot assume that spore production is automatic."
    },
    {
     "word": "attach",
@@ -2845,7 +2902,7 @@
     "tags": [
      "复习"
     ],
-    "example": "Example: On the basis of those ridges, experts classify it as a tooth from a steppe mammoth."
+    "example": "Example: On the basis of those ridges, experts believe it is most likely a tooth from a steppe mammoth."
    },
    {
     "word": "Christmas",
@@ -2863,7 +2920,7 @@
     "tags": [
      "复习"
     ],
-    "example": "Example: Experts classify it as a tooth from a steppe mammoth."
+    "example": "Example: Experts tentatively classify it as a tooth from a steppe mammoth."
    },
    {
     "word": "contradict",
@@ -2880,9 +2937,9 @@
     "title": "B. 单项选择（Single Choice）",
     "questions": [
      "What did Jess nearly do with the striped object?\nA. She nearly threw it back into the sea\nB. She nearly buried it under the cliffs\nC. She nearly gave it to a museum on the beach\nD. She nearly used it as a doorstop",
-     "Why did the ridges matter to Ben Garrod?\nA. They showed the tooth was made of plastic\nB. They looked like a wellie-boot print, a clue to an elephant relative's tooth\nC. They spelled out the mammoth's name\nD. They proved the DNA was complete",
-     "What is the \"death grip\"?\nA. The way Jess held her fossil on the beach\nB. A fungus making an ant fasten its jaws onto a leaf before dying\nC. A spider holding its web in the wind\nD. The glue experts put on old teeth",
-     "What did the Borneo survey find?\nA. All infected insects vanished within a week\nB. Ants were less than ten percent of the specimens\nC. Many infected cadavers were still in place after ten months, and ants stayed longest\nD. The fungi only lived on the forest floor"
+     "Why did the ridges matter to Ben Garrod?\nA. They proved the tooth was exactly seven hundred thousand years old\nB. They looked like a wellie-boot print, a clue to an elephant relative's tooth\nC. They showed the tooth came from a modern elephant\nD. They proved beyond doubt which species it came from",
+     "What is the \"death grip\"?\nA. Ants biting the fungus stalk to release its spores\nB. A fungus making an ant fasten its jaws onto a leaf before dying\nC. Ants biting leaves only after falling to the forest floor\nD. A grip researchers proved is the only reason the corpses last",
+     "What did the Borneo survey find?\nA. Most infected cadavers disappeared within a month\nB. Beetles made up over sixty percent of the specimens\nC. Many infected cadavers were still in place after ten months, and ants stayed longest\nD. Higher corpses disappeared sooner than lower ones"
     ]
    }
   ],
@@ -2925,7 +2982,7 @@
       "children": [
        {
         "type": "text",
-        "text": "On the basis of those ridges, experts classify it as a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived."
+        "text": "On the basis of those ridges, experts believe it is most likely a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived."
        }
       ]
      },
@@ -2999,13 +3056,13 @@
           "children": [
            {
             "type": "text",
-            "text": "experts classify it as a tooth from a steppe mammoth"
+            "text": "experts believe it is most likely a tooth from a steppe mammoth"
            }
           ]
          },
          {
           "type": "text",
-          "text": " 是主干：classify A as B 表示「把 A 归类为 B」。"
+          "text": " 是主干：believe 后接省略 that 的宾语从句，most likely 表示「很可能」——这是谨慎判断，不是完全确定。"
          }
         ]
        },
@@ -3067,7 +3124,7 @@
         "children": [
          {
           "type": "text",
-          "text": "读长句时先抓主干 experts classify it as...，再把依据、同位语和定语从句逐个挂回去。"
+          "text": "读长句时先抓主干 experts believe it is most likely...，再把依据、同位语和定语从句逐个挂回去。"
          }
         ]
        },
@@ -3745,23 +3802,23 @@
   "practice": {
    "groups": [
     {
-     "name": "A. on the basis of + classify A as B + 同位语：从选项中选出正确形式／答案",
+     "name": "A. on the basis of + believe it is most likely + 同位语：从选项中选出正确形式／答案",
      "items": [
       {
-       "prompt": "On the ____ of those ridges, experts classify it as a tooth.",
+       "prompt": "On the ____ of those ridges, experts believe it is most likely a tooth.",
        "options": [
-        "basic",
         "base",
+        "basic",
         "basis"
        ],
        "answer": 2
       },
       {
-       "prompt": "Experts ____ it as a tooth from a steppe mammoth.",
+       "prompt": "Experts tentatively ____ it as a tooth from a steppe mammoth.",
        "options": [
-        "classified",
+        "classifies",
         "classify",
-        "classifies"
+        "classifying"
        ],
        "answer": 1
       },
@@ -3830,11 +3887,11 @@
        "answer": 1
       },
       {
-       "prompt": "We ____ on for dear life.",
+       "prompt": "When the bus turned the corner yesterday, we ____ on for dear life.",
        "options": [
         "hung",
-        "hangs",
-        "hang"
+        "hang",
+        "hangs"
        ],
        "answer": 0
       }
@@ -3843,7 +3900,7 @@
    ],
    "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
    "open": [
-    "On the basis of those ridges, experts classify it as a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived.",
+    "On the basis of those ridges, experts believe it is most likely a tooth from a steppe mammoth, an ancestor of the woolly mammoth and one of the largest mammoths that ever lived.",
     "The fungus makes the ant climb up and fasten its jaws onto a leaf, so the dead ant stays attached long after other small creatures have fallen away."
    ]
   },
@@ -3867,7 +3924,7 @@
      "dir": "A",
      "num": 2,
      "cn": "草原（步氏猛犸的 steppe）",
-     "clue": "A large area of flat grassland; also in the name of this mammoth Example: Experts classify it as a tooth from a ______ mammoth."
+     "clue": "A large area of flat grassland; also in the name of this mammoth Example: Experts believe it is most likely a tooth from a ______ mammoth."
     },
     {
      "word": "WOOLLY",
@@ -3903,7 +3960,7 @@
      "dir": "D",
      "num": 6,
      "cn": "真菌",
-     "clue": "A living thing like a mushroom that grows on other things Example: A ______ called Ophiocordyceps unilateralis infects worker ants."
+     "clue": "A living thing like a mushroom that grows on other things Example: A group of ______ called Ophiocordyceps infect worker ants."
     },
     {
      "word": "BORNEO",
