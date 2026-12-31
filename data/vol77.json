@@ -1,0 +1,3904 @@
+{
+ "id": "vol77",
+ "title": "新年倒数接力与小鸟的时钟",
+ "words": 589,
+ "duration": "6分09秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol77/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol77/audio_v1.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol77/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol77/Vol77_晚读讲义_新年倒数接力与小鸟的时钟_v1.pdf",
+ "pdfName": "Vol77_晚读讲义_新年倒数接力与小鸟的时钟_v1.pdf",
+ "blocks": [
+  {
+   "start": 27.39,
+   "end": 30.93,
+   "en": "Hello, and welcome to Michael's Morning Listening!",
+   "cn": "你好，欢迎收听 Michael 的早听晚读！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 27.39
+    },
+    {
+     "w": "and",
+     "t": 27.67
+    },
+    {
+     "w": "welcome",
+     "t": 28.01
+    },
+    {
+     "w": "to",
+     "t": 28.49
+    },
+    {
+     "w": "Michael's",
+     "t": 28.73
+    },
+    {
+     "w": "Morning",
+     "t": 29.43
+    },
+    {
+     "w": "Listening!",
+     "t": 29.69
+    }
+   ]
+  },
+  {
+   "start": 30.93,
+   "end": 43.01,
+   "en": "Today, one small island steps into the New Year while much of the world is still finishing the old one, and a tiny songbird keeps time with a clock in its brain.",
+   "cn": "今天，一座小岛跨进新年，而世界很多地方还在过旧年，一只小小歌鸟却用脑子里的时钟记时。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Today,",
+     "t": 30.93
+    },
+    {
+     "w": "one",
+     "t": 31.47
+    },
+    {
+     "w": "small",
+     "t": 31.81
+    },
+    {
+     "w": "island",
+     "t": 32.19
+    },
+    {
+     "w": "steps",
+     "t": 32.93
+    },
+    {
+     "w": "into",
+     "t": 33.35
+    },
+    {
+     "w": "the",
+     "t": 33.73
+    },
+    {
+     "w": "New",
+     "t": 33.89
+    },
+    {
+     "w": "Year",
+     "t": 34.05
+    },
+    {
+     "w": "while",
+     "t": 34.41
+    },
+    {
+     "w": "much",
+     "t": 34.85
+    },
+    {
+     "w": "of",
+     "t": 35.47
+    },
+    {
+     "w": "the",
+     "t": 35.65
+    },
+    {
+     "w": "world",
+     "t": 35.77
+    },
+    {
+     "w": "is",
+     "t": 36.03
+    },
+    {
+     "w": "still",
+     "t": 36.25
+    },
+    {
+     "w": "finishing",
+     "t": 36.55
+    },
+    {
+     "w": "the",
+     "t": 36.93
+    },
+    {
+     "w": "old",
+     "t": 37.23
+    },
+    {
+     "w": "one,",
+     "t": 37.43
+    },
+    {
+     "w": "and",
+     "t": 38.27
+    },
+    {
+     "w": "a",
+     "t": 38.39
+    },
+    {
+     "w": "tiny",
+     "t": 38.51
+    },
+    {
+     "w": "songbird",
+     "t": 38.89
+    },
+    {
+     "w": "keeps",
+     "t": 39.75
+    },
+    {
+     "w": "time",
+     "t": 40.13
+    },
+    {
+     "w": "with",
+     "t": 40.59
+    },
+    {
+     "w": "a",
+     "t": 40.81
+    },
+    {
+     "w": "clock",
+     "t": 40.91
+    },
+    {
+     "w": "in",
+     "t": 41.31
+    },
+    {
+     "w": "its",
+     "t": 41.67
+    },
+    {
+     "w": "brain.",
+     "t": 41.79
+    }
+   ]
+  },
+  {
+   "start": 43.01,
+   "end": 45.01,
+   "en": "Two races against time!",
+   "cn": "两场与时间的赛跑！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Two",
+     "t": 43.01
+    },
+    {
+     "w": "races",
+     "t": 43.11
+    },
+    {
+     "w": "against",
+     "t": 43.45
+    },
+    {
+     "w": "time!",
+     "t": 43.93
+    }
+   ]
+  },
+  {
+   "start": 45.01,
+   "end": 46.03,
+   "en": "Ready?",
+   "cn": "准备好了吗？",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Ready?",
+     "t": 45.01
+    }
+   ]
+  },
+  {
+   "start": 46.03,
+   "end": 46.72,
+   "en": "Let's begin!",
+   "cn": "让我们开始！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Let's",
+     "t": 46.03
+    },
+    {
+     "w": "begin!",
+     "t": 46.13
+    }
+   ]
+  },
+  {
+   "start": 70.46,
+   "end": 73.78,
+   "en": "The New Year does not arrive everywhere at once.",
+   "cn": "新年不是全世界同一时间到达的。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "The",
+     "t": 70.46
+    },
+    {
+     "w": "New",
+     "t": 70.66
+    },
+    {
+     "w": "Year",
+     "t": 70.82
+    },
+    {
+     "w": "does",
+     "t": 71.0
+    },
+    {
+     "w": "not",
+     "t": 71.2
+    },
+    {
+     "w": "arrive",
+     "t": 71.52
+    },
+    {
+     "w": "everywhere",
+     "t": 71.92
+    },
+    {
+     "w": "at",
+     "t": 72.52
+    },
+    {
+     "w": "once.",
+     "t": 72.82
+    }
+   ]
+  },
+  {
+   "start": 73.78,
+   "end": 84.71,
+   "en": "It travels like a relay race around the planet, and the first runner is a small Pacific island called Kiritimati, in the country of Kiribati.",
+   "cn": "它像接力赛一样绕着地球跑，第一棒是太平洋上叫 Kiritimati 的小岛，在基里巴斯这个国家。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "It",
+     "t": 73.78
+    },
+    {
+     "w": "travels",
+     "t": 73.8
+    },
+    {
+     "w": "like",
+     "t": 74.34
+    },
+    {
+     "w": "a",
+     "t": 74.62
+    },
+    {
+     "w": "relay",
+     "t": 74.76
+    },
+    {
+     "w": "race",
+     "t": 75.02
+    },
+    {
+     "w": "around",
+     "t": 75.6
+    },
+    {
+     "w": "the",
+     "t": 75.92
+    },
+    {
+     "w": "planet,",
+     "t": 76.1
+    },
+    {
+     "w": "and",
+     "t": 76.94
+    },
+    {
+     "w": "the",
+     "t": 77.18
+    },
+    {
+     "w": "first",
+     "t": 77.3
+    },
+    {
+     "w": "runner",
+     "t": 77.58
+    },
+    {
+     "w": "is",
+     "t": 77.94
+    },
+    {
+     "w": "a",
+     "t": 78.34
+    },
+    {
+     "w": "small",
+     "t": 78.48
+    },
+    {
+     "w": "Pacific",
+     "t": 78.94
+    },
+    {
+     "w": "island",
+     "t": 79.42
+    },
+    {
+     "w": "called",
+     "t": 79.98
+    },
+    {
+     "w": "Kiritimati,",
+     "t": 81.16
+    },
+    {
+     "w": "in",
+     "t": 81.8
+    },
+    {
+     "w": "the",
+     "t": 82.44
+    },
+    {
+     "w": "country",
+     "t": 82.56
+    },
+    {
+     "w": "of",
+     "t": 82.92
+    },
+    {
+     "w": "Kiribati.",
+     "t": 83.24
+    }
+   ]
+  },
+  {
+   "start": 84.71,
+   "end": 90.76,
+   "en": "About seven thousand people live on its ring of coral around a wide lagoon.",
+   "cn": "约七千人住在它环绕宽阔潟湖的珊瑚环上。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "About",
+     "t": 84.71
+    },
+    {
+     "w": "seven",
+     "t": 84.96
+    },
+    {
+     "w": "thousand",
+     "t": 85.8
+    },
+    {
+     "w": "people",
+     "t": 86.1
+    },
+    {
+     "w": "live",
+     "t": 86.52
+    },
+    {
+     "w": "on",
+     "t": 86.82
+    },
+    {
+     "w": "its",
+     "t": 87.1
+    },
+    {
+     "w": "ring",
+     "t": 87.24
+    },
+    {
+     "w": "of",
+     "t": 87.6
+    },
+    {
+     "w": "coral",
+     "t": 87.88
+    },
+    {
+     "w": "around",
+     "t": 88.26
+    },
+    {
+     "w": "a",
+     "t": 88.84
+    },
+    {
+     "w": "wide",
+     "t": 89.04
+    },
+    {
+     "w": "lagoon.",
+     "t": 89.42
+    }
+   ]
+  },
+  {
+   "start": 90.76,
+   "end": 100.92,
+   "en": "Their clocks run fourteen hours ahead of London, so at their midnight, London is still eating breakfast on the old year's last morning.",
+   "cn": "他们的时钟比伦敦快十四个小时，所以他们午夜时，伦敦还在吃旧年最后一天早晨的早餐。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "Their",
+     "t": 90.76
+    },
+    {
+     "w": "clocks",
+     "t": 91.04
+    },
+    {
+     "w": "run",
+     "t": 91.3
+    },
+    {
+     "w": "fourteen",
+     "t": 91.76
+    },
+    {
+     "w": "hours",
+     "t": 92.36
+    },
+    {
+     "w": "ahead",
+     "t": 93.06
+    },
+    {
+     "w": "of",
+     "t": 93.44
+    },
+    {
+     "w": "London,",
+     "t": 93.56
+    },
+    {
+     "w": "so",
+     "t": 94.24
+    },
+    {
+     "w": "at",
+     "t": 94.66
+    },
+    {
+     "w": "their",
+     "t": 94.78
+    },
+    {
+     "w": "midnight,",
+     "t": 94.96
+    },
+    {
+     "w": "London",
+     "t": 95.98
+    },
+    {
+     "w": "is",
+     "t": 96.36
+    },
+    {
+     "w": "still",
+     "t": 96.68
+    },
+    {
+     "w": "eating",
+     "t": 97.02
+    },
+    {
+     "w": "breakfast",
+     "t": 97.44
+    },
+    {
+     "w": "on",
+     "t": 97.86
+    },
+    {
+     "w": "the",
+     "t": 98.38
+    },
+    {
+     "w": "old",
+     "t": 98.5
+    },
+    {
+     "w": "year's",
+     "t": 98.92
+    },
+    {
+     "w": "last",
+     "t": 99.1
+    },
+    {
+     "w": "morning.",
+     "t": 99.58
+    }
+   ]
+  },
+  {
+   "start": 100.92,
+   "end": 109.16,
+   "en": "Fifteen minutes later, New Zealand's Chatham Islands join the party, forty-five minutes ahead of the rest of their country.",
+   "cn": "十五分钟后，新西兰的查塔姆群岛加入派对，比它们国家其他地方快四十五分钟。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "Fifteen",
+     "t": 100.92
+    },
+    {
+     "w": "minutes",
+     "t": 101.4
+    },
+    {
+     "w": "later,",
+     "t": 101.68
+    },
+    {
+     "w": "New",
+     "t": 102.62
+    },
+    {
+     "w": "Zealand's",
+     "t": 102.78
+    },
+    {
+     "w": "Chatham",
+     "t": 103.4
+    },
+    {
+     "w": "Islands",
+     "t": 103.86
+    },
+    {
+     "w": "join",
+     "t": 104.47
+    },
+    {
+     "w": "the",
+     "t": 104.68
+    },
+    {
+     "w": "party,",
+     "t": 104.9
+    },
+    {
+     "w": "forty-five",
+     "t": 105.49
+    },
+    {
+     "w": "minutes",
+     "t": 106.04
+    },
+    {
+     "w": "ahead",
+     "t": 106.68
+    },
+    {
+     "w": "of",
+     "t": 107.02
+    },
+    {
+     "w": "the",
+     "t": 107.18
+    },
+    {
+     "w": "rest",
+     "t": 107.32
+    },
+    {
+     "w": "of",
+     "t": 107.64
+    },
+    {
+     "w": "their",
+     "t": 107.88
+    },
+    {
+     "w": "country.",
+     "t": 108.02
+    }
+   ]
+  },
+  {
+   "start": 109.16,
+   "end": 121.02,
+   "en": "Nobody adjusted those clocks by accident: Kiribati obtained its head start by bending the date line around its islands, so the whole country shares one day.",
+   "cn": "没人是偶然调的那些时钟：基里巴斯把日期线弯到它的岛屿外侧，赢得了领先，这样全国同处一天。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 109.16
+    },
+    {
+     "w": "adjusted",
+     "t": 109.54
+    },
+    {
+     "w": "those",
+     "t": 109.94
+    },
+    {
+     "w": "clocks",
+     "t": 110.44
+    },
+    {
+     "w": "by",
+     "t": 110.68
+    },
+    {
+     "w": "accident:",
+     "t": 111.06
+    },
+    {
+     "w": "Kiribati",
+     "t": 112.2
+    },
+    {
+     "w": "obtained",
+     "t": 112.92
+    },
+    {
+     "w": "its",
+     "t": 113.22
+    },
+    {
+     "w": "head",
+     "t": 113.68
+    },
+    {
+     "w": "start",
+     "t": 113.98
+    },
+    {
+     "w": "by",
+     "t": 114.34
+    },
+    {
+     "w": "bending",
+     "t": 114.7
+    },
+    {
+     "w": "the",
+     "t": 115.26
+    },
+    {
+     "w": "date",
+     "t": 115.62
+    },
+    {
+     "w": "line",
+     "t": 115.9
+    },
+    {
+     "w": "around",
+     "t": 116.24
+    },
+    {
+     "w": "its",
+     "t": 116.56
+    },
+    {
+     "w": "islands,",
+     "t": 116.82
+    },
+    {
+     "w": "so",
+     "t": 117.74
+    },
+    {
+     "w": "the",
+     "t": 117.98
+    },
+    {
+     "w": "whole",
+     "t": 118.12
+    },
+    {
+     "w": "country",
+     "t": 118.4
+    },
+    {
+     "w": "shares",
+     "t": 118.98
+    },
+    {
+     "w": "one",
+     "t": 119.42
+    },
+    {
+     "w": "day.",
+     "t": 119.9
+    }
+   ]
+  },
+  {
+   "start": 121.02,
+   "end": 123.8,
+   "en": "Then the relay rolls west.",
+   "cn": "然后接力向西滚动。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "Then",
+     "t": 121.02
+    },
+    {
+     "w": "the",
+     "t": 121.44
+    },
+    {
+     "w": "relay",
+     "t": 121.88
+    },
+    {
+     "w": "rolls",
+     "t": 122.24
+    },
+    {
+     "w": "west.",
+     "t": 122.76
+    }
+   ]
+  },
+  {
+   "start": 123.8,
+   "end": 134.16,
+   "en": "Auckland and Sydney light up their skyscrapers, Tokyo and Beijing count down, and city after city gets rid of the old year.",
+   "cn": "奥克兰和悉尼点亮摩天楼，东京和北京倒数，一座座城市摆脱旧年。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "Auckland",
+     "t": 123.8
+    },
+    {
+     "w": "and",
+     "t": 124.34
+    },
+    {
+     "w": "Sydney",
+     "t": 124.76
+    },
+    {
+     "w": "light",
+     "t": 125.1
+    },
+    {
+     "w": "up",
+     "t": 125.72
+    },
+    {
+     "w": "their",
+     "t": 125.94
+    },
+    {
+     "w": "skyscrapers,",
+     "t": 126.1
+    },
+    {
+     "w": "Tokyo",
+     "t": 127.48
+    },
+    {
+     "w": "and",
+     "t": 127.96
+    },
+    {
+     "w": "Beijing",
+     "t": 128.48
+    },
+    {
+     "w": "count",
+     "t": 129.26
+    },
+    {
+     "w": "down,",
+     "t": 129.68
+    },
+    {
+     "w": "and",
+     "t": 130.1
+    },
+    {
+     "w": "city",
+     "t": 130.14
+    },
+    {
+     "w": "after",
+     "t": 130.88
+    },
+    {
+     "w": "city",
+     "t": 131.32
+    },
+    {
+     "w": "gets",
+     "t": 131.8
+    },
+    {
+     "w": "rid",
+     "t": 132.06
+    },
+    {
+     "w": "of",
+     "t": 132.52
+    },
+    {
+     "w": "the",
+     "t": 132.74
+    },
+    {
+     "w": "old",
+     "t": 132.88
+    },
+    {
+     "w": "year.",
+     "t": 133.1
+    }
+   ]
+  },
+  {
+   "start": 134.16,
+   "end": 142.9,
+   "en": "Crowds swell, flames of colour burst over rooftops, and people starved of sleep cheer like champions.",
+   "cn": "人群涌动，彩色火焰在屋顶上绽放，缺觉的人们像冠军一样欢呼。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "Crowds",
+     "t": 134.16
+    },
+    {
+     "w": "swell,",
+     "t": 134.74
+    },
+    {
+     "w": "flames",
+     "t": 135.68
+    },
+    {
+     "w": "of",
+     "t": 135.94
+    },
+    {
+     "w": "colour",
+     "t": 136.42
+    },
+    {
+     "w": "burst",
+     "t": 136.56
+    },
+    {
+     "w": "over",
+     "t": 137.12
+    },
+    {
+     "w": "rooftops,",
+     "t": 137.62
+    },
+    {
+     "w": "and",
+     "t": 138.6
+    },
+    {
+     "w": "people",
+     "t": 138.64
+    },
+    {
+     "w": "starved",
+     "t": 139.5
+    },
+    {
+     "w": "of",
+     "t": 139.9
+    },
+    {
+     "w": "sleep",
+     "t": 140.36
+    },
+    {
+     "w": "cheer",
+     "t": 140.76
+    },
+    {
+     "w": "like",
+     "t": 141.26
+    },
+    {
+     "w": "champions.",
+     "t": 141.7
+    }
+   ]
+  },
+  {
+   "start": 142.9,
+   "end": 152.42,
+   "en": "For a while, one planet holds two years at once, and midnight sneaks city to city like a polite burglar.",
+   "cn": "一段时间里，同一颗地球同时装着两个年份，午夜像一位礼貌的窃贼从一座城市溜到另一座城市。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "For",
+     "t": 142.9
+    },
+    {
+     "w": "a",
+     "t": 143.36
+    },
+    {
+     "w": "while,",
+     "t": 143.44
+    },
+    {
+     "w": "one",
+     "t": 144.24
+    },
+    {
+     "w": "planet",
+     "t": 144.54
+    },
+    {
+     "w": "holds",
+     "t": 145.02
+    },
+    {
+     "w": "two",
+     "t": 145.34
+    },
+    {
+     "w": "years",
+     "t": 145.84
+    },
+    {
+     "w": "at",
+     "t": 146.28
+    },
+    {
+     "w": "once,",
+     "t": 146.52
+    },
+    {
+     "w": "and",
+     "t": 147.5
+    },
+    {
+     "w": "midnight",
+     "t": 147.7
+    },
+    {
+     "w": "sneaks",
+     "t": 148.08
+    },
+    {
+     "w": "city",
+     "t": 148.82
+    },
+    {
+     "w": "to",
+     "t": 149.24
+    },
+    {
+     "w": "city",
+     "t": 149.52
+    },
+    {
+     "w": "like",
+     "t": 149.88
+    },
+    {
+     "w": "a",
+     "t": 150.24
+    },
+    {
+     "w": "polite",
+     "t": 150.46
+    },
+    {
+     "w": "burglar.",
+     "t": 150.96
+    }
+   ]
+  },
+  {
+   "start": 152.42,
+   "end": 163.72,
+   "en": "The journey takes about twenty-six hours, first midnight to last, because clocks stretch from fourteen hours ahead to twelve hours behind.",
+   "cn": "这趟旅程约二十六小时，从第一个午夜到最后一个，因为时钟从快十四小时拉伸到慢十二小时。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "The",
+     "t": 152.42
+    },
+    {
+     "w": "journey",
+     "t": 152.66
+    },
+    {
+     "w": "takes",
+     "t": 152.88
+    },
+    {
+     "w": "about",
+     "t": 153.22
+    },
+    {
+     "w": "twenty-six",
+     "t": 153.76
+    },
+    {
+     "w": "hours,",
+     "t": 154.2
+    },
+    {
+     "w": "first",
+     "t": 155.44
+    },
+    {
+     "w": "midnight",
+     "t": 155.62
+    },
+    {
+     "w": "to",
+     "t": 155.94
+    },
+    {
+     "w": "last,",
+     "t": 156.4
+    },
+    {
+     "w": "because",
+     "t": 157.42
+    },
+    {
+     "w": "clocks",
+     "t": 157.74
+    },
+    {
+     "w": "stretch",
+     "t": 157.98
+    },
+    {
+     "w": "from",
+     "t": 158.56
+    },
+    {
+     "w": "fourteen",
+     "t": 158.94
+    },
+    {
+     "w": "hours",
+     "t": 159.58
+    },
+    {
+     "w": "ahead",
+     "t": 160.12
+    },
+    {
+     "w": "to",
+     "t": 160.6
+    },
+    {
+     "w": "twelve",
+     "t": 161.3
+    },
+    {
+     "w": "hours",
+     "t": 161.98
+    },
+    {
+     "w": "behind.",
+     "t": 162.32
+    }
+   ]
+  },
+  {
+   "start": 163.72,
+   "end": 170.6,
+   "en": "The final stops are tiny, empty Pacific islands, nobody waiting in a party hat.",
+   "cn": "最后几站是太平洋上小小的无人岛，没人戴着派对帽等在那里。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "The",
+     "t": 163.72
+    },
+    {
+     "w": "final",
+     "t": 163.84
+    },
+    {
+     "w": "stops",
+     "t": 164.14
+    },
+    {
+     "w": "are",
+     "t": 164.6
+    },
+    {
+     "w": "tiny,",
+     "t": 164.94
+    },
+    {
+     "w": "empty",
+     "t": 165.98
+    },
+    {
+     "w": "Pacific",
+     "t": 166.38
+    },
+    {
+     "w": "islands,",
+     "t": 166.92
+    },
+    {
+     "w": "nobody",
+     "t": 167.98
+    },
+    {
+     "w": "waiting",
+     "t": 168.6
+    },
+    {
+     "w": "in",
+     "t": 169.04
+    },
+    {
+     "w": "a",
+     "t": 169.26
+    },
+    {
+     "w": "party",
+     "t": 169.34
+    },
+    {
+     "w": "hat.",
+     "t": 169.66
+    }
+   ]
+  },
+  {
+   "start": 170.6,
+   "end": 177.42,
+   "en": "So if you feel late for the New Year, relax: somewhere it has not arrived yet.",
+   "cn": "所以如果你觉得自己赶新年迟到了，放松：有些地方它还没到呢。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "So",
+     "t": 170.6
+    },
+    {
+     "w": "if",
+     "t": 170.96
+    },
+    {
+     "w": "you",
+     "t": 171.22
+    },
+    {
+     "w": "feel",
+     "t": 171.38
+    },
+    {
+     "w": "late",
+     "t": 171.58
+    },
+    {
+     "w": "for",
+     "t": 171.96
+    },
+    {
+     "w": "the",
+     "t": 172.26
+    },
+    {
+     "w": "New",
+     "t": 172.38
+    },
+    {
+     "w": "Year,",
+     "t": 172.56
+    },
+    {
+     "w": "relax:",
+     "t": 173.3
+    },
+    {
+     "w": "somewhere",
+     "t": 173.52
+    },
+    {
+     "w": "it",
+     "t": 174.58
+    },
+    {
+     "w": "has",
+     "t": 175.1
+    },
+    {
+     "w": "not",
+     "t": 175.24
+    },
+    {
+     "w": "arrived",
+     "t": 175.72
+    },
+    {
+     "w": "yet.",
+     "t": 176.42
+    }
+   ]
+  },
+  {
+   "start": 177.42,
+   "end": 180.97,
+   "en": "Your departure from the old year is right on time.",
+   "cn": "你告别旧年的出发，正好准时。",
+   "title": "新年倒数接力",
+   "words": [
+    {
+     "w": "Your",
+     "t": 177.42
+    },
+    {
+     "w": "departure",
+     "t": 177.56
+    },
+    {
+     "w": "from",
+     "t": 177.9
+    },
+    {
+     "w": "the",
+     "t": 178.38
+    },
+    {
+     "w": "old",
+     "t": 178.48
+    },
+    {
+     "w": "year",
+     "t": 178.7
+    },
+    {
+     "w": "is",
+     "t": 179.04
+    },
+    {
+     "w": "right",
+     "t": 179.5
+    },
+    {
+     "w": "on",
+     "t": 179.96
+    },
+    {
+     "w": "time.",
+     "t": 180.22
+    }
+   ]
+  },
+  {
+   "start": 205.43,
+   "end": 210.57,
+   "en": "Now shrink the race to walnut size: a zebra finch's brain.",
+   "cn": "现在把赛跑缩小到核桃大小：一只斑胸草雀的脑子。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "Now",
+     "t": 205.43
+    },
+    {
+     "w": "shrink",
+     "t": 205.67
+    },
+    {
+     "w": "the",
+     "t": 206.01
+    },
+    {
+     "w": "race",
+     "t": 206.27
+    },
+    {
+     "w": "to",
+     "t": 206.51
+    },
+    {
+     "w": "walnut",
+     "t": 206.87
+    },
+    {
+     "w": "size:",
+     "t": 207.61
+    },
+    {
+     "w": "a",
+     "t": 208.53
+    },
+    {
+     "w": "zebra",
+     "t": 208.55
+    },
+    {
+     "w": "finch's",
+     "t": 209.19
+    },
+    {
+     "w": "brain.",
+     "t": 209.39
+    }
+   ]
+  },
+  {
+   "start": 210.57,
+   "end": 216.65,
+   "en": "These songbirds learn from a tutor, usually a parent, like you learning a tune.",
+   "cn": "这些歌鸟向一位导师学习，通常是亲鸟，就像你学一首曲子。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "These",
+     "t": 210.57
+    },
+    {
+     "w": "songbirds",
+     "t": 210.73
+    },
+    {
+     "w": "learn",
+     "t": 211.45
+    },
+    {
+     "w": "from",
+     "t": 211.83
+    },
+    {
+     "w": "a",
+     "t": 212.23
+    },
+    {
+     "w": "tutor,",
+     "t": 212.33
+    },
+    {
+     "w": "usually",
+     "t": 213.03
+    },
+    {
+     "w": "a",
+     "t": 213.45
+    },
+    {
+     "w": "parent,",
+     "t": 213.75
+    },
+    {
+     "w": "like",
+     "t": 214.49
+    },
+    {
+     "w": "you",
+     "t": 214.61
+    },
+    {
+     "w": "learning",
+     "t": 214.95
+    },
+    {
+     "w": "a",
+     "t": 215.33
+    },
+    {
+     "w": "tune.",
+     "t": 215.55
+    }
+   ]
+  },
+  {
+   "start": 216.65,
+   "end": 227.78,
+   "en": "A young finch listens, absorbs the sounds, babbles, practises, and makes progress until its song matches the tutor's exactly.",
+   "cn": "一只幼雀倾听，吸收声音，咿呀学语，练习，不断进步，直到它的歌与导师的完全一致。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "A",
+     "t": 216.65
+    },
+    {
+     "w": "young",
+     "t": 216.75
+    },
+    {
+     "w": "finch",
+     "t": 216.99
+    },
+    {
+     "w": "listens,",
+     "t": 217.53
+    },
+    {
+     "w": "absorbs",
+     "t": 218.63
+    },
+    {
+     "w": "the",
+     "t": 218.89
+    },
+    {
+     "w": "sounds,",
+     "t": 219.31
+    },
+    {
+     "w": "babbles,",
+     "t": 220.29
+    },
+    {
+     "w": "practises,",
+     "t": 221.32
+    },
+    {
+     "w": "and",
+     "t": 221.89
+    },
+    {
+     "w": "makes",
+     "t": 222.15
+    },
+    {
+     "w": "progress",
+     "t": 222.69
+    },
+    {
+     "w": "until",
+     "t": 223.25
+    },
+    {
+     "w": "its",
+     "t": 223.85
+    },
+    {
+     "w": "song",
+     "t": 224.29
+    },
+    {
+     "w": "matches",
+     "t": 224.69
+    },
+    {
+     "w": "the",
+     "t": 225.23
+    },
+    {
+     "w": "tutor's",
+     "t": 225.7
+    },
+    {
+     "w": "exactly.",
+     "t": 225.91
+    }
+   ]
+  },
+  {
+   "start": 227.78,
+   "end": 232.82,
+   "en": "MIT scientists asked: where does the bird store the timing?",
+   "cn": "MIT 科学家问：鸟把节奏存在哪里？",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "MIT",
+     "t": 227.78
+    },
+    {
+     "w": "scientists",
+     "t": 228.03
+    },
+    {
+     "w": "asked:",
+     "t": 228.67
+    },
+    {
+     "w": "where",
+     "t": 229.89
+    },
+    {
+     "w": "does",
+     "t": 230.25
+    },
+    {
+     "w": "the",
+     "t": 230.45
+    },
+    {
+     "w": "bird",
+     "t": 230.82
+    },
+    {
+     "w": "store",
+     "t": 230.99
+    },
+    {
+     "w": "the",
+     "t": 231.55
+    },
+    {
+     "w": "timing?",
+     "t": 231.91
+    }
+   ]
+  },
+  {
+   "start": 232.82,
+   "end": 246.11,
+   "en": "Their answer is a brain area called HVC, a clock for singing that fires bursts of activity in sequence, telling the voice what to do moment by moment.",
+   "cn": "他们的答案是一个叫 HVC 的脑区，一只唱歌的时钟，它依次发出一串串活动，时刻告诉声音该做什么。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "Their",
+     "t": 232.82
+    },
+    {
+     "w": "answer",
+     "t": 233.23
+    },
+    {
+     "w": "is",
+     "t": 233.63
+    },
+    {
+     "w": "a",
+     "t": 233.97
+    },
+    {
+     "w": "brain",
+     "t": 234.15
+    },
+    {
+     "w": "area",
+     "t": 234.51
+    },
+    {
+     "w": "called",
+     "t": 234.95
+    },
+    {
+     "w": "HVC,",
+     "t": 235.47
+    },
+    {
+     "w": "a",
+     "t": 236.95
+    },
+    {
+     "w": "clock",
+     "t": 237.33
+    },
+    {
+     "w": "for",
+     "t": 237.71
+    },
+    {
+     "w": "singing",
+     "t": 238.13
+    },
+    {
+     "w": "that",
+     "t": 238.53
+    },
+    {
+     "w": "fires",
+     "t": 239.21
+    },
+    {
+     "w": "bursts",
+     "t": 239.55
+    },
+    {
+     "w": "of",
+     "t": 240.17
+    },
+    {
+     "w": "activity",
+     "t": 240.53
+    },
+    {
+     "w": "in",
+     "t": 241.19
+    },
+    {
+     "w": "sequence,",
+     "t": 241.29
+    },
+    {
+     "w": "telling",
+     "t": 242.33
+    },
+    {
+     "w": "the",
+     "t": 242.73
+    },
+    {
+     "w": "voice",
+     "t": 242.95
+    },
+    {
+     "w": "what",
+     "t": 243.17
+    },
+    {
+     "w": "to",
+     "t": 243.67
+    },
+    {
+     "w": "do",
+     "t": 243.89
+    },
+    {
+     "w": "moment",
+     "t": 244.13
+    },
+    {
+     "w": "by",
+     "t": 244.81
+    },
+    {
+     "w": "moment.",
+     "t": 245.27
+    }
+   ]
+  },
+  {
+   "start": 246.11,
+   "end": 255.45,
+   "en": "To test it, the team cooled the HVC by a few degrees, but only while young birds listened to their tutor.",
+   "cn": "为了验证，他们把 HVC 降温几度，但只在幼鸟听导师唱歌时。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "To",
+     "t": 246.11
+    },
+    {
+     "w": "test",
+     "t": 246.69
+    },
+    {
+     "w": "it,",
+     "t": 246.95
+    },
+    {
+     "w": "the",
+     "t": 247.63
+    },
+    {
+     "w": "team",
+     "t": 247.83
+    },
+    {
+     "w": "cooled",
+     "t": 248.13
+    },
+    {
+     "w": "the",
+     "t": 248.59
+    },
+    {
+     "w": "HVC",
+     "t": 249.05
+    },
+    {
+     "w": "by",
+     "t": 249.57
+    },
+    {
+     "w": "a",
+     "t": 250.07
+    },
+    {
+     "w": "few",
+     "t": 250.21
+    },
+    {
+     "w": "degrees,",
+     "t": 250.49
+    },
+    {
+     "w": "but",
+     "t": 251.25
+    },
+    {
+     "w": "only",
+     "t": 251.41
+    },
+    {
+     "w": "while",
+     "t": 252.13
+    },
+    {
+     "w": "young",
+     "t": 252.55
+    },
+    {
+     "w": "birds",
+     "t": 252.89
+    },
+    {
+     "w": "listened",
+     "t": 253.33
+    },
+    {
+     "w": "to",
+     "t": 253.75
+    },
+    {
+     "w": "their",
+     "t": 254.21
+    },
+    {
+     "w": "tutor.",
+     "t": 254.39
+    }
+   ]
+  },
+  {
+   "start": 255.45,
+   "end": 260.03,
+   "en": "Between lessons, the birds practised at normal temperature.",
+   "cn": "课间，鸟儿在正常温度下练习。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "Between",
+     "t": 255.45
+    },
+    {
+     "w": "lessons,",
+     "t": 255.83
+    },
+    {
+     "w": "the",
+     "t": 256.29
+    },
+    {
+     "w": "birds",
+     "t": 256.89
+    },
+    {
+     "w": "practised",
+     "t": 257.55
+    },
+    {
+     "w": "at",
+     "t": 257.83
+    },
+    {
+     "w": "normal",
+     "t": 258.21
+    },
+    {
+     "w": "temperature.",
+     "t": 258.65
+    }
+   ]
+  },
+  {
+   "start": 260.03,
+   "end": 270.13,
+   "en": "Weeks later, the grown-up finches sang the right sounds in order, yet their songs had accelerated, faster than the tutor's.",
+   "cn": "几周后，长大的斑胸草雀唱对了声音和顺序，然而它们的歌加速了，比导师的更快。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "Weeks",
+     "t": 260.03
+    },
+    {
+     "w": "later,",
+     "t": 260.41
+    },
+    {
+     "w": "the",
+     "t": 261.33
+    },
+    {
+     "w": "grown-up",
+     "t": 261.43
+    },
+    {
+     "w": "finches",
+     "t": 262.09
+    },
+    {
+     "w": "sang",
+     "t": 262.53
+    },
+    {
+     "w": "the",
+     "t": 262.93
+    },
+    {
+     "w": "right",
+     "t": 263.23
+    },
+    {
+     "w": "sounds",
+     "t": 263.53
+    },
+    {
+     "w": "in",
+     "t": 263.95
+    },
+    {
+     "w": "order,",
+     "t": 264.23
+    },
+    {
+     "w": "yet",
+     "t": 265.09
+    },
+    {
+     "w": "their",
+     "t": 265.49
+    },
+    {
+     "w": "songs",
+     "t": 265.77
+    },
+    {
+     "w": "had",
+     "t": 266.11
+    },
+    {
+     "w": "accelerated,",
+     "t": 266.41
+    },
+    {
+     "w": "faster",
+     "t": 267.19
+    },
+    {
+     "w": "than",
+     "t": 268.21
+    },
+    {
+     "w": "the",
+     "t": 268.75
+    },
+    {
+     "w": "tutor's.",
+     "t": 269.52
+    }
+   ]
+  },
+  {
+   "start": 270.13,
+   "end": 274.87,
+   "en": "The cooler the clock during listening, the faster the song.",
+   "cn": "听歌时时钟越凉，歌就越快。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "The",
+     "t": 270.13
+    },
+    {
+     "w": "cooler",
+     "t": 270.37
+    },
+    {
+     "w": "the",
+     "t": 270.77
+    },
+    {
+     "w": "clock",
+     "t": 271.17
+    },
+    {
+     "w": "during",
+     "t": 271.43
+    },
+    {
+     "w": "listening,",
+     "t": 271.83
+    },
+    {
+     "w": "the",
+     "t": 272.81
+    },
+    {
+     "w": "faster",
+     "t": 273.03
+    },
+    {
+     "w": "the",
+     "t": 273.39
+    },
+    {
+     "w": "song.",
+     "t": 273.83
+    }
+   ]
+  },
+  {
+   "start": 274.87,
+   "end": 284.05,
+   "en": "It is like recording on a slow tape machine, then playing back at normal speed: everything squeezes together and hurries.",
+   "cn": "这就像用慢速录音机录音，再以正常速度播放：一切挤在一起，匆匆忙忙。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "It",
+     "t": 274.87
+    },
+    {
+     "w": "is",
+     "t": 274.97
+    },
+    {
+     "w": "like",
+     "t": 275.09
+    },
+    {
+     "w": "recording",
+     "t": 275.25
+    },
+    {
+     "w": "on",
+     "t": 275.83
+    },
+    {
+     "w": "a",
+     "t": 276.25
+    },
+    {
+     "w": "slow",
+     "t": 276.41
+    },
+    {
+     "w": "tape",
+     "t": 276.83
+    },
+    {
+     "w": "machine,",
+     "t": 277.19
+    },
+    {
+     "w": "then",
+     "t": 277.92
+    },
+    {
+     "w": "playing",
+     "t": 278.11
+    },
+    {
+     "w": "back",
+     "t": 278.81
+    },
+    {
+     "w": "at",
+     "t": 279.17
+    },
+    {
+     "w": "normal",
+     "t": 279.39
+    },
+    {
+     "w": "speed:",
+     "t": 279.71
+    },
+    {
+     "w": "everything",
+     "t": 280.73
+    },
+    {
+     "w": "squeezes",
+     "t": 281.03
+    },
+    {
+     "w": "together",
+     "t": 282.01
+    },
+    {
+     "w": "and",
+     "t": 282.43
+    },
+    {
+     "w": "hurries.",
+     "t": 282.79
+    }
+   ]
+  },
+  {
+   "start": 284.05,
+   "end": 290.74,
+   "en": "So one brain clock seems to contain both jobs, remembering and singing.",
+   "cn": "所以一只脑时钟似乎装下了两份工作，记住歌和唱出歌。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "So",
+     "t": 284.05
+    },
+    {
+     "w": "one",
+     "t": 284.63
+    },
+    {
+     "w": "brain",
+     "t": 284.95
+    },
+    {
+     "w": "clock",
+     "t": 285.33
+    },
+    {
+     "w": "seems",
+     "t": 285.69
+    },
+    {
+     "w": "to",
+     "t": 286.09
+    },
+    {
+     "w": "contain",
+     "t": 286.35
+    },
+    {
+     "w": "both",
+     "t": 286.89
+    },
+    {
+     "w": "jobs,",
+     "t": 287.25
+    },
+    {
+     "w": "remembering",
+     "t": 288.35
+    },
+    {
+     "w": "and",
+     "t": 288.69
+    },
+    {
+     "w": "singing.",
+     "t": 289.49
+    }
+   ]
+  },
+  {
+   "start": 290.74,
+   "end": 299.22,
+   "en": "No wonder a tune sticks in your head all day; your own clock may be humming it, promoting itself to chief musician.",
+   "cn": "难怪一首曲子能在你脑子里粘一整天；你自己的时钟也许正哼着它，把自己提拔成首席音乐家。",
+   "title": "小鸟的时钟",
+   "words": [
+    {
+     "w": "No",
+     "t": 290.74
+    },
+    {
+     "w": "wonder",
+     "t": 290.99
+    },
+    {
+     "w": "a",
+     "t": 291.31
+    },
+    {
+     "w": "tune",
+     "t": 291.55
+    },
+    {
+     "w": "sticks",
+     "t": 291.89
+    },
+    {
+     "w": "in",
+     "t": 292.33
+    },
+    {
+     "w": "your",
+     "t": 292.55
+    },
+    {
+     "w": "head",
+     "t": 292.67
+    },
+    {
+     "w": "all",
+     "t": 292.85
+    },
+    {
+     "w": "day;",
+     "t": 293.03
+    },
+    {
+     "w": "your",
+     "t": 294.11
+    },
+    {
+     "w": "own",
+     "t": 294.13
+    },
+    {
+     "w": "clock",
+     "t": 294.43
+    },
+    {
+     "w": "may",
+     "t": 294.83
+    },
+    {
+     "w": "be",
+     "t": 295.21
+    },
+    {
+     "w": "humming",
+     "t": 295.37
+    },
+    {
+     "w": "it,",
+     "t": 295.77
+    },
+    {
+     "w": "promoting",
+     "t": 296.33
+    },
+    {
+     "w": "itself",
+     "t": 296.67
+    },
+    {
+     "w": "to",
+     "t": 297.21
+    },
+    {
+     "w": "chief",
+     "t": 297.73
+    },
+    {
+     "w": "musician.",
+     "t": 298.03
+    }
+   ]
+  },
+  {
+   "start": 307.36,
+   "end": 310.52,
+   "en": "Today's idiom is \"beat the clock.\"",
+   "cn": "今天的俚语是「beat the clock」。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 307.36
+    },
+    {
+     "w": "idiom",
+     "t": 307.78
+    },
+    {
+     "w": "is",
+     "t": 308.14
+    },
+    {
+     "w": "\"beat",
+     "t": 308.4
+    },
+    {
+     "w": "the",
+     "t": 309.02
+    },
+    {
+     "w": "clock.\"",
+     "t": 309.3
+    }
+   ]
+  },
+  {
+   "start": 310.52,
+   "end": 314.42,
+   "en": "It means to finish something before time runs out.",
+   "cn": "它的意思是在时间用完之前完成某事。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "It",
+     "t": 310.52
+    },
+    {
+     "w": "means",
+     "t": 310.54
+    },
+    {
+     "w": "to",
+     "t": 310.76
+    },
+    {
+     "w": "finish",
+     "t": 311.1
+    },
+    {
+     "w": "something",
+     "t": 311.6
+    },
+    {
+     "w": "before",
+     "t": 311.96
+    },
+    {
+     "w": "time",
+     "t": 312.54
+    },
+    {
+     "w": "runs",
+     "t": 313.06
+    },
+    {
+     "w": "out.",
+     "t": 313.28
+    }
+   ]
+  },
+  {
+   "start": 314.42,
+   "end": 318.52,
+   "en": "Kiritimati beats every other clock to the New Year.",
+   "cn": "Kiritimati 抢在所有其他时钟之前进入新年。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Kiritimati",
+     "t": 314.42
+    },
+    {
+     "w": "beats",
+     "t": 315.16
+    },
+    {
+     "w": "every",
+     "t": 315.76
+    },
+    {
+     "w": "other",
+     "t": 316.28
+    },
+    {
+     "w": "clock",
+     "t": 316.76
+    },
+    {
+     "w": "to",
+     "t": 317.06
+    },
+    {
+     "w": "the",
+     "t": 317.38
+    },
+    {
+     "w": "New",
+     "t": 317.5
+    },
+    {
+     "w": "Year.",
+     "t": 317.66
+    }
+   ]
+  },
+  {
+   "start": 318.52,
+   "end": 323.76,
+   "en": "For example: \"We ran to the station and beat the clock by one minute.\"",
+   "cn": "比如：「We ran to the station and beat the clock by one minute」（我们跑到车站，提前一分钟赶上了）。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "For",
+     "t": 318.52
+    },
+    {
+     "w": "example:",
+     "t": 318.6
+    },
+    {
+     "w": "\"We",
+     "t": 319.78
+    },
+    {
+     "w": "ran",
+     "t": 319.86
+    },
+    {
+     "w": "to",
+     "t": 320.26
+    },
+    {
+     "w": "the",
+     "t": 320.54
+    },
+    {
+     "w": "station",
+     "t": 320.64
+    },
+    {
+     "w": "and",
+     "t": 321.0
+    },
+    {
+     "w": "beat",
+     "t": 321.4
+    },
+    {
+     "w": "the",
+     "t": 321.78
+    },
+    {
+     "w": "clock",
+     "t": 322.02
+    },
+    {
+     "w": "by",
+     "t": 322.3
+    },
+    {
+     "w": "one",
+     "t": 322.64
+    },
+    {
+     "w": "minute.\"",
+     "t": 322.98
+    }
+   ]
+  },
+  {
+   "start": 327.18,
+   "end": 336.68,
+   "en": "Which amazes you more: an island starting the New Year a day ahead of some places, or a bird with a clock in its brain?",
+   "cn": "哪一个更让你惊叹：一座比有些地方早一天开始新年的小岛，还是一只脑子里有只时钟的鸟？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Which",
+     "t": 327.18
+    },
+    {
+     "w": "amazes",
+     "t": 327.46
+    },
+    {
+     "w": "you",
+     "t": 327.98
+    },
+    {
+     "w": "more:",
+     "t": 328.38
+    },
+    {
+     "w": "an",
+     "t": 329.24
+    },
+    {
+     "w": "island",
+     "t": 329.26
+    },
+    {
+     "w": "starting",
+     "t": 329.64
+    },
+    {
+     "w": "the",
+     "t": 330.22
+    },
+    {
+     "w": "New",
+     "t": 330.58
+    },
+    {
+     "w": "Year",
+     "t": 330.76
+    },
+    {
+     "w": "a",
+     "t": 331.08
+    },
+    {
+     "w": "day",
+     "t": 331.28
+    },
+    {
+     "w": "ahead",
+     "t": 331.62
+    },
+    {
+     "w": "of",
+     "t": 332.02
+    },
+    {
+     "w": "some",
+     "t": 332.1
+    },
+    {
+     "w": "places,",
+     "t": 332.32
+    },
+    {
+     "w": "or",
+     "t": 333.28
+    },
+    {
+     "w": "a",
+     "t": 333.34
+    },
+    {
+     "w": "bird",
+     "t": 333.86
+    },
+    {
+     "w": "with",
+     "t": 334.2
+    },
+    {
+     "w": "a",
+     "t": 334.46
+    },
+    {
+     "w": "clock",
+     "t": 334.54
+    },
+    {
+     "w": "in",
+     "t": 334.96
+    },
+    {
+     "w": "its",
+     "t": 335.24
+    },
+    {
+     "w": "brain?",
+     "t": 335.4
+    }
+   ]
+  },
+  {
+   "start": 336.68,
+   "end": 344.46,
+   "en": "If you could adjust one clock, would you speed up a song, stretch a holiday, or delay bedtime?",
+   "cn": "如果你能调整一只时钟，你会让一首歌变快、让假期变长，还是让睡觉时间推迟？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "If",
+     "t": 336.68
+    },
+    {
+     "w": "you",
+     "t": 336.8
+    },
+    {
+     "w": "could",
+     "t": 336.96
+    },
+    {
+     "w": "adjust",
+     "t": 337.1
+    },
+    {
+     "w": "one",
+     "t": 337.26
+    },
+    {
+     "w": "clock,",
+     "t": 337.92
+    },
+    {
+     "w": "would",
+     "t": 338.96
+    },
+    {
+     "w": "you",
+     "t": 339.04
+    },
+    {
+     "w": "speed",
+     "t": 339.2
+    },
+    {
+     "w": "up",
+     "t": 339.7
+    },
+    {
+     "w": "a",
+     "t": 339.94
+    },
+    {
+     "w": "song,",
+     "t": 340.06
+    },
+    {
+     "w": "stretch",
+     "t": 340.98
+    },
+    {
+     "w": "a",
+     "t": 341.24
+    },
+    {
+     "w": "holiday,",
+     "t": 341.46
+    },
+    {
+     "w": "or",
+     "t": 342.34
+    },
+    {
+     "w": "delay",
+     "t": 342.38
+    },
+    {
+     "w": "bedtime?",
+     "t": 342.88
+    }
+   ]
+  },
+  {
+   "start": 344.46,
+   "end": 346.12,
+   "en": "Share your answer with a friend.",
+   "cn": "把你的答案分享给一位朋友。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Share",
+     "t": 344.46
+    },
+    {
+     "w": "your",
+     "t": 344.58
+    },
+    {
+     "w": "answer",
+     "t": 344.84
+    },
+    {
+     "w": "with",
+     "t": 345.16
+    },
+    {
+     "w": "a",
+     "t": 345.38
+    },
+    {
+     "w": "friend.",
+     "t": 345.48
+    }
+   ]
+  },
+  {
+   "start": 351.78,
+   "end": 353.03,
+   "en": "That's all for today.",
+   "cn": "今天的节目就到这里。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "That's",
+     "t": 351.78
+    },
+    {
+     "w": "all",
+     "t": 352.12
+    },
+    {
+     "w": "for",
+     "t": 352.24
+    },
+    {
+     "w": "today.",
+     "t": 352.42
+    }
+   ]
+  },
+  {
+   "start": 353.03,
+   "end": 355.38,
+   "en": "Thank you for listening with us.",
+   "cn": "谢谢你的收听。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Thank",
+     "t": 353.03
+    },
+    {
+     "w": "you",
+     "t": 353.28
+    },
+    {
+     "w": "for",
+     "t": 353.58
+    },
+    {
+     "w": "listening",
+     "t": 353.76
+    },
+    {
+     "w": "with",
+     "t": 354.22
+    },
+    {
+     "w": "us.",
+     "t": 354.52
+    }
+   ]
+  },
+  {
+   "start": 355.38,
+   "end": 358.96,
+   "en": "Keep asking questions — see you in the next episode.",
+   "cn": "继续提问——下期节目再见。",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Keep",
+     "t": 355.38
+    },
+    {
+     "w": "asking",
+     "t": 355.52
+    },
+    {
+     "w": "questions",
+     "t": 356.04
+    },
+    {
+     "w": "—",
+     "t": 356.48
+    },
+    {
+     "w": "see",
+     "t": 357.2
+    },
+    {
+     "w": "you",
+     "t": 357.3
+    },
+    {
+     "w": "in",
+     "t": 357.44
+    },
+    {
+     "w": "the",
+     "t": 357.58
+    },
+    {
+     "w": "next",
+     "t": 357.64
+    },
+    {
+     "w": "episode.",
+     "t": 357.84
+    }
+   ]
+  },
+  {
+   "start": 358.96,
+   "end": 359.64,
+   "en": "Goodbye!",
+   "cn": "再见！",
+   "title": "告别",
+   "words": [
+    {
+     "w": "Goodbye!",
+     "t": 358.96
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "beat the clock",
+    "phon": "/biːt ðə klɑːk/",
+    "meaning": "(习语) 赶在时限前完成；抢先一步",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: We ran to the station and beat the clock by one minute."
+   },
+   {
+    "word": "adjust",
+    "phon": "/əˈdʒʌst/",
+    "meaning": "(v.) 调整；校准",
+    "tags": [],
+    "example": "Example: Nobody adjusted those clocks by accident."
+   },
+   {
+    "word": "obtain",
+    "phon": "/əbˈteɪn/",
+    "meaning": "(v.) 获得；赢得",
+    "tags": [],
+    "example": "Example: Kiribati obtained its head start by bending the date line."
+   },
+   {
+    "word": "departure",
+    "phon": "/dɪˈpɑːrtʃər/",
+    "meaning": "(n.) 离开；出发",
+    "tags": [],
+    "example": "Example: Your departure from the old year is right on time."
+   },
+   {
+    "word": "flame",
+    "phon": "/fleɪm/",
+    "meaning": "(n.) 火焰",
+    "tags": [],
+    "example": "Example: Flames of colour burst over rooftops."
+   },
+   {
+    "word": "burglar",
+    "phon": "/ˈbɜːrɡlər/",
+    "meaning": "(n.) 窃贼",
+    "tags": [],
+    "example": "Example: Midnight sneaks city to city like a polite burglar."
+   },
+   {
+    "word": "starve",
+    "phon": "/stɑːrv/",
+    "meaning": "(v.) 挨饿；极度缺乏",
+    "tags": [],
+    "example": "Example: People starved of sleep cheer like champions."
+   },
+   {
+    "word": "contain",
+    "phon": "/kənˈteɪn/",
+    "meaning": "(v.) 包含；装下",
+    "tags": [],
+    "example": "Example: One brain clock seems to contain both jobs."
+   },
+   {
+    "word": "promote",
+    "phon": "/prəˈmoʊt/",
+    "meaning": "(v.) 提升；提拔",
+    "tags": [],
+    "example": "Example: Your own clock may be promoting itself to chief musician."
+   },
+   {
+    "word": "mutton",
+    "phon": "/ˈmʌtn/",
+    "meaning": "(n.) 羊肉",
+    "tags": [],
+    "example": "Example: We had roast mutton for dinner."
+   },
+   {
+    "word": "nutrition",
+    "phon": "/nuˈtrɪʃn/",
+    "meaning": "(n.) 营养",
+    "tags": [],
+    "example": "Example: Good nutrition helps young birds grow strong."
+   },
+   {
+    "word": "absorb",
+    "phon": "/əbˈzɔːrb/",
+    "meaning": "(v.) 吸收；理解",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: A young finch listens and absorbs the sounds."
+   },
+   {
+    "word": "accelerate",
+    "phon": "/əkˈseləreɪt/",
+    "meaning": "(v.) 加速",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Their songs had accelerated."
+   },
+   {
+    "word": "progress",
+    "phon": "/ˈprɑːɡres/",
+    "meaning": "(n.) 进步",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: It practises and makes progress."
+   },
+   {
+    "word": "rid",
+    "phon": "/rɪd/",
+    "meaning": "(v.) 摆脱（get rid of）",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: City after city gets rid of the old year."
+   },
+   {
+    "word": "skyscraper",
+    "phon": "/ˈskaɪskreɪpər/",
+    "meaning": "(n.) 摩天楼",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Sydney lights up its skyscrapers."
+   },
+   {
+    "word": "swell",
+    "phon": "/swel/",
+    "meaning": "(v.) 涌动；膨胀",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Crowds swell in the squares."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "Why does Kiritimati enter the New Year first?\nA. It is the biggest island in the Pacific\nB. Its clocks run fourteen hours ahead of London\nC. It lights the first fireworks every year\nD. It is closest to the North Pole",
+     "How long does the whole New Year journey take?\nA. Fifteen minutes\nB. Fourteen hours\nC. About twenty-six hours\nD. Forty-five minutes",
+     "When did the scientists cool the HVC?\nA. Only while young birds listened to their tutor\nB. All day and all night for a month\nC. Only while the tutor was singing alone\nD. While the birds were sleeping",
+     "What happened to the grown-up finches' songs?\nA. They became much slower than the tutor's\nB. The sounds and order were right, but the song was faster\nC. The birds forgot the song completely\nD. The birds sang a completely different song"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Nobody adjusted those clocks by accident: Kiribati obtained its head start by bending the date line around its islands, so the whole country shares one day."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Nobody adjusted those clocks by accident"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：by accident 是「偶然地」，nobody...by accident 表示「没人是偶然做的」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "obtained its head start by bending the date line"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：by + 动名词表示方式，「通过弯日期线赢得领先」；head start 是「抢先的优势」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "around its islands"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：around 表示「绕到……外侧」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "so the whole country shares one day"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：so 引出结果，「这样全国同处一天」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "The cooler the clock during listening, the faster the song."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "The cooler..., the faster..."
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是「越……越……」结构：the + 比较级，后面跟主语和谓语（这里省略了 was / became）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "during listening"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：during + 名词/动名词，「在听歌期间」。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句把实验结果压成一句：听歌时时钟越凉，长大后歌越快。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BURGLAR"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（窃贼）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "DEPARTURE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（离开；出发）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "MIDNIGHT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（午夜）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "KIRIBATI"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（基里巴斯（太平洋岛国））"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "RELAY"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（接力赛）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "TUTOR"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（导师；老师）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "LAGOON"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（潟湖）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "SKYSCRAPER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（摩天楼）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CLOCK"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（时钟）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "FINCH"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（雀（斑胸草雀））"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"Their clocks run fourteen hours ahead of London.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The journey takes about twenty-six hours, first midnight to last.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The team cooled the HVC by a few degrees, but only while young birds listened to their tutor.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"The grown-up finches sang the right sounds in order, yet their songs had accelerated.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. bending  2. adjusted  3. around"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. while  2. faster  3. temperature"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. the  2. out  3. beat"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you tomorrow morning in Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "B",
+    "C",
+    "A",
+    "B"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. by + 动名词表示方式：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Kiribati obtained its head start by ____ the date line.",
+       "options": [
+        "bent",
+        "bend",
+        "bending"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "Nobody ____ those clocks by accident.",
+       "options": [
+        "adjust",
+        "adjusted",
+        "adjusting"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Kiribati bent the date line ____ its islands.",
+       "options": [
+        "through",
+        "between",
+        "around"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. only while + the cooler, the faster：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "The team cooled the HVC only ____ young birds listened.",
+       "options": [
+        "until",
+        "while",
+        "during"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "The cooler the clock, the ____ the song.",
+       "options": [
+        "fast",
+        "fastest",
+        "faster"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "Between lessons, the birds practised at normal ____.",
+       "options": [
+        "temporary",
+        "temperature",
+        "temper"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "C. 俚语 beat the clock：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Beat ____ clock.",
+       "options": [
+        "the",
+        "this",
+        "a"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "Finish something before time runs ____.",
+       "options": [
+        "out",
+        "up",
+        "off"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "Yesterday we ____ the clock by one minute.",
+       "options": [
+        "beat",
+        "beaten",
+        "beats"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "Nobody adjusted those clocks by accident: Kiribati obtained its head start by bending the date line around its islands, so the whole country shares one day.",
+    "The cooler the clock during listening, the faster the song."
+   ]
+  },
+  "crossword": {
+   "nrows": 14,
+   "ncols": 11,
+   "words": [
+    {
+     "word": "BURGLAR",
+     "row": 0,
+     "col": 6,
+     "dir": "D",
+     "num": 1,
+     "cn": "窃贼",
+     "clue": "A person who sneaks into buildings to steal Example: Midnight sneaks city to city like a polite ______."
+    },
+    {
+     "word": "DEPARTURE",
+     "row": 1,
+     "col": 0,
+     "dir": "A",
+     "num": 2,
+     "cn": "离开；出发",
+     "clue": "Leaving a place Example: Your ______ from the old year is right on time."
+    },
+    {
+     "word": "MIDNIGHT",
+     "row": 3,
+     "col": 1,
+     "dir": "A",
+     "num": 3,
+     "cn": "午夜",
+     "clue": "Twelve o'clock at night Example: When ______ strikes there, London is still eating breakfast."
+    },
+    {
+     "word": "KIRIBATI",
+     "row": 5,
+     "col": 1,
+     "dir": "A",
+     "num": 4,
+     "cn": "基里巴斯（太平洋岛国）",
+     "clue": "The Pacific island country that starts the New Year first Example: A small Pacific island called Kiritimati, in the country of ______."
+    },
+    {
+     "word": "RELAY",
+     "row": 5,
+     "col": 3,
+     "dir": "D",
+     "num": 5,
+     "cn": "接力赛",
+     "clue": "A race where runners pass a baton to the next person Example: It travels like a ______ race around the planet."
+    },
+    {
+     "word": "TUTOR",
+     "row": 5,
+     "col": 10,
+     "dir": "D",
+     "num": 6,
+     "cn": "导师；老师",
+     "clue": "A teacher who helps one learner Example: These songbirds learn from a ______, usually a parent."
+    },
+    {
+     "word": "LAGOON",
+     "row": 8,
+     "col": 7,
+     "dir": "D",
+     "num": 7,
+     "cn": "潟湖",
+     "clue": "A wide area of shallow sea water inside a coral ring Example: A ring of coral around a wide ______."
+    },
+    {
+     "word": "SKYSCRAPER",
+     "row": 9,
+     "col": 1,
+     "dir": "A",
+     "num": 8,
+     "cn": "摩天楼",
+     "clue": "A very tall building in a city Example: Auckland and Sydney light up their ______s."
+    },
+    {
+     "word": "CLOCK",
+     "row": 11,
+     "col": 5,
+     "dir": "A",
+     "num": 9,
+     "cn": "时钟",
+     "clue": "A thing that shows the time; here, one inside a brain Example: A tiny songbird keeps time with a ______ in its brain."
+    },
+    {
+     "word": "FINCH",
+     "row": 13,
+     "col": 5,
+     "dir": "A",
+     "num": 10,
+     "cn": "雀（斑胸草雀）",
+     "clue": "A small songbird; the zebra kind learns songs Example: The brain of a zebra ______."
+    }
+   ]
+  }
+ }
+}

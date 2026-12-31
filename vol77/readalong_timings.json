@@ -1,0 +1,248 @@
+[
+ {
+  "id": 1,
+  "title": "开场白",
+  "blocks": [
+   {
+    "start": 27.39,
+    "end": 30.93,
+    "en": "Hello, and welcome to Michael's Morning Listening!"
+   },
+   {
+    "start": 30.93,
+    "end": 43.01,
+    "en": "Today, one small island steps into the New Year while much of the world is still finishing the old one, and a tiny songbird keeps time with a clock in its brain."
+   },
+   {
+    "start": 43.01,
+    "end": 45.01,
+    "en": "Two races against time!"
+   },
+   {
+    "start": 45.01,
+    "end": 46.03,
+    "en": "Ready?"
+   },
+   {
+    "start": 46.03,
+    "end": 46.72,
+    "en": "Let's begin!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "新年倒数接力",
+  "blocks": [
+   {
+    "start": 70.46,
+    "end": 73.78,
+    "en": "The New Year does not arrive everywhere at once."
+   },
+   {
+    "start": 73.78,
+    "end": 84.71,
+    "en": "It travels like a relay race around the planet, and the first runner is a small Pacific island called Kiritimati, in the country of Kiribati."
+   },
+   {
+    "start": 84.71,
+    "end": 90.76,
+    "en": "About seven thousand people live on its ring of coral around a wide lagoon."
+   },
+   {
+    "start": 90.76,
+    "end": 100.92,
+    "en": "Their clocks run fourteen hours ahead of London, so at their midnight, London is still eating breakfast on the old year's last morning."
+   },
+   {
+    "start": 100.92,
+    "end": 109.16,
+    "en": "Fifteen minutes later, New Zealand's Chatham Islands join the party, forty-five minutes ahead of the rest of their country."
+   },
+   {
+    "start": 109.16,
+    "end": 121.02,
+    "en": "Nobody adjusted those clocks by accident: Kiribati obtained its head start by bending the date line around its islands, so the whole country shares one day."
+   },
+   {
+    "start": 121.02,
+    "end": 123.8,
+    "en": "Then the relay rolls west."
+   },
+   {
+    "start": 123.8,
+    "end": 134.16,
+    "en": "Auckland and Sydney light up their skyscrapers, Tokyo and Beijing count down, and city after city gets rid of the old year."
+   },
+   {
+    "start": 134.16,
+    "end": 142.9,
+    "en": "Crowds swell, flames of colour burst over rooftops, and people starved of sleep cheer like champions."
+   },
+   {
+    "start": 142.9,
+    "end": 152.42,
+    "en": "For a while, one planet holds two years at once, and midnight sneaks city to city like a polite burglar."
+   },
+   {
+    "start": 152.42,
+    "end": 163.72,
+    "en": "The journey takes about twenty-six hours, first midnight to last, because clocks stretch from fourteen hours ahead to twelve hours behind."
+   },
+   {
+    "start": 163.72,
+    "end": 170.6,
+    "en": "The final stops are tiny, empty Pacific islands, nobody waiting in a party hat."
+   },
+   {
+    "start": 170.6,
+    "end": 177.42,
+    "en": "So if you feel late for the New Year, relax: somewhere it has not arrived yet."
+   },
+   {
+    "start": 177.42,
+    "end": 180.97,
+    "en": "Your departure from the old year is right on time."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "小鸟的时钟",
+  "blocks": [
+   {
+    "start": 205.43,
+    "end": 210.57,
+    "en": "Now shrink the race to walnut size: a zebra finch's brain."
+   },
+   {
+    "start": 210.57,
+    "end": 216.65,
+    "en": "These songbirds learn from a tutor, usually a parent, like you learning a tune."
+   },
+   {
+    "start": 216.65,
+    "end": 227.78,
+    "en": "A young finch listens, absorbs the sounds, babbles, practises, and makes progress until its song matches the tutor's exactly."
+   },
+   {
+    "start": 227.78,
+    "end": 232.82,
+    "en": "MIT scientists asked: where does the bird store the timing?"
+   },
+   {
+    "start": 232.82,
+    "end": 246.11,
+    "en": "Their answer is a brain area called HVC, a clock for singing that fires bursts of activity in sequence, telling the voice what to do moment by moment."
+   },
+   {
+    "start": 246.11,
+    "end": 255.45,
+    "en": "To test it, the team cooled the HVC by a few degrees, but only while young birds listened to their tutor."
+   },
+   {
+    "start": 255.45,
+    "end": 260.03,
+    "en": "Between lessons, the birds practised at normal temperature."
+   },
+   {
+    "start": 260.03,
+    "end": 270.13,
+    "en": "Weeks later, the grown-up finches sang the right sounds in order, yet their songs had accelerated, faster than the tutor's."
+   },
+   {
+    "start": 270.13,
+    "end": 274.87,
+    "en": "The cooler the clock during listening, the faster the song."
+   },
+   {
+    "start": 274.87,
+    "end": 284.05,
+    "en": "It is like recording on a slow tape machine, then playing back at normal speed: everything squeezes together and hurries."
+   },
+   {
+    "start": 284.05,
+    "end": 290.74,
+    "en": "So one brain clock seems to contain both jobs, remembering and singing."
+   },
+   {
+    "start": 290.74,
+    "end": 299.22,
+    "en": "No wonder a tune sticks in your head all day; your own clock may be humming it, promoting itself to chief musician."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "今日俚语",
+  "blocks": [
+   {
+    "start": 307.36,
+    "end": 310.52,
+    "en": "Today's idiom is \"beat the clock.\""
+   },
+   {
+    "start": 310.52,
+    "end": 314.42,
+    "en": "It means to finish something before time runs out."
+   },
+   {
+    "start": 314.42,
+    "end": 318.52,
+    "en": "Kiritimati beats every other clock to the New Year."
+   },
+   {
+    "start": 318.52,
+    "end": 323.76,
+    "en": "For example: \"We ran to the station and beat the clock by one minute.\""
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "结束语与互动问题",
+  "blocks": [
+   {
+    "start": 327.18,
+    "end": 336.68,
+    "en": "Which amazes you more: an island starting the New Year a day ahead of some places, or a bird with a clock in its brain?"
+   },
+   {
+    "start": 336.68,
+    "end": 344.46,
+    "en": "If you could adjust one clock, would you speed up a song, stretch a holiday, or delay bedtime?"
+   },
+   {
+    "start": 344.46,
+    "end": 346.12,
+    "en": "Share your answer with a friend."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "告别",
+  "blocks": [
+   {
+    "start": 351.78,
+    "end": 353.03,
+    "en": "That's all for today."
+   },
+   {
+    "start": 353.03,
+    "end": 355.38,
+    "en": "Thank you for listening with us."
+   },
+   {
+    "start": 355.38,
+    "end": 358.96,
+    "en": "Keep asking questions — see you in the next episode."
+   },
+   {
+    "start": 358.96,
+    "end": 359.64,
+    "en": "Goodbye!"
+   }
+  ]
+ }
+]
