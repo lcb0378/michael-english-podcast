@@ -1,0 +1,7464 @@
+{
+ "id": "vol78",
+ "title": "烟花还是无人机灯光秀？",
+ "words": 1382,
+ "duration": "11分40秒",
+ "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/cover.png",
+ "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/audio_v1.mp3",
+ "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/video_v1.mp4",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/Vol78_晚读讲义_烟花还是无人机灯光秀_v1.pdf",
+ "pdfName": "Vol78_晚读讲义_烟花还是无人机灯光秀_v1.pdf",
+ "blocks": [
+  {
+   "start": 24.67,
+   "end": 29.89,
+   "en": "Hello, and welcome to Michael's Morning Listening — our weekend special!",
+   "cn": "你好，欢迎收听 Michael 的早听晚读——我们的周末特别节目！",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 24.67
+    },
+    {
+     "w": "and",
+     "t": 25.03
+    },
+    {
+     "w": "welcome",
+     "t": 25.37
+    },
+    {
+     "w": "to",
+     "t": 25.79
+    },
+    {
+     "w": "Michael's",
+     "t": 25.99
+    },
+    {
+     "w": "Morning",
+     "t": 26.63
+    },
+    {
+     "w": "Listening",
+     "t": 26.89
+    },
+    {
+     "w": "—",
+     "t": 27.51
+    },
+    {
+     "w": "our",
+     "t": 27.83
+    },
+    {
+     "w": "weekend",
+     "t": 27.99
+    },
+    {
+     "w": "special!",
+     "t": 28.35
+    }
+   ]
+  },
+  {
+   "start": 29.89,
+   "end": 36.37,
+   "en": "I am on Team Lights, and I say the New Year sky deserves a quieter kind of magic.",
+   "cn": "我是「灯光派」，我认为新年的天空值得一种更安静的魔法。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "I",
+     "t": 29.89
+    },
+    {
+     "w": "am",
+     "t": 30.13
+    },
+    {
+     "w": "on",
+     "t": 30.27
+    },
+    {
+     "w": "Team",
+     "t": 30.39
+    },
+    {
+     "w": "Lights,",
+     "t": 30.67
+    },
+    {
+     "w": "and",
+     "t": 31.49
+    },
+    {
+     "w": "I",
+     "t": 31.61
+    },
+    {
+     "w": "say",
+     "t": 32.07
+    },
+    {
+     "w": "the",
+     "t": 32.27
+    },
+    {
+     "w": "New",
+     "t": 32.45
+    },
+    {
+     "w": "Year",
+     "t": 32.81
+    },
+    {
+     "w": "sky",
+     "t": 32.99
+    },
+    {
+     "w": "deserves",
+     "t": 33.17
+    },
+    {
+     "w": "a",
+     "t": 33.49
+    },
+    {
+     "w": "quieter",
+     "t": 33.85
+    },
+    {
+     "w": "kind",
+     "t": 34.27
+    },
+    {
+     "w": "of",
+     "t": 34.95
+    },
+    {
+     "w": "magic.",
+     "t": 35.11
+    }
+   ]
+  },
+  {
+   "start": 36.37,
+   "end": 45.25,
+   "en": "In the German city of Wiesbaden, five hundred drones rose over the Bowling Green beside the Kurhaus at midnight, drawing pictures in light.",
+   "cn": "在德国城市威斯巴登，五百架无人机在午夜升上库尔豪斯旁的 Bowling Green 草坪上空，用灯光画出图案。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "In",
+     "t": 36.37
+    },
+    {
+     "w": "the",
+     "t": 36.55
+    },
+    {
+     "w": "German",
+     "t": 36.65
+    },
+    {
+     "w": "city",
+     "t": 36.91
+    },
+    {
+     "w": "of",
+     "t": 37.25
+    },
+    {
+     "w": "Wiesbaden,",
+     "t": 37.45
+    },
+    {
+     "w": "five",
+     "t": 38.53
+    },
+    {
+     "w": "hundred",
+     "t": 38.79
+    },
+    {
+     "w": "drones",
+     "t": 39.05
+    },
+    {
+     "w": "rose",
+     "t": 39.81
+    },
+    {
+     "w": "over",
+     "t": 40.33
+    },
+    {
+     "w": "the",
+     "t": 40.83
+    },
+    {
+     "w": "Bowling",
+     "t": 40.95
+    },
+    {
+     "w": "Green",
+     "t": 41.23
+    },
+    {
+     "w": "beside",
+     "t": 41.65
+    },
+    {
+     "w": "the",
+     "t": 42.09
+    },
+    {
+     "w": "Kurhaus",
+     "t": 42.6
+    },
+    {
+     "w": "at",
+     "t": 42.87
+    },
+    {
+     "w": "midnight,",
+     "t": 43.11
+    },
+    {
+     "w": "drawing",
+     "t": 44.11
+    },
+    {
+     "w": "pictures",
+     "t": 44.25
+    },
+    {
+     "w": "in",
+     "t": 44.71
+    },
+    {
+     "w": "light.",
+     "t": 45.01
+    }
+   ]
+  },
+  {
+   "start": 45.25,
+   "end": 55.07,
+   "en": "Around the celebration, the city made a fireworks-free zone, with checks at the entrances, so nobody could bring their own rockets inside.",
+   "cn": "在庆祝活动周围，市政府划出了一个禁放烟花的区域，入口处还有检查，所以谁也不能把自己的火箭带进去。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Around",
+     "t": 45.25
+    },
+    {
+     "w": "the",
+     "t": 46.47
+    },
+    {
+     "w": "celebration,",
+     "t": 46.67
+    },
+    {
+     "w": "the",
+     "t": 47.55
+    },
+    {
+     "w": "city",
+     "t": 47.59
+    },
+    {
+     "w": "made",
+     "t": 47.75
+    },
+    {
+     "w": "a",
+     "t": 48.07
+    },
+    {
+     "w": "fireworks-free",
+     "t": 48.15
+    },
+    {
+     "w": "zone,",
+     "t": 49.25
+    },
+    {
+     "w": "with",
+     "t": 49.65
+    },
+    {
+     "w": "checks",
+     "t": 49.99
+    },
+    {
+     "w": "at",
+     "t": 50.57
+    },
+    {
+     "w": "the",
+     "t": 50.87
+    },
+    {
+     "w": "entrances,",
+     "t": 50.99
+    },
+    {
+     "w": "so",
+     "t": 51.37
+    },
+    {
+     "w": "nobody",
+     "t": 51.99
+    },
+    {
+     "w": "could",
+     "t": 52.73
+    },
+    {
+     "w": "bring",
+     "t": 53.01
+    },
+    {
+     "w": "their",
+     "t": 53.23
+    },
+    {
+     "w": "own",
+     "t": 53.43
+    },
+    {
+     "w": "rockets",
+     "t": 53.59
+    },
+    {
+     "w": "inside.",
+     "t": 53.89
+    }
+   ]
+  },
+  {
+   "start": 55.07,
+   "end": 63.09,
+   "en": "Five hundred little flying lanterns, no explosions, and everybody watching the same show together.",
+   "cn": "五百盏小小的飞行灯笼，没有爆炸声，所有人一起看同一场秀。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Five",
+     "t": 55.07
+    },
+    {
+     "w": "hundred",
+     "t": 55.55
+    },
+    {
+     "w": "little",
+     "t": 56.03
+    },
+    {
+     "w": "flying",
+     "t": 56.67
+    },
+    {
+     "w": "lanterns,",
+     "t": 57.15
+    },
+    {
+     "w": "no",
+     "t": 58.33
+    },
+    {
+     "w": "explosions,",
+     "t": 58.51
+    },
+    {
+     "w": "and",
+     "t": 59.79
+    },
+    {
+     "w": "everybody",
+     "t": 59.89
+    },
+    {
+     "w": "watching",
+     "t": 60.45
+    },
+    {
+     "w": "the",
+     "t": 60.99
+    },
+    {
+     "w": "same",
+     "t": 61.21
+    },
+    {
+     "w": "show",
+     "t": 61.57
+    },
+    {
+     "w": "together.",
+     "t": 61.89
+    }
+   ]
+  },
+  {
+   "start": 63.09,
+   "end": 66.21,
+   "en": "That is not a smaller celebration.",
+   "cn": "那不是一场更小的庆祝。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "That",
+     "t": 63.09
+    },
+    {
+     "w": "is",
+     "t": 63.37
+    },
+    {
+     "w": "not",
+     "t": 63.51
+    },
+    {
+     "w": "a",
+     "t": 63.91
+    },
+    {
+     "w": "smaller",
+     "t": 64.15
+    },
+    {
+     "w": "celebration.",
+     "t": 64.55
+    }
+   ]
+  },
+  {
+   "start": 66.21,
+   "end": 68.15,
+   "en": "That is a smarter one.",
+   "cn": "那是一场更聪明的庆祝。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "That",
+     "t": 66.21
+    },
+    {
+     "w": "is",
+     "t": 66.35
+    },
+    {
+     "w": "a",
+     "t": 66.45
+    },
+    {
+     "w": "smarter",
+     "t": 66.61
+    },
+    {
+     "w": "one.",
+     "t": 67.21
+    }
+   ]
+  },
+  {
+   "start": 68.5,
+   "end": 71.16,
+   "en": "And I am on Team Bang.",
+   "cn": "我是「烟花派」。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "And",
+     "t": 68.5
+    },
+    {
+     "w": "I",
+     "t": 68.78
+    },
+    {
+     "w": "am",
+     "t": 69.08
+    },
+    {
+     "w": "on",
+     "t": 69.32
+    },
+    {
+     "w": "Team",
+     "t": 69.46
+    },
+    {
+     "w": "Bang.",
+     "t": 69.84
+    }
+   ]
+  },
+  {
+   "start": 71.16,
+   "end": 78.94,
+   "en": "My opponent describes five hundred polite lanterns, and I admit the picture is pretty.",
+   "cn": "我的对手描绘了五百盏礼貌的灯笼，我承认这幅画面很美。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "My",
+     "t": 71.16
+    },
+    {
+     "w": "opponent",
+     "t": 71.22
+    },
+    {
+     "w": "describes",
+     "t": 71.86
+    },
+    {
+     "w": "five",
+     "t": 72.75
+    },
+    {
+     "w": "hundred",
+     "t": 73.19
+    },
+    {
+     "w": "polite",
+     "t": 73.64
+    },
+    {
+     "w": "lanterns,",
+     "t": 74.28
+    },
+    {
+     "w": "and",
+     "t": 76.16
+    },
+    {
+     "w": "I",
+     "t": 76.2
+    },
+    {
+     "w": "admit",
+     "t": 76.42
+    },
+    {
+     "w": "the",
+     "t": 76.72
+    },
+    {
+     "w": "picture",
+     "t": 77.16
+    },
+    {
+     "w": "is",
+     "t": 77.54
+    },
+    {
+     "w": "pretty.",
+     "t": 77.88
+    }
+   ]
+  },
+  {
+   "start": 78.94,
+   "end": 88.72,
+   "en": "But a New Year without a bang is like a birthday cake without candles, or a yummy plate of mutton with no smell.",
+   "cn": "但没有砰砰声的新年，就像没有蜡烛的生日蛋糕，或者一盘美味的羊肉却没有香味。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "But",
+     "t": 78.94
+    },
+    {
+     "w": "a",
+     "t": 79.18
+    },
+    {
+     "w": "New",
+     "t": 79.6
+    },
+    {
+     "w": "Year",
+     "t": 79.88
+    },
+    {
+     "w": "without",
+     "t": 80.2
+    },
+    {
+     "w": "a",
+     "t": 80.44
+    },
+    {
+     "w": "bang",
+     "t": 80.7
+    },
+    {
+     "w": "is",
+     "t": 81.1
+    },
+    {
+     "w": "like",
+     "t": 81.66
+    },
+    {
+     "w": "a",
+     "t": 82.12
+    },
+    {
+     "w": "birthday",
+     "t": 82.28
+    },
+    {
+     "w": "cake",
+     "t": 82.6
+    },
+    {
+     "w": "without",
+     "t": 83.02
+    },
+    {
+     "w": "candles,",
+     "t": 83.42
+    },
+    {
+     "w": "or",
+     "t": 83.98
+    },
+    {
+     "w": "a",
+     "t": 84.5
+    },
+    {
+     "w": "yummy",
+     "t": 85.14
+    },
+    {
+     "w": "plate",
+     "t": 85.54
+    },
+    {
+     "w": "of",
+     "t": 85.9
+    },
+    {
+     "w": "mutton",
+     "t": 86.16
+    },
+    {
+     "w": "with",
+     "t": 86.84
+    },
+    {
+     "w": "no",
+     "t": 87.08
+    },
+    {
+     "w": "smell.",
+     "t": 87.4
+    }
+   ]
+  },
+  {
+   "start": 88.72,
+   "end": 98.72,
+   "en": "For hundreds of years, families have stepped outside, looked up together, and felt that deep boom in their chests.",
+   "cn": "几百年来，家家户户走出门，一起抬头看，感受那声深沉的轰响在胸口回荡。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "For",
+     "t": 88.72
+    },
+    {
+     "w": "hundreds",
+     "t": 88.92
+    },
+    {
+     "w": "of",
+     "t": 89.32
+    },
+    {
+     "w": "years,",
+     "t": 89.88
+    },
+    {
+     "w": "families",
+     "t": 90.24
+    },
+    {
+     "w": "have",
+     "t": 91.0
+    },
+    {
+     "w": "stepped",
+     "t": 91.26
+    },
+    {
+     "w": "outside,",
+     "t": 91.62
+    },
+    {
+     "w": "looked",
+     "t": 92.14
+    },
+    {
+     "w": "up",
+     "t": 93.14
+    },
+    {
+     "w": "together,",
+     "t": 93.44
+    },
+    {
+     "w": "and",
+     "t": 93.82
+    },
+    {
+     "w": "felt",
+     "t": 94.46
+    },
+    {
+     "w": "that",
+     "t": 94.88
+    },
+    {
+     "w": "deep",
+     "t": 95.3
+    },
+    {
+     "w": "boom",
+     "t": 95.8
+    },
+    {
+     "w": "in",
+     "t": 96.54
+    },
+    {
+     "w": "their",
+     "t": 97.14
+    },
+    {
+     "w": "chests.",
+     "t": 97.32
+    }
+   ]
+  },
+  {
+   "start": 98.72,
+   "end": 105.0,
+   "en": "Loving that boom is not stupid, and it is not selfish either.",
+   "cn": "喜欢那声轰响并不愚蠢，也不是自私。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "Loving",
+     "t": 98.72
+    },
+    {
+     "w": "that",
+     "t": 99.1
+    },
+    {
+     "w": "boom",
+     "t": 99.42
+    },
+    {
+     "w": "is",
+     "t": 99.88
+    },
+    {
+     "w": "not",
+     "t": 100.4
+    },
+    {
+     "w": "stupid,",
+     "t": 100.98
+    },
+    {
+     "w": "and",
+     "t": 101.66
+    },
+    {
+     "w": "it",
+     "t": 102.28
+    },
+    {
+     "w": "is",
+     "t": 102.62
+    },
+    {
+     "w": "not",
+     "t": 102.76
+    },
+    {
+     "w": "selfish",
+     "t": 103.2
+    },
+    {
+     "w": "either.",
+     "t": 103.86
+    }
+   ]
+  },
+  {
+   "start": 105.0,
+   "end": 113.18,
+   "en": "It is how a whole street says, at exactly the same second, we made it through another year.",
+   "cn": "那是整条街在同一秒一起说，我们又熬过了一年。",
+   "title": "开场白",
+   "words": [
+    {
+     "w": "It",
+     "t": 105.0
+    },
+    {
+     "w": "is",
+     "t": 105.18
+    },
+    {
+     "w": "how",
+     "t": 105.3
+    },
+    {
+     "w": "a",
+     "t": 105.52
+    },
+    {
+     "w": "whole",
+     "t": 105.7
+    },
+    {
+     "w": "street",
+     "t": 106.06
+    },
+    {
+     "w": "says,",
+     "t": 106.66
+    },
+    {
+     "w": "at",
+     "t": 107.14
+    },
+    {
+     "w": "exactly",
+     "t": 107.88
+    },
+    {
+     "w": "the",
+     "t": 108.46
+    },
+    {
+     "w": "same",
+     "t": 108.98
+    },
+    {
+     "w": "second,",
+     "t": 109.36
+    },
+    {
+     "w": "we",
+     "t": 110.36
+    },
+    {
+     "w": "made",
+     "t": 110.92
+    },
+    {
+     "w": "it",
+     "t": 111.26
+    },
+    {
+     "w": "through",
+     "t": 111.46
+    },
+    {
+     "w": "another",
+     "t": 111.72
+    },
+    {
+     "w": "year.",
+     "t": 112.12
+    }
+   ]
+  },
+  {
+   "start": 119.64,
+   "end": 122.2,
+   "en": "Let me answer the birthday cake first.",
+   "cn": "让我先回答生日蛋糕的问题。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Let",
+     "t": 119.64
+    },
+    {
+     "w": "me",
+     "t": 119.86
+    },
+    {
+     "w": "answer",
+     "t": 119.96
+    },
+    {
+     "w": "the",
+     "t": 120.24
+    },
+    {
+     "w": "birthday",
+     "t": 120.38
+    },
+    {
+     "w": "cake",
+     "t": 120.62
+    },
+    {
+     "w": "first.",
+     "t": 121.04
+    }
+   ]
+  },
+  {
+   "start": 122.2,
+   "end": 129.42,
+   "en": "Candles do not frighten the cat under the sofa, and cake smoke does not fill the whole street.",
+   "cn": "蜡烛不会吓坏沙发底下的猫，蛋糕的烟也不会填满整条街。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Candles",
+     "t": 122.2
+    },
+    {
+     "w": "do",
+     "t": 122.62
+    },
+    {
+     "w": "not",
+     "t": 122.86
+    },
+    {
+     "w": "frighten",
+     "t": 123.32
+    },
+    {
+     "w": "the",
+     "t": 124.02
+    },
+    {
+     "w": "cat",
+     "t": 124.12
+    },
+    {
+     "w": "under",
+     "t": 124.34
+    },
+    {
+     "w": "the",
+     "t": 124.7
+    },
+    {
+     "w": "sofa,",
+     "t": 124.82
+    },
+    {
+     "w": "and",
+     "t": 125.72
+    },
+    {
+     "w": "cake",
+     "t": 125.9
+    },
+    {
+     "w": "smoke",
+     "t": 126.16
+    },
+    {
+     "w": "does",
+     "t": 126.56
+    },
+    {
+     "w": "not",
+     "t": 126.9
+    },
+    {
+     "w": "fill",
+     "t": 127.36
+    },
+    {
+     "w": "the",
+     "t": 127.74
+    },
+    {
+     "w": "whole",
+     "t": 127.98
+    },
+    {
+     "w": "street.",
+     "t": 128.12
+    }
+   ]
+  },
+  {
+   "start": 129.42,
+   "end": 143.38,
+   "en": "Germany's environment agency says fireworks there produce about two thousand one hundred and seventy tonnes of fine dust every year, and roughly three quarters of it arrives around the New Year.",
+   "cn": "德国环境署说，那里的烟花每年产生大约两千一百七十吨细颗粒物，其中大约四分之三出现在新年前后。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Germany's",
+     "t": 129.42
+    },
+    {
+     "w": "environment",
+     "t": 130.14
+    },
+    {
+     "w": "agency",
+     "t": 130.52
+    },
+    {
+     "w": "says",
+     "t": 131.04
+    },
+    {
+     "w": "fireworks",
+     "t": 131.64
+    },
+    {
+     "w": "there",
+     "t": 132.18
+    },
+    {
+     "w": "produce",
+     "t": 132.7
+    },
+    {
+     "w": "about",
+     "t": 133.12
+    },
+    {
+     "w": "two",
+     "t": 133.52
+    },
+    {
+     "w": "thousand",
+     "t": 134.63
+    },
+    {
+     "w": "one",
+     "t": 134.95
+    },
+    {
+     "w": "hundred",
+     "t": 135.28
+    },
+    {
+     "w": "and",
+     "t": 135.6
+    },
+    {
+     "w": "seventy",
+     "t": 135.93
+    },
+    {
+     "w": "tonnes",
+     "t": 136.25
+    },
+    {
+     "w": "of",
+     "t": 136.58
+    },
+    {
+     "w": "fine",
+     "t": 137.06
+    },
+    {
+     "w": "dust",
+     "t": 137.42
+    },
+    {
+     "w": "every",
+     "t": 137.8
+    },
+    {
+     "w": "year,",
+     "t": 138.38
+    },
+    {
+     "w": "and",
+     "t": 139.4
+    },
+    {
+     "w": "roughly",
+     "t": 139.58
+    },
+    {
+     "w": "three",
+     "t": 139.82
+    },
+    {
+     "w": "quarters",
+     "t": 140.26
+    },
+    {
+     "w": "of",
+     "t": 140.8
+    },
+    {
+     "w": "it",
+     "t": 141.1
+    },
+    {
+     "w": "arrives",
+     "t": 141.22
+    },
+    {
+     "w": "around",
+     "t": 141.48
+    },
+    {
+     "w": "the",
+     "t": 141.98
+    },
+    {
+     "w": "New",
+     "t": 142.16
+    },
+    {
+     "w": "Year.",
+     "t": 142.32
+    }
+   ]
+  },
+  {
+   "start": 143.38,
+   "end": 153.48,
+   "en": "In big cities, the dust in the air during the first hour of the year can reach about one thousand micrograms in every cubic metre.",
+   "cn": "在大城市里，新年第一个小时空气中的颗粒物浓度可以达到每立方米约一千微克。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "In",
+     "t": 143.38
+    },
+    {
+     "w": "big",
+     "t": 143.58
+    },
+    {
+     "w": "cities,",
+     "t": 143.8
+    },
+    {
+     "w": "the",
+     "t": 144.78
+    },
+    {
+     "w": "dust",
+     "t": 144.96
+    },
+    {
+     "w": "in",
+     "t": 145.28
+    },
+    {
+     "w": "the",
+     "t": 145.58
+    },
+    {
+     "w": "air",
+     "t": 145.7
+    },
+    {
+     "w": "during",
+     "t": 145.92
+    },
+    {
+     "w": "the",
+     "t": 146.28
+    },
+    {
+     "w": "first",
+     "t": 146.42
+    },
+    {
+     "w": "hour",
+     "t": 146.78
+    },
+    {
+     "w": "of",
+     "t": 147.14
+    },
+    {
+     "w": "the",
+     "t": 147.4
+    },
+    {
+     "w": "year",
+     "t": 147.54
+    },
+    {
+     "w": "can",
+     "t": 147.84
+    },
+    {
+     "w": "reach",
+     "t": 148.14
+    },
+    {
+     "w": "about",
+     "t": 148.84
+    },
+    {
+     "w": "one",
+     "t": 149.1
+    },
+    {
+     "w": "thousand",
+     "t": 149.99
+    },
+    {
+     "w": "micrograms",
+     "t": 150.3
+    },
+    {
+     "w": "in",
+     "t": 151.24
+    },
+    {
+     "w": "every",
+     "t": 151.3
+    },
+    {
+     "w": "cubic",
+     "t": 151.84
+    },
+    {
+     "w": "metre.",
+     "t": 152.81
+    }
+   ]
+  },
+  {
+   "start": 153.48,
+   "end": 161.24,
+   "en": "That dust has no nutrition, no flavour and no invitation, yet everybody breathes it.",
+   "cn": "那种灰尘没有营养、没有味道、也没有邀请函，但每个人都得呼吸它。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "That",
+     "t": 153.48
+    },
+    {
+     "w": "dust",
+     "t": 153.7
+    },
+    {
+     "w": "has",
+     "t": 153.96
+    },
+    {
+     "w": "no",
+     "t": 154.26
+    },
+    {
+     "w": "nutrition,",
+     "t": 154.66
+    },
+    {
+     "w": "no",
+     "t": 155.72
+    },
+    {
+     "w": "flavour",
+     "t": 156.39
+    },
+    {
+     "w": "and",
+     "t": 156.72
+    },
+    {
+     "w": "no",
+     "t": 156.96
+    },
+    {
+     "w": "invitation,",
+     "t": 157.44
+    },
+    {
+     "w": "yet",
+     "t": 158.66
+    },
+    {
+     "w": "everybody",
+     "t": 158.94
+    },
+    {
+     "w": "breathes",
+     "t": 159.54
+    },
+    {
+     "w": "it.",
+     "t": 160.32
+    }
+   ]
+  },
+  {
+   "start": 161.24,
+   "end": 172.06,
+   "en": "Add the injuries from private rockets, the litter in the park, and animals shaking with fear, and the annual bill looks very dear indeed.",
+   "cn": "再加上私人火箭造成的伤害、公园里的垃圾，还有吓得发抖的动物，这张年度账单看起来确实非常昂贵。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Add",
+     "t": 161.24
+    },
+    {
+     "w": "the",
+     "t": 161.46
+    },
+    {
+     "w": "injuries",
+     "t": 161.62
+    },
+    {
+     "w": "from",
+     "t": 162.12
+    },
+    {
+     "w": "private",
+     "t": 162.52
+    },
+    {
+     "w": "rockets,",
+     "t": 162.9
+    },
+    {
+     "w": "the",
+     "t": 163.92
+    },
+    {
+     "w": "litter",
+     "t": 163.98
+    },
+    {
+     "w": "in",
+     "t": 164.34
+    },
+    {
+     "w": "the",
+     "t": 164.58
+    },
+    {
+     "w": "park,",
+     "t": 164.68
+    },
+    {
+     "w": "and",
+     "t": 165.68
+    },
+    {
+     "w": "animals",
+     "t": 165.76
+    },
+    {
+     "w": "shaking",
+     "t": 166.24
+    },
+    {
+     "w": "with",
+     "t": 166.7
+    },
+    {
+     "w": "fear,",
+     "t": 167.1
+    },
+    {
+     "w": "and",
+     "t": 168.1
+    },
+    {
+     "w": "the",
+     "t": 168.3
+    },
+    {
+     "w": "annual",
+     "t": 168.42
+    },
+    {
+     "w": "bill",
+     "t": 168.84
+    },
+    {
+     "w": "looks",
+     "t": 169.18
+    },
+    {
+     "w": "very",
+     "t": 169.62
+    },
+    {
+     "w": "dear",
+     "t": 170.08
+    },
+    {
+     "w": "indeed.",
+     "t": 170.58
+    }
+   ]
+  },
+  {
+   "start": 172.06,
+   "end": 182.26,
+   "en": "And spare a thought for the people who clean the streets afterwards, sweeping up red paper and broken sticks while everyone else is still asleep.",
+   "cn": "再想想之后清扫街道的人，他们在其他人还在睡觉时扫起红纸和断棍子。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "And",
+     "t": 172.06
+    },
+    {
+     "w": "spare",
+     "t": 172.24
+    },
+    {
+     "w": "a",
+     "t": 172.82
+    },
+    {
+     "w": "thought",
+     "t": 173.04
+    },
+    {
+     "w": "for",
+     "t": 173.34
+    },
+    {
+     "w": "the",
+     "t": 173.54
+    },
+    {
+     "w": "people",
+     "t": 173.64
+    },
+    {
+     "w": "who",
+     "t": 177.12
+    },
+    {
+     "w": "clean",
+     "t": 177.14
+    },
+    {
+     "w": "the",
+     "t": 177.17
+    },
+    {
+     "w": "streets",
+     "t": 177.2
+    },
+    {
+     "w": "afterwards,",
+     "t": 177.22
+    },
+    {
+     "w": "sweeping",
+     "t": 177.24
+    },
+    {
+     "w": "up",
+     "t": 177.27
+    },
+    {
+     "w": "red",
+     "t": 177.3
+    },
+    {
+     "w": "paper",
+     "t": 177.32
+    },
+    {
+     "w": "and",
+     "t": 177.86
+    },
+    {
+     "w": "broken",
+     "t": 178.16
+    },
+    {
+     "w": "sticks",
+     "t": 178.46
+    },
+    {
+     "w": "while",
+     "t": 179.0
+    },
+    {
+     "w": "everyone",
+     "t": 179.42
+    },
+    {
+     "w": "else",
+     "t": 180.14
+    },
+    {
+     "w": "is",
+     "t": 180.46
+    },
+    {
+     "w": "still",
+     "t": 180.66
+    },
+    {
+     "w": "asleep.",
+     "t": 180.9
+    }
+   ]
+  },
+  {
+   "start": 182.26,
+   "end": 191.5,
+   "en": "The party ends at midnight for the crowd, but for the cleaners, the animals and the air itself, it goes on for days.",
+   "cn": "对人群来说派对在午夜结束，但对清洁工、动物和空气本身来说，它还要持续好几天。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "The",
+     "t": 182.26
+    },
+    {
+     "w": "party",
+     "t": 182.34
+    },
+    {
+     "w": "ends",
+     "t": 182.58
+    },
+    {
+     "w": "at",
+     "t": 182.96
+    },
+    {
+     "w": "midnight",
+     "t": 183.14
+    },
+    {
+     "w": "for",
+     "t": 183.4
+    },
+    {
+     "w": "the",
+     "t": 183.92
+    },
+    {
+     "w": "crowd,",
+     "t": 184.02
+    },
+    {
+     "w": "but",
+     "t": 184.78
+    },
+    {
+     "w": "for",
+     "t": 184.9
+    },
+    {
+     "w": "the",
+     "t": 185.52
+    },
+    {
+     "w": "cleaners,",
+     "t": 185.6
+    },
+    {
+     "w": "the",
+     "t": 186.68
+    },
+    {
+     "w": "animals",
+     "t": 186.72
+    },
+    {
+     "w": "and",
+     "t": 187.42
+    },
+    {
+     "w": "the",
+     "t": 187.58
+    },
+    {
+     "w": "air",
+     "t": 187.7
+    },
+    {
+     "w": "itself,",
+     "t": 187.96
+    },
+    {
+     "w": "it",
+     "t": 189.28
+    },
+    {
+     "w": "goes",
+     "t": 189.48
+    },
+    {
+     "w": "on",
+     "t": 189.7
+    },
+    {
+     "w": "for",
+     "t": 190.0
+    },
+    {
+     "w": "days.",
+     "t": 190.3
+    }
+   ]
+  },
+  {
+   "start": 191.85,
+   "end": 198.87,
+   "en": "My opponent reads the bill very carefully, so let me read the other side of it.",
+   "cn": "我的对手把账单读得很仔细，那让我来读读账单的另一面。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "My",
+     "t": 191.85
+    },
+    {
+     "w": "opponent",
+     "t": 192.11
+    },
+    {
+     "w": "reads",
+     "t": 192.49
+    },
+    {
+     "w": "the",
+     "t": 193.09
+    },
+    {
+     "w": "bill",
+     "t": 193.43
+    },
+    {
+     "w": "very",
+     "t": 193.67
+    },
+    {
+     "w": "carefully,",
+     "t": 194.47
+    },
+    {
+     "w": "so",
+     "t": 195.09
+    },
+    {
+     "w": "let",
+     "t": 195.73
+    },
+    {
+     "w": "me",
+     "t": 196.25
+    },
+    {
+     "w": "read",
+     "t": 196.39
+    },
+    {
+     "w": "the",
+     "t": 196.67
+    },
+    {
+     "w": "other",
+     "t": 196.97
+    },
+    {
+     "w": "side",
+     "t": 197.29
+    },
+    {
+     "w": "of",
+     "t": 197.71
+    },
+    {
+     "w": "it.",
+     "t": 197.87
+    }
+   ]
+  },
+  {
+   "start": 198.87,
+   "end": 214.73,
+   "en": "A city drone show is dear in the other sense too: Wiesbaden's five hundred drones cost nearly ninety thousand euros, while a fireworks display costs about twenty thousand.",
+   "cn": "一场城市无人机秀在另一个意义上也很昂贵：威斯巴登的五百架无人机花费近九万欧元，而一场烟花表演大约两万欧元。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "A",
+     "t": 198.87
+    },
+    {
+     "w": "city",
+     "t": 198.91
+    },
+    {
+     "w": "drone",
+     "t": 199.15
+    },
+    {
+     "w": "show",
+     "t": 199.55
+    },
+    {
+     "w": "is",
+     "t": 199.97
+    },
+    {
+     "w": "dear",
+     "t": 200.66
+    },
+    {
+     "w": "in",
+     "t": 200.83
+    },
+    {
+     "w": "the",
+     "t": 201.47
+    },
+    {
+     "w": "other",
+     "t": 201.81
+    },
+    {
+     "w": "sense",
+     "t": 202.15
+    },
+    {
+     "w": "too:",
+     "t": 202.53
+    },
+    {
+     "w": "Wiesbaden's",
+     "t": 203.56
+    },
+    {
+     "w": "five",
+     "t": 204.1
+    },
+    {
+     "w": "hundred",
+     "t": 204.64
+    },
+    {
+     "w": "drones",
+     "t": 205.19
+    },
+    {
+     "w": "cost",
+     "t": 205.87
+    },
+    {
+     "w": "nearly",
+     "t": 206.45
+    },
+    {
+     "w": "ninety",
+     "t": 206.91
+    },
+    {
+     "w": "thousand",
+     "t": 208.37
+    },
+    {
+     "w": "euros,",
+     "t": 208.91
+    },
+    {
+     "w": "while",
+     "t": 209.33
+    },
+    {
+     "w": "a",
+     "t": 210.29
+    },
+    {
+     "w": "fireworks",
+     "t": 210.61
+    },
+    {
+     "w": "display",
+     "t": 211.01
+    },
+    {
+     "w": "costs",
+     "t": 211.67
+    },
+    {
+     "w": "about",
+     "t": 212.19
+    },
+    {
+     "w": "twenty",
+     "t": 212.61
+    },
+    {
+     "w": "thousand.",
+     "t": 214.01
+    }
+   ]
+  },
+  {
+   "start": 214.73,
+   "end": 216.91,
+   "en": "And who sells that show?",
+   "cn": "而谁在卖这场秀呢？",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "And",
+     "t": 214.73
+    },
+    {
+     "w": "who",
+     "t": 214.79
+    },
+    {
+     "w": "sells",
+     "t": 215.25
+    },
+    {
+     "w": "that",
+     "t": 215.57
+    },
+    {
+     "w": "show?",
+     "t": 215.95
+    }
+   ]
+  },
+  {
+   "start": 216.91,
+   "end": 226.81,
+   "en": "Usually one corporation with very expensive machines, very expensive pilots and a very confident smile.",
+   "cn": "通常是一家公司，带着非常昂贵的机器、非常昂贵的飞手和非常自信的微笑。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Usually",
+     "t": 216.91
+    },
+    {
+     "w": "one",
+     "t": 217.31
+    },
+    {
+     "w": "corporation",
+     "t": 217.89
+    },
+    {
+     "w": "with",
+     "t": 218.45
+    },
+    {
+     "w": "very",
+     "t": 219.29
+    },
+    {
+     "w": "expensive",
+     "t": 219.93
+    },
+    {
+     "w": "machines,",
+     "t": 220.55
+    },
+    {
+     "w": "very",
+     "t": 221.77
+    },
+    {
+     "w": "expensive",
+     "t": 222.15
+    },
+    {
+     "w": "pilots",
+     "t": 222.61
+    },
+    {
+     "w": "and",
+     "t": 223.75
+    },
+    {
+     "w": "a",
+     "t": 223.83
+    },
+    {
+     "w": "very",
+     "t": 224.51
+    },
+    {
+     "w": "confident",
+     "t": 225.05
+    },
+    {
+     "w": "smile.",
+     "t": 225.53
+    }
+   ]
+  },
+  {
+   "start": 226.81,
+   "end": 232.37,
+   "en": "A family firework, for all its faults, belongs to the family.",
+   "cn": "而一支家庭烟花，尽管有种种缺点，它属于这个家庭。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "A",
+     "t": 226.81
+    },
+    {
+     "w": "family",
+     "t": 226.97
+    },
+    {
+     "w": "firework,",
+     "t": 227.43
+    },
+    {
+     "w": "for",
+     "t": 228.19
+    },
+    {
+     "w": "all",
+     "t": 228.57
+    },
+    {
+     "w": "its",
+     "t": 228.99
+    },
+    {
+     "w": "faults,",
+     "t": 229.19
+    },
+    {
+     "w": "belongs",
+     "t": 230.05
+    },
+    {
+     "w": "to",
+     "t": 230.51
+    },
+    {
+     "w": "the",
+     "t": 231.17
+    },
+    {
+     "w": "family.",
+     "t": 231.27
+    }
+   ]
+  },
+  {
+   "start": 232.37,
+   "end": 237.43,
+   "en": "There is also the weather, which never signed the contract.",
+   "cn": "还有天气，它从来没有签过合同。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "There",
+     "t": 232.37
+    },
+    {
+     "w": "is",
+     "t": 232.75
+    },
+    {
+     "w": "also",
+     "t": 233.01
+    },
+    {
+     "w": "the",
+     "t": 233.45
+    },
+    {
+     "w": "weather,",
+     "t": 233.67
+    },
+    {
+     "w": "which",
+     "t": 234.09
+    },
+    {
+     "w": "never",
+     "t": 234.77
+    },
+    {
+     "w": "signed",
+     "t": 235.59
+    },
+    {
+     "w": "the",
+     "t": 236.07
+    },
+    {
+     "w": "contract.",
+     "t": 236.27
+    }
+   ]
+  },
+  {
+   "start": 237.43,
+   "end": 250.73,
+   "en": "Strong wind or heavy rain can ground the whole fleet, and then your magical sky is just a vague promise and five hundred wet robots in boxes.",
+   "cn": "强风或大雨能让整个机队停飞，然后你那片神奇的天空就只剩一个含糊的承诺，和五百台装在箱子里的湿机器人。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Strong",
+     "t": 237.43
+    },
+    {
+     "w": "wind",
+     "t": 237.89
+    },
+    {
+     "w": "or",
+     "t": 238.31
+    },
+    {
+     "w": "heavy",
+     "t": 238.83
+    },
+    {
+     "w": "rain",
+     "t": 239.21
+    },
+    {
+     "w": "can",
+     "t": 239.67
+    },
+    {
+     "w": "ground",
+     "t": 240.21
+    },
+    {
+     "w": "the",
+     "t": 240.77
+    },
+    {
+     "w": "whole",
+     "t": 241.25
+    },
+    {
+     "w": "fleet,",
+     "t": 241.49
+    },
+    {
+     "w": "and",
+     "t": 242.77
+    },
+    {
+     "w": "then",
+     "t": 242.81
+    },
+    {
+     "w": "your",
+     "t": 242.97
+    },
+    {
+     "w": "magical",
+     "t": 243.15
+    },
+    {
+     "w": "sky",
+     "t": 243.95
+    },
+    {
+     "w": "is",
+     "t": 244.45
+    },
+    {
+     "w": "just",
+     "t": 245.03
+    },
+    {
+     "w": "a",
+     "t": 245.23
+    },
+    {
+     "w": "vague",
+     "t": 245.43
+    },
+    {
+     "w": "promise",
+     "t": 245.81
+    },
+    {
+     "w": "and",
+     "t": 246.86
+    },
+    {
+     "w": "five",
+     "t": 247.14
+    },
+    {
+     "w": "hundred",
+     "t": 247.42
+    },
+    {
+     "w": "wet",
+     "t": 247.71
+    },
+    {
+     "w": "robots",
+     "t": 248.43
+    },
+    {
+     "w": "in",
+     "t": 249.17
+    },
+    {
+     "w": "boxes.",
+     "t": 249.35
+    }
+   ]
+  },
+  {
+   "start": 250.73,
+   "end": 255.11,
+   "en": "And let us be honest about the machines themselves.",
+   "cn": "让我们也诚实地谈谈机器本身。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "And",
+     "t": 250.73
+    },
+    {
+     "w": "let",
+     "t": 251.03
+    },
+    {
+     "w": "us",
+     "t": 251.69
+    },
+    {
+     "w": "be",
+     "t": 251.85
+    },
+    {
+     "w": "honest",
+     "t": 252.03
+    },
+    {
+     "w": "about",
+     "t": 252.35
+    },
+    {
+     "w": "the",
+     "t": 252.87
+    },
+    {
+     "w": "machines",
+     "t": 253.31
+    },
+    {
+     "w": "themselves.",
+     "t": 253.69
+    }
+   ]
+  },
+  {
+   "start": 255.11,
+   "end": 263.67,
+   "en": "Batteries fade, motors fail, and a drone that loses its way does not fall like a feather.",
+   "cn": "电池会衰减，马达会故障，而一架迷路的无人机掉下来可不像羽毛。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Batteries",
+     "t": 255.11
+    },
+    {
+     "w": "fade,",
+     "t": 255.93
+    },
+    {
+     "w": "motors",
+     "t": 256.77
+    },
+    {
+     "w": "fail,",
+     "t": 257.33
+    },
+    {
+     "w": "and",
+     "t": 258.43
+    },
+    {
+     "w": "a",
+     "t": 258.55
+    },
+    {
+     "w": "drone",
+     "t": 259.13
+    },
+    {
+     "w": "that",
+     "t": 259.45
+    },
+    {
+     "w": "loses",
+     "t": 259.81
+    },
+    {
+     "w": "its",
+     "t": 260.31
+    },
+    {
+     "w": "way",
+     "t": 260.61
+    },
+    {
+     "w": "does",
+     "t": 260.95
+    },
+    {
+     "w": "not",
+     "t": 261.51
+    },
+    {
+     "w": "fall",
+     "t": 262.05
+    },
+    {
+     "w": "like",
+     "t": 262.47
+    },
+    {
+     "w": "a",
+     "t": 262.77
+    },
+    {
+     "w": "feather.",
+     "t": 262.91
+    }
+   ]
+  },
+  {
+   "start": 263.67,
+   "end": 278.51,
+   "en": "Five hundred little aircraft over a crowd need serious safety rules, serious insurance and a very serious person watching a screen instead of the sky.",
+   "cn": "五百架小飞机在人群上空，需要严肃的安全规则、严肃的保险，还有一个非常严肃的人盯着屏幕而不是天空。",
+   "title": "第一回合：谁在付代价",
+   "words": [
+    {
+     "w": "Five",
+     "t": 263.67
+    },
+    {
+     "w": "hundred",
+     "t": 264.13
+    },
+    {
+     "w": "little",
+     "t": 264.59
+    },
+    {
+     "w": "aircraft",
+     "t": 265.41
+    },
+    {
+     "w": "over",
+     "t": 265.85
+    },
+    {
+     "w": "a",
+     "t": 266.69
+    },
+    {
+     "w": "crowd",
+     "t": 266.83
+    },
+    {
+     "w": "need",
+     "t": 267.31
+    },
+    {
+     "w": "serious",
+     "t": 268.07
+    },
+    {
+     "w": "safety",
+     "t": 269.01
+    },
+    {
+     "w": "rules,",
+     "t": 269.53
+    },
+    {
+     "w": "serious",
+     "t": 270.45
+    },
+    {
+     "w": "insurance",
+     "t": 271.15
+    },
+    {
+     "w": "and",
+     "t": 271.81
+    },
+    {
+     "w": "a",
+     "t": 272.41
+    },
+    {
+     "w": "very",
+     "t": 273.05
+    },
+    {
+     "w": "serious",
+     "t": 273.67
+    },
+    {
+     "w": "person",
+     "t": 274.33
+    },
+    {
+     "w": "watching",
+     "t": 274.97
+    },
+    {
+     "w": "a",
+     "t": 275.65
+    },
+    {
+     "w": "screen",
+     "t": 275.99
+    },
+    {
+     "w": "instead",
+     "t": 276.45
+    },
+    {
+     "w": "of",
+     "t": 277.39
+    },
+    {
+     "w": "the",
+     "t": 277.55
+    },
+    {
+     "w": "sky.",
+     "t": 277.71
+    }
+   ]
+  },
+  {
+   "start": 284.01,
+   "end": 287.43,
+   "en": "Now let me defend the tradition properly.",
+   "cn": "现在让我好好为传统辩护。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "Now",
+     "t": 284.01
+    },
+    {
+     "w": "let",
+     "t": 284.65
+    },
+    {
+     "w": "me",
+     "t": 284.83
+    },
+    {
+     "w": "defend",
+     "t": 284.95
+    },
+    {
+     "w": "the",
+     "t": 285.37
+    },
+    {
+     "w": "tradition",
+     "t": 285.65
+    },
+    {
+     "w": "properly.",
+     "t": 285.99
+    }
+   ]
+  },
+  {
+   "start": 287.43,
+   "end": 294.83,
+   "en": "Fireworks are not only noise; they are a language everybody already speaks.",
+   "cn": "烟花不只是噪音；它们是一种人人都会说的语言。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "Fireworks",
+     "t": 287.43
+    },
+    {
+     "w": "are",
+     "t": 288.13
+    },
+    {
+     "w": "not",
+     "t": 288.49
+    },
+    {
+     "w": "only",
+     "t": 288.99
+    },
+    {
+     "w": "noise;",
+     "t": 289.43
+    },
+    {
+     "w": "they",
+     "t": 290.51
+    },
+    {
+     "w": "are",
+     "t": 290.69
+    },
+    {
+     "w": "a",
+     "t": 291.05
+    },
+    {
+     "w": "language",
+     "t": 291.35
+    },
+    {
+     "w": "everybody",
+     "t": 291.89
+    },
+    {
+     "w": "already",
+     "t": 292.79
+    },
+    {
+     "w": "speaks.",
+     "t": 293.47
+    }
+   ]
+  },
+  {
+   "start": 294.83,
+   "end": 303.71,
+   "en": "A golden waterfall needs no translation, and a red peony in the sky needs no instruction book.",
+   "cn": "金色的瀑布不需要翻译，天空中红色的牡丹也不需要说明书。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "A",
+     "t": 294.83
+    },
+    {
+     "w": "golden",
+     "t": 294.97
+    },
+    {
+     "w": "waterfall",
+     "t": 295.47
+    },
+    {
+     "w": "needs",
+     "t": 296.07
+    },
+    {
+     "w": "no",
+     "t": 296.87
+    },
+    {
+     "w": "translation,",
+     "t": 297.47
+    },
+    {
+     "w": "and",
+     "t": 299.07
+    },
+    {
+     "w": "a",
+     "t": 299.17
+    },
+    {
+     "w": "red",
+     "t": 299.29
+    },
+    {
+     "w": "peony",
+     "t": 299.63
+    },
+    {
+     "w": "in",
+     "t": 300.29
+    },
+    {
+     "w": "the",
+     "t": 300.51
+    },
+    {
+     "w": "sky",
+     "t": 300.63
+    },
+    {
+     "w": "needs",
+     "t": 300.97
+    },
+    {
+     "w": "no",
+     "t": 301.51
+    },
+    {
+     "w": "instruction",
+     "t": 302.13
+    },
+    {
+     "w": "book.",
+     "t": 302.63
+    }
+   ]
+  },
+  {
+   "start": 303.71,
+   "end": 315.27,
+   "en": "Grandparents, teenagers and the neighbour nobody likes all look up at the same moment, and for once nobody is looking at a phone.",
+   "cn": "祖父母、青少年，还有那个谁都不喜欢的邻居，都在同一时刻抬头，而这一次没有人在看手机。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "Grandparents,",
+     "t": 303.71
+    },
+    {
+     "w": "teenagers",
+     "t": 305.35
+    },
+    {
+     "w": "and",
+     "t": 306.35
+    },
+    {
+     "w": "the",
+     "t": 306.45
+    },
+    {
+     "w": "neighbour",
+     "t": 306.82
+    },
+    {
+     "w": "nobody",
+     "t": 307.01
+    },
+    {
+     "w": "likes",
+     "t": 307.33
+    },
+    {
+     "w": "all",
+     "t": 308.51
+    },
+    {
+     "w": "look",
+     "t": 308.95
+    },
+    {
+     "w": "up",
+     "t": 309.33
+    },
+    {
+     "w": "at",
+     "t": 309.61
+    },
+    {
+     "w": "the",
+     "t": 309.81
+    },
+    {
+     "w": "same",
+     "t": 309.93
+    },
+    {
+     "w": "moment,",
+     "t": 310.31
+    },
+    {
+     "w": "and",
+     "t": 310.95
+    },
+    {
+     "w": "for",
+     "t": 311.43
+    },
+    {
+     "w": "once",
+     "t": 311.79
+    },
+    {
+     "w": "nobody",
+     "t": 312.31
+    },
+    {
+     "w": "is",
+     "t": 313.01
+    },
+    {
+     "w": "looking",
+     "t": 313.45
+    },
+    {
+     "w": "at",
+     "t": 313.69
+    },
+    {
+     "w": "a",
+     "t": 313.91
+    },
+    {
+     "w": "phone.",
+     "t": 313.99
+    }
+   ]
+  },
+  {
+   "start": 315.27,
+   "end": 322.79,
+   "en": "My opponent wants to attach a light to every drone and programme the sky like a television.",
+   "cn": "我的对手想给每架无人机装上灯，把天空编程得像一台电视。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "My",
+     "t": 315.27
+    },
+    {
+     "w": "opponent",
+     "t": 315.51
+    },
+    {
+     "w": "wants",
+     "t": 316.03
+    },
+    {
+     "w": "to",
+     "t": 316.73
+    },
+    {
+     "w": "attach",
+     "t": 316.99
+    },
+    {
+     "w": "a",
+     "t": 317.33
+    },
+    {
+     "w": "light",
+     "t": 317.53
+    },
+    {
+     "w": "to",
+     "t": 317.87
+    },
+    {
+     "w": "every",
+     "t": 318.27
+    },
+    {
+     "w": "drone",
+     "t": 318.79
+    },
+    {
+     "w": "and",
+     "t": 319.23
+    },
+    {
+     "w": "programme",
+     "t": 320.04
+    },
+    {
+     "w": "the",
+     "t": 320.35
+    },
+    {
+     "w": "sky",
+     "t": 320.71
+    },
+    {
+     "w": "like",
+     "t": 320.97
+    },
+    {
+     "w": "a",
+     "t": 321.27
+    },
+    {
+     "w": "television.",
+     "t": 321.39
+    }
+   ]
+  },
+  {
+   "start": 322.79,
+   "end": 336.55,
+   "en": "But a tradition you must book, insure and recharge is not quite the same as one you can hold in your hand, light with a match, and share with your street.",
+   "cn": "但一个必须预订、投保、充电的传统，和一个你能握在手里、用火柴点燃、与整条街分享的传统，不完全是一回事。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "But",
+     "t": 322.79
+    },
+    {
+     "w": "a",
+     "t": 323.05
+    },
+    {
+     "w": "tradition",
+     "t": 323.55
+    },
+    {
+     "w": "you",
+     "t": 324.05
+    },
+    {
+     "w": "must",
+     "t": 324.67
+    },
+    {
+     "w": "book,",
+     "t": 324.87
+    },
+    {
+     "w": "insure",
+     "t": 326.18
+    },
+    {
+     "w": "and",
+     "t": 326.91
+    },
+    {
+     "w": "recharge",
+     "t": 326.93
+    },
+    {
+     "w": "is",
+     "t": 327.47
+    },
+    {
+     "w": "not",
+     "t": 328.59
+    },
+    {
+     "w": "quite",
+     "t": 329.03
+    },
+    {
+     "w": "the",
+     "t": 329.61
+    },
+    {
+     "w": "same",
+     "t": 329.99
+    },
+    {
+     "w": "as",
+     "t": 330.31
+    },
+    {
+     "w": "one",
+     "t": 330.67
+    },
+    {
+     "w": "you",
+     "t": 330.89
+    },
+    {
+     "w": "can",
+     "t": 331.09
+    },
+    {
+     "w": "hold",
+     "t": 331.23
+    },
+    {
+     "w": "in",
+     "t": 331.57
+    },
+    {
+     "w": "your",
+     "t": 331.79
+    },
+    {
+     "w": "hand,",
+     "t": 331.91
+    },
+    {
+     "w": "light",
+     "t": 332.95
+    },
+    {
+     "w": "with",
+     "t": 333.15
+    },
+    {
+     "w": "a",
+     "t": 333.39
+    },
+    {
+     "w": "match,",
+     "t": 333.55
+    },
+    {
+     "w": "and",
+     "t": 334.05
+    },
+    {
+     "w": "share",
+     "t": 334.39
+    },
+    {
+     "w": "with",
+     "t": 334.97
+    },
+    {
+     "w": "your",
+     "t": 335.23
+    },
+    {
+     "w": "street.",
+     "t": 335.43
+    }
+   ]
+  },
+  {
+   "start": 336.55,
+   "end": 341.31,
+   "en": "There is also the small matter of who gets to join in.",
+   "cn": "还有一个小问题：谁能参与进来。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "There",
+     "t": 336.55
+    },
+    {
+     "w": "is",
+     "t": 336.97
+    },
+    {
+     "w": "also",
+     "t": 337.25
+    },
+    {
+     "w": "the",
+     "t": 337.67
+    },
+    {
+     "w": "small",
+     "t": 337.95
+    },
+    {
+     "w": "matter",
+     "t": 338.31
+    },
+    {
+     "w": "of",
+     "t": 338.89
+    },
+    {
+     "w": "who",
+     "t": 339.19
+    },
+    {
+     "w": "gets",
+     "t": 339.51
+    },
+    {
+     "w": "to",
+     "t": 339.79
+    },
+    {
+     "w": "join",
+     "t": 340.07
+    },
+    {
+     "w": "in.",
+     "t": 340.41
+    }
+   ]
+  },
+  {
+   "start": 341.31,
+   "end": 353.05,
+   "en": "A village with two hundred people cannot hire five hundred drones, but it can still buy one box of fireworks and light up its own hill.",
+   "cn": "一个两百人的村庄雇不起五百架无人机，但它仍然可以买一盒烟花，点亮自己的山头。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "A",
+     "t": 341.31
+    },
+    {
+     "w": "village",
+     "t": 341.47
+    },
+    {
+     "w": "with",
+     "t": 341.89
+    },
+    {
+     "w": "two",
+     "t": 342.48
+    },
+    {
+     "w": "hundred",
+     "t": 342.66
+    },
+    {
+     "w": "people",
+     "t": 342.85
+    },
+    {
+     "w": "cannot",
+     "t": 343.71
+    },
+    {
+     "w": "hire",
+     "t": 344.13
+    },
+    {
+     "w": "five",
+     "t": 345.34
+    },
+    {
+     "w": "hundred",
+     "t": 345.56
+    },
+    {
+     "w": "drones,",
+     "t": 345.79
+    },
+    {
+     "w": "but",
+     "t": 347.13
+    },
+    {
+     "w": "it",
+     "t": 347.55
+    },
+    {
+     "w": "can",
+     "t": 347.89
+    },
+    {
+     "w": "still",
+     "t": 348.05
+    },
+    {
+     "w": "buy",
+     "t": 348.41
+    },
+    {
+     "w": "one",
+     "t": 348.73
+    },
+    {
+     "w": "box",
+     "t": 349.27
+    },
+    {
+     "w": "of",
+     "t": 349.71
+    },
+    {
+     "w": "fireworks",
+     "t": 349.95
+    },
+    {
+     "w": "and",
+     "t": 350.43
+    },
+    {
+     "w": "light",
+     "t": 350.97
+    },
+    {
+     "w": "up",
+     "t": 351.45
+    },
+    {
+     "w": "its",
+     "t": 351.67
+    },
+    {
+     "w": "own",
+     "t": 351.85
+    },
+    {
+     "w": "hill.",
+     "t": 352.05
+    }
+   ]
+  },
+  {
+   "start": 353.05,
+   "end": 360.3,
+   "en": "A celebration that only rich cities can afford is not a tradition for everyone.",
+   "cn": "一个只有富裕城市才负担得起的庆祝，不是属于每个人的传统。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "A",
+     "t": 353.05
+    },
+    {
+     "w": "celebration",
+     "t": 353.37
+    },
+    {
+     "w": "that",
+     "t": 353.93
+    },
+    {
+     "w": "only",
+     "t": 354.43
+    },
+    {
+     "w": "rich",
+     "t": 354.99
+    },
+    {
+     "w": "cities",
+     "t": 355.69
+    },
+    {
+     "w": "can",
+     "t": 356.23
+    },
+    {
+     "w": "afford",
+     "t": 356.55
+    },
+    {
+     "w": "is",
+     "t": 356.97
+    },
+    {
+     "w": "not",
+     "t": 357.51
+    },
+    {
+     "w": "a",
+     "t": 358.17
+    },
+    {
+     "w": "tradition",
+     "t": 358.57
+    },
+    {
+     "w": "for",
+     "t": 358.87
+    },
+    {
+     "w": "everyone.",
+     "t": 359.31
+    }
+   ]
+  },
+  {
+   "start": 360.65,
+   "end": 366.91,
+   "en": "My opponent speaks beautifully about tradition, so let me ask whose tradition it is.",
+   "cn": "我的对手把传统讲得很美，那让我问一句，这是谁的传统。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "My",
+     "t": 360.65
+    },
+    {
+     "w": "opponent",
+     "t": 360.85
+    },
+    {
+     "w": "speaks",
+     "t": 361.19
+    },
+    {
+     "w": "beautifully",
+     "t": 361.53
+    },
+    {
+     "w": "about",
+     "t": 362.05
+    },
+    {
+     "w": "tradition,",
+     "t": 362.59
+    },
+    {
+     "w": "so",
+     "t": 363.51
+    },
+    {
+     "w": "let",
+     "t": 363.63
+    },
+    {
+     "w": "me",
+     "t": 364.05
+    },
+    {
+     "w": "ask",
+     "t": 364.17
+    },
+    {
+     "w": "whose",
+     "t": 364.75
+    },
+    {
+     "w": "tradition",
+     "t": 365.07
+    },
+    {
+     "w": "it",
+     "t": 365.39
+    },
+    {
+     "w": "is.",
+     "t": 365.75
+    }
+   ]
+  },
+  {
+   "start": 366.91,
+   "end": 373.59,
+   "en": "The dog hiding in the bathroom has a tradition too, and it is called being desperate until morning.",
+   "cn": "躲在浴室里的狗也有它的传统，它的名字叫绝望地熬到天亮。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "The",
+     "t": 366.91
+    },
+    {
+     "w": "dog",
+     "t": 366.99
+    },
+    {
+     "w": "hiding",
+     "t": 367.33
+    },
+    {
+     "w": "in",
+     "t": 367.65
+    },
+    {
+     "w": "the",
+     "t": 367.91
+    },
+    {
+     "w": "bathroom",
+     "t": 367.99
+    },
+    {
+     "w": "has",
+     "t": 368.41
+    },
+    {
+     "w": "a",
+     "t": 368.69
+    },
+    {
+     "w": "tradition",
+     "t": 368.83
+    },
+    {
+     "w": "too,",
+     "t": 369.47
+    },
+    {
+     "w": "and",
+     "t": 369.93
+    },
+    {
+     "w": "it",
+     "t": 370.03
+    },
+    {
+     "w": "is",
+     "t": 370.33
+    },
+    {
+     "w": "called",
+     "t": 370.45
+    },
+    {
+     "w": "being",
+     "t": 370.71
+    },
+    {
+     "w": "desperate",
+     "t": 371.11
+    },
+    {
+     "w": "until",
+     "t": 371.73
+    },
+    {
+     "w": "morning.",
+     "t": 372.21
+    }
+   ]
+  },
+  {
+   "start": 373.59,
+   "end": 386.63,
+   "en": "Switzerland recently voted on exactly this question, and the result was not ambiguous: nearly sixty percent of voters, in every canton, said yes to restricting noisy fireworks.",
+   "cn": "瑞士最近就这个问题进行了投票，结果一点也不含糊：近六成的选民，在每一个州，都赞成限制吵闹的烟花。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "Switzerland",
+     "t": 373.59
+    },
+    {
+     "w": "recently",
+     "t": 373.89
+    },
+    {
+     "w": "voted",
+     "t": 374.65
+    },
+    {
+     "w": "on",
+     "t": 374.87
+    },
+    {
+     "w": "exactly",
+     "t": 375.13
+    },
+    {
+     "w": "this",
+     "t": 375.51
+    },
+    {
+     "w": "question,",
+     "t": 376.07
+    },
+    {
+     "w": "and",
+     "t": 376.95
+    },
+    {
+     "w": "the",
+     "t": 377.01
+    },
+    {
+     "w": "result",
+     "t": 377.09
+    },
+    {
+     "w": "was",
+     "t": 377.35
+    },
+    {
+     "w": "not",
+     "t": 377.61
+    },
+    {
+     "w": "ambiguous:",
+     "t": 378.01
+    },
+    {
+     "w": "nearly",
+     "t": 379.5
+    },
+    {
+     "w": "sixty",
+     "t": 379.65
+    },
+    {
+     "w": "percent",
+     "t": 380.45
+    },
+    {
+     "w": "of",
+     "t": 380.69
+    },
+    {
+     "w": "voters,",
+     "t": 380.91
+    },
+    {
+     "w": "in",
+     "t": 381.21
+    },
+    {
+     "w": "every",
+     "t": 381.65
+    },
+    {
+     "w": "canton,",
+     "t": 382.19
+    },
+    {
+     "w": "said",
+     "t": 382.83
+    },
+    {
+     "w": "yes",
+     "t": 383.45
+    },
+    {
+     "w": "to",
+     "t": 383.91
+    },
+    {
+     "w": "restricting",
+     "t": 384.27
+    },
+    {
+     "w": "noisy",
+     "t": 384.71
+    },
+    {
+     "w": "fireworks.",
+     "t": 385.09
+    }
+   ]
+  },
+  {
+   "start": 386.63,
+   "end": 397.57,
+   "en": "Quiet sparklers and fountains can stay, and big public shows can still get permission, but private bangers are on their way out within about two years.",
+   "cn": "安静的仙女棒和喷泉烟花可以保留，大型公共表演仍然可以获得许可，但私人的鞭炮将在大约两年内退出。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "Quiet",
+     "t": 386.63
+    },
+    {
+     "w": "sparklers",
+     "t": 387.23
+    },
+    {
+     "w": "and",
+     "t": 387.83
+    },
+    {
+     "w": "fountains",
+     "t": 388.05
+    },
+    {
+     "w": "can",
+     "t": 388.67
+    },
+    {
+     "w": "stay,",
+     "t": 388.79
+    },
+    {
+     "w": "and",
+     "t": 389.93
+    },
+    {
+     "w": "big",
+     "t": 389.95
+    },
+    {
+     "w": "public",
+     "t": 390.19
+    },
+    {
+     "w": "shows",
+     "t": 390.53
+    },
+    {
+     "w": "can",
+     "t": 390.87
+    },
+    {
+     "w": "still",
+     "t": 391.19
+    },
+    {
+     "w": "get",
+     "t": 391.55
+    },
+    {
+     "w": "permission,",
+     "t": 391.77
+    },
+    {
+     "w": "but",
+     "t": 392.85
+    },
+    {
+     "w": "private",
+     "t": 393.05
+    },
+    {
+     "w": "bangers",
+     "t": 393.41
+    },
+    {
+     "w": "are",
+     "t": 394.11
+    },
+    {
+     "w": "on",
+     "t": 394.37
+    },
+    {
+     "w": "their",
+     "t": 394.61
+    },
+    {
+     "w": "way",
+     "t": 394.79
+    },
+    {
+     "w": "out",
+     "t": 394.99
+    },
+    {
+     "w": "within",
+     "t": 395.29
+    },
+    {
+     "w": "about",
+     "t": 395.51
+    },
+    {
+     "w": "two",
+     "t": 395.81
+    },
+    {
+     "w": "years.",
+     "t": 396.19
+    }
+   ]
+  },
+  {
+   "start": 397.57,
+   "end": 400.19,
+   "en": "Notice what those voters did not say.",
+   "cn": "注意那些选民没有说什么。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "Notice",
+     "t": 397.57
+    },
+    {
+     "w": "what",
+     "t": 397.85
+    },
+    {
+     "w": "those",
+     "t": 398.07
+    },
+    {
+     "w": "voters",
+     "t": 398.25
+    },
+    {
+     "w": "did",
+     "t": 398.51
+    },
+    {
+     "w": "not",
+     "t": 398.83
+    },
+    {
+     "w": "say.",
+     "t": 399.27
+    }
+   ]
+  },
+  {
+   "start": 400.19,
+   "end": 403.55,
+   "en": "They did not say celebrations must die.",
+   "cn": "他们没有说庆祝必须消失。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "They",
+     "t": 400.19
+    },
+    {
+     "w": "did",
+     "t": 400.45
+    },
+    {
+     "w": "not",
+     "t": 400.59
+    },
+    {
+     "w": "say",
+     "t": 400.97
+    },
+    {
+     "w": "celebrations",
+     "t": 401.37
+    },
+    {
+     "w": "must",
+     "t": 401.97
+    },
+    {
+     "w": "die.",
+     "t": 402.45
+    }
+   ]
+  },
+  {
+   "start": 403.55,
+   "end": 408.83,
+   "en": "They said the loudest part can change, and the party can keep its heart.",
+   "cn": "他们说的是，最吵的那部分可以改变，而派对可以保留它的心。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "They",
+     "t": 403.55
+    },
+    {
+     "w": "said",
+     "t": 403.71
+    },
+    {
+     "w": "the",
+     "t": 403.89
+    },
+    {
+     "w": "loudest",
+     "t": 404.09
+    },
+    {
+     "w": "part",
+     "t": 404.73
+    },
+    {
+     "w": "can",
+     "t": 404.99
+    },
+    {
+     "w": "change,",
+     "t": 405.27
+    },
+    {
+     "w": "and",
+     "t": 405.71
+    },
+    {
+     "w": "the",
+     "t": 406.45
+    },
+    {
+     "w": "party",
+     "t": 406.55
+    },
+    {
+     "w": "can",
+     "t": 406.85
+    },
+    {
+     "w": "keep",
+     "t": 407.13
+    },
+    {
+     "w": "its",
+     "t": 407.39
+    },
+    {
+     "w": "heart.",
+     "t": 407.57
+    }
+   ]
+  },
+  {
+   "start": 408.83,
+   "end": 412.89,
+   "en": "And as for the village on the hill, I love that village too.",
+   "cn": "至于山上的那个村庄，我也爱那个村庄。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "And",
+     "t": 408.83
+    },
+    {
+     "w": "as",
+     "t": 408.97
+    },
+    {
+     "w": "for",
+     "t": 409.29
+    },
+    {
+     "w": "the",
+     "t": 409.45
+    },
+    {
+     "w": "village",
+     "t": 409.55
+    },
+    {
+     "w": "on",
+     "t": 409.83
+    },
+    {
+     "w": "the",
+     "t": 410.07
+    },
+    {
+     "w": "hill,",
+     "t": 410.21
+    },
+    {
+     "w": "I",
+     "t": 411.03
+    },
+    {
+     "w": "love",
+     "t": 411.21
+    },
+    {
+     "w": "that",
+     "t": 411.51
+    },
+    {
+     "w": "village",
+     "t": 411.75
+    },
+    {
+     "w": "too.",
+     "t": 412.11
+    }
+   ]
+  },
+  {
+   "start": 412.89,
+   "end": 422.85,
+   "en": "But its one box of fireworks still lands in the same air, the same fields and the same frightened farmyard as the city's rockets.",
+   "cn": "但它的那一盒烟花，仍然落在与城市火箭相同的空气、相同的田野和同样受惊的农家院子里。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "But",
+     "t": 412.89
+    },
+    {
+     "w": "its",
+     "t": 413.47
+    },
+    {
+     "w": "one",
+     "t": 413.67
+    },
+    {
+     "w": "box",
+     "t": 413.93
+    },
+    {
+     "w": "of",
+     "t": 414.27
+    },
+    {
+     "w": "fireworks",
+     "t": 414.49
+    },
+    {
+     "w": "still",
+     "t": 414.85
+    },
+    {
+     "w": "lands",
+     "t": 415.57
+    },
+    {
+     "w": "in",
+     "t": 416.03
+    },
+    {
+     "w": "the",
+     "t": 416.27
+    },
+    {
+     "w": "same",
+     "t": 416.37
+    },
+    {
+     "w": "air,",
+     "t": 416.73
+    },
+    {
+     "w": "the",
+     "t": 417.77
+    },
+    {
+     "w": "same",
+     "t": 417.83
+    },
+    {
+     "w": "fields",
+     "t": 418.15
+    },
+    {
+     "w": "and",
+     "t": 418.85
+    },
+    {
+     "w": "the",
+     "t": 418.99
+    },
+    {
+     "w": "same",
+     "t": 419.13
+    },
+    {
+     "w": "frightened",
+     "t": 419.35
+    },
+    {
+     "w": "farmyard",
+     "t": 419.87
+    },
+    {
+     "w": "as",
+     "t": 420.79
+    },
+    {
+     "w": "the",
+     "t": 420.95
+    },
+    {
+     "w": "city's",
+     "t": 421.15
+    },
+    {
+     "w": "rockets.",
+     "t": 421.67
+    }
+   ]
+  },
+  {
+   "start": 422.85,
+   "end": 431.07,
+   "en": "Small and charming does not automatically mean harmless, any more than small and quiet automatically means boring.",
+   "cn": "小而迷人并不自动意味着无害，就像小而安静并不自动意味着无聊一样。",
+   "title": "第二回合：传统与钱包",
+   "words": [
+    {
+     "w": "Small",
+     "t": 422.85
+    },
+    {
+     "w": "and",
+     "t": 423.25
+    },
+    {
+     "w": "charming",
+     "t": 423.51
+    },
+    {
+     "w": "does",
+     "t": 423.81
+    },
+    {
+     "w": "not",
+     "t": 424.19
+    },
+    {
+     "w": "automatically",
+     "t": 424.63
+    },
+    {
+     "w": "mean",
+     "t": 425.25
+    },
+    {
+     "w": "harmless,",
+     "t": 425.77
+    },
+    {
+     "w": "any",
+     "t": 427.11
+    },
+    {
+     "w": "more",
+     "t": 427.17
+    },
+    {
+     "w": "than",
+     "t": 427.41
+    },
+    {
+     "w": "small",
+     "t": 427.59
+    },
+    {
+     "w": "and",
+     "t": 428.05
+    },
+    {
+     "w": "quiet",
+     "t": 428.37
+    },
+    {
+     "w": "automatically",
+     "t": 428.79
+    },
+    {
+     "w": "means",
+     "t": 429.31
+    },
+    {
+     "w": "boring.",
+     "t": 430.01
+    }
+   ]
+  },
+  {
+   "start": 442.65,
+   "end": 446.13,
+   "en": "Today's idiom is \"go out with a bang.\"",
+   "cn": "今天的俚语是 “go out with a bang”。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Today's",
+     "t": 442.65
+    },
+    {
+     "w": "idiom",
+     "t": 443.15
+    },
+    {
+     "w": "is",
+     "t": 443.45
+    },
+    {
+     "w": "\"go",
+     "t": 443.77
+    },
+    {
+     "w": "out",
+     "t": 444.29
+    },
+    {
+     "w": "with",
+     "t": 444.57
+    },
+    {
+     "w": "a",
+     "t": 444.77
+    },
+    {
+     "w": "bang.\"",
+     "t": 444.89
+    }
+   ]
+  },
+  {
+   "start": 446.13,
+   "end": 451.01,
+   "en": "It means to finish something in a big, exciting and memorable way.",
+   "cn": "它的意思是，用一种盛大、激动人心、令人难忘的方式结束某件事。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "It",
+     "t": 446.13
+    },
+    {
+     "w": "means",
+     "t": 446.15
+    },
+    {
+     "w": "to",
+     "t": 446.35
+    },
+    {
+     "w": "finish",
+     "t": 446.75
+    },
+    {
+     "w": "something",
+     "t": 447.09
+    },
+    {
+     "w": "in",
+     "t": 447.47
+    },
+    {
+     "w": "a",
+     "t": 447.69
+    },
+    {
+     "w": "big,",
+     "t": 447.77
+    },
+    {
+     "w": "exciting",
+     "t": 448.23
+    },
+    {
+     "w": "and",
+     "t": 448.95
+    },
+    {
+     "w": "memorable",
+     "t": 449.27
+    },
+    {
+     "w": "way.",
+     "t": 449.71
+    }
+   ]
+  },
+  {
+   "start": 451.01,
+   "end": 458.05,
+   "en": "The bang is a picture of fireworks, so the idiom itself is already on my opponent's team.",
+   "cn": "bang 是烟花的画面，所以这个俚语本身已经站在我对手那一队了。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "The",
+     "t": 451.01
+    },
+    {
+     "w": "bang",
+     "t": 451.11
+    },
+    {
+     "w": "is",
+     "t": 451.53
+    },
+    {
+     "w": "a",
+     "t": 451.87
+    },
+    {
+     "w": "picture",
+     "t": 452.05
+    },
+    {
+     "w": "of",
+     "t": 452.39
+    },
+    {
+     "w": "fireworks,",
+     "t": 452.59
+    },
+    {
+     "w": "so",
+     "t": 453.61
+    },
+    {
+     "w": "the",
+     "t": 453.83
+    },
+    {
+     "w": "idiom",
+     "t": 454.21
+    },
+    {
+     "w": "itself",
+     "t": 454.55
+    },
+    {
+     "w": "is",
+     "t": 455.03
+    },
+    {
+     "w": "already",
+     "t": 455.27
+    },
+    {
+     "w": "on",
+     "t": 455.91
+    },
+    {
+     "w": "my",
+     "t": 456.21
+    },
+    {
+     "w": "opponent's",
+     "t": 456.39
+    },
+    {
+     "w": "team.",
+     "t": 456.97
+    }
+   ]
+  },
+  {
+   "start": 458.05,
+   "end": 463.45,
+   "en": "For example: \"The festival ended with music and lights, so it went out with a bang.\"",
+   "cn": "比如，节日以音乐和灯光结束，所以它以盛大的方式收尾了。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "For",
+     "t": 458.05
+    },
+    {
+     "w": "example:",
+     "t": 458.15
+    },
+    {
+     "w": "\"The",
+     "t": 459.09
+    },
+    {
+     "w": "festival",
+     "t": 459.23
+    },
+    {
+     "w": "ended",
+     "t": 459.61
+    },
+    {
+     "w": "with",
+     "t": 460.13
+    },
+    {
+     "w": "music",
+     "t": 460.41
+    },
+    {
+     "w": "and",
+     "t": 460.91
+    },
+    {
+     "w": "lights,",
+     "t": 461.23
+    },
+    {
+     "w": "so",
+     "t": 461.95
+    },
+    {
+     "w": "it",
+     "t": 462.05
+    },
+    {
+     "w": "went",
+     "t": 462.43
+    },
+    {
+     "w": "out",
+     "t": 462.65
+    },
+    {
+     "w": "with",
+     "t": 462.87
+    },
+    {
+     "w": "a",
+     "t": 463.01
+    },
+    {
+     "w": "bang.\"",
+     "t": 463.11
+    }
+   ]
+  },
+  {
+   "start": 463.45,
+   "end": 470.03,
+   "en": "Notice that nobody needed an actual explosion to make the ending unforgettable.",
+   "cn": "注意，没有人需要一场真正的爆炸来让结尾难忘。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Notice",
+     "t": 463.45
+    },
+    {
+     "w": "that",
+     "t": 464.51
+    },
+    {
+     "w": "nobody",
+     "t": 464.81
+    },
+    {
+     "w": "needed",
+     "t": 465.31
+    },
+    {
+     "w": "an",
+     "t": 465.87
+    },
+    {
+     "w": "actual",
+     "t": 466.09
+    },
+    {
+     "w": "explosion",
+     "t": 466.61
+    },
+    {
+     "w": "to",
+     "t": 467.41
+    },
+    {
+     "w": "make",
+     "t": 467.83
+    },
+    {
+     "w": "the",
+     "t": 467.99
+    },
+    {
+     "w": "ending",
+     "t": 468.17
+    },
+    {
+     "w": "unforgettable.",
+     "t": 468.41
+    }
+   ]
+  },
+  {
+   "start": 470.38,
+   "end": 478.62,
+   "en": "Another example: \"She retired after forty years, and her students made sure she went out with a bang.\"",
+   "cn": "另一个例子是，她工作了四十年后退休，她的学生们确保她以盛大的方式告别。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "Another",
+     "t": 470.38
+    },
+    {
+     "w": "example:",
+     "t": 470.62
+    },
+    {
+     "w": "\"She",
+     "t": 471.88
+    },
+    {
+     "w": "retired",
+     "t": 472.18
+    },
+    {
+     "w": "after",
+     "t": 472.4
+    },
+    {
+     "w": "forty",
+     "t": 473.1
+    },
+    {
+     "w": "years,",
+     "t": 473.66
+    },
+    {
+     "w": "and",
+     "t": 474.16
+    },
+    {
+     "w": "her",
+     "t": 474.58
+    },
+    {
+     "w": "students",
+     "t": 474.74
+    },
+    {
+     "w": "made",
+     "t": 475.2
+    },
+    {
+     "w": "sure",
+     "t": 475.6
+    },
+    {
+     "w": "she",
+     "t": 476.2
+    },
+    {
+     "w": "went",
+     "t": 476.6
+    },
+    {
+     "w": "out",
+     "t": 476.78
+    },
+    {
+     "w": "with",
+     "t": 476.98
+    },
+    {
+     "w": "a",
+     "t": 477.16
+    },
+    {
+     "w": "bang.\"",
+     "t": 477.28
+    }
+   ]
+  },
+  {
+   "start": 478.62,
+   "end": 485.32,
+   "en": "That is the feeling my side is defending: a finish you can hear in your ribs.",
+   "cn": "那正是我这一方在捍卫的感觉：一个你能在肋骨里听到的结尾。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "That",
+     "t": 478.62
+    },
+    {
+     "w": "is",
+     "t": 478.82
+    },
+    {
+     "w": "the",
+     "t": 479.16
+    },
+    {
+     "w": "feeling",
+     "t": 479.32
+    },
+    {
+     "w": "my",
+     "t": 479.72
+    },
+    {
+     "w": "side",
+     "t": 480.1
+    },
+    {
+     "w": "is",
+     "t": 480.6
+    },
+    {
+     "w": "defending:",
+     "t": 480.74
+    },
+    {
+     "w": "a",
+     "t": 481.98
+    },
+    {
+     "w": "finish",
+     "t": 482.0
+    },
+    {
+     "w": "you",
+     "t": 482.48
+    },
+    {
+     "w": "can",
+     "t": 482.78
+    },
+    {
+     "w": "hear",
+     "t": 482.94
+    },
+    {
+     "w": "in",
+     "t": 483.38
+    },
+    {
+     "w": "your",
+     "t": 483.74
+    },
+    {
+     "w": "ribs.",
+     "t": 483.9
+    }
+   ]
+  },
+  {
+   "start": 485.32,
+   "end": 487.1,
+   "en": "But I will be fair.",
+   "cn": "但我要公平一点。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "But",
+     "t": 485.32
+    },
+    {
+     "w": "I",
+     "t": 485.44
+    },
+    {
+     "w": "will",
+     "t": 485.9
+    },
+    {
+     "w": "be",
+     "t": 486.08
+    },
+    {
+     "w": "fair.",
+     "t": 486.22
+    }
+   ]
+  },
+  {
+   "start": 487.1,
+   "end": 497.42,
+   "en": "If five hundred drones can write your name across the sky, that is also going out with a bang, just a bang with better handwriting.",
+   "cn": "如果五百架无人机能在天空中写下你的名字，那也是以盛大的方式收尾，只不过这个 bang 的字写得更好看。",
+   "title": "今日俚语",
+   "words": [
+    {
+     "w": "If",
+     "t": 487.1
+    },
+    {
+     "w": "five",
+     "t": 487.47
+    },
+    {
+     "w": "hundred",
+     "t": 487.67
+    },
+    {
+     "w": "drones",
+     "t": 487.86
+    },
+    {
+     "w": "can",
+     "t": 488.6
+    },
+    {
+     "w": "write",
+     "t": 489.06
+    },
+    {
+     "w": "your",
+     "t": 489.42
+    },
+    {
+     "w": "name",
+     "t": 489.66
+    },
+    {
+     "w": "across",
+     "t": 489.9
+    },
+    {
+     "w": "the",
+     "t": 490.18
+    },
+    {
+     "w": "sky,",
+     "t": 490.48
+    },
+    {
+     "w": "that",
+     "t": 491.5
+    },
+    {
+     "w": "is",
+     "t": 491.6
+    },
+    {
+     "w": "also",
+     "t": 491.78
+    },
+    {
+     "w": "going",
+     "t": 492.48
+    },
+    {
+     "w": "out",
+     "t": 492.9
+    },
+    {
+     "w": "with",
+     "t": 493.24
+    },
+    {
+     "w": "a",
+     "t": 493.4
+    },
+    {
+     "w": "bang,",
+     "t": 493.52
+    },
+    {
+     "w": "just",
+     "t": 493.9
+    },
+    {
+     "w": "a",
+     "t": 494.6
+    },
+    {
+     "w": "bang",
+     "t": 495.0
+    },
+    {
+     "w": "with",
+     "t": 495.3
+    },
+    {
+     "w": "better",
+     "t": 495.62
+    },
+    {
+     "w": "handwriting.",
+     "t": 496.16
+    }
+   ]
+  },
+  {
+   "start": 503.64,
+   "end": 508.12,
+   "en": "Here is my middle road, and it already exists.",
+   "cn": "这是我的中间道路，而且它已经存在了。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Here",
+     "t": 503.64
+    },
+    {
+     "w": "is",
+     "t": 503.96
+    },
+    {
+     "w": "my",
+     "t": 504.24
+    },
+    {
+     "w": "middle",
+     "t": 504.52
+    },
+    {
+     "w": "road,",
+     "t": 504.9
+    },
+    {
+     "w": "and",
+     "t": 505.66
+    },
+    {
+     "w": "it",
+     "t": 505.82
+    },
+    {
+     "w": "already",
+     "t": 506.16
+    },
+    {
+     "w": "exists.",
+     "t": 506.52
+    }
+   ]
+  },
+  {
+   "start": 508.12,
+   "end": 525.7,
+   "en": "In Paderborn, another German city, the celebration mixed both worlds: a professional fireworks display above the cathedral, plus a choreography of one hundred and fifty drones, lasting about twelve minutes.",
+   "cn": "在另一座德国城市帕德博恩，庆祝活动混合了两个世界：大教堂上空的专业烟花表演，再加上一百五十架无人机的编队，持续约十二分钟。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "In",
+     "t": 508.12
+    },
+    {
+     "w": "Paderborn,",
+     "t": 508.81
+    },
+    {
+     "w": "another",
+     "t": 509.4
+    },
+    {
+     "w": "German",
+     "t": 509.68
+    },
+    {
+     "w": "city,",
+     "t": 510.08
+    },
+    {
+     "w": "the",
+     "t": 511.3
+    },
+    {
+     "w": "celebration",
+     "t": 511.42
+    },
+    {
+     "w": "mixed",
+     "t": 512.18
+    },
+    {
+     "w": "both",
+     "t": 512.44
+    },
+    {
+     "w": "worlds:",
+     "t": 512.94
+    },
+    {
+     "w": "a",
+     "t": 513.98
+    },
+    {
+     "w": "professional",
+     "t": 514.14
+    },
+    {
+     "w": "fireworks",
+     "t": 514.88
+    },
+    {
+     "w": "display",
+     "t": 515.4
+    },
+    {
+     "w": "above",
+     "t": 516.18
+    },
+    {
+     "w": "the",
+     "t": 516.74
+    },
+    {
+     "w": "cathedral,",
+     "t": 517.06
+    },
+    {
+     "w": "plus",
+     "t": 518.04
+    },
+    {
+     "w": "a",
+     "t": 518.62
+    },
+    {
+     "w": "choreography",
+     "t": 519.12
+    },
+    {
+     "w": "of",
+     "t": 519.96
+    },
+    {
+     "w": "one",
+     "t": 520.45
+    },
+    {
+     "w": "hundred",
+     "t": 520.58
+    },
+    {
+     "w": "and",
+     "t": 520.72
+    },
+    {
+     "w": "fifty",
+     "t": 520.85
+    },
+    {
+     "w": "drones,",
+     "t": 520.98
+    },
+    {
+     "w": "lasting",
+     "t": 523.12
+    },
+    {
+     "w": "about",
+     "t": 523.46
+    },
+    {
+     "w": "twelve",
+     "t": 523.9
+    },
+    {
+     "w": "minutes.",
+     "t": 524.52
+    }
+   ]
+  },
+  {
+   "start": 525.7,
+   "end": 535.34,
+   "en": "That is abundant light, real thunder, trained professionals, and no neighbour launching rockets from a balcony.",
+   "cn": "那是丰富的光芒、真实的雷声、训练有素的专业人员，也没有邻居从阳台上发射火箭。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "That",
+     "t": 525.7
+    },
+    {
+     "w": "is",
+     "t": 526.14
+    },
+    {
+     "w": "abundant",
+     "t": 526.48
+    },
+    {
+     "w": "light,",
+     "t": 527.24
+    },
+    {
+     "w": "real",
+     "t": 528.18
+    },
+    {
+     "w": "thunder,",
+     "t": 528.62
+    },
+    {
+     "w": "trained",
+     "t": 529.18
+    },
+    {
+     "w": "professionals,",
+     "t": 530.12
+    },
+    {
+     "w": "and",
+     "t": 531.32
+    },
+    {
+     "w": "no",
+     "t": 531.4
+    },
+    {
+     "w": "neighbour",
+     "t": 532.26
+    },
+    {
+     "w": "launching",
+     "t": 532.58
+    },
+    {
+     "w": "rockets",
+     "t": 533.12
+    },
+    {
+     "w": "from",
+     "t": 533.64
+    },
+    {
+     "w": "a",
+     "t": 534.08
+    },
+    {
+     "w": "balcony.",
+     "t": 534.2
+    }
+   ]
+  },
+  {
+   "start": 535.34,
+   "end": 540.08,
+   "en": "Keep the bang, but take it out of amateur hands.",
+   "cn": "保留砰砰声，但把它从业余者手中拿走。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Keep",
+     "t": 535.34
+    },
+    {
+     "w": "the",
+     "t": 535.7
+    },
+    {
+     "w": "bang,",
+     "t": 535.94
+    },
+    {
+     "w": "but",
+     "t": 536.82
+    },
+    {
+     "w": "take",
+     "t": 537.18
+    },
+    {
+     "w": "it",
+     "t": 537.8
+    },
+    {
+     "w": "out",
+     "t": 537.98
+    },
+    {
+     "w": "of",
+     "t": 538.22
+    },
+    {
+     "w": "amateur",
+     "t": 538.34
+    },
+    {
+     "w": "hands.",
+     "t": 538.84
+    }
+   ]
+  },
+  {
+   "start": 540.08,
+   "end": 542.68,
+   "en": "My closing case is simple.",
+   "cn": "我的结辩很简单。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "My",
+     "t": 540.08
+    },
+    {
+     "w": "closing",
+     "t": 540.34
+    },
+    {
+     "w": "case",
+     "t": 540.76
+    },
+    {
+     "w": "is",
+     "t": 541.36
+    },
+    {
+     "w": "simple.",
+     "t": 541.78
+    }
+   ]
+  },
+  {
+   "start": 542.68,
+   "end": 548.04,
+   "en": "Do not ban the sound that tells a street the year has turned.",
+   "cn": "不要禁止那个告诉整条街新年已到的声音。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Do",
+     "t": 542.68
+    },
+    {
+     "w": "not",
+     "t": 542.96
+    },
+    {
+     "w": "ban",
+     "t": 543.62
+    },
+    {
+     "w": "the",
+     "t": 544.28
+    },
+    {
+     "w": "sound",
+     "t": 544.66
+    },
+    {
+     "w": "that",
+     "t": 545.02
+    },
+    {
+     "w": "tells",
+     "t": 545.42
+    },
+    {
+     "w": "a",
+     "t": 545.83
+    },
+    {
+     "w": "street",
+     "t": 545.94
+    },
+    {
+     "w": "the",
+     "t": 546.32
+    },
+    {
+     "w": "year",
+     "t": 546.56
+    },
+    {
+     "w": "has",
+     "t": 546.86
+    },
+    {
+     "w": "turned.",
+     "t": 547.16
+    }
+   ]
+  },
+  {
+   "start": 548.04,
+   "end": 556.18,
+   "en": "Make it safer, make it shared, and let the drones dance beside it, not instead of it.",
+   "cn": "让它更安全，让它成为共享的，让无人机在它旁边跳舞，而不是取代它。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Make",
+     "t": 548.04
+    },
+    {
+     "w": "it",
+     "t": 548.3
+    },
+    {
+     "w": "safer,",
+     "t": 548.5
+    },
+    {
+     "w": "make",
+     "t": 549.54
+    },
+    {
+     "w": "it",
+     "t": 549.64
+    },
+    {
+     "w": "shared,",
+     "t": 549.86
+    },
+    {
+     "w": "and",
+     "t": 550.93
+    },
+    {
+     "w": "let",
+     "t": 551.32
+    },
+    {
+     "w": "the",
+     "t": 551.54
+    },
+    {
+     "w": "drones",
+     "t": 551.7
+    },
+    {
+     "w": "dance",
+     "t": 552.06
+    },
+    {
+     "w": "beside",
+     "t": 552.82
+    },
+    {
+     "w": "it,",
+     "t": 553.38
+    },
+    {
+     "w": "not",
+     "t": 553.98
+    },
+    {
+     "w": "instead",
+     "t": 554.42
+    },
+    {
+     "w": "of",
+     "t": 555.16
+    },
+    {
+     "w": "it.",
+     "t": 555.46
+    }
+   ]
+  },
+  {
+   "start": 556.18,
+   "end": 567.84,
+   "en": "A tradition is not a museum object that must never be touched, but neither is it a light switch that a city office can simply turn off.",
+   "cn": "传统不是一件永远不能触碰的博物馆藏品，但它也不是一个市政办公室可以简单关掉的电灯开关。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "A",
+     "t": 556.18
+    },
+    {
+     "w": "tradition",
+     "t": 556.54
+    },
+    {
+     "w": "is",
+     "t": 556.84
+    },
+    {
+     "w": "not",
+     "t": 557.48
+    },
+    {
+     "w": "a",
+     "t": 558.18
+    },
+    {
+     "w": "museum",
+     "t": 558.54
+    },
+    {
+     "w": "object",
+     "t": 558.82
+    },
+    {
+     "w": "that",
+     "t": 559.52
+    },
+    {
+     "w": "must",
+     "t": 559.9
+    },
+    {
+     "w": "never",
+     "t": 560.08
+    },
+    {
+     "w": "be",
+     "t": 560.7
+    },
+    {
+     "w": "touched,",
+     "t": 561.04
+    },
+    {
+     "w": "but",
+     "t": 562.08
+    },
+    {
+     "w": "neither",
+     "t": 562.28
+    },
+    {
+     "w": "is",
+     "t": 562.8
+    },
+    {
+     "w": "it",
+     "t": 563.18
+    },
+    {
+     "w": "a",
+     "t": 563.34
+    },
+    {
+     "w": "light",
+     "t": 563.44
+    },
+    {
+     "w": "switch",
+     "t": 563.78
+    },
+    {
+     "w": "that",
+     "t": 564.22
+    },
+    {
+     "w": "a",
+     "t": 564.7
+    },
+    {
+     "w": "city",
+     "t": 564.84
+    },
+    {
+     "w": "office",
+     "t": 565.1
+    },
+    {
+     "w": "can",
+     "t": 565.62
+    },
+    {
+     "w": "simply",
+     "t": 565.94
+    },
+    {
+     "w": "turn",
+     "t": 566.36
+    },
+    {
+     "w": "off.",
+     "t": 566.84
+    }
+   ]
+  },
+  {
+   "start": 567.84,
+   "end": 579.7,
+   "en": "Handle it with care, argue about it honestly, and remember that the people who love the bang are not the enemy of the people who love the quiet.",
+   "cn": "小心地对待它，诚实地争论它，并记住，喜欢砰砰声的人不是喜欢安静的人的敌人。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Handle",
+     "t": 567.84
+    },
+    {
+     "w": "it",
+     "t": 568.3
+    },
+    {
+     "w": "with",
+     "t": 568.52
+    },
+    {
+     "w": "care,",
+     "t": 568.64
+    },
+    {
+     "w": "argue",
+     "t": 569.66
+    },
+    {
+     "w": "about",
+     "t": 569.9
+    },
+    {
+     "w": "it",
+     "t": 570.34
+    },
+    {
+     "w": "honestly,",
+     "t": 570.44
+    },
+    {
+     "w": "and",
+     "t": 571.9
+    },
+    {
+     "w": "remember",
+     "t": 572.04
+    },
+    {
+     "w": "that",
+     "t": 572.64
+    },
+    {
+     "w": "the",
+     "t": 573.02
+    },
+    {
+     "w": "people",
+     "t": 573.16
+    },
+    {
+     "w": "who",
+     "t": 573.64
+    },
+    {
+     "w": "love",
+     "t": 573.88
+    },
+    {
+     "w": "the",
+     "t": 574.24
+    },
+    {
+     "w": "bang",
+     "t": 574.5
+    },
+    {
+     "w": "are",
+     "t": 574.84
+    },
+    {
+     "w": "not",
+     "t": 575.36
+    },
+    {
+     "w": "the",
+     "t": 576.04
+    },
+    {
+     "w": "enemy",
+     "t": 576.62
+    },
+    {
+     "w": "of",
+     "t": 577.04
+    },
+    {
+     "w": "the",
+     "t": 577.42
+    },
+    {
+     "w": "people",
+     "t": 577.58
+    },
+    {
+     "w": "who",
+     "t": 577.92
+    },
+    {
+     "w": "love",
+     "t": 578.22
+    },
+    {
+     "w": "the",
+     "t": 578.5
+    },
+    {
+     "w": "quiet.",
+     "t": 578.7
+    }
+   ]
+  },
+  {
+   "start": 580.05,
+   "end": 584.73,
+   "en": "My opponent's middle road is charming, and I would happily watch it.",
+   "cn": "我对手的中间道路很迷人，我很乐意去看。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "My",
+     "t": 580.05
+    },
+    {
+     "w": "opponent's",
+     "t": 580.25
+    },
+    {
+     "w": "middle",
+     "t": 580.79
+    },
+    {
+     "w": "road",
+     "t": 580.97
+    },
+    {
+     "w": "is",
+     "t": 581.41
+    },
+    {
+     "w": "charming,",
+     "t": 581.57
+    },
+    {
+     "w": "and",
+     "t": 582.53
+    },
+    {
+     "w": "I",
+     "t": 582.63
+    },
+    {
+     "w": "would",
+     "t": 582.95
+    },
+    {
+     "w": "happily",
+     "t": 583.07
+    },
+    {
+     "w": "watch",
+     "t": 583.45
+    },
+    {
+     "w": "it.",
+     "t": 583.79
+    }
+   ]
+  },
+  {
+   "start": 584.73,
+   "end": 592.75,
+   "en": "But notice the direction of travel: even the compromise keeps shrinking the private bang and growing the shared show.",
+   "cn": "但请注意方向：即使是妥协，也在不断缩小私人的砰砰声，扩大共享的表演。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "But",
+     "t": 584.73
+    },
+    {
+     "w": "notice",
+     "t": 584.79
+    },
+    {
+     "w": "the",
+     "t": 585.09
+    },
+    {
+     "w": "direction",
+     "t": 585.37
+    },
+    {
+     "w": "of",
+     "t": 585.73
+    },
+    {
+     "w": "travel:",
+     "t": 586.01
+    },
+    {
+     "w": "even",
+     "t": 587.03
+    },
+    {
+     "w": "the",
+     "t": 587.13
+    },
+    {
+     "w": "compromise",
+     "t": 587.29
+    },
+    {
+     "w": "keeps",
+     "t": 587.81
+    },
+    {
+     "w": "shrinking",
+     "t": 588.37
+    },
+    {
+     "w": "the",
+     "t": 588.91
+    },
+    {
+     "w": "private",
+     "t": 589.29
+    },
+    {
+     "w": "bang",
+     "t": 589.59
+    },
+    {
+     "w": "and",
+     "t": 590.03
+    },
+    {
+     "w": "growing",
+     "t": 590.33
+    },
+    {
+     "w": "the",
+     "t": 590.69
+    },
+    {
+     "w": "shared",
+     "t": 591.09
+    },
+    {
+     "w": "show.",
+     "t": 591.37
+    }
+   ]
+  },
+  {
+   "start": 592.75,
+   "end": 602.83,
+   "en": "Now equip a drone with lights and an automatic flight path, and it can draw a dragon, spell a greeting, or become a heart that beats over the river.",
+   "cn": "给无人机装备上灯光和自动飞行路线，它就能画出一条龙、拼出一句问候，或者变成一颗在河面上跳动的心。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Now",
+     "t": 592.75
+    },
+    {
+     "w": "equip",
+     "t": 592.89
+    },
+    {
+     "w": "a",
+     "t": 593.15
+    },
+    {
+     "w": "drone",
+     "t": 593.37
+    },
+    {
+     "w": "with",
+     "t": 593.63
+    },
+    {
+     "w": "lights",
+     "t": 594.01
+    },
+    {
+     "w": "and",
+     "t": 594.35
+    },
+    {
+     "w": "an",
+     "t": 594.77
+    },
+    {
+     "w": "automatic",
+     "t": 594.87
+    },
+    {
+     "w": "flight",
+     "t": 595.29
+    },
+    {
+     "w": "path,",
+     "t": 595.73
+    },
+    {
+     "w": "and",
+     "t": 596.77
+    },
+    {
+     "w": "it",
+     "t": 596.81
+    },
+    {
+     "w": "can",
+     "t": 596.89
+    },
+    {
+     "w": "draw",
+     "t": 597.01
+    },
+    {
+     "w": "a",
+     "t": 597.27
+    },
+    {
+     "w": "dragon,",
+     "t": 597.37
+    },
+    {
+     "w": "spell",
+     "t": 598.37
+    },
+    {
+     "w": "a",
+     "t": 598.59
+    },
+    {
+     "w": "greeting,",
+     "t": 598.75
+    },
+    {
+     "w": "or",
+     "t": 599.61
+    },
+    {
+     "w": "become",
+     "t": 599.69
+    },
+    {
+     "w": "a",
+     "t": 600.11
+    },
+    {
+     "w": "heart",
+     "t": 600.27
+    },
+    {
+     "w": "that",
+     "t": 600.59
+    },
+    {
+     "w": "beats",
+     "t": 600.91
+    },
+    {
+     "w": "over",
+     "t": 601.23
+    },
+    {
+     "w": "the",
+     "t": 601.61
+    },
+    {
+     "w": "river.",
+     "t": 601.75
+    }
+   ]
+  },
+  {
+   "start": 602.83,
+   "end": 615.65,
+   "en": "Then it lands, recharges, and flies again next year, while a firework is a beautiful terminal moment: glorious for four seconds, then smoke and a stick in the gutter.",
+   "cn": "然后它降落、充电，明年再飞，而烟花是一个美丽的终点时刻：辉煌四秒，然后是烟雾和排水沟里的一根棍子。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Then",
+     "t": 602.83
+    },
+    {
+     "w": "it",
+     "t": 602.95
+    },
+    {
+     "w": "lands,",
+     "t": 603.05
+    },
+    {
+     "w": "recharges,",
+     "t": 603.91
+    },
+    {
+     "w": "and",
+     "t": 604.57
+    },
+    {
+     "w": "flies",
+     "t": 604.91
+    },
+    {
+     "w": "again",
+     "t": 605.31
+    },
+    {
+     "w": "next",
+     "t": 605.65
+    },
+    {
+     "w": "year,",
+     "t": 605.99
+    },
+    {
+     "w": "while",
+     "t": 606.35
+    },
+    {
+     "w": "a",
+     "t": 607.11
+    },
+    {
+     "w": "firework",
+     "t": 607.27
+    },
+    {
+     "w": "is",
+     "t": 607.91
+    },
+    {
+     "w": "a",
+     "t": 608.15
+    },
+    {
+     "w": "beautiful",
+     "t": 608.27
+    },
+    {
+     "w": "terminal",
+     "t": 608.89
+    },
+    {
+     "w": "moment:",
+     "t": 609.37
+    },
+    {
+     "w": "glorious",
+     "t": 610.35
+    },
+    {
+     "w": "for",
+     "t": 610.87
+    },
+    {
+     "w": "four",
+     "t": 611.37
+    },
+    {
+     "w": "seconds,",
+     "t": 611.61
+    },
+    {
+     "w": "then",
+     "t": 612.47
+    },
+    {
+     "w": "smoke",
+     "t": 612.55
+    },
+    {
+     "w": "and",
+     "t": 613.19
+    },
+    {
+     "w": "a",
+     "t": 613.55
+    },
+    {
+     "w": "stick",
+     "t": 613.67
+    },
+    {
+     "w": "in",
+     "t": 614.13
+    },
+    {
+     "w": "the",
+     "t": 614.35
+    },
+    {
+     "w": "gutter.",
+     "t": 614.45
+    }
+   ]
+  },
+  {
+   "start": 615.65,
+   "end": 620.31,
+   "en": "This is the new frontier of celebration, not the end of it.",
+   "cn": "这是庆祝的新前沿，而不是它的终结。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "This",
+     "t": 615.65
+    },
+    {
+     "w": "is",
+     "t": 615.93
+    },
+    {
+     "w": "the",
+     "t": 616.13
+    },
+    {
+     "w": "new",
+     "t": 616.33
+    },
+    {
+     "w": "frontier",
+     "t": 616.63
+    },
+    {
+     "w": "of",
+     "t": 617.03
+    },
+    {
+     "w": "celebration,",
+     "t": 617.53
+    },
+    {
+     "w": "not",
+     "t": 618.53
+    },
+    {
+     "w": "the",
+     "t": 618.69
+    },
+    {
+     "w": "end",
+     "t": 618.85
+    },
+    {
+     "w": "of",
+     "t": 619.19
+    },
+    {
+     "w": "it.",
+     "t": 619.49
+    }
+   ]
+  },
+  {
+   "start": 620.31,
+   "end": 629.15,
+   "en": "Team Lights says: keep the wonder, lose the terror, and let every creature under the sky enjoy the same midnight.",
+   "cn": "灯光派说：保留惊奇，去掉恐惧，让天空下的每一个生灵都享受同一个午夜。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "Team",
+     "t": 620.31
+    },
+    {
+     "w": "Lights",
+     "t": 620.7
+    },
+    {
+     "w": "says:",
+     "t": 620.85
+    },
+    {
+     "w": "keep",
+     "t": 621.83
+    },
+    {
+     "w": "the",
+     "t": 622.03
+    },
+    {
+     "w": "wonder,",
+     "t": 622.21
+    },
+    {
+     "w": "lose",
+     "t": 623.17
+    },
+    {
+     "w": "the",
+     "t": 623.23
+    },
+    {
+     "w": "terror,",
+     "t": 623.55
+    },
+    {
+     "w": "and",
+     "t": 624.37
+    },
+    {
+     "w": "let",
+     "t": 624.55
+    },
+    {
+     "w": "every",
+     "t": 624.71
+    },
+    {
+     "w": "creature",
+     "t": 625.21
+    },
+    {
+     "w": "under",
+     "t": 625.77
+    },
+    {
+     "w": "the",
+     "t": 625.97
+    },
+    {
+     "w": "sky",
+     "t": 626.19
+    },
+    {
+     "w": "enjoy",
+     "t": 626.49
+    },
+    {
+     "w": "the",
+     "t": 627.17
+    },
+    {
+     "w": "same",
+     "t": 627.33
+    },
+    {
+     "w": "midnight.",
+     "t": 627.77
+    }
+   ]
+  },
+  {
+   "start": 629.15,
+   "end": 639.83,
+   "en": "One day our grandchildren may ask why we ever celebrated by frightening the dog, filling the street with smoke and hoping nobody lost a finger.",
+   "cn": "有一天，我们的孙辈可能会问，为什么我们曾经靠吓唬狗、让街道充满烟雾、祈祷没人失去一根手指来庆祝。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "One",
+     "t": 629.15
+    },
+    {
+     "w": "day",
+     "t": 629.45
+    },
+    {
+     "w": "our",
+     "t": 629.67
+    },
+    {
+     "w": "grandchildren",
+     "t": 629.97
+    },
+    {
+     "w": "may",
+     "t": 630.45
+    },
+    {
+     "w": "ask",
+     "t": 630.97
+    },
+    {
+     "w": "why",
+     "t": 631.27
+    },
+    {
+     "w": "we",
+     "t": 631.63
+    },
+    {
+     "w": "ever",
+     "t": 631.85
+    },
+    {
+     "w": "celebrated",
+     "t": 632.27
+    },
+    {
+     "w": "by",
+     "t": 632.85
+    },
+    {
+     "w": "frightening",
+     "t": 633.35
+    },
+    {
+     "w": "the",
+     "t": 633.85
+    },
+    {
+     "w": "dog,",
+     "t": 634.27
+    },
+    {
+     "w": "filling",
+     "t": 635.07
+    },
+    {
+     "w": "the",
+     "t": 635.43
+    },
+    {
+     "w": "street",
+     "t": 635.71
+    },
+    {
+     "w": "with",
+     "t": 636.01
+    },
+    {
+     "w": "smoke",
+     "t": 636.23
+    },
+    {
+     "w": "and",
+     "t": 636.67
+    },
+    {
+     "w": "hoping",
+     "t": 637.03
+    },
+    {
+     "w": "nobody",
+     "t": 637.45
+    },
+    {
+     "w": "lost",
+     "t": 638.03
+    },
+    {
+     "w": "a",
+     "t": 638.33
+    },
+    {
+     "w": "finger.",
+     "t": 638.53
+    }
+   ]
+  },
+  {
+   "start": 639.83,
+   "end": 646.61,
+   "en": "I would like our answer to be a good story about five hundred lights, not an embarrassed shrug.",
+   "cn": "我希望我们的回答是一个关于五百盏灯的好故事，而不是一个尴尬的耸肩。",
+   "title": "结辩",
+   "words": [
+    {
+     "w": "I",
+     "t": 639.83
+    },
+    {
+     "w": "would",
+     "t": 639.99
+    },
+    {
+     "w": "like",
+     "t": 640.11
+    },
+    {
+     "w": "our",
+     "t": 640.23
+    },
+    {
+     "w": "answer",
+     "t": 640.45
+    },
+    {
+     "w": "to",
+     "t": 640.83
+    },
+    {
+     "w": "be",
+     "t": 641.07
+    },
+    {
+     "w": "a",
+     "t": 641.23
+    },
+    {
+     "w": "good",
+     "t": 641.35
+    },
+    {
+     "w": "story",
+     "t": 641.67
+    },
+    {
+     "w": "about",
+     "t": 642.09
+    },
+    {
+     "w": "five",
+     "t": 642.75
+    },
+    {
+     "w": "hundred",
+     "t": 642.97
+    },
+    {
+     "w": "lights,",
+     "t": 643.19
+    },
+    {
+     "w": "not",
+     "t": 644.41
+    },
+    {
+     "w": "an",
+     "t": 644.59
+    },
+    {
+     "w": "embarrassed",
+     "t": 644.73
+    },
+    {
+     "w": "shrug.",
+     "t": 645.49
+    }
+   ]
+  },
+  {
+   "start": 652.19,
+   "end": 654.08,
+   "en": "Now it is your turn.",
+   "cn": "现在轮到你了。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Now",
+     "t": 652.19
+    },
+    {
+     "w": "it",
+     "t": 652.55
+    },
+    {
+     "w": "is",
+     "t": 652.83
+    },
+    {
+     "w": "your",
+     "t": 652.95
+    },
+    {
+     "w": "turn.",
+     "t": 653.21
+    }
+   ]
+  },
+  {
+   "start": 654.08,
+   "end": 656.43,
+   "en": "Team Lights or Team Bang?",
+   "cn": "灯光派还是烟花派？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Team",
+     "t": 654.08
+    },
+    {
+     "w": "Lights",
+     "t": 654.23
+    },
+    {
+     "w": "or",
+     "t": 654.55
+    },
+    {
+     "w": "Team",
+     "t": 655.01
+    },
+    {
+     "w": "Bang?",
+     "t": 655.43
+    }
+   ]
+  },
+  {
+   "start": 656.43,
+   "end": 669.78,
+   "en": "If your town could afford only one midnight show, would you choose five hundred quiet drones or one glorious professional bang, and what picture should the drones draw first?",
+   "cn": "如果你的城镇只负担得起一场午夜秀，你会选择五百架安静的无人机，还是一场辉煌的专业砰砰声，而无人机应该先画什么图案？",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "If",
+     "t": 656.43
+    },
+    {
+     "w": "your",
+     "t": 656.73
+    },
+    {
+     "w": "town",
+     "t": 656.87
+    },
+    {
+     "w": "could",
+     "t": 657.17
+    },
+    {
+     "w": "afford",
+     "t": 657.39
+    },
+    {
+     "w": "only",
+     "t": 657.67
+    },
+    {
+     "w": "one",
+     "t": 658.11
+    },
+    {
+     "w": "midnight",
+     "t": 658.59
+    },
+    {
+     "w": "show,",
+     "t": 658.91
+    },
+    {
+     "w": "would",
+     "t": 660.19
+    },
+    {
+     "w": "you",
+     "t": 660.27
+    },
+    {
+     "w": "choose",
+     "t": 660.41
+    },
+    {
+     "w": "five",
+     "t": 660.96
+    },
+    {
+     "w": "hundred",
+     "t": 661.18
+    },
+    {
+     "w": "quiet",
+     "t": 661.39
+    },
+    {
+     "w": "drones",
+     "t": 662.19
+    },
+    {
+     "w": "or",
+     "t": 662.61
+    },
+    {
+     "w": "one",
+     "t": 663.19
+    },
+    {
+     "w": "glorious",
+     "t": 663.97
+    },
+    {
+     "w": "professional",
+     "t": 664.69
+    },
+    {
+     "w": "bang,",
+     "t": 665.47
+    },
+    {
+     "w": "and",
+     "t": 666.04
+    },
+    {
+     "w": "what",
+     "t": 666.19
+    },
+    {
+     "w": "picture",
+     "t": 666.99
+    },
+    {
+     "w": "should",
+     "t": 667.39
+    },
+    {
+     "w": "the",
+     "t": 667.85
+    },
+    {
+     "w": "drones",
+     "t": 668.01
+    },
+    {
+     "w": "draw",
+     "t": 668.29
+    },
+    {
+     "w": "first?",
+     "t": 668.71
+    }
+   ]
+  },
+  {
+   "start": 670.13,
+   "end": 677.91,
+   "en": "Tell us your verdict, and defend it like a debater, especially if your answer is both.",
+   "cn": "告诉我们你的裁决，像辩手一样捍卫它，尤其是如果你的答案是两个都要。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Tell",
+     "t": 670.13
+    },
+    {
+     "w": "us",
+     "t": 670.37
+    },
+    {
+     "w": "your",
+     "t": 670.61
+    },
+    {
+     "w": "verdict,",
+     "t": 670.73
+    },
+    {
+     "w": "and",
+     "t": 671.11
+    },
+    {
+     "w": "defend",
+     "t": 671.77
+    },
+    {
+     "w": "it",
+     "t": 672.43
+    },
+    {
+     "w": "like",
+     "t": 672.81
+    },
+    {
+     "w": "a",
+     "t": 673.05
+    },
+    {
+     "w": "debater,",
+     "t": 673.19
+    },
+    {
+     "w": "especially",
+     "t": 674.27
+    },
+    {
+     "w": "if",
+     "t": 674.91
+    },
+    {
+     "w": "your",
+     "t": 675.61
+    },
+    {
+     "w": "answer",
+     "t": 675.73
+    },
+    {
+     "w": "is",
+     "t": 676.13
+    },
+    {
+     "w": "both.",
+     "t": 676.41
+    }
+   ]
+  },
+  {
+   "start": 677.91,
+   "end": 680.99,
+   "en": "That is all for our weekend special.",
+   "cn": "这就是我们周末特别节目的全部内容。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "That",
+     "t": 677.91
+    },
+    {
+     "w": "is",
+     "t": 678.01
+    },
+    {
+     "w": "all",
+     "t": 678.19
+    },
+    {
+     "w": "for",
+     "t": 678.65
+    },
+    {
+     "w": "our",
+     "t": 679.05
+    },
+    {
+     "w": "weekend",
+     "t": 679.25
+    },
+    {
+     "w": "special.",
+     "t": 679.51
+    }
+   ]
+  },
+  {
+   "start": 680.99,
+   "end": 684.75,
+   "en": "Thank you for listening, and thank you for thinking with us.",
+   "cn": "谢谢你的收听，也谢谢你和我们一起思考。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Thank",
+     "t": 680.99
+    },
+    {
+     "w": "you",
+     "t": 681.03
+    },
+    {
+     "w": "for",
+     "t": 681.33
+    },
+    {
+     "w": "listening,",
+     "t": 681.49
+    },
+    {
+     "w": "and",
+     "t": 681.93
+    },
+    {
+     "w": "thank",
+     "t": 682.45
+    },
+    {
+     "w": "you",
+     "t": 682.79
+    },
+    {
+     "w": "for",
+     "t": 683.03
+    },
+    {
+     "w": "thinking",
+     "t": 683.17
+    },
+    {
+     "w": "with",
+     "t": 683.53
+    },
+    {
+     "w": "us.",
+     "t": 683.93
+    }
+   ]
+  },
+  {
+   "start": 684.75,
+   "end": 689.95,
+   "en": "Keep asking big questions, and we will see you in the next episode.",
+   "cn": "继续提出大问题，我们下期节目再见。",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Keep",
+     "t": 684.75
+    },
+    {
+     "w": "asking",
+     "t": 684.99
+    },
+    {
+     "w": "big",
+     "t": 685.43
+    },
+    {
+     "w": "questions,",
+     "t": 685.87
+    },
+    {
+     "w": "and",
+     "t": 686.45
+    },
+    {
+     "w": "we",
+     "t": 687.13
+    },
+    {
+     "w": "will",
+     "t": 687.37
+    },
+    {
+     "w": "see",
+     "t": 687.55
+    },
+    {
+     "w": "you",
+     "t": 687.85
+    },
+    {
+     "w": "in",
+     "t": 688.07
+    },
+    {
+     "w": "the",
+     "t": 688.27
+    },
+    {
+     "w": "next",
+     "t": 688.37
+    },
+    {
+     "w": "episode.",
+     "t": 688.69
+    }
+   ]
+  },
+  {
+   "start": 689.95,
+   "end": 690.77,
+   "en": "Goodbye!",
+   "cn": "再见！",
+   "title": "结束语与互动问题",
+   "words": [
+    {
+     "w": "Goodbye!",
+     "t": 689.95
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "vocab": [
+   {
+    "word": "go out with a bang",
+    "phon": "/ɡoʊ aʊt wɪð ə bæŋ/",
+    "meaning": "(俚语) 以盛大、激动人心的方式结束；轰轰烈烈地收尾",
+    "tags": [
+     "今日俚语必背"
+    ],
+    "example": "Example: The festival ended with music and lights, so it went out with a bang."
+   },
+   {
+    "word": "annual",
+    "phon": "/ˈænjuəl/",
+    "meaning": "(adj.) 每年的；年度的",
+    "tags": [],
+    "example": "Example: Add the injuries and the litter, and the annual bill looks very dear indeed."
+   },
+   {
+    "word": "abundant",
+    "phon": "/əˈbʌndənt/",
+    "meaning": "(adj.) 丰富的；充裕的",
+    "tags": [],
+    "example": "Example: That is abundant light, real thunder, and trained professionals."
+   },
+   {
+    "word": "vague",
+    "phon": "/veɪɡ/",
+    "meaning": "(adj.) 含糊的；不明确的",
+    "tags": [],
+    "example": "Example: Your magical sky is just a vague promise and five hundred wet robots in boxes."
+   },
+   {
+    "word": "frontier",
+    "phon": "/frʌnˈtɪr/",
+    "meaning": "(n.) 前沿；边界",
+    "tags": [],
+    "example": "Example: This is the new frontier of celebration, not the end of it."
+   },
+   {
+    "word": "equip",
+    "phon": "/ɪˈkwɪp/",
+    "meaning": "(v.) 装备，配备",
+    "tags": [],
+    "example": "Example: Now equip a drone with lights and an automatic flight path."
+   },
+   {
+    "word": "terminal",
+    "phon": "/ˈtɜːrmɪnl/",
+    "meaning": "(adj.) 终点的；末端的",
+    "tags": [],
+    "example": "Example: A firework is a beautiful terminal moment: glorious for four seconds."
+   },
+   {
+    "word": "nutrition",
+    "phon": "/nuˈtrɪʃn/",
+    "meaning": "(n.) 营养",
+    "tags": [],
+    "example": "Example: That dust has no nutrition, no flavour and no invitation."
+   },
+   {
+    "word": "ambiguous",
+    "phon": "/æmˈbɪɡjuəs/",
+    "meaning": "(adj.) 含糊不清的；模棱两可的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: The result was not ambiguous: nearly sixty percent said yes."
+   },
+   {
+    "word": "attach",
+    "phon": "/əˈtætʃ/",
+    "meaning": "(v.) 附加；系上，装上",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: My opponent wants to attach a light to every drone."
+   },
+   {
+    "word": "automatic",
+    "phon": "/ˌɔːtəˈmætɪk/",
+    "meaning": "(adj.) 自动的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Equip a drone with lights and an automatic flight path."
+   },
+   {
+    "word": "corporation",
+    "phon": "/ˌkɔːrpəˈreɪʃn/",
+    "meaning": "(n.) 公司；企业",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: Usually one corporation with very expensive machines."
+   },
+   {
+    "word": "desperate",
+    "phon": "/ˈdespərət/",
+    "meaning": "(adj.) 绝望的；拼命的",
+    "tags": [
+     "复习"
+    ],
+    "example": "Example: It is called being desperate until morning."
+   }
+  ],
+  "quiz": [
+   {
+    "title": "B. 单项选择（Single Choice）",
+    "questions": [
+     "What happened at midnight in Wiesbaden?\nA. Five hundred drones drew pictures in light over the Bowling Green\nB. Five hundred families lit rockets from their balconies\nC. A professional fireworks display lasted about twelve minutes\nD. Voters decided to restrict noisy fireworks",
+     "What did nearly sixty percent of Swiss voters agree to?\nA. Banning every kind of celebration at the New Year\nB. Restricting noisy fireworks, while quiet sparklers can stay\nC. Replacing all fireworks with drone shows immediately\nD. Letting every family launch rockets from a balcony",
+     "How did Paderborn celebrate, according to Team Bang?\nA. With drones only, and no fireworks at all\nB. With private rockets and no professionals\nC. With a professional fireworks display plus one hundred and fifty drones\nD. With sparklers and fountains only",
+     "What does \"go out with a bang\" mean?\nA. To leave a party quietly before midnight\nB. To finish something in a big, exciting and memorable way\nC. To frighten a dog with a loud noise\nD. To break a machine so it falls from the sky"
+    ]
+   }
+  ],
+  "sentence_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 1："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "A tradition you must book, insure and recharge is not quite the same as one you can hold in your hand."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "主干是 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "A tradition … is not quite the same as one …"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：一个传统……和另一个……不完全是一回事。"
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "the same as"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是固定搭配，意为「与……相同」，前面常有 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "not quite"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "（不完全）来留一点余地。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "you must book, insure and recharge"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 是省略了关系词的定语从句，修饰 tradition：你必须预订、投保、充电的（传统）。三个动词 book / insure / recharge 由逗号和 and 并列，共用一个 must。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "one you can hold in your hand"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 里 one 代替 tradition，后面同样跟省略关系词的定语从句 you can hold in your hand（你能握在手里的）。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：一个必须预订、投保、充电的传统，和一个你能握在手里的传统，不完全是一回事。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "name": "div",
+    "attrs": {
+     "class": "breakdown"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "经典原句 2："
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "span",
+      "attrs": {
+       "class": "en",
+       "style": "border:none;background:none;padding:0;"
+      },
+      "children": [
+       {
+        "type": "text",
+        "text": "Small and charming does not automatically mean harmless, any more than small and quiet automatically means boring."
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "保姆级结构拆解："
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "ul",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "前半句 "
+         },
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "Small and charming does not automatically mean harmless"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "：小而迷人并不自动意味着无害。主语是形容词短语 small and charming（被当作一件事看待），所以谓语用 does not mean；automatically 是副词「自动地」，放在 mean 前面。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "name": "i",
+          "attrs": {},
+          "children": [
+           {
+            "type": "text",
+            "text": "any more than"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": " 意为「正如……也不……」，连接两个同类的否定判断：前半句说「小而迷人≠无害」，后半句说「小而安静≠无聊」，两边互相照应。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "后半句省略了 does not，靠 any more than 把否定带过去：small and quiet automatically means boring 前面其实藏着 does not。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n  "
+       },
+       {
+        "name": "li",
+        "attrs": {},
+        "children": [
+         {
+          "type": "text",
+          "text": "整句的意思是：小而迷人并不自动意味着无害，正如小而安静并不自动意味着无聊。"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "\n"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     }
+    ]
+   }
+  ],
+  "answers_nodes": [
+   {
+    "name": "div",
+    "attrs": {
+     "class": "ans"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "\n1 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "SPARKLER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（仙女棒）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "2 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "MIDNIGHT"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（午夜）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "3 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "DESPERATE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（绝望的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "4 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "DRONE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（无人机）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "5 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "BANG"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（砰的一声；巨响）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "6 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "ANNUAL"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（每年的；年度的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "7 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "FRONTIER"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（前沿；边界）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "8 竖 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "VAGUE"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（含糊的；不明确的）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "9 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "TRADITION"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（传统）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "10 横 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "CATHEDRAL"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "（大教堂）"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B. Single Choice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n1 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"five hundred drones rose over the Bowling Green beside the Kurhaus at midnight, drawing pictures in light.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n2 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"nearly sixty percent of voters, in every canton, said yes to restricting noisy fireworks. Quiet sparklers and fountains can stay.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n3 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"a professional fireworks display above the cathedral, plus a choreography of one hundred and fifty drones.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n4 → "
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "B"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": ". The text says: "
+     },
+     {
+      "name": "i",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "\"It means to finish something in a big, exciting and memorable way.\""
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\n"
+     },
+     {
+      "name": "b",
+      "attrs": {},
+      "children": [
+       {
+        "type": "text",
+        "text": "C. Part 4 Practice:"
+       }
+      ]
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nA. 1. book  2. hold  3. same"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nB. 1. harmless  2. automatically  3. boring"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nC. 1. bang  2. went  3. memorable"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "\nD. Your own translations — there is no key for this part. Read your Chinese aloud and check that it sounds natural.\n"
+     }
+    ]
+   },
+   {
+    "name": "p",
+    "attrs": {
+     "style": "text-align:center; color:#888; margin-top: 6pt;"
+    },
+    "children": [
+     {
+      "type": "text",
+      "text": "🌟 All correct means you are today's MVP!"
+     },
+     {
+      "name": "br",
+      "attrs": {},
+      "children": []
+     },
+     {
+      "type": "text",
+      "text": "See you in the next episode of Michael's Morning Listening!"
+     }
+    ]
+   }
+  ],
+  "keys": {
+   "choice": [
+    "A",
+    "B",
+    "C",
+    "B"
+   ]
+  },
+  "practice": {
+   "groups": [
+    {
+     "name": "A. 定语从句与 the same as：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "A tradition you must ____ is not quite the same as one you can hold.",
+       "options": [
+        "booking",
+        "books",
+        "book"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "A tradition you can ____ in your hand needs no insurance.",
+       "options": [
+        "holding",
+        "hold",
+        "holds"
+       ],
+       "answer": 1
+      },
+      {
+       "prompt": "Five hundred drones are not quite the ____ as one big bang.",
+       "options": [
+        "similar",
+        "same",
+        "different"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. any more than 与 automatically：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Small and charming does not automatically mean ____.",
+       "options": [
+        "harmless",
+        "harmful",
+        "harmlessly"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "Small and quiet does not ____ mean boring.",
+       "options": [
+        "automated",
+        "automatic",
+        "automatically"
+       ],
+       "answer": 2
+      },
+      {
+       "prompt": "Quiet does not mean ____, any more than loud means joyful.",
+       "options": [
+        "bore",
+        "bored",
+        "boring"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "C. 俚语 go out with a bang：从选项中选出正确形式／答案",
+     "items": [
+      {
+       "prompt": "Go out with a ____.",
+       "options": [
+        "bang",
+        "burst",
+        "boom"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "The festival ____ out with a bang.",
+       "options": [
+        "went",
+        "goes",
+        "gone"
+       ],
+       "answer": 0
+      },
+      {
+       "prompt": "It means to finish in a big, exciting and ____ way.",
+       "options": [
+        "memory",
+        "memorable",
+        "memorably"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ],
+   "open_title": "D. 翻译练习：把这两句译成中文（不提供译文，自己试着写）",
+   "open": [
+    "A tradition you must book, insure and recharge is not quite the same as one you can hold in your hand.",
+    "Small and charming does not automatically mean harmless, any more than small and quiet automatically means boring."
+   ]
+  },
+  "crossword": {
+   "nrows": 14,
+   "ncols": 12,
+   "words": [
+    {
+     "word": "SPARKLER",
+     "row": 0,
+     "col": 5,
+     "dir": "D",
+     "num": 1,
+     "cn": "仙女棒",
+     "clue": "A thin stick that throws out bright sparks when lit, held in the hand. Example: Quiet ______s and fountains can stay."
+    },
+    {
+     "word": "MIDNIGHT",
+     "row": 2,
+     "col": 2,
+     "dir": "D",
+     "num": 2,
+     "cn": "午夜",
+     "clue": "Twelve o'clock at night. Example: Five hundred drones rose over the Bowling Green at ______."
+    },
+    {
+     "word": "DESPERATE",
+     "row": 2,
+     "col": 7,
+     "dir": "D",
+     "num": 3,
+     "cn": "绝望的",
+     "clue": "Feeling that a situation is hopeless and you will do anything to escape it. Example: The dog has a tradition too, and it is called being ______ until morning."
+    },
+    {
+     "word": "DRONE",
+     "row": 2,
+     "col": 7,
+     "dir": "A",
+     "num": 4,
+     "cn": "无人机",
+     "clue": "A small flying machine controlled by a person or a computer. Example: Five hundred ______s rose over the Bowling Green at midnight."
+    },
+    {
+     "word": "BANG",
+     "row": 4,
+     "col": 0,
+     "dir": "D",
+     "num": 5,
+     "cn": "砰的一声；巨响",
+     "clue": "A sudden loud noise, like an explosion. Example: A New Year without a ______ is like a birthday cake without candles."
+    },
+    {
+     "word": "ANNUAL",
+     "row": 5,
+     "col": 0,
+     "dir": "A",
+     "num": 6,
+     "cn": "每年的；年度的",
+     "clue": "Happening once every year. Example: Add the injuries and the litter, and the ______ bill looks very dear indeed."
+    },
+    {
+     "word": "FRONTIER",
+     "row": 6,
+     "col": 10,
+     "dir": "D",
+     "num": 7,
+     "cn": "前沿；边界",
+     "clue": "The edge of what is known or done; a new area to explore. Example: This is the new ______ of celebration, not the end of it."
+    },
+    {
+     "word": "VAGUE",
+     "row": 8,
+     "col": 4,
+     "dir": "D",
+     "num": 8,
+     "cn": "含糊的；不明确的",
+     "clue": "Not clear or definite. Example: Your magical sky is just a ______ promise and five hundred wet robots in boxes."
+    },
+    {
+     "word": "TRADITION",
+     "row": 9,
+     "col": 2,
+     "dir": "A",
+     "num": 9,
+     "cn": "传统",
+     "clue": "A custom or belief passed from one generation to the next. Example: A ______ you must book, insure and recharge is not quite the same."
+    },
+    {
+     "word": "CATHEDRAL",
+     "row": 12,
+     "col": 0,
+     "dir": "A",
+     "num": 10,
+     "cn": "大教堂",
+     "clue": "A large and important church. Example: A professional fireworks display above the ______, plus one hundred and fifty drones."
+    }
+   ]
+  }
+ }
+}
