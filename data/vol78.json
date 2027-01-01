@@ -6,8 +6,8 @@
  "cover": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/cover.png",
  "audio": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/audio_v2.mp3",
  "video": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/video_v2.mp4",
- "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/Vol78_晚读讲义_烟花还是无人机灯光秀_v2.pdf",
- "pdfName": "Vol78_晚读讲义_烟花还是无人机灯光秀_v2.pdf",
+ "pdf": "https://michael-podcast-1513696684.cos.ap-chengdu.myqcloud.com/vol78/Vol78_晚读讲义_烟花还是无人机灯光秀_v3.pdf",
+ "pdfName": "Vol78_晚读讲义_烟花还是无人机灯光秀_v3.pdf",
  "blocks": [
   {
    "start": 24.67,
@@ -7508,7 +7508,7 @@
      "dir": "D",
      "num": 2,
      "cn": "午夜",
-     "clue": "Twelve o'clock at night. Example: Five hundred drones rose over the Bowling Green at ______."
+     "clue": "Twelve o'clock at night. Example: Five hundred drones were scheduled to rise over the Bowling Green at ______."
     },
     {
      "word": "DESPERATE",
@@ -7526,7 +7526,7 @@
      "dir": "A",
      "num": 4,
      "cn": "无人机",
-     "clue": "A small flying machine controlled by a person or a computer. Example: Five hundred ______s rose over the Bowling Green at midnight."
+     "clue": "A small flying machine controlled by a person or a computer. Example: Five hundred ______s were scheduled to rise over the Bowling Green at midnight."
     },
     {
      "word": "BANG",
